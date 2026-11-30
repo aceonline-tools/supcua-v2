@@ -18,7 +18,7 @@ func NewConflictChecker() *ConflictChecker {
 // HotkeysEqual returns true if two hotkeys represent the same key combination.
 // Modifier order does not matter.
 func (conflictChecker *ConflictChecker) HotkeysEqual(hotkeyA, hotkeyB model.Hotkey) bool {
-	if strings.ToLower(hotkeyA.Key) != strings.ToLower(hotkeyB.Key) {
+	if canonicalKey(hotkeyA.Key) != canonicalKey(hotkeyB.Key) {
 		return false
 	}
 
@@ -34,6 +34,15 @@ func (conflictChecker *ConflictChecker) HotkeysEqual(hotkeyA, hotkeyB model.Hotk
 		}
 	}
 	return true
+}
+
+func canonicalKey(key string) string {
+	key = strings.ToLower(key)
+	switch key {
+	case "arrowup", "arrowdown", "arrowleft", "arrowright":
+		return strings.TrimPrefix(key, "arrow")
+	}
+	return key
 }
 
 func normalizeModifiers(modifierList []string) []string {

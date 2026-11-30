@@ -237,4 +237,14 @@
   <RawEditorDialog {ed} />
   <ConflictDialog {ed} />
   <DiscardDialog {ed} />
+  {#if ed.saveError}
+    <div class="save-toast" role="alert"><strong>Script not saved</strong><span>{ed.saveError}</span><button aria-label="Dismiss save error" onclick={() => ed.saveError = null}><Icon name="x" /></button></div>
+  {/if}
 {/if}
+
+<style>
+  .save-toast { position: fixed; bottom: 16px; right: 16px; z-index: 1001; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; max-width: 360px; padding: 12px 14px; border: 1px solid var(--danger, #b83b42); border-radius: 6px; background: var(--surface); color: var(--text, #eee); box-shadow: 0 4px 18px #0004; font-size: 12px; }
+  .save-toast strong { font-size: 12px; font-weight: var(--w-title); }
+  .save-toast span { grid-column: 1; }
+  .save-toast button { grid-column: 2; grid-row: 1 / 3; align-self: start; padding: 0 4px; }
+</style>

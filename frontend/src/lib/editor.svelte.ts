@@ -1,3 +1,4 @@
+import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
 import { recordEvent, sequenceOf, type KeyPressAction } from './keySequence';
 import type { Action, ActionSpec, CaptureEndReason, CloseDecision, HotkeyConflict, HotkeyField, Script } from '../api/types';
@@ -32,6 +33,7 @@ export class EditorStore {
   selected = $state(-1);
   dirty = $state(false);
   saveFailed = $state(false);
+  saveError = $state<string | null>(null);
   mouse = $state({ x: 0, y: 0 });
   builder = $state({ key: '', delay: 100, loop: 1 });
   capturing = $state<Capturing>(null);
@@ -123,6 +125,7 @@ export class EditorStore {
     this.rev++;
     this.dirty = true;
     this.saveFailed = false;
+    this.saveError = null;
     this.nameError = null;
     this.checkpoint.touch();
   }
@@ -434,6 +437,7 @@ export class EditorStore {
       });
       if (this.sessionId !== sid || !this.script) return 'failed';
       this.saveFailed = false;
+    this.saveError = null;
       this.nameError = null;
       this.savedRev = Math.max(this.savedRev, r.savedRev ?? snap);
       if (snap !== this.rev) {
@@ -447,8 +451,9 @@ export class EditorStore {
       return 'ok';
     } catch (e) {
       if (this.sessionId !== sid) return 'failed';
+      if (snap !== this.rev) return 'stale';
+      this.saveError = saveErrorMessage(e, this.script!);
       if (e instanceof ApiError) {
-        if (snap !== this.rev) return 'stale'; // verdict on an outdated snapshot: re-save the newer draft
         if (e.code === 'HOTKEY_CONFLICT') { this.conflicts = e.body.conflicts ?? []; return 'conflict'; }
         if (e.code === 'NAME_EMPTY' || e.code === 'NAME_TAKEN') { this.nameError = e.code; return 'name'; }
       }
@@ -527,7 +532,7 @@ export class EditorStore {
         override = true;
         continue;
       }
-      const why = r === 'name' ? 'Script not saved: ' + this.indicator.text.replace('Not saved: ', '') + '.' : 'Saving the script failed.';
+      const why = this.saveError ?? 'Script could not be saved: changes are arriving too quickly. Stop editing and try again.';
       return (await this.waitDiscard(why)) ? 'discard' : 'cancel';
     }
   }
@@ -593,6 +598,7 @@ export class EditorStore {
     this.selected = -1;
     this.dirty = false;
     this.saveFailed = false;
+    this.saveError = null;
     this.builder = { key: '', delay: 100, loop: 1 };
     this.capturing = null;
     this.curId = null;

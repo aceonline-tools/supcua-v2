@@ -16,11 +16,11 @@ func TestFindConflictingScript(t *testing.T) {
 		ToggleHotkey: &model.Hotkey{Modifiers: []string{"ctrl", "shift"}, Key: "1"},
 	}
 	scriptBeta := model.Script{
-		ID:           "script-beta",
-		Name:         "Beta",
-		HotkeyMode:   model.HotkeyModeSeparate,
-		StartHotkey:  &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f5"},
-		StopHotkey:   &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f6"},
+		ID:          "script-beta",
+		Name:        "Beta",
+		HotkeyMode:  model.HotkeyModeSeparate,
+		StartHotkey: &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f5"},
+		StopHotkey:  &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f6"},
 	}
 
 	conflictingScript, conflictingField := conflictChecker.FindConflict(
@@ -84,5 +84,14 @@ func TestHotkeysEqual(t *testing.T) {
 				t.Errorf("expected %v, got %v", testCase.expected, result)
 			}
 		})
+	}
+}
+
+func TestArrowAliasesConflict(t *testing.T) {
+	checker := NewConflictChecker()
+	for _, key := range []string{"Up", "Down", "Left", "Right"} {
+		if !checker.HotkeysEqual(model.Hotkey{Key: "Arrow" + key}, model.Hotkey{Key: key}) {
+			t.Errorf("Arrow%s alias bypasses conflict", key)
+		}
 	}
 }

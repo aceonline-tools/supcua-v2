@@ -356,6 +356,15 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	if len(conflicts) > 0 && !override {
 		e := newErr(CodeHotkeyConflict)
 		e.Conflicts = conflicts
+		for _, field := range []struct {
+			name string
+			hk   *model.Hotkey
+		}{{"toggle_hotkey", script.ToggleHotkey}, {"start_hotkey", script.StartHotkey}, {"stop_hotkey", script.StopHotkey}} {
+			if field.hk != nil && b.checker.HotkeysEqual(*field.hk, conflicts[0].Hotkey) {
+				e.Field = field.name
+				break
+			}
+		}
 		return fail(e)
 	}
 	changed := []model.Script{script}
@@ -401,7 +410,9 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	b.mu.Unlock()
 
 	if !b.queueFor(changed, sess) {
-		return fail(newErr(CodeSaveFailed))
+		e := newErr(CodeSaveFailed)
+		e.Field = "script_file"
+		return fail(e)
 	}
 	flushed := b.d.Store.FlushSaves(saveWait)
 	b.mu.Lock()
@@ -413,7 +424,9 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	}
 	b.mu.Unlock()
 	if failed || !flushed {
-		return fail(newErr(CodeSaveFailed))
+		e := newErr(CodeSaveFailed)
+		e.Field = "script_file"
+		return fail(e)
 	}
 	// Only now, with queue and flush done, is the revision saved: a failed disk write above keeps
 	// the draft (and the checkpoint) for recovery.

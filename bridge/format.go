@@ -13,7 +13,8 @@ import (
 var validKeys = func() map[string]bool {
 	m := map[string]bool{}
 	for _, k := range []string{
-		"space", "enter", "escape", "tab", "lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt", "lwin", "rwin",
+		"space", "enter", "escape", "tab",
+		"backspace", "delete", "insert", "home", "end", "pageup", "pagedown", "left", "up", "right", "down", "lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt", "lwin", "rwin",
 		";", "=", ",", "-", ".", "/", "`", "[", `\`, "]", "'",
 	} {
 		m[k] = true
@@ -30,12 +31,17 @@ var validKeys = func() map[string]bool {
 	return m
 }()
 
+var hotkeyAliases = map[string]string{"arrowup": "up", "arrowdown": "down", "arrowleft": "left", "arrowright": "right"}
+
 var modifierOrder = []string{"ctrl", "alt", "shift", "win"}
 
 // normalizeHotkey lowercases, de-duplicates and canonically orders modifiers and checks the key
 // against the manager vocabulary. It reports false for an unusable hotkey.
 func normalizeHotkey(hk *model.Hotkey) bool {
 	key := strings.ToLower(hk.Key)
+	if alias, ok := hotkeyAliases[key]; ok {
+		key = alias
+	}
 	if !validKeys[key] || len(hk.Modifiers) > len(modifierOrder) {
 		return false
 	}
@@ -288,9 +294,14 @@ func validateScript(s *model.Script, known map[string]bool) *Error {
 	if s.HotkeyMode != model.HotkeyModeToggle && s.HotkeyMode != model.HotkeyModeSeparate {
 		return badRequest()
 	}
-	for _, hk := range []*model.Hotkey{s.ToggleHotkey, s.StartHotkey, s.StopHotkey} {
-		if hk != nil && !normalizeHotkey(hk) {
-			return badRequest()
+	for _, field := range []struct {
+		name string
+		hk   *model.Hotkey
+	}{{"toggle_hotkey", s.ToggleHotkey}, {"start_hotkey", s.StartHotkey}, {"stop_hotkey", s.StopHotkey}} {
+		if field.hk != nil && !normalizeHotkey(field.hk) {
+			e := newErr(CodeHotkeyInvalid)
+			e.Field = field.name
+			return e
 		}
 	}
 	if s.Actions == nil {
