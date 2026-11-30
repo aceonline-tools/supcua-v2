@@ -1,0 +1,31 @@
+Windows self-test C5 selector audit
+Files inspected: 7
+Command: rg -n textContent|innerText|aria-label ui/selftest_*_windows.go
+
+ui/selftest_e1c_windows.go
+ui/selftest_editor_windows.go
+ui/selftest_i18n_windows.go
+ui/selftest_process_picker_windows.go
+ui/selftest_separate_hotkey_windows.go
+ui/selftest_settings_hotkey_windows.go
+ui/selftest_update_check_windows.go
+
+Post-repair matches:
+ui/selftest_update_check_windows.go:62:		return str("uc-status", `(function(){var e=document.querySelector('.upd-ctl .upd-status');return e?e.textContent:""})()`)
+ui/selftest_update_check_windows.go:65:		return str("uc-btn", `(function(){var b=document.querySelector('.upd-ctl button.upd-btn');return b?(b.getAttribute('aria-label')+'|'+(b.disabled?'disabled':'enabled')):""})()`)
+ui/selftest_update_check_windows.go:89:	probe := str("uc-probe", `(async function(){var b=document.querySelector('.upd-ctl button[data-testid="check-updates"]');if(!b||b.disabled)return "noclick";b.click();await new Promise(function(r){setTimeout(r,80)});var d=document.querySelector('.upd-ctl button.upd-btn');var during=(d.disabled?'disabled':'enabled')+'|'+document.querySelector('.upd-ctl .upd-status').textContent;var r=await Promise.all([__st.call('update.check'),__st.call('update.check')]);return during+'|'+r.map(function(x){return x.status}).join(',')})()`)
+ui/selftest_update_check_windows.go:94:	current := str("uc-current", `(function(){return document.querySelector('.upd-ctl').previousElementSibling.querySelector('p').textContent})()`)
+ui/selftest_settings_hotkey_windows.go:45:		return strings.TrimSpace(str("hk-field", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');if(!b)return "";return b.closest('.hk-rec').querySelector('.hk-rec-value').textContent})()`))
+ui/selftest_separate_hotkey_windows.go:85:	raw, err := s.driveEd(`['start','stop'].map(l=>document.querySelector('button[data-testid="editor-hotkey-'+l+'"]').textContent)`, 5*time.Second)
+ui/selftest_process_picker_windows.go:313:if(rows.some(function(r){return r.querySelector('.picker-title').textContent===`+q+`}))return "listed";await __st.sleep(100)}
+ui/selftest_process_picker_windows.go:314:return "norow:"+document.querySelector('.picker-body').textContent})()`, 15*time.Second)
+ui/selftest_process_picker_windows.go:329:	openRes := str("pp-pick", `(function(){var row=[].slice.call(document.querySelectorAll('.picker-row')).filter(function(r){return r.querySelector('.picker-title').textContent===`+q+`})[0];
+ui/selftest_process_picker_windows.go:330:if(!row)return "norow";var exe=row.querySelector('.picker-exe').textContent;row.click();return "picked:"+exe})()`, 5*time.Second)
+ui/selftest_e1c_windows.go:64:   bad.push({label:e.getAttribute('aria-label')||e.id||e.textContent.trim(),rect:[r.left,r.top,r.right,r.bottom],clip:clip});
+ui/selftest_e1c_windows.go:399: nodes.forEach(function(e){if(e.scrollWidth>e.clientWidth)clipped.push({text:e.getAttribute('aria-label')||e.textContent||e.getAttribute('placeholder'),scroll:e.scrollWidth,client:e.clientWidth})});
+ui/selftest_e1c_windows.go:559:		raw, e := s.driveEd(`document.querySelector('button[data-testid="editor-hotkey-toggle"]').textContent`, 3*time.Second)
+
+Result: no translated C5 button/heading text remains in a selector.
+Separate arrow test: raw button, raw textarea, Start/Stop hotkey fields now use data-testid.
+E1c targeting: Toggle hotkey field now uses data-testid.
+Other text reads are geometry diagnostics, displayed hotkey values, update status assertions, or user-provided process-window titles.

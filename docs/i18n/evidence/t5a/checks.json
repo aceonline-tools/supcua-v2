@@ -1,0 +1,107 @@
+{
+  "base": "a2bf8aa15b55a7ab35e6f1f16956000bc6a407cf",
+  "rejectedCandidate": "a9c3ea4a9e767ab581a3f408478d3bd18931e14e",
+  "environment": {
+    "browser": "158.0.8127.37",
+    "node": "v26.5.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "macOS": "26.6",
+    "go": "go version go1.26.5 darwin/arm64"
+  },
+  "checks": {
+    "npm ci": "PASS, 91 packages, zero vulnerabilities",
+    "npm test": "PASS, 40 files / 415 tests",
+    "npm run check": "PASS, zero errors / warnings",
+    "npm run i18n:check": "PASS",
+    "npm run sim:test": "PASS, 2 files / 55 tests",
+    "go test ./...": "PASS; also rerun fresh with go test -count=1 ./..., serial after browser work",
+    "full browser matrix": "COMPLETED, exit 1; 576 surface scans; 513 raw new/worsened vi findings retained as known limits",
+    "picker dismissal proof": "PASS, both languages; all five covered targets clear after closing picker"
+  },
+  "matrix": [
+    {
+      "scaling": 100,
+      "window": "default",
+      "mainOuter": "1000x960",
+      "mainClient": "984x921",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 870,
+      "vi": 816,
+      "rawRegressions": 12
+    },
+    {
+      "scaling": 100,
+      "window": "minimum",
+      "mainOuter": "640x420",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
+    },
+    {
+      "scaling": 125,
+      "window": "default",
+      "mainOuter": "1250x1020",
+      "mainClient": "984x777",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 1006,
+      "vi": 952,
+      "rawRegressions": 12
+    },
+    {
+      "scaling": 125,
+      "window": "minimum",
+      "mainOuter": "800x525",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
+    },
+    {
+      "scaling": 150,
+      "window": "default",
+      "mainOuter": "1500x1008",
+      "mainClient": "984x633",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 1173,
+      "vi": 1119,
+      "rawRegressions": 12
+    },
+    {
+      "scaling": 150,
+      "window": "minimum",
+      "mainOuter": "960x630",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
+    }
+  ],
+  "totals": {
+    "en": 10630,
+    "vi": 10282,
+    "rawRegressions": 513
+  },
+  "minimumIndependence": "Main 624x381 CSS and editor 720x240 CSS are each repeated at DPR 1/1.25/1.5, not three different minimum layouts. Editor default 1074x444 also repeats its CSS dimensions.",
+  "releaseDecision": {
+    "date": "2026-11-30",
+    "visibleClipping": "Ships as Known limits; fixed later; canonical source visible-clipping.md",
+    "T5b": "NOT RUN: manual Windows FHD/native screenshot evidence dropped; native vi rests on Windows CI self-tests (-lang vi), not verified by this macOS task",
+    "finalABTiming": "NOT RUN: dropped by release decision"
+  },
+  "residuals": [
+    "One pre-existing Go capture-timer failure occurred during earlier concurrent load; retained log; final serial run passed.",
+    "Product MockBackend image/found-position/loop descriptions remain incomplete; harness uses catalog English matched to Go by prior C5 proof.",
+    "Windows CI results are not read or watched here."
+  ]
+}

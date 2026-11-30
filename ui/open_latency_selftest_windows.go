@@ -16,6 +16,7 @@ import (
 
 	"github.com/lxn/win"
 
+	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/otrace"
 )
 
@@ -219,7 +220,7 @@ func (s *SelfTest) openByClick(kind, wantName string, shotName string, afterClic
 		if rx, ry, err = row(); err == nil {
 			if _, err = clickAt(rx, ry, 1); err == nil {
 				time.Sleep(250 * time.Millisecond)
-				x, y, err = s.screenPoint(".toolbar button", "Edit")
+				x, y, err = s.screenPoint(".toolbar button", locale.T("common.edit"))
 			}
 		}
 		clicks = 1

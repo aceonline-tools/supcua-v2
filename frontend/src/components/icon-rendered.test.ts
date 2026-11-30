@@ -1,4 +1,4 @@
-import { afterAll, afterEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { createClient } from '../api/client';
 import { MockBackend, seedFromQuery } from '../api/mock';
@@ -37,7 +37,7 @@ afterEach(() => { if (app) unmount(app); app = undefined; });
 describe('rendered buttons all contain an svg icon', () => {
   it('scripts, expanded sidebar, selected row, unsaved retry, error banner', async () => {
     await boot();
-    store.select('s3'); store.unsaved['s3'] = 'disk full'; store.error = 'boom';
+    store.select('s3'); store.unsaved['s3'] = { code: 'SAVE_FAILED' }; store.error = { code: 'INTERNAL' };
     await settle();
     expectIcons('scripts expanded', 8);
   });
@@ -60,7 +60,7 @@ describe('rendered buttons all contain an svg icon', () => {
   it('update dialog', async () => {
     await boot('?mock=update');
     await settle();
-    store.update = { tag: 'v9.9.9', applying: false, pct: 0, failed: '' };
+    store.update = { tag: 'v9.9.9', applying: false, pct: 0, failed: null };
     await settle();
     expect(host.textContent).toContain('Update');
     expectIcons('update dialog', 6);
@@ -75,7 +75,8 @@ describe('rendered buttons all contain an svg icon', () => {
   it('editor, action dialog, raw JSON, discard and conflict dialogs', async () => {
     host = document.createElement('div');
     document.body.replaceChildren(host);
-    store = await editorStore(new MockBackend(), 's3');
+    const mock = new MockBackend();
+    store = await editorStore(mock, 's3');
     app = mount(EditorApp, { target: host, props: { store } });
     await settle();
     const ed = store.editor;
@@ -103,11 +104,15 @@ describe('rendered buttons all contain an svg icon', () => {
     expect(host.querySelector('#raw-title')).not.toBeNull();
     expectIcons('raw dialog', 25);
     ed.closeRaw();
-    ed.discardPrompt = 'Saving the script failed.';
+    mock.failSaveFor.add('s3');
+    ed.markDirty();
+    const closing = ed.guard();
+    await vi.waitFor(() => expect(ed.discardPrompt).not.toBeNull());
     await settle();
     expect(host.querySelector('#dc-title')).not.toBeNull();
     expectIcons('discard dialog', 25);
-    ed.discardPrompt = null;
+    ed.keepEditing();
+    await closing;
     ed.conflicts = [{ scriptId: 'x', name: 'Other', field: 'toggle_hotkey', hotkey: { modifiers: [], key: 'F1' } }];
     await settle();
     expect(host.querySelector('#hc-title')).not.toBeNull();

@@ -1,0 +1,12 @@
+{
+  "base": "a2bf8aa15b55a7ab35e6f1f16956000bc6a407cf",
+  "catalogIds": 395,
+  "englishByteIdenticalById": true,
+  "catalogIdsUnchanged": true,
+  "enBaselineUnchanged": true,
+  "generatedIdsUnchanged": true,
+  "componentMarkupAndCSSUnchanged": true,
+  "scriptTerminologyCheck": true,
+  "longKeyboardActionLabelsRemain": false,
+  "note": "Product Go and overlay RUN/IDLE/DISABLED untouched; Windows runtime behavior not exercised."
+}

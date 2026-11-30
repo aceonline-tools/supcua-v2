@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Icon from './Icon.svelte';
-  import { HotkeyRecorder, RECORDING_TEXT } from '../lib/hotkeyRecorder.svelte';
+  import { HotkeyRecorder } from '../lib/hotkeyRecorder.svelte';
+  import { t } from '../i18n';
   import type { Client } from '../api/client';
   import type { SettingsHotkeyField } from '../api/types';
   import type { SettingResult } from '../lib/store.svelte';
@@ -16,14 +17,14 @@
 <div class="field-wrap">
   <div class="ctl hk-rec">
     <span class="input hk-rec-value" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
-      role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? rec.error.full : undefined}>
-      {#if rec.recording}<span class="accent">{RECORDING_TEXT}</span>
-      {:else if rec.error}<span class="err hk-rec-err">{rec.error.short}</span>
+      role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? t(rec.error.full) : undefined}>
+      {#if rec.recording}<span class="accent">{t('settings.hotkeyRecording')}</span>
+      {:else if rec.error}<span class="err hk-rec-err">{t(rec.error.short)}</span>
       {:else}<kbd>{value}</kbd>{/if}
     </span>
-    <button type="button" class="hk-rec-btn" aria-label={`Capture ${label}`} aria-pressed={rec.recording}
+    <button type="button" class="hk-rec-btn" data-testid={`capture-${field}`} aria-label={t('settings.captureLabel', { label })} aria-pressed={rec.recording}
       onclick={() => (rec.recording ? rec.cancel() : rec.start())} onblur={() => rec.recording && rec.cancel()}>
-      <Icon name="keyboard" size={14} />Capture
+      <Icon name="keyboard" size={14} />{t('common.capture')}
     </button>
   </div>
 </div>

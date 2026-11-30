@@ -1,5 +1,6 @@
 import { ApiError, type Client } from '../api/client';
-import { EditorStore } from './editor.svelte';
+import { errorMessage, i18n, parseLocale, toErrorRef, type ErrorRef } from '../i18n';
+import { EditorStore, type EditorHost } from './editor.svelte';
 import { OVERLAY_DEFAULTS } from './overlayStyle';
 import type { PageRole } from './role';
 import type {
@@ -15,7 +16,7 @@ export interface UpdateState {
   tag: string;
   applying: boolean;
   pct: number;
-  failed: string;
+  failed: ErrorRef | null;
 }
 
 export type UpdateCheckState =
@@ -36,8 +37,12 @@ export interface SettingResult {
   code?: string;
 }
 
-function errorText(e: unknown): string {
-  return e instanceof ApiError ? e.message : 'Something went wrong';
+const EDITOR_STAGES = ['create', 'timeout', 'measure', 'renderer', 'embed', 'reveal'];
+
+function editorStopped(stage: string, recoveredPath?: string): ErrorRef {
+  if (recoveredPath) return { code: 'INTERNAL', field: 'editor_recovered', params: { path: recoveredPath } };
+  if (EDITOR_STAGES.includes(stage)) return { code: 'INTERNAL', field: `editor_${stage}` };
+  return { code: 'INTERNAL', field: 'editor_stopped' };
 }
 
 export class AppStore {
@@ -66,11 +71,11 @@ export class AppStore {
   private ovChain: Promise<void> = Promise.resolve();
   selectedId = $state<string | null>(null);
   route = $state<Route>({ name: 'scripts' });
-  unsaved = $state<Record<string, string>>({});
+  unsaved = $state<Record<string, ErrorRef>>({});
   pendingDelete = $state<ScriptSummary | null>(null);
   restartPending = $state<string[]>([]);
   loaded = $state(false);
-  error = $state('');
+  error = $state<ErrorRef | null>(null);
   systemDark = $state(true);
   update = $state<UpdateState | null>(null);
   updateCheck = $state<UpdateCheckState>({ phase: 'idle' });
@@ -80,7 +85,17 @@ export class AppStore {
   private disposers: (() => void)[] = [];
 
   constructor(readonly api: Client, readonly role: PageRole = 'main') {
-    if (role === 'editor') this.editor = new EditorStore(api, this);
+    if (role === 'editor') this.editor = new EditorStore(api, this.editorHost());
+  }
+
+  /** The editor and main window retain structured errors and translate at render time. */
+  private editorHost(): EditorHost {
+    const app = this;
+    return {
+      get error() { return app.error; },
+      set error(ref: ErrorRef | null) { app.error = ref; },
+      get scripts() { return app.scripts; },
+    };
   }
 
   get themeSetting(): ThemeSetting {
@@ -136,29 +151,34 @@ export class AppStore {
     }
     this.disposers.push(
       this.api.on('state', (s) => { this.state = s; this.applyTheme(); this.editor?.onActivated(); }),
-      this.api.on('settings.changed', () => void this.loadSettings()),
+      this.api.on('settings.changed', (e) => {
+        const lang = parseLocale(e.language);
+        if (lang) i18n.set(lang);
+        void this.loadSettings();
+      }),
     );
     if (this.role === 'main') this.disposers.push(
       this.api.on('scripts.changed', () => void this.loadScripts()),
-      this.api.on('update.available', (e) => { this.update = { tag: e.tag, applying: false, pct: 0, failed: '' }; }),
+      this.api.on('update.available', (e) => { this.update = { tag: e.tag, applying: false, pct: 0, failed: null }; }),
       this.api.on('update.progress', (e) => {
         if (this.update) this.update.pct = e.pct;
         if (this.updateCheck.phase === 'applying') this.updateCheck = { ...this.updateCheck, pct: e.pct };
       }),
       this.api.on('update.failed', (e) => {
-        if (this.update) { this.update.applying = false; this.update.failed = e.message; }
-        if (this.updateCheck.phase === 'applying') this.updateCheck = { phase: 'error', kind: e.message === STALE_UPDATE_MESSAGE ? 'stale' : 'other' };
+        const stale = e.message === STALE_UPDATE_MESSAGE;
+        if (this.update) { this.update.applying = false; this.update.failed = { code: stale ? 'UPDATE_STALE' : 'UPDATE_FAILED', fallback: e.message }; }
+        if (this.updateCheck.phase === 'applying') this.updateCheck = { phase: 'error', kind: stale ? 'stale' : 'other' };
       }),
-      this.api.on('save.failed', (e) => { this.unsaved[e.scriptId] = e.message; }),
+      this.api.on('save.failed', (e) => { this.unsaved[e.scriptId] = { code: 'SAVE_FAILED', fallback: e.message }; }),
       this.api.on('nav.goto', (e) => {
         if (e.route === 'settings') this.route = { name: 'settings' };
         else if (e.route === 'scripts') this.route = { name: 'scripts' };
       }),
       this.api.on('editor.windowFailed', (e) => {
-        this.error = e.recoveredPath ? `The editor stopped; your draft was saved to ${e.recoveredPath}` : `The editor stopped: ${e.message}`;
+        this.error = editorStopped(e.stage, e.recoveredPath);
       }),
       this.api.on('editor.windowClosed', (e) => {
-        if (e.recoveredPath) this.error = `Your draft was saved to ${e.recoveredPath}`;
+        if (e.recoveredPath) this.error = { code: 'INTERNAL', field: 'draft_saved', params: { path: e.recoveredPath } };
       }),
       this.api.on('app.closing', () => void this.onAppClosing()),
     );
@@ -173,7 +193,7 @@ export class AppStore {
       await Promise.all([this.role === 'main' ? this.loadScripts() : Promise.resolve(), this.loadSettings()]);
       await this.api.call('app.ready');
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     } finally {
       this.loaded = true;
     }
@@ -191,14 +211,22 @@ export class AppStore {
     if (this.selectedId && !list.scripts.some((s) => s.id === this.selectedId)) this.selectedId = null;
   }
 
+  private settingsSeq = 0;
+  private settingsApplied = 0;
+
   async loadSettings(): Promise<void> {
+    const request = ++this.settingsSeq;
     const seq = this.sidebarSeq;
     const confirms = this.ovConfirms;
     const next = await this.api.call('settings.get');
+    if (request < this.settingsApplied) return;
     if (this.sidebarSeq !== seq || this.sidebarPending > 0) next.sidebar_collapsed = this.settings?.sidebar_collapsed ?? next.sidebar_collapsed;
     const stale = this.ovServer !== null && confirms !== this.ovConfirms;
     if (!stale) this.ovServer = { ...next.overlay_style };
+    const lang = parseLocale(next.language);
+    if (lang && next.language !== this.settings?.language) i18n.set(lang);
     this.settings = next;
+    this.settingsApplied = request;
     this.composeOverlay();
     if (stale) void this.loadSettings();
   }
@@ -228,19 +256,19 @@ export class AppStore {
   private async openWindow(params: { id?: string }): Promise<void> {
     try {
       const r = await this.api.call('editor.openWindow', params);
-      if (r.status === 'focused') this.error = 'Editor already open';
+      if (r.status === 'focused') this.error = { code: 'EDITOR_WINDOW_BUSY', field: 'focused' };
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
   async applyUpdate(): Promise<void> {
     if (!this.update) return;
-    this.update = { ...this.update, applying: true, pct: 0, failed: '' };
+    this.update = { ...this.update, applying: true, pct: 0, failed: null };
     try {
       await this.api.call('update.apply', { version: this.update.tag });
     } catch {
-      this.update = { ...this.update, applying: false, failed: 'Update failed.' };
+      this.update = { ...this.update, applying: false, failed: { code: 'UPDATE_FAILED', field: 'apply' } };
     }
   }
 
@@ -280,7 +308,7 @@ export class AppStore {
     try {
       this.state = await this.api.call('app.setGlobalActive', { active });
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -292,8 +320,8 @@ export class AppStore {
     try {
       await this.api.call('scripts.setEnabled', { id, enabled });
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'SAVE_FAILED') this.unsaved[id] = e.message;
-      else { sc.enabled = prev; this.error = errorText(e); }
+      if (e instanceof ApiError && e.code === 'SAVE_FAILED') this.unsaved[id] = toErrorRef(e);
+      else { sc.enabled = prev; this.error = toErrorRef(e); }
     }
   }
 
@@ -304,8 +332,8 @@ export class AppStore {
     try {
       await this.api.call('scripts.setGroupEnabled', { group, enabled });
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'SAVE_FAILED') members.forEach((m) => (this.unsaved[m.id] = e.message));
-      else { members.forEach((m, i) => (m.enabled = prev[i])); this.error = errorText(e); }
+      if (e instanceof ApiError && e.code === 'SAVE_FAILED') members.forEach((m) => (this.unsaved[m.id] = toErrorRef(e)));
+      else { members.forEach((m, i) => (m.enabled = prev[i])); this.error = toErrorRef(e); }
     }
   }
 
@@ -316,7 +344,7 @@ export class AppStore {
       await this.api.call('scripts.setGroupCollapsed', { group, collapsed: !was });
     } catch (e) {
       this.collapsed = was ? [...this.collapsed, group] : this.collapsed.filter((g) => g !== group);
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -339,7 +367,7 @@ export class AppStore {
         this.sidebarConfirmed = collapsed;
       } catch (e) {
         if (seq === this.sidebarSeq && this.settings) this.settings.sidebar_collapsed = this.sidebarConfirmed;
-        this.error = errorText(e);
+        this.error = toErrorRef(e);
       } finally {
         this.sidebarPending--;
       }
@@ -409,7 +437,7 @@ export class AppStore {
         this.settleOverlay(sentKeys);
       } catch (e) {
         this.settleOverlay(sentKeys);
-        this.error = errorText(e);
+        this.error = toErrorRef(e);
       } finally {
         this.ovPending--;
         this.composeOverlay();
@@ -427,7 +455,7 @@ export class AppStore {
       await this.loadScripts();
       this.selectedId = copy.id;
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -448,7 +476,7 @@ export class AppStore {
       delete this.unsaved[target.id];
       await this.loadScripts();
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -457,7 +485,7 @@ export class AppStore {
       await this.api.call('scripts.retrySave', { id });
       delete this.unsaved[id];
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -473,7 +501,7 @@ export class AppStore {
     } catch (e) {
       this.state.theme = prev;
       this.applyTheme();
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 
@@ -488,7 +516,7 @@ export class AppStore {
       await this.loadSettings().catch(() => {});
       if (e instanceof ApiError && e.code === 'INVALID_SETTING') return { ok: false, field: e.body.field, code: e.code };
       if (e instanceof ApiError && (e.code === 'HOTKEY_REGISTER_FAILED' || e.code === 'HOTKEY_RESTORE_FAILED')) return { ok: false, code: e.code }; // shown inline by the recorder
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
       return { ok: false };
     }
   }
@@ -499,7 +527,7 @@ export class AppStore {
       if (this.state) this.state.auto_active = { enabled: res.enabled, process_name: res.processName };
       return { ok: true };
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
       return { ok: false };
     }
   }
@@ -510,7 +538,7 @@ export class AppStore {
       if (this.state) this.state.overlay = overlay;
       if (this.settings) this.settings.overlay_enabled = overlay.enabled;
     } catch (e) {
-      this.error = errorText(e);
+      this.error = toErrorRef(e);
     }
   }
 }

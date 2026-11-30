@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../i18n';
   import type { AppStore } from '../lib/store.svelte';
   import type { ProcessRow } from '../api/types';
   import Icon from './Icon.svelte';
@@ -71,27 +72,27 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="ctl picker-ctl" bind:this={root} {onkeydown}>
-  <TextSetting label="Game process name" {value} commit={(v) => store.setAutoActive({ processName: String(v) })} />
-  <button type="button" class="picker-btn" bind:this={triggerEl} aria-label="Pick from running processes" aria-haspopup="dialog" aria-expanded={open} onclick={toggle}>
+  <TextSetting testid="game-process-name" label={t('settings.processName')} {value} commit={(v) => store.setAutoActive({ processName: String(v) })} />
+  <button type="button" class="picker-btn" data-testid="pick-process" bind:this={triggerEl} aria-label={t('settings.pickProcess')} aria-haspopup="dialog" aria-expanded={open} onclick={toggle}>
     <Icon name="list" size={14} />
   </button>
   {#if open}
-    <div class="picker-pop" role="dialog" aria-label="Running processes">
+    <div class="picker-pop" role="dialog" aria-label={t('settings.runningProcesses')}>
       <div class="picker-head">
-        <input class="input" bind:this={filterEl} bind:value={filter} aria-label="Filter processes" placeholder="Filter by name or title" />
-        <button type="button" class="picker-btn" aria-label="Refresh process list" disabled={phase === 'loading'} onclick={load}>
+        <input data-testid="filter-processes" class="input" bind:this={filterEl} bind:value={filter} aria-label={t('settings.filterProcesses')} placeholder={t('settings.filterPlaceholder')} />
+        <button type="button" class="picker-btn" aria-label={t('settings.refreshProcesses')} disabled={phase === 'loading'} onclick={load}>
           <Icon name="refresh-cw" size={14} />
         </button>
       </div>
-      <div class="picker-body" role="listbox" aria-label="Processes" aria-busy={phase === 'loading'}>
+      <div class="picker-body" role="listbox" aria-label={t('settings.processes')} aria-busy={phase === 'loading'}>
         {#if phase === 'loading'}
-          <p class="picker-msg" role="status">Loading…</p>
+          <p class="picker-msg" role="status">{t('common.loading')}</p>
         {:else if phase === 'error'}
-          <p class="picker-msg err" role="alert">Couldn't read the process list. You can still type a name.</p>
+          <p class="picker-msg err" role="alert">{t('settings.processReadError')}</p>
         {:else if rows.length === 0}
-          <p class="picker-msg" role="status">{truncated ? 'List incomplete. Refresh or type a name.' : 'No windows found.'}</p>
+          <p class="picker-msg" role="status">{truncated ? t('settings.processIncomplete') : t('settings.processEmpty')}</p>
         {:else if shown.length === 0}
-          <p class="picker-msg" role="status">No matches.</p>
+          <p class="picker-msg" role="status">{t('settings.processNoMatches')}</p>
         {:else}
           {#each shown as r (r.exe + '\u0000' + r.title)}
             <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -100,9 +101,9 @@
               <span class="picker-exe">{r.exe}</span><span class="picker-title">{r.title}</span>
             </div>
           {/each}
-          {#if truncated}<p class="picker-msg" role="status">List is partial. Refresh or type a name.</p>{/if}
+          {#if truncated}<p class="picker-msg" role="status">{t('settings.processPartial')}</p>{/if}
         {/if}
-        {#if pickFailed}<p class="picker-msg err" role="alert">Couldn't save that name.</p>{/if}
+        {#if pickFailed}<p class="picker-msg err" role="alert">{t('settings.processSaveError')}</p>{/if}
       </div>
     </div>
   {/if}

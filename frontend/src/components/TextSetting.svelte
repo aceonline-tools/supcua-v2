@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { SettingResult } from '../lib/store.svelte';
-  let { value, label, numeric = false, placeholder = '', commit }: {
-    value: string | number; label: string; numeric?: boolean; placeholder?: string;
+  import { t } from '../i18n';
+  let { value, label, numeric = false, placeholder = '', testid, commit }: {
+    value: string | number; label: string; testid?: string; numeric?: boolean; placeholder?: string;
     commit: (v: string | number) => Promise<SettingResult>;
   } = $props();
   let draft = $state<string | null>(null);
@@ -18,8 +19,8 @@
 </script>
 
 <div class="field-wrap">
-  <input class="input" class:invalid aria-label={label} aria-invalid={invalid} type={numeric ? 'number' : 'text'} {placeholder} value={shown}
+  <input data-testid={testid} class="input" class:invalid aria-label={label} aria-invalid={invalid} type={numeric ? 'number' : 'text'} {placeholder} value={shown}
     oninput={(e) => { draft = e.currentTarget.value; invalid = false; }}
     onblur={save} onkeydown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); else if (e.key === 'Escape') { draft = null; invalid = false; } }} />
-  {#if invalid}<div class="err msg-float" role="alert">Invalid value</div>{/if}
+  {#if invalid}<div class="err msg-float" role="alert">{t('settings.invalidValue')}</div>{/if}
 </div>

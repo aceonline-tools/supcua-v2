@@ -1,4 +1,5 @@
-import { it, expect } from 'vitest';
+import { it, expect, vi } from 'vitest';
+import { i18n } from '../i18n';
 import { ApiError } from '../api/client';
 import type { ApiErrorBody, Script } from '../api/types';
 import { saveErrorMessage } from './saveError';
@@ -36,14 +37,21 @@ it('uses exactly the toast reason in the close dialog', async () => {
 });
 it('leaves conflicts to the dialog without a duplicate toast', async () => {
   class ConflictBackend extends MockBackend {
+    conflict = false;
     override async call(method: string, params: unknown): Promise<unknown> {
+      if (method === 'editor.save' && !this.conflict) throw new ApiError({ code: 'SAVE_FAILED', message: 'disk failed' });
       if (method === 'editor.save') throw new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'conflict', conflicts: [{ scriptId: 'other', name: 'Other', field: 'toggle_hotkey', hotkey: { modifiers: [], key: 'down' } }] });
       return super.call(method, params);
     }
   }
-  const app = await editorStore(new ConflictBackend(), 's3');
+  const mock = new ConflictBackend();
+  const app = await editorStore(mock, 's3');
   app.editor.markDirty();
-  app.editor.saveError = 'Previous save error';
+  const failed = app.editor.guard();
+  await vi.waitFor(() => expect(app.editor.saveError).not.toBeNull());
+  app.editor.keepEditing();
+  await failed;
+  mock.conflict = true;
   const closing = app.editor.guard();
   await new Promise(resolve => setTimeout(resolve, 0));
   expect(app.editor.conflicts).toHaveLength(1);
@@ -51,4 +59,62 @@ it('leaves conflicts to the dialog without a duplicate toast', async () => {
   app.editor.resolveConflict(false);
   await closing;
   expect(app.editor.saveError).toBeNull();
+});
+
+it.each(['en', 'vi'] as const)('keeps toast and close-dialog save reasons identical in %s', async (lang) => {
+  i18n.set(lang);
+  try {
+    const mock = new MockBackend();
+    const app = await editorStore(mock, 's3');
+    i18n.set(lang); // The mock initializes settings in English.
+    mock.failSaveFor.add('s3');
+    app.editor.markDirty();
+    const closing = app.editor.guard();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(app.editor.saveError).toBe(saveErrorMessage(new ApiError({ code: 'SAVE_FAILED', message: 'ignored' }), app.editor.script!));
+    expect(app.editor.discardPrompt).toBe(app.editor.saveError);
+    expect(app.editor.saveError).toContain(lang === 'vi' ? 'Không thể ghi tệp script' : 'Script file could not be written');
+    app.editor.keepEditing();
+    await closing;
+  } finally {
+    i18n.set('en');
+  }
+});
+
+it('translates matched fields and every shared save-reason branch without backend text', () => {
+  i18n.set('vi');
+  try {
+    const cases = [
+      ['HOTKEY_INVALID', 'Hotkey bắt đầu UP không dùng được'],
+      ['HOTKEY_CONFLICT', 'Hotkey bắt đầu đã được sử dụng'],
+      ['NAME_EMPTY', 'Script phải có tên'],
+      ['NAME_TAKEN', 'Tên script đã được sử dụng'],
+      ['SAVE_FAILED', 'Không thể ghi tệp script'],
+      ['BAD_REQUEST', 'Cài đặt script chứa giá trị không được hỗ trợ'],
+      ['SESSION_CLOSING', 'Phiên soạn thảo script đã đóng'],
+      ['EDITOR_CLOSED', 'Phiên soạn thảo script đã đóng'],
+      ['STALE_GEN', 'Phiên soạn thảo script đã đóng'],
+      ['SHUTTING_DOWN', 'Không thể lưu script khi ứng dụng đang đóng'],
+      ['INTERNAL', 'Không thể lưu script vì ứng dụng gặp lỗi'],
+    ] as const;
+    for (const [code, expected] of cases) {
+      expect(saveErrorMessage(new ApiError({ code, field: 'start_hotkey', message: 'unrelated server text' }), script)).toContain(expected);
+    }
+    const conflict = new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'ignored', conflicts: [{ scriptId: 'x', name: 'Defense {name}', field: 'start_hotkey', hotkey: script.stop_hotkey! }] });
+    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được script “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
+    expect(saveErrorMessage(new Error(), script)).toBe('Không thể lưu script: ứng dụng không phản hồi. Hãy thử lại.');
+  } finally {
+    i18n.set('en');
+  }
+});
+
+it.each(['en', 'vi'] as const)('keeps no-hotkey round-trips structural and mock descriptions English in %s', async lang => {
+  const { formatHotkey, parseHotkey } = await import('./format');
+  const { describeKeyPress } = await import('./keySequence');
+  i18n.set(lang);
+  try {
+    expect(parseHotkey(formatHotkey(null))).toBeNull();
+    expect(parseHotkey('(none)')).toBeNull();
+    expect(describeKeyPress({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }] })).toBe('Key Press: ctrl+a');
+  } finally { i18n.set('en'); }
 });

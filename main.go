@@ -27,6 +27,7 @@ import (
 	imagedetector "github.com/yanmad27/supcua-v2/image"
 	"github.com/yanmad27/supcua-v2/latency"
 	"github.com/yanmad27/supcua-v2/license"
+	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/model"
 	"github.com/yanmad27/supcua-v2/storage"
 	"github.com/yanmad27/supcua-v2/ui"
@@ -178,7 +179,18 @@ func main() {
 	fixtureDir := flag.String("fixture", "", "fixture data directory copied into the throw-away data dir (-selftest-production)")
 	label := flag.String("label", "plain", "build label echoed in the self-test result")
 	timeout := flag.Duration("timeout", 210*time.Second, "hard self-test timeout")
+	langFlag := flag.String("lang", "", "override UI language (en or vi; selftests default to en)")
 	flag.Parse()
+	if *langFlag != "" {
+		if _, ok := locale.Parse(*langFlag); !ok {
+			log.Printf("invalid -lang: expected en or vi; ignoring override")
+			*langFlag = ""
+		}
+	}
+	selftesting := *selftestFlag || *prodFlag || *noRuntimeFlag
+	if selftesting || *langFlag != "" {
+		locale.Set(startupLanguage("", selftesting, *langFlag, locale.DefaultDetector))
+	}
 	if *prodFlag && *pickerHelperTitle != "" {
 		os.Exit(ui.RunProcessPickerHelper(*pickerHelperTitle))
 	}
@@ -204,8 +216,10 @@ func main() {
 		mutexName, _ := windows.UTF16PtrFromString("Local\\supcua-v2-instance")
 		mutex, err := windows.CreateMutex(nil, true, mutexName)
 		if err == windows.ERROR_ALREADY_EXISTS {
-			msg, _ := windows.UTF16PtrFromString("supcua-v2 is already running.")
-			title, _ := windows.UTF16PtrFromString("Already Running")
+			exe, _ := os.Executable()
+			locale.Set(startupLanguage(filepath.Dir(exe), false, *langFlag, locale.DefaultDetector))
+			msg, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunning"))
+			title, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunningTitle"))
 			windows.MessageBox(0, msg, title, windows.MB_OK|windows.MB_ICONINFORMATION)
 			os.Exit(0)
 		}
@@ -217,6 +231,8 @@ func main() {
 		log.Fatalf("failed to get executable path: %v", err)
 	}
 	applicationDirectory := filepath.Dir(executablePath)
+	bootLang := startupLanguage(applicationDirectory, selftesting, *langFlag, locale.DefaultDetector)
+	locale.Set(bootLang)
 
 	// Log to file since -H windowsgui hides console
 	logFile, logErr := newRotatingWriter(filepath.Join(applicationDirectory, "supcua-v2.log"), 5<<20)
@@ -374,7 +390,13 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to load config: %v", err)
 	}
+	// A normal -lang override is session-only. Only selftests write their disposable config.
+	if err := configureStartupLanguage(configService, selftesting, *langFlag, locale.DefaultDetector); err != nil {
+		res.Step("selftest language config", false, err.Error())
+		os.Exit(res.Finish(1))
+	}
 	appConfig := configService.Get()
+
 	stages.Mark("config loaded")
 
 	scriptsDirectory := appConfig.ScriptsDir
@@ -572,6 +594,16 @@ func main() {
 	host.Rebind = fixed.rebind
 
 	br = bridge.New(bridge.Deps{
+		OnLanguageChanged: func() {
+			late.Post(func() {
+				if tray != nil {
+					tray.ApplyLanguage()
+				}
+				if u := late.p.Load(); u != nil {
+					(&ui.EditorHost{U: u}).ApplyLanguage()
+				}
+			})
+		},
 		Controller: appController,
 		Store:      scriptStore,
 		Config:     configService,

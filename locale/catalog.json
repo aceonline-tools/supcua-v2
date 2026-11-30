@@ -1,0 +1,2488 @@
+{
+ "common.add": {
+  "en": "Add",
+  "vi": "Thêm"
+ },
+ "common.apply": {
+  "en": "Apply",
+  "vi": "Áp dụng"
+ },
+ "common.cancel": {
+  "en": "Cancel",
+  "vi": "Hủy"
+ },
+ "common.capture": {
+  "en": "Capture",
+  "vi": "Lấy"
+ },
+ "common.clear": {
+  "en": "Clear",
+  "vi": "Xóa"
+ },
+ "common.clearLabel": {
+  "en": "Clear {label}",
+  "vi": "Xóa {label}"
+ },
+ "common.close": {
+  "en": "Close",
+  "vi": "Đóng"
+ },
+ "common.copied": {
+  "en": "Copied",
+  "vi": "Đã chép"
+ },
+ "common.copy": {
+  "en": "Copy",
+  "vi": "Sao chép"
+ },
+ "common.delete": {
+  "en": "Delete",
+  "vi": "Xóa"
+ },
+ "common.dismiss": {
+  "en": "Dismiss",
+  "vi": "Đóng"
+ },
+ "common.edit": {
+  "en": "Edit",
+  "vi": "Sửa"
+ },
+ "common.loading": {
+  "en": "Loading…",
+  "vi": "Đang tải…"
+ },
+ "common.new": {
+  "en": "New",
+  "vi": "Mới"
+ },
+ "common.no": {
+  "en": "No",
+  "vi": "Không"
+ },
+ "common.none": {
+  "en": "(none)",
+  "vi": "(trống)"
+ },
+ "common.ok": {
+  "en": "OK",
+  "vi": "OK",
+  "same": true,
+  "why": "identical in Vietnamese UI"
+ },
+ "common.pressKeys": {
+  "en": "Press keys… (Esc to cancel)",
+  "vi": "Bấm phím… (Esc để hủy)",
+  "tight": true
+ },
+ "common.record": {
+  "en": "Record",
+  "vi": "Ghi"
+ },
+ "common.retry": {
+  "en": "Retry",
+  "vi": "Thử lại"
+ },
+ "common.skip": {
+  "en": "Skip",
+  "vi": "Bỏ qua"
+ },
+ "common.update": {
+  "en": "Update",
+  "vi": "Cập nhật"
+ },
+ "common.yes": {
+  "en": "Yes",
+  "vi": "Có"
+ },
+ "editor.actionDelay": {
+  "en": "Delay: {ms}ms",
+  "vi": "Chờ: {ms}ms",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionIfImage": {
+  "en": "If Image (then: {yes}, else: {no})",
+  "vi": "Nếu có ảnh (đúng: {yes}, sai: {no})",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionKeyDown": {
+  "en": "Key Down: {key}",
+  "vi": "Giữ phím: {key}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionKeyPress": {
+  "en": "Key Press: {keys}",
+  "vi": "Nhấn phím: {keys}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionKeyUp": {
+  "en": "Key Up: {key}",
+  "vi": "Nhả phím: {key}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionLockKeyboard": {
+  "en": "Lock Keyboard",
+  "vi": "Khóa phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionLockMouse": {
+  "en": "Lock Mouse",
+  "vi": "Khóa chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionLoopEnd": {
+  "en": "End Loop",
+  "vi": "Kết thúc lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseLeftClick": {
+  "en": "Mouse Left Click",
+  "vi": "Click chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseLeftDouble": {
+  "en": "Mouse Left Double Click",
+  "vi": "Click đúp chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseLeftDown": {
+  "en": "Mouse Left Down",
+  "vi": "Giữ chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseLeftUp": {
+  "en": "Mouse Left Up",
+  "vi": "Nhả chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseMoveStored": {
+  "en": "Mouse Move to Stored",
+  "vi": "Về tọa độ đã lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseRightClick": {
+  "en": "Mouse Right Click",
+  "vi": "Click chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseRightDouble": {
+  "en": "Mouse Right Double Click",
+  "vi": "Click đúp chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseRightDown": {
+  "en": "Mouse Right Down",
+  "vi": "Giữ chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseRightUp": {
+  "en": "Mouse Right Up",
+  "vi": "Nhả chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionMouseStorePos": {
+  "en": "Mouse Store Position",
+  "vi": "Lưu tọa độ chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionUnlockKeyboard": {
+  "en": "Unlock Keyboard",
+  "vi": "Mở khóa phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionUnlockMouse": {
+  "en": "Unlock Mouse",
+  "vi": "Mở khóa chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actionWaitImage": {
+  "en": "Wait For Image (timeout: {ms}ms)",
+  "vi": "Chờ ảnh (hết giờ: {ms}ms)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.actions": {
+  "en": "Actions",
+  "vi": "Thao tác",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.addAction": {
+  "en": "Add action",
+  "vi": "Thêm thao tác",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.addKey": {
+  "en": "Add key",
+  "vi": "Thêm phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.addTypedKey": {
+  "en": "Add typed key",
+  "vi": "Thêm phím đã nhập",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.atLeastOneKey": {
+  "en": "Add at least one key.",
+  "vi": "Thêm ít nhất một phím.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLeftClick": {
+  "en": "Left Click",
+  "vi": "Click trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLeftDouble": {
+  "en": "Left Double",
+  "vi": "Click đúp trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLeftDown": {
+  "en": "Left Down",
+  "vi": "Giữ chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLeftUp": {
+  "en": "Left Up",
+  "vi": "Nhả chuột trái",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLockKeyboard": {
+  "en": "Lock Keyboard",
+  "vi": "Khóa phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonLockMouse": {
+  "en": "Lock Mouse",
+  "vi": "Khóa chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonMoveStored": {
+  "en": "Move Stored",
+  "vi": "Về tọa độ lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonRightClick": {
+  "en": "Right Click",
+  "vi": "Click phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonRightDouble": {
+  "en": "Right Double",
+  "vi": "Click đúp phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonRightDown": {
+  "en": "Right Down",
+  "vi": "Giữ chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonRightUp": {
+  "en": "Right Up",
+  "vi": "Nhả chuột phải",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonStorePos": {
+  "en": "Store Pos",
+  "vi": "Lưu tọa độ",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonUnlockKeyboard": {
+  "en": "Unlock Keyboard",
+  "vi": "Mở khóa phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.buttonUnlockMouse": {
+  "en": "Unlock Mouse",
+  "vi": "Mở khóa chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.capturePosition": {
+  "en": "Press {key} to capture cursor position",
+  "vi": "Bấm {key} để lấy tọa độ chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.clickKey": {
+  "en": "Click & press key",
+  "vi": "Click và bấm phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictBody": {
+  "en": "Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”.",
+  "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của script “{name}”.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictOverride": {
+  "en": "Override and remove it from “{name}”?",
+  "vi": "Ghi đè và gỡ hotkey khỏi “{name}”?",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.createGroup": {
+  "en": "Create \"{name}\"",
+  "vi": "Tạo \"{name}\"",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.delayRange": {
+  "en": "Delay must be a whole number from 0 to {max} ms.",
+  "vi": "Thời gian chờ phải là số nguyên từ 0 đến {max} ms.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.discardChanges": {
+  "en": "Discard changes",
+  "vi": "Bỏ thay đổi",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.discardHint": {
+  "en": "Keep editing to fix it, or discard your changes and close.",
+  "vi": "Tiếp tục sửa để khắc phục, hoặc bỏ thay đổi và đóng.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.dismissSaveError": {
+  "en": "Dismiss save error",
+  "vi": "Đóng lỗi lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.down": {
+  "en": "Down",
+  "vi": "Xuống",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.dragReorder": {
+  "en": "Drag to reorder",
+  "vi": "Kéo để đổi thứ tự",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.editAction": {
+  "en": "Edit: {type}",
+  "vi": "Sửa: {type}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.editScript": {
+  "en": "Edit Script",
+  "vi": "Sửa script",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.enabled": {
+  "en": "Enabled:",
+  "vi": "Bật:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.endLoop": {
+  "en": "End Loop",
+  "vi": "Kết thúc lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.fieldStart": {
+  "en": "Start",
+  "vi": "chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.fieldStop": {
+  "en": "Stop",
+  "vi": "dừng",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.fieldToggle": {
+  "en": "Toggle",
+  "vi": "bật/tắt",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.group": {
+  "en": "Group:",
+  "vi": "Nhóm:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.groups": {
+  "en": "Groups",
+  "vi": "Nhóm",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.hotkeyConflict": {
+  "en": "Hotkey Conflict",
+  "vi": "Trùng hotkey",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.hotkeyHint": {
+  "en": "Click the hotkey field, then press your shortcut.",
+  "vi": "Click ô hotkey rồi bấm tổ hợp phím.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.hotkeyMode": {
+  "en": "Hotkey Mode:",
+  "vi": "Kiểu hotkey:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.invalidJSON": {
+  "en": "Invalid JSON",
+  "vi": "JSON không hợp lệ",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keepEditing": {
+  "en": "Keep editing",
+  "vi": "Tiếp tục sửa",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.key": {
+  "en": "Key",
+  "vi": "Phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyCount": {
+  "en": "{n}/{max} keys. Modifiers held before a key are recorded with it.",
+  "vi": "{n}/{max} phím. Phím bổ trợ giữ trước sẽ được ghi kèm.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyDelay": {
+  "en": "Delay between keys (ms):",
+  "vi": "Chờ giữa các phím (ms):",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyDown": {
+  "en": "Key Down",
+  "vi": "Giữ phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyExample": {
+  "en": "e.g. Ctrl+Shift+A",
+  "vi": "ví dụ Ctrl+Shift+A",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keySequence": {
+  "en": "Key sequence",
+  "vi": "Chuỗi phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyUp": {
+  "en": "Key Up",
+  "vi": "Nhả phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyboard": {
+  "en": "Keyboard",
+  "vi": "Bàn phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keys": {
+  "en": "Keys",
+  "vi": "Phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.loading": {
+  "en": "Loading…",
+  "vi": "Đang tải…",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.lock": {
+  "en": "Lock",
+  "vi": "Khóa",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.loop": {
+  "en": "Loop",
+  "vi": "Lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.loopCount": {
+  "en": "Loop count",
+  "vi": "Số lần lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.loopInfinite": {
+  "en": "Loop (infinite)",
+  "vi": "Lặp mãi",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.loopTimes": {
+  "en": "Loop ({n}x)",
+  "vi": "Lặp ({n} lần)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.maxKeys": {
+  "en": "At most {max} keys.",
+  "vi": "Tối đa {max} phím.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.maximumKeys": {
+  "en": "Maximum keys reached.",
+  "vi": "Đã đạt số phím tối đa.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.mouse": {
+  "en": "Mouse",
+  "vi": "Chuột",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.move": {
+  "en": "Move",
+  "vi": "Di chuyển",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveFound": {
+  "en": "Mouse Move -> found position",
+  "vi": "Di chuột → tọa độ tìm được",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveKeyDown": {
+  "en": "Move {key} down",
+  "vi": "Đưa {key} xuống",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveKeyUp": {
+  "en": "Move {key} up",
+  "vi": "Đưa {key} lên",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveXY": {
+  "en": "Mouse Move -> ({x}, {y})",
+  "vi": "Di chuột → ({x}, {y})",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.ms": {
+  "en": "ms",
+  "vi": "ms",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Gamer terminology or coordinate/unit notation retained."
+ },
+ "editor.name": {
+  "en": "Name:",
+  "vi": "Tên:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.nameRequired": {
+  "en": "Not saved: name required",
+  "vi": "Chưa lưu: thiếu tên",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.nameTaken": {
+  "en": "Not saved: name taken",
+  "vi": "Chưa lưu: trùng tên",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.newScript": {
+  "en": "New Script",
+  "vi": "Script mới",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.noKeys": {
+  "en": "(no keys)",
+  "vi": "(chưa có phím)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.notSaved": {
+  "en": "Not saved",
+  "vi": "Chưa lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.notifications": {
+  "en": "Notifications",
+  "vi": "Thông báo",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramcount": {
+  "en": "Count (0=infinite):",
+  "vi": "Số lần (0=lặp mãi):",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramkey": {
+  "en": "Key:",
+  "vi": "Phím:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramms": {
+  "en": "Delay (ms):",
+  "vi": "Chờ (ms):",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramtimeoutms": {
+  "en": "Timeout (ms):",
+  "vi": "Hết giờ (ms):",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramusefoundposition": {
+  "en": "Use found position:",
+  "vi": "Dùng tọa độ tìm được:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.paramx": {
+  "en": "X:",
+  "vi": "X:",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Gamer terminology or coordinate/unit notation retained."
+ },
+ "editor.paramy": {
+  "en": "Y:",
+  "vi": "Y:",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Gamer terminology or coordinate/unit notation retained."
+ },
+ "editor.press": {
+  "en": "Press",
+  "vi": "Nhấn",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.pressKey": {
+  "en": "Press a key…",
+  "vi": "Bấm một phím…",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.rawJSON": {
+  "en": "Raw JSON",
+  "vi": "JSON gốc",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.recordKeys": {
+  "en": "Record keys",
+  "vi": "Ghi phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.recording": {
+  "en": "Recording… press keys (Esc to stop)",
+  "vi": "Đang ghi… bấm phím (Esc để dừng)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.removeKey": {
+  "en": "Remove {key}",
+  "vi": "Xóa {key}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.runMode": {
+  "en": "Run Mode:",
+  "vi": "Chế độ chạy:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveBadRequest": {
+  "en": "Script settings contain an unsupported value. Check the hotkeys and actions, then try again.",
+  "vi": "Cài đặt script chứa giá trị không được hỗ trợ. Hãy kiểm tra hotkey và các thao tác, rồi thử lại."
+ },
+ "editor.saveFailed": {
+  "en": "Not saved: save failed",
+  "vi": "Chưa lưu: lỗi lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveFileFailed": {
+  "en": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "vi": "Không thể ghi tệp script. Hãy kiểm tra dung lượng đĩa trống và quyền truy cập thư mục, rồi thử lại."
+ },
+ "editor.saveHotkey": {
+  "en": "Hotkey",
+  "vi": "Hotkey",
+  "same": true,
+  "why": "Gamer loanword retained by the glossary."
+ },
+ "editor.saveHotkeyConflict": {
+  "en": "{label} {hotkey} is already used by script “{name}”. Choose another hotkey or replace it.",
+  "vi": "{label} {hotkey} đã được script “{name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó."
+ },
+ "editor.saveHotkeyInvalid": {
+  "en": "{label} {hotkey} cannot be used. Capture another key.",
+  "vi": "{label} {hotkey} không dùng được. Hãy chọn phím khác."
+ },
+ "editor.saveHotkeyUsed": {
+  "en": "{label} is already used. Choose another hotkey.",
+  "vi": "{label} đã được sử dụng. Hãy chọn hotkey khác."
+ },
+ "editor.saveInternal": {
+  "en": "Script could not be saved because the app encountered an error. Keep editing and try again.",
+  "vi": "Không thể lưu script vì ứng dụng gặp lỗi. Hãy tiếp tục sửa và thử lại."
+ },
+ "editor.saveNameEmpty": {
+  "en": "Script name is required. Enter a name.",
+  "vi": "Script phải có tên. Hãy nhập tên."
+ },
+ "editor.saveNameTaken": {
+  "en": "Script name is already used. Enter a different name.",
+  "vi": "Tên script đã được sử dụng. Hãy nhập tên khác."
+ },
+ "editor.saveNoReply": {
+  "en": "Script could not be saved: the app did not respond. Try again.",
+  "vi": "Không thể lưu script: ứng dụng không phản hồi. Hãy thử lại."
+ },
+ "editor.saveSessionClosed": {
+  "en": "Script editor session has closed. Keep editing and reopen the editor to try again.",
+  "vi": "Phiên soạn thảo script đã đóng. Hãy tiếp tục sửa và mở lại trình soạn thảo để thử lại."
+ },
+ "editor.saveShuttingDown": {
+  "en": "Script could not be saved while the app is closing. Keep editing and try again.",
+  "vi": "Không thể lưu script khi ứng dụng đang đóng. Hãy tiếp tục sửa và thử lại."
+ },
+ "editor.saveStartHotkey": {
+  "en": "Start hotkey",
+  "vi": "Hotkey bắt đầu"
+ },
+ "editor.saveStopHotkey": {
+  "en": "Stop hotkey",
+  "vi": "Hotkey dừng"
+ },
+ "editor.saveTitle": {
+  "en": "Script not saved",
+  "vi": "Chưa lưu script",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveToggleHotkey": {
+  "en": "Toggle hotkey",
+  "vi": "Hotkey bật/tắt"
+ },
+ "editor.saveTooFast": {
+  "en": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
+  "vi": "Chưa lưu được script: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saved": {
+  "en": "Saved",
+  "vi": "Đã lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.script": {
+  "en": "Script",
+  "vi": "Script",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Gamer terminology or coordinate/unit notation retained."
+ },
+ "editor.scriptJSON": {
+  "en": "Script JSON",
+  "vi": "JSON của script",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.separateHint": {
+  "en": "Start / Stop Hotkeys (click & press keys)",
+  "vi": "Hotkey bật / tắt (click và bấm phím)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.start": {
+  "en": "Start:",
+  "vi": "Chạy:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.startLoop": {
+  "en": "Start Loop",
+  "vi": "Bắt đầu lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.stop": {
+  "en": "Stop:",
+  "vi": "Dừng:",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.stopRecording": {
+  "en": "Stop recording",
+  "vi": "Dừng ghi",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.toggleHint": {
+  "en": "Toggle Hotkey (click & press keys)",
+  "vi": "Hotkey bật/tắt (click và bấm phím)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.typeDelay": {
+  "en": "delay",
+  "vi": "Chờ",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeIfImage": {
+  "en": "if_image",
+  "vi": "Nếu có ảnh",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyDown": {
+  "en": "key_down",
+  "vi": "Giữ phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyPress": {
+  "en": "key_press",
+  "vi": "Nhấn phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyUp": {
+  "en": "key_up",
+  "vi": "Nhả phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLockKeyboard": {
+  "en": "lock_keyboard",
+  "vi": "Khóa phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLockMouse": {
+  "en": "lock_mouse",
+  "vi": "Khóa chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLoop": {
+  "en": "loop",
+  "vi": "Lặp",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLoopEnd": {
+  "en": "loop_end",
+  "vi": "Kết thúc lặp",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftClick": {
+  "en": "mouse_left_click",
+  "vi": "Click chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftDouble": {
+  "en": "mouse_left_double",
+  "vi": "Click đúp chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftDown": {
+  "en": "mouse_left_down",
+  "vi": "Giữ chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftUp": {
+  "en": "mouse_left_up",
+  "vi": "Nhả chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseMove": {
+  "en": "mouse_move",
+  "vi": "Di chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseMoveStored": {
+  "en": "mouse_move_stored",
+  "vi": "Về tọa độ đã lưu",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightClick": {
+  "en": "mouse_right_click",
+  "vi": "Click chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightDouble": {
+  "en": "mouse_right_double",
+  "vi": "Click đúp chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightDown": {
+  "en": "mouse_right_down",
+  "vi": "Giữ chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightUp": {
+  "en": "mouse_right_up",
+  "vi": "Nhả chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseStorePos": {
+  "en": "mouse_store_pos",
+  "vi": "Lưu tọa độ chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeUnlockKeyboard": {
+  "en": "unlock_keyboard",
+  "vi": "Mở khóa phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeUnlockMouse": {
+  "en": "unlock_mouse",
+  "vi": "Mở khóa chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeWaitForImage": {
+  "en": "wait_for_image",
+  "vi": "Chờ ảnh",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.unknownKey": {
+  "en": "Unknown key name.",
+  "vi": "Tên phím không hợp lệ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.unknownKeyHint": {
+  "en": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A.",
+  "vi": "Phím không hợp lệ. Dùng tên phím kèm Ctrl/Alt/Shift/Win, ví dụ Ctrl+A.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.unsavedChanges": {
+  "en": "Unsaved Changes",
+  "vi": "Chưa lưu thay đổi",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.unsupportedKey": {
+  "en": "Unsupported key ignored ({key}).",
+  "vi": "Đã bỏ qua phím không hỗ trợ ({key}).",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.up": {
+  "en": "Up",
+  "vi": "Lên",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.wait": {
+  "en": "Wait",
+  "vi": "Chờ",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.waitLoop": {
+  "en": "Wait & Loop",
+  "vi": "Chờ và lặp",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.waitMs": {
+  "en": "Wait ms",
+  "vi": "Chờ ms",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.zeroInfinite": {
+  "en": "0 = infinite",
+  "vi": "0 = lặp mãi",
+  "scope": [
+   "web"
+  ]
+ },
+ "error.bad_request": {
+  "en": "invalid request",
+  "vi": "Yêu cầu không hợp lệ"
+ },
+ "error.busy": {
+  "en": "busy",
+  "vi": "Đang bận"
+ },
+ "error.client_disconnected": {
+  "en": "Disconnected from the application. Restart it and try again.",
+  "vi": "Mất kết nối với ứng dụng. Hãy mở lại ứng dụng rồi thử lại."
+ },
+ "error.client_timeout": {
+  "en": "Request timed out",
+  "vi": "Yêu cầu quá thời gian chờ"
+ },
+ "error.draft_too_large": {
+  "en": "draft is too large",
+  "vi": "Bản nháp quá lớn"
+ },
+ "error.editor_busy": {
+  "en": "an editor is already open",
+  "vi": "Đang mở một trình soạn thảo"
+ },
+ "error.editor_closed": {
+  "en": "editor session is not open",
+  "vi": "Phiên soạn thảo chưa mở"
+ },
+ "error.editor_window_busy": {
+  "en": "an editor window is already open",
+  "vi": "Đã có một cửa sổ soạn thảo đang mở"
+ },
+ "error.editor_window_busy.focused": {
+  "en": "Editor already open",
+  "vi": "Trình soạn thảo đã mở"
+ },
+ "error.forbidden_role": {
+  "en": "method not allowed for this window",
+  "vi": "Cửa sổ này không được dùng lệnh đó"
+ },
+ "error.hotkey_conflict": {
+  "en": "hotkey conflicts with another script",
+  "vi": "Hotkey trùng với script khác"
+ },
+ "error.hotkey_invalid": {
+  "en": "key cannot be used as a hotkey",
+  "vi": "Không thể dùng phím này làm hotkey"
+ },
+ "error.hotkey_register_failed": {
+  "en": "could not register hotkey",
+  "vi": "Không đăng ký được hotkey"
+ },
+ "error.hotkey_restore_failed": {
+  "en": "could not restore the previous hotkey",
+  "vi": "Không khôi phục được hotkey trước đó"
+ },
+ "error.internal": {
+  "en": "internal error",
+  "vi": "Lỗi nội bộ"
+ },
+ "error.internal.draft_saved": {
+  "en": "Your draft was saved to {path}",
+  "vi": "Bản nháp của bạn đã được lưu tại {path}"
+ },
+ "error.internal.editorClose": {
+  "en": "Could not close the editor.",
+  "vi": "Không đóng được trình sửa script.",
+  "scope": [
+   "web"
+  ]
+ },
+ "error.internal.editorOpen": {
+  "en": "Failed to open editor",
+  "vi": "Không mở được trình sửa script",
+  "scope": [
+   "web"
+  ]
+ },
+ "error.internal.editorRaw": {
+  "en": "Could not open the raw editor.",
+  "vi": "Không mở được trình sửa JSON.",
+  "scope": [
+   "web"
+  ]
+ },
+ "error.internal.editorReset": {
+  "en": "The editor session was reset; unsaved changes were lost.",
+  "vi": "Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất.",
+  "scope": [
+   "web"
+  ]
+ },
+ "error.internal.editor_create": {
+  "en": "The editor stopped: could not open the editor window",
+  "vi": "Trình soạn thảo đã dừng: không mở được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_embed": {
+  "en": "The editor stopped: the editor window could not be created",
+  "vi": "Trình soạn thảo đã dừng: không tạo được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_measure": {
+  "en": "The editor stopped: could not prepare the editor window",
+  "vi": "Trình soạn thảo đã dừng: không chuẩn bị được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_recovered": {
+  "en": "The editor stopped; your draft was saved to {path}",
+  "vi": "Trình soạn thảo đã dừng; bản nháp đã được lưu tại {path}"
+ },
+ "error.internal.editor_renderer": {
+  "en": "The editor stopped: the editor stopped responding",
+  "vi": "Trình soạn thảo đã dừng: không còn phản hồi"
+ },
+ "error.internal.editor_reveal": {
+  "en": "The editor stopped: the editor window could not be shown",
+  "vi": "Trình soạn thảo đã dừng: không hiện được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_stopped": {
+  "en": "The editor stopped",
+  "vi": "Trình soạn thảo đã dừng"
+ },
+ "error.internal.editor_timeout": {
+  "en": "The editor stopped: the editor window did not start in time",
+  "vi": "Trình soạn thảo đã dừng: cửa sổ soạn thảo không khởi động kịp"
+ },
+ "error.invalid_setting": {
+  "en": "invalid setting",
+  "vi": "Cài đặt không hợp lệ"
+ },
+ "error.name_empty": {
+  "en": "script name cannot be empty",
+  "vi": "Tên script không được để trống"
+ },
+ "error.name_taken": {
+  "en": "a script with this name already exists",
+  "vi": "Đã có script trùng tên"
+ },
+ "error.not_found": {
+  "en": "not found",
+  "vi": "Không tìm thấy"
+ },
+ "error.not_licensed": {
+  "en": "not licensed",
+  "vi": "Chưa có giấy phép"
+ },
+ "error.save_failed": {
+  "en": "could not write script file",
+  "vi": "Không ghi được file script"
+ },
+ "error.session_closing": {
+  "en": "editor session is closing",
+  "vi": "Phiên soạn thảo đang đóng"
+ },
+ "error.shutting_down": {
+  "en": "application is closing",
+  "vi": "Ứng dụng đang đóng"
+ },
+ "error.something_wrong": {
+  "en": "Something went wrong",
+  "vi": "Đã xảy ra lỗi"
+ },
+ "error.stale_gen": {
+  "en": "window superseded",
+  "vi": "Cửa sổ đã được thay bằng cửa sổ mới"
+ },
+ "error.unknown_method": {
+  "en": "unknown method",
+  "vi": "Không nhận ra lệnh này"
+ },
+ "error.update_failed": {
+  "en": "update failed",
+  "vi": "Cập nhật thất bại"
+ },
+ "error.update_failed.apply": {
+  "en": "Update failed.",
+  "vi": "Cập nhật thất bại."
+ },
+ "error.update_stale": {
+  "en": "A newer update was found. Check again.",
+  "vi": "Đã có bản cập nhật mới hơn. Hãy kiểm tra lại."
+ },
+ "licence.machineAddress": {
+  "en": "Machine address",
+  "vi": "Địa chỉ máy"
+ },
+ "licence.title": {
+  "en": "Not Licensed",
+  "vi": "Chưa có giấy phép"
+ },
+ "loader.continue": {
+  "en": "Continue",
+  "vi": "Tiếp tục",
+  "scope": [
+   "web",
+   "boot"
+  ]
+ },
+ "loader.failed": {
+  "en": "Failed to load",
+  "vi": "Không tải được"
+ },
+ "loader.loadingInterface": {
+  "en": "Loading interface…",
+  "vi": "Đang tải giao diện…"
+ },
+ "loader.loadingScripts": {
+  "en": "Loading scripts…",
+  "vi": "Đang tải script…"
+ },
+ "loader.scriptsFailed": {
+  "en": "Couldn't load your scripts: {error}",
+  "vi": "Không tải được script: {error}",
+  "scope": [
+   "web",
+   "boot"
+  ]
+ },
+ "loader.starting": {
+  "en": "Starting…",
+  "vi": "Đang khởi động…",
+  "scope": [
+   "web",
+   "boot"
+  ]
+ },
+ "loader.stillLoading": {
+  "en": "Still loading… this is taking longer than usual",
+  "vi": "Vẫn đang tải… lâu hơn bình thường"
+ },
+ "main.changesNotSaved": {
+  "en": {
+   "one": "{n} change not saved to disk.",
+   "other": "{n} changes not saved to disk."
+  },
+  "vi": {
+   "other": "{n} thay đổi chưa lưu vào đĩa."
+  },
+  "tight": true,
+  "ctx": "Banner"
+ },
+ "main.cloneScript": {
+  "en": "Clone script",
+  "vi": "Nhân bản",
+  "tight": true,
+  "ctx": "Toolbar button"
+ },
+ "main.colHotkey": {
+  "en": "Hotkey",
+  "vi": "Hotkey",
+  "same": true,
+  "why": "Loanword used as is by Vietnamese gamers (glossary 4)"
+ },
+ "main.colMode": {
+  "en": "Mode",
+  "vi": "Chế độ"
+ },
+ "main.colName": {
+  "en": "Name",
+  "vi": "Tên"
+ },
+ "main.collapseGroup": {
+  "en": "Collapse {name}",
+  "vi": "Thu gọn {name}"
+ },
+ "main.collapseSidebar": {
+  "en": "Collapse sidebar",
+  "vi": "Thu gọn thanh bên"
+ },
+ "main.dblclickEdit": {
+  "en": "Double-click to edit",
+  "vi": "Nhấp đúp để sửa",
+  "tight": true
+ },
+ "main.deleteBody": {
+  "en": "Delete “{name}”? This cannot be undone.",
+  "vi": "Xóa “{name}”? Không thể hoàn tác."
+ },
+ "main.deleteTitle": {
+  "en": "Delete script",
+  "vi": "Xóa script"
+ },
+ "main.enableAllIn": {
+  "en": "Enable all in {name}",
+  "vi": "Bật tất cả trong {name}"
+ },
+ "main.enableScript": {
+  "en": "Enable {name}",
+  "vi": "Bật {name}"
+ },
+ "main.expandGroup": {
+  "en": "Expand {name}",
+  "vi": "Mở rộng {name}"
+ },
+ "main.expandSidebar": {
+  "en": "Expand sidebar",
+  "vi": "Mở rộng thanh bên"
+ },
+ "main.globalActive": {
+  "en": "Global Active",
+  "vi": "Bật toàn cục",
+  "tight": true,
+  "ctx": "Status card title and switch label"
+ },
+ "main.globalToggle": {
+  "en": "Global toggle",
+  "vi": "Bật/tắt chung",
+  "tight": true,
+  "ctx": "Sidebar footer label before the hotkey"
+ },
+ "main.hotkeySeparate": {
+  "en": "Separate",
+  "vi": "Tách riêng"
+ },
+ "main.hotkeyToggle": {
+  "en": "Toggle",
+  "vi": "Bật/tắt"
+ },
+ "main.keyboardLocked": {
+  "en": "Keyboard: locked",
+  "vi": "Bàn phím: khóa",
+  "tight": true
+ },
+ "main.keyboardUnlocked": {
+  "en": "Keyboard: unlocked",
+  "vi": "Bàn phím: mở khóa",
+  "tight": true
+ },
+ "main.libraryTitle": {
+  "en": "Script library",
+  "vi": "Thư viện script"
+ },
+ "main.mouseLocked": {
+  "en": "Mouse: locked",
+  "vi": "Chuột: khóa",
+  "tight": true
+ },
+ "main.mouseUnlocked": {
+  "en": "Mouse: unlocked",
+  "vi": "Chuột: mở khóa",
+  "tight": true
+ },
+ "main.navSettings": {
+  "en": "Settings",
+  "vi": "Cài đặt"
+ },
+ "main.noScripts": {
+  "en": "No scripts yet",
+  "vi": "Chưa có script nào"
+ },
+ "main.noScriptsHint": {
+  "en": "Create your first script to bind actions to a hotkey.",
+  "vi": "Tạo script đầu tiên để gán thao tác cho hotkey."
+ },
+ "main.notifications": {
+  "en": "Notifications",
+  "vi": "Thông báo"
+ },
+ "main.runInfinite": {
+  "en": "Infinite",
+  "vi": "Lặp vô hạn"
+ },
+ "main.runOnce": {
+  "en": "Once",
+  "vi": "Một lần"
+ },
+ "main.scriptCount": {
+  "en": {
+   "one": "{n} script",
+   "other": "{n} scripts"
+  },
+  "vi": {
+   "other": "{n} script"
+  },
+  "tight": true,
+  "ctx": "Group row badge"
+ },
+ "main.selected": {
+  "en": "Selected: {name}",
+  "vi": "Đã chọn: {name}",
+  "tight": true
+ },
+ "main.statusInactive": {
+  "en": "Inactive",
+  "vi": "Đang tắt",
+  "tight": true
+ },
+ "main.statusReady": {
+  "en": "Ready for script hotkeys",
+  "vi": "Sẵn sàng nhận hotkey script",
+  "tight": true
+ },
+ "main.statusRunning": {
+  "en": "Running: {name}",
+  "vi": "Đang chạy: {name}",
+  "tight": true
+ },
+ "main.subtitle": {
+  "en": "Game macro tools",
+  "vi": "Công cụ macro game",
+  "tight": true,
+  "ctx": "Sidebar brand subtitle"
+ },
+ "main.summary": {
+  "en": {
+   "one": "{n} script · {enabled} enabled",
+   "other": "{n} scripts · {enabled} enabled"
+  },
+  "vi": {
+   "other": "{n} script · {enabled} đang bật"
+  },
+  "tight": true,
+  "ctx": "Table footer"
+ },
+ "main.tagline": {
+  "en": "Your routines, one hotkey away.",
+  "vi": "Macro của bạn, chỉ cần một hotkey.",
+  "tight": true,
+  "ctx": "Page header under the title"
+ },
+ "main.title": {
+  "en": "Scripts",
+  "vi": "Script"
+ },
+ "main.unsaved": {
+  "en": "unsaved",
+  "vi": "chưa lưu",
+  "tight": true,
+  "ctx": "Row badge; non-breaking space keeps it on one line"
+ },
+ "native.alreadyRunning": {
+  "en": "supcua-v2 is already running.",
+  "vi": "supcua-v2 đang chạy rồi.",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.alreadyRunningTitle": {
+  "en": "Already Running",
+  "vi": "Đang chạy rồi",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.editorTitle": {
+  "en": "Script editor",
+  "vi": "Trình soạn thảo script",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.loadTimeout": {
+  "en": "supcua-v2 is taking unusually long to load its window.\n\nIt keeps trying and this message closes by itself if it succeeds. Last startup stage: {stage}\n\nIf the window stays blank, close the app and send this log file:\n{logPath}",
+  "vi": "supcua-v2 đang tải cửa sổ lâu bất thường.\n\nỨng dụng vẫn đang thử lại; thông báo này sẽ tự đóng khi tải xong. Bước khởi động gần nhất: {stage}\n\nNếu cửa sổ vẫn trống, hãy đóng ứng dụng và gửi file log này:\n{logPath}",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.loadTimeoutTitle": {
+  "en": "supcua-v2 is still loading",
+  "vi": "supcua-v2 vẫn đang tải",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.runtimeMissing": {
+  "en": "supcua needs the Microsoft Edge WebView2 Runtime, which is not installed on this PC.\n\nDownload the Evergreen installer from:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
+  "vi": "supcua cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nTải bộ cài Evergreen tại:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, cài xong thì mở lại ứng dụng.",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.runtimeMissingTitle": {
+  "en": "WebView2 Runtime missing",
+  "vi": "Thiếu WebView2 Runtime",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.startupFailed": {
+  "en": "supcua could not start its WebView2 user interface (the runtime did not respond in time).\n\nReinstall or repair the Microsoft Edge WebView2 Runtime:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
+  "vi": "supcua không khởi động được giao diện WebView2 (runtime không phản hồi kịp).\n\nHãy cài lại hoặc sửa lỗi Microsoft Edge WebView2 Runtime:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
+  "scope": [
+   "native"
+  ]
+ },
+ "native.startupFailedTitle": {
+  "en": "WebView2 failed to start",
+  "vi": "WebView2 không khởi động được",
+  "scope": [
+   "native"
+  ]
+ },
+ "settings.afterRestart": {
+  "en": "takes effect after restart",
+  "vi": "áp dụng sau khởi động lại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.appearance": {
+  "en": "Appearance",
+  "vi": "Giao diện",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.autoActive": {
+  "en": "Auto-active when game focused",
+  "vi": "Tự kích hoạt khi focus game",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.autoActiveDesc": {
+  "en": "Automatically activate when the game has focus.",
+  "vi": "Tự kích hoạt khi game được focus.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.autoColour": {
+  "en": "auto",
+  "vi": "tự động",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.background": {
+  "en": "Background colour",
+  "vi": "Màu nền",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.backgroundHex": {
+  "en": "Background hex",
+  "vi": "Mã màu nền",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.backgroundOpacity": {
+  "en": "Background opacity",
+  "vi": "Độ mờ nền",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.backgroundOpacityDesc": {
+  "en": "Only the background fades; text stays solid.",
+  "vi": "Chỉ làm mờ nền; giữ rõ chữ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.captureDesc": {
+  "en": "Captures the cursor position.",
+  "vi": "Lấy tọa độ con trỏ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.captureHotkey": {
+  "en": "Capture hotkey",
+  "vi": "Hotkey lấy tọa độ",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.captureLabel": {
+  "en": "Capture {label}",
+  "vi": "Gán phím cho {label}"
+ },
+ "settings.checkUpdates": {
+  "en": "Check for updates",
+  "vi": "Kiểm tra cập nhật",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.checking": {
+  "en": "Checking…",
+  "vi": "Đang kiểm tra…",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.configuration": {
+  "en": "Configuration",
+  "vi": "Cấu hình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.dark": {
+  "en": "Dark",
+  "vi": "Tối",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.filterPlaceholder": {
+  "en": "Filter by name or title",
+  "vi": "Lọc theo tên hoặc tiêu đề",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.filterProcesses": {
+  "en": "Filter processes",
+  "vi": "Lọc tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.gameFocus": {
+  "en": "Game focus",
+  "vi": "Focus game",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.globalHotkey": {
+  "en": "Global hotkey",
+  "vi": "Hotkey chung",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.height": {
+  "en": "Height",
+  "vi": "Cao",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyBusy": {
+  "en": "Cannot record now",
+  "vi": "Chưa thể ghi lúc này",
+  "tight": true
+ },
+ "settings.hotkeyBusyFull": {
+  "en": "Cannot record right now.",
+  "vi": "Hiện chưa thể ghi."
+ },
+ "settings.hotkeyInUse": {
+  "en": "In use by another app",
+  "vi": "Ứng dụng khác đang dùng",
+  "tight": true
+ },
+ "settings.hotkeyInUseFull": {
+  "en": "Could not register that hotkey; another app may be using it. The previous hotkey is kept.",
+  "vi": "Không đăng ký được hotkey này; có thể ứng dụng khác đang dùng. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyInvalid": {
+  "en": "Invalid or already used",
+  "vi": "Không hợp lệ hoặc đã bị dùng",
+  "tight": true
+ },
+ "settings.hotkeyInvalidFull": {
+  "en": "That hotkey is invalid or already used by another hotkey. The previous hotkey is kept.",
+  "vi": "Hotkey này không hợp lệ hoặc đã được dùng. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyRecording": {
+  "en": "Press a key… (Esc to cancel)",
+  "vi": "Bấm một phím… (Esc để hủy)",
+  "tight": true
+ },
+ "settings.hotkeyRestoreFailed": {
+  "en": "Could not restore old hotkey",
+  "vi": "Không khôi phục được hotkey cũ",
+  "tight": true
+ },
+ "settings.hotkeyRestoreFailedFull": {
+  "en": "Could not register the new hotkey and could not restore the previous one. Restart the app.",
+  "vi": "Không đăng ký được hotkey mới và cũng không khôi phục được hotkey cũ. Hãy khởi động lại ứng dụng."
+ },
+ "settings.install": {
+  "en": "Install",
+  "vi": "Cài ngay",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installUpdate": {
+  "en": "Install update",
+  "vi": "Cài bản cập nhật",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installing": {
+  "en": "Installing…",
+  "vi": "Đang cài…",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installingUpdate": {
+  "en": "Installing update",
+  "vi": "Đang cài bản cập nhật",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.invalidValue": {
+  "en": "Invalid value",
+  "vi": "Giá trị không hợp lệ",
+  "tight": true
+ },
+ "settings.keyDuration": {
+  "en": "Key press duration (ms)",
+  "vi": "Thời gian nhấn phím (ms)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.keyDurationLabel": {
+  "en": "Key press duration",
+  "vi": "Thời gian nhấn phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.language": {
+  "en": "Language",
+  "vi": "Ngôn ngữ"
+ },
+ "settings.languageDesc": {
+  "en": "Choose the language of the supcua interface.",
+  "vi": "Chọn ngôn ngữ giao diện của supcua."
+ },
+ "settings.languageEnglish": {
+  "en": "English",
+  "vi": "English",
+  "same": true,
+  "why": "endonym, shown in its own language"
+ },
+ "settings.languageVietnamese": {
+  "en": "Tiếng Việt",
+  "vi": "Tiếng Việt",
+  "same": true,
+  "why": "endonym, shown in its own language"
+ },
+ "settings.license": {
+  "en": "License",
+  "vi": "Giấy phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.licensed": {
+  "en": "Licensed",
+  "vi": "Đã cấp phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.light": {
+  "en": "Light",
+  "vi": "Sáng",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.machineInfo": {
+  "en": "Machine {mac} · {version} · WebView2 {runtime}",
+  "vi": "Máy {mac} · {version} · WebView2 {runtime}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.notLicensed": {
+  "en": "Not licensed",
+  "vi": "Chưa cấp phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.offline": {
+  "en": "Can't reach GitHub",
+  "vi": "Không kết nối được GitHub",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overallOpacity": {
+  "en": "Overall opacity",
+  "vi": "Độ mờ chung",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overallOpacityDesc": {
+  "en": "Everything fades together (min {min}%).",
+  "vi": "Làm mờ toàn bộ (tối thiểu {min}%).",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overlay": {
+  "en": "Overlay",
+  "vi": "Overlay",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Established overlay loanword"
+ },
+ "settings.overlayDesc": {
+  "en": "Show the on-screen status overlay feature.",
+  "vi": "Hiện trạng thái trên màn hình.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overlayDraggable": {
+  "en": "Overlay draggable",
+  "vi": "Cho phép kéo overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayEnabled": {
+  "en": "Overlay enabled",
+  "vi": "Bật overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayHotkey": {
+  "en": "Overlay hotkey",
+  "vi": "Hotkey overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayVisible": {
+  "en": "Overlay visible",
+  "vi": "Hiện overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.pickProcess": {
+  "en": "Pick from running processes",
+  "vi": "Chọn tiến trình đang chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.position": {
+  "en": "Position (px)",
+  "vi": "Vị trí (px)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.positionDesc": {
+  "en": "Screen coordinates: 0,0 is the primary monitor's top-left (the virtual desktop can be negative). Dragging updates these.",
+  "vi": "Tọa độ 0,0 là góc trên trái màn hình chính (tọa độ màn hình ảo có thể âm). Kéo overlay sẽ cập nhật các giá trị này.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processDesc": {
+  "en": "Executable that must be in the foreground.",
+  "vi": "Tệp .exe phải là cửa sổ đang được focus.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processEmpty": {
+  "en": "No windows found.",
+  "vi": "Không tìm thấy cửa sổ nào.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processIncomplete": {
+  "en": "List incomplete. Refresh or type a name.",
+  "vi": "Danh sách thiếu. Tải lại hoặc nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processName": {
+  "en": "Game process name",
+  "vi": "Tên tiến trình game",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.processNoMatches": {
+  "en": "No matches.",
+  "vi": "Không có kết quả.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processPartial": {
+  "en": "List is partial. Refresh or type a name.",
+  "vi": "Danh sách chưa đầy đủ. Tải lại hoặc nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processReadError": {
+  "en": "Couldn't read the process list. You can still type a name.",
+  "vi": "Không đọc được tiến trình. Bạn vẫn có thể nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processSaveError": {
+  "en": "Couldn't save that name.",
+  "vi": "Không lưu được tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processes": {
+  "en": "Processes",
+  "vi": "Tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.radius": {
+  "en": "Corner radius",
+  "vi": "Bo góc",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.rateLimited": {
+  "en": "GitHub rate limit reached",
+  "vi": "Đã hết lượt gọi GitHub",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.refreshProcesses": {
+  "en": "Refresh process list",
+  "vi": "Tải lại tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.resetStyle": {
+  "en": "Reset to defaults",
+  "vi": "Đặt lại mặc định",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.restartRequired": {
+  "en": "restart required",
+  "vi": "cần khởi động lại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.runningProcesses": {
+  "en": "Running processes",
+  "vi": "Tiến trình đang chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.scriptsDir": {
+  "en": "Scripts directory",
+  "vi": "Thư mục script",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.size": {
+  "en": "Size (px)",
+  "vi": "Kích thước (px)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.sizeLimits": {
+  "en": "Width {minW}–{maxW} · height {minH}–{maxH}",
+  "vi": "Rộng {minW}–{maxW} · cao {minH}–{maxH}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.style": {
+  "en": "Style",
+  "vi": "Kiểu dáng",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.styleDesc": {
+  "en": "Changes apply to the running overlay immediately.",
+  "vi": "Áp dụng ngay cho overlay đang chạy.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.subtitle": {
+  "en": "Appearance and game focus behavior.",
+  "vi": "Giao diện và focus game.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.system": {
+  "en": "System",
+  "vi": "Theo hệ thống",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.textColour": {
+  "en": "Text colour",
+  "vi": "Màu chữ",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.textColourDesc": {
+  "en": "Empty = status colours (green / gray / red).",
+  "vi": "Trống = màu trạng thái (xanh lá / xám / đỏ).",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.textHex": {
+  "en": "Text hex",
+  "vi": "Mã màu chữ",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.theme": {
+  "en": "Theme",
+  "vi": "Chủ đề",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.themeDesc": {
+  "en": "Choose how supcua looks on your desktop.",
+  "vi": "Chọn giao diện supcua trên máy.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.upToDate": {
+  "en": "Up to date ({current})",
+  "vi": "Đã là bản mới nhất ({current})",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateAvailable": {
+  "en": "Update available v{tag}",
+  "vi": "Có bản mới v{tag}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateError": {
+  "en": "Update check failed",
+  "vi": "Kiểm tra cập nhật thất bại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateInstalling": {
+  "en": "Installing v{tag}… {pct}%",
+  "vi": "Đang cài v{tag}… {pct}%",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.version": {
+  "en": "Version",
+  "vi": "Bản",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Version row next to compact update controls; minimum-width label"
+ },
+ "settings.width": {
+  "en": "Width",
+  "vi": "Rộng",
+  "scope": [
+   "web"
+  ]
+ },
+ "tray.autoActive": {
+  "en": "Auto Active",
+  "vi": "Tự kích hoạt",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.autoActiveProcess": {
+  "en": "Auto Active Process...",
+  "vi": "Tiến trình tự kích hoạt...",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.dragOff": {
+  "en": "Overlay: Drag OFF",
+  "vi": "Overlay: Kéo thả TẮT",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.dragOn": {
+  "en": "Overlay: Drag ON",
+  "vi": "Overlay: Kéo thả BẬT",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.exit": {
+  "en": "Exit",
+  "vi": "Thoát",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.showWindow": {
+  "en": "Show Window",
+  "vi": "Hiện cửa sổ",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.toggleActive": {
+  "en": "Toggle Active",
+  "vi": "Bật/tắt toàn cục",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.toggleOverlay": {
+  "en": "Toggle Overlay",
+  "vi": "Bật/tắt overlay",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.tooltipActive": {
+  "en": "supcua-v2 - Active",
+  "vi": "supcua-v2 - Đang bật",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.tooltipInactive": {
+  "en": "supcua-v2 - Inactive",
+  "vi": "supcua-v2 - Đang tắt",
+  "scope": [
+   "native"
+  ]
+ },
+ "tray.tooltipRunning": {
+  "en": "supcua-v2 - Active - Running: {script}",
+  "vi": "supcua-v2 - Đang bật - Đang chạy: {script}",
+  "scope": [
+   "native"
+  ]
+ },
+ "update.newVersion": {
+  "en": "New version {tag} available.",
+  "vi": "Đã có phiên bản mới {tag}."
+ },
+ "update.title": {
+  "en": "Update Available",
+  "vi": "Có bản cập nhật"
+ }
+}

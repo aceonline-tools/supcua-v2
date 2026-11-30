@@ -134,6 +134,10 @@ type Deps struct {
 	Config     Config
 	Hotkeys    HotkeySet
 	AutoActive AutoActive
+
+	// OnLanguageChanged runs after persistence and locale.Set. The host posts native updates to the UI thread.
+	OnLanguageChanged func()
+
 	// Windows (optional) backs processes.list; nil answers an empty list.
 	Windows WindowLister
 	Locks   LockState

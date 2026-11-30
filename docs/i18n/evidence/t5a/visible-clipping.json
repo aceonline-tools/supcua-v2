@@ -1,0 +1,7853 @@
+{
+ "groups": [
+  {
+   "family": "editor",
+   "selector": "span.ellip.svelte-7zwasr",
+   "text": "If Image (then: 12, else: 123)",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:232",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/b75ae42c2e73303e.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/c0873afe8c9a7602.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/e9b26c4cf72572d1.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/62c94fe4ff68eb80.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/70e350daaf589827.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 6.1875,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 188,
+     "screenshot": "visible-shots/7604957bcd1a574d.png",
+     "coverer": null
+    }
+   ],
+   "id": "V001"
+  },
+  {
+   "family": "editor",
+   "selector": "span.ellip.svelte-7zwasr",
+   "text": "Mouse Move -> found position",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:232",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "editor-toggle",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/ee1b52960ddb3360.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/ee1b52960ddb3360.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/ee1b52960ddb3360.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/ee1b52960ddb3360.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/a9a3964358f2edb4.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/a9a3964358f2edb4.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/a9a3964358f2edb4.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/a9a3964358f2edb4.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c58cfb6e151ff37a.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c58cfb6e151ff37a.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c58cfb6e151ff37a.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c58cfb6e151ff37a.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/d5524a0f798352ed.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/d5524a0f798352ed.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/d5524a0f798352ed.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/d5524a0f798352ed.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c6d3c53df152b8b2.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c6d3c53df152b8b2.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c6d3c53df152b8b2.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/c6d3c53df152b8b2.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/8e362887bb2b8b11.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/8e362887bb2b8b11.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/8e362887bb2b8b11.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 15.484375,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 197,
+     "screenshot": "visible-shots/8e362887bb2b8b11.png",
+     "coverer": null
+    }
+   ],
+   "id": "V002"
+  },
+  {
+   "family": "editor",
+   "selector": "span.ellip.svelte-7zwasr",
+   "text": "Wait For Image (timeout: 500ms)",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:232",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "editor-toggle",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/1581dbaab2292e21.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/1581dbaab2292e21.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/1581dbaab2292e21.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/1581dbaab2292e21.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/b4cc8ea38f19c1bc.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/b4cc8ea38f19c1bc.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/b4cc8ea38f19c1bc.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/b4cc8ea38f19c1bc.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/3037e70aaa7f0e77.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/3037e70aaa7f0e77.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/3037e70aaa7f0e77.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/3037e70aaa7f0e77.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/ab9a6039a79123e0.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/ab9a6039a79123e0.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/ab9a6039a79123e0.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/ab9a6039a79123e0.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/4d2a33d3d3e8920f.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/4d2a33d3d3e8920f.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/4d2a33d3d3e8920f.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/4d2a33d3d3e8920f.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-toggle",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/debc54836656bd86.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-separate",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/debc54836656bd86.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/debc54836656bd86.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 31.5,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 213,
+     "screenshot": "visible-shots/debc54836656bd86.png",
+     "coverer": null
+    }
+   ],
+   "id": "V003"
+  },
+  {
+   "family": "editor",
+   "selector": "span.ellip.svelte-7zwasr",
+   "text": "Nếu có ảnh (đúng: 12, sai: 123)",
+   "lang": "vi",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:232",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/114d418119de03d7.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/8d82b807bcd8869d.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/7178794aed029a76.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/4fd782a89ed7bde0.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "1074x444",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/21991cb4c49ca742.png",
+     "coverer": null
+    },
+    {
+     "surface": "editor-counts-2-3digits",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 23.65625,
+      "y": 0
+     },
+     "clientWidth": 182,
+     "scrollWidth": 205,
+     "screenshot": "visible-shots/e6bbceab87f2ac64.png",
+     "coverer": null
+    }
+   ],
+   "id": "V004"
+  },
+  {
+   "family": "editor",
+   "selector": "span.save-reason.svelte-7zwasr",
+   "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:138",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+   "observations": [
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 309,
+      "y": 0
+     },
+     "clientWidth": 215,
+     "scrollWidth": 524,
+     "screenshot": "visible-shots/7baaf43c0ebf0655.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 309,
+      "y": 0
+     },
+     "clientWidth": 215,
+     "scrollWidth": 524,
+     "screenshot": "visible-shots/bce82f14b5b5a8ba.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 309,
+      "y": 0
+     },
+     "clientWidth": 215,
+     "scrollWidth": 524,
+     "screenshot": "visible-shots/ee137b2307b3815c.png",
+     "coverer": null
+    }
+   ],
+   "id": "V005"
+  },
+  {
+   "family": "editor",
+   "selector": "span.save-reason.svelte-7zwasr",
+   "text": "Không thể ghi tệp script. Hãy kiểm tra dung lượng đĩa trống và quyền truy cập thư mục, rồi thử lại.",
+   "lang": "vi",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/EditorScreen.svelte:138",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": "Không thể ghi tệp script. Hãy kiểm tra dung lượng đĩa trống và quyền truy cập thư mục, rồi thử lại.",
+   "observations": [
+    {
+     "surface": "save-toast",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 331.015625,
+      "y": 0
+     },
+     "clientWidth": 221,
+     "scrollWidth": 552,
+     "screenshot": "visible-shots/95cd2dd0f1cf51c2.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 331.015625,
+      "y": 0
+     },
+     "clientWidth": 221,
+     "scrollWidth": 552,
+     "screenshot": "visible-shots/e19824428b3704fb.png",
+     "coverer": null
+    },
+    {
+     "surface": "save-toast",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "720x240",
+     "cut": {
+      "x": 331.015625,
+      "y": 0
+     },
+     "clientWidth": 221,
+     "scrollWidth": 552,
+     "screenshot": "visible-shots/707aad85f09ef6e8.png",
+     "coverer": null
+    }
+   ],
+   "id": "V006"
+  },
+  {
+   "family": "main",
+   "selector": "span.sel.ellip",
+   "text": "Selected: Auto attack",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/Scripts.svelte:87",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": "Selected: Auto attack",
+   "observations": [
+    {
+     "surface": "scripts-selected",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/116537d1e911c452.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-group-collapsed",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/116537d1e911c452.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/116537d1e911c452.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-error-long",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/116537d1e911c452.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-selected",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/4cde86369b5e26b9.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-group-collapsed",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/4cde86369b5e26b9.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/4cde86369b5e26b9.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-error-long",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/4cde86369b5e26b9.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-selected",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/9a463bfcb9acdb6f.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-group-collapsed",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/9a463bfcb9acdb6f.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/9a463bfcb9acdb6f.png",
+     "coverer": null
+    },
+    {
+     "surface": "scripts-error-long",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 10.53125,
+      "y": 0
+     },
+     "clientWidth": 111,
+     "scrollWidth": 121,
+     "screenshot": "visible-shots/9a463bfcb9acdb6f.png",
+     "coverer": null
+    }
+   ],
+   "id": "V007"
+  },
+  {
+   "family": "main",
+   "selector": "span.upd-status.upd-err",
+   "text": "A newer update was found. Check again.",
+   "lang": "en",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/Settings.svelte:123",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": "A newer update was found. Check again.",
+   "observations": [
+    {
+     "surface": "settings-update-stale",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/58f124398453eeef.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/6f17739c0944c7c0.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/ede4ec614d16260f.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/21c9787609ceb8c2.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/d089120b3f8d98db.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 30.078125,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 230,
+     "screenshot": "visible-shots/c1a7021d64bbb4a1.png",
+     "coverer": null
+    }
+   ],
+   "id": "V008"
+  },
+  {
+   "family": "main",
+   "selector": "span.upd-status.upd-err",
+   "text": "Đã có bản cập nhật mới hơn. Hãy kiểm tra lại.",
+   "lang": "vi",
+   "kind": "clipped/truncated",
+   "source": "frontend/src/components/Settings.svelte:123",
+   "classification": "real visible clipped/truncated",
+   "covererIdentity": "",
+   "tooltip": "Đã có bản cập nhật mới hơn. Hãy kiểm tra lại.",
+   "observations": [
+    {
+     "surface": "settings-update-stale",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/16d6024cf91c9e93.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/795558a47de2f4ee.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/adba6d80aee8aa35.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/c7e91472bdf23ce1.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/f4def200b3b49cd8.png",
+     "coverer": null
+    },
+    {
+     "surface": "settings-update-stale",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 55.484375,
+      "y": 0
+     },
+     "clientWidth": 200,
+     "scrollWidth": 255,
+     "screenshot": "visible-shots/7f12309359034f92.png",
+     "coverer": null
+    }
+   ],
+   "id": "V009"
+  },
+  {
+   "family": "main",
+   "selector": "button.hk-rec-btn",
+   "text": "Capture",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/HotkeyRecorder.svelte:25",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e88bfc9dc7c138c7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/15ede2b7f9b2a128.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e361c5fcdb909865.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/42d8156dbcbf03e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/61a8062ea7e3164e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/038e43c2a39cd2b2.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V010"
+  },
+  {
+   "family": "main",
+   "selector": "button.hk-rec-btn",
+   "text": "Lấy",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/HotkeyRecorder.svelte:25",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4bc15a3a52344d46.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/4fd18e947ce0b55b.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/93f0d57c921672db.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/ad4ab2a6f7625a1f.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/e61ea1457a725226.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 82,
+     "scrollWidth": 82,
+     "screenshot": "visible-shots/82110b71785d08d8.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V011"
+  },
+  {
+   "family": "main",
+   "selector": "button.link",
+   "text": "Retry",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Scripts.svelte:75",
+   "classification": "real hit-target overlap (label remains visible through transparent hotkey span)",
+   "covererIdentity": "span. transparent hotkey column: F1",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "scripts-banners",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/6cd13fd601036df5.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/bb4daae7556ce9d3.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/7bb846fe30575a4b.png",
+     "coverer": "span."
+    }
+   ],
+   "id": "V012"
+  },
+  {
+   "family": "main",
+   "selector": "button.link",
+   "text": "Retry",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Scripts.svelte:75",
+   "classification": "real hit-target overlap (label remains visible through transparent hotkey span)",
+   "covererIdentity": "span. transparent hotkey column: F2",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "scripts-banners",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/6cd13fd601036df5.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/bb4daae7556ce9d3.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 51,
+     "scrollWidth": 51,
+     "screenshot": "visible-shots/7bb846fe30575a4b.png",
+     "coverer": "span."
+    }
+   ],
+   "id": "V013"
+  },
+  {
+   "family": "main",
+   "selector": "button.link",
+   "text": "Thử lại",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Scripts.svelte:75",
+   "classification": "real hit-target overlap (label remains visible through transparent hotkey span)",
+   "covererIdentity": "span. transparent hotkey column: F1",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "scripts-banners",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/a6a4a398850866bc.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/71d8c3cd0bfbd317.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/9ac6a6c312fe2a0c.png",
+     "coverer": "span."
+    }
+   ],
+   "id": "V014"
+  },
+  {
+   "family": "main",
+   "selector": "button.link",
+   "text": "Thử lại",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Scripts.svelte:75",
+   "classification": "real hit-target overlap (label remains visible through transparent hotkey span)",
+   "covererIdentity": "span. transparent hotkey column: F2",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "scripts-banners",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/a6a4a398850866bc.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/71d8c3cd0bfbd317.png",
+     "coverer": "span."
+    },
+    {
+     "surface": "scripts-banners",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 58,
+     "scrollWidth": 58,
+     "screenshot": "visible-shots/9ac6a6c312fe2a0c.png",
+     "coverer": "span."
+    }
+   ],
+   "id": "V015"
+  },
+  {
+   "family": "main",
+   "selector": "button.svelte-10kw39f",
+   "text": "Reset to defaults",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/OverlayStyle.svelte:37",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/60454b7dd2995e33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/7f323e5e00f7d9e4.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 149,
+     "scrollWidth": 149,
+     "screenshot": "visible-shots/06bff66034ecf7e2.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V016"
+  },
+  {
+   "family": "main",
+   "selector": "button.svelte-10kw39f",
+   "text": "Đặt lại mặc định",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/OverlayStyle.svelte:37",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": null,
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/30e9a3d9f37f6e83.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/540d6276f5548429.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 144,
+     "scrollWidth": 144,
+     "screenshot": "visible-shots/de59c4e7ff0c1ba6.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V017"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Overlay draggable",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Overlay draggable",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2685b7d867561aa7.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/f624d4a78446c12d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8eb133e2b27ca5ea.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6f0c38548068b33.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/2c1aab28dda2bdfd.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a9d94baafbd50b7c.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V018"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Overlay enabled",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-row",
+   "tooltip": "Overlay enabled",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/202041b752e4d34b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/202041b752e4d34b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/202041b752e4d34b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/0a6e683338a326f0.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/0a6e683338a326f0.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/0a6e683338a326f0.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8d133e5c8fd9fcb5.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8d133e5c8fd9fcb5.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8d133e5c8fd9fcb5.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5f1db83eaf48817b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5f1db83eaf48817b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5f1db83eaf48817b.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/51c18c8779474bd6.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/51c18c8779474bd6.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/51c18c8779474bd6.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bf9531ce850b9f78.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bf9531ce850b9f78.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bf9531ce850b9f78.png",
+     "coverer": "div.picker-row"
+    }
+   ],
+   "id": "V019"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Overlay enabled",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Overlay enabled",
+   "observations": [
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/9815215fff333f81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/9815215fff333f81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/9815215fff333f81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/9815215fff333f81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/036ea4776962ec5e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/036ea4776962ec5e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/036ea4776962ec5e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/036ea4776962ec5e.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/18094762fc068454.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/18094762fc068454.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/18094762fc068454.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/18094762fc068454.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/dec3ea22f1cb70e0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/dec3ea22f1cb70e0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/dec3ea22f1cb70e0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/dec3ea22f1cb70e0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/34f6741a705964d2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/34f6741a705964d2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/34f6741a705964d2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/34f6741a705964d2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/4f3a3124dfac76d3.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/4f3a3124dfac76d3.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/4f3a3124dfac76d3.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/4f3a3124dfac76d3.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V020"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Overlay enabled",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "p.picker-msg.err",
+   "tooltip": "Overlay enabled",
+   "observations": [
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a5bc8405e3151cca.png",
+     "coverer": "p.picker-msg.err"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/686d2bc03422da3e.png",
+     "coverer": "p.picker-msg.err"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/673c5f8a0df32e56.png",
+     "coverer": "p.picker-msg.err"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/39f301deba65710c.png",
+     "coverer": "p.picker-msg.err"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/6d9c34d27f28ace6.png",
+     "coverer": "p.picker-msg.err"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b6a3ef862df518ca.png",
+     "coverer": "p.picker-msg.err"
+    }
+   ],
+   "id": "V021"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Overlay visible",
+   "lang": "en",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Overlay visible",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b75b539a0d3bee74.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/40d32549e90cbb81.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c52f535b12c53e40.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/125b0a7e208a4e30.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/222a0614fa044c6a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/53056d3db44cb4eb.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V022"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Bật overlay",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-row",
+   "tooltip": "Bật overlay",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/921d79c157e7b4ff.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/921d79c157e7b4ff.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/921d79c157e7b4ff.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b0d23df441104c0f.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b0d23df441104c0f.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/b0d23df441104c0f.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c06d6a2335427f96.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c06d6a2335427f96.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c06d6a2335427f96.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/889b56a29b0cc5df.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/889b56a29b0cc5df.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/889b56a29b0cc5df.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/13bc34eae9a10b0a.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/13bc34eae9a10b0a.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/13bc34eae9a10b0a.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/524cb181f00662f4.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/524cb181f00662f4.png",
+     "coverer": "div.picker-row"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/524cb181f00662f4.png",
+     "coverer": "div.picker-row"
+    }
+   ],
+   "id": "V023"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Bật overlay",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Bật overlay",
+   "observations": [
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5b1929a5c9fe32d9.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5b1929a5c9fe32d9.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5b1929a5c9fe32d9.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5b1929a5c9fe32d9.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/5b1929a5c9fe32d9.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/50b9ec69a39c3dc2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/50b9ec69a39c3dc2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/50b9ec69a39c3dc2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/50b9ec69a39c3dc2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/50b9ec69a39c3dc2.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/1a1d8ecfdf0b4ab0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/1a1d8ecfdf0b4ab0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/1a1d8ecfdf0b4ab0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/1a1d8ecfdf0b4ab0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/1a1d8ecfdf0b4ab0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/38d00bd6179c67cf.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/38d00bd6179c67cf.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/38d00bd6179c67cf.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/38d00bd6179c67cf.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/38d00bd6179c67cf.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/853cfaa58fe0f44d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/853cfaa58fe0f44d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/853cfaa58fe0f44d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/853cfaa58fe0f44d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/853cfaa58fe0f44d.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c78d730097d23f12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c78d730097d23f12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c78d730097d23f12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c78d730097d23f12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/c78d730097d23f12.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V024"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Cho phép kéo overlay",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Cho phép kéo overlay",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/3884fa22e029afe0.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d7bf13263113322c.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/820f157f0065e127.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/58b6c4a3d5c7fe12.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/35e7fb5d339ea57a.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/d4397abefcfa9350.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V025"
+  },
+  {
+   "family": "main",
+   "selector": "button.switch",
+   "text": "Hiện overlay",
+   "lang": "vi",
+   "kind": "covered",
+   "source": "frontend/src/components/Toggle.svelte:6",
+   "classification": "expected ProcessPicker popover occlusion (visible; dismiss picker to restore)",
+   "covererIdentity": "div.picker-body",
+   "tooltip": "Hiện overlay",
+   "observations": [
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "default",
+     "viewport": "984x921",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/60b4468de43c43fb.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 100,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a2464f839e0e2f97.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "default",
+     "viewport": "984x777",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/8b260f768f294719.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 125,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/7879f639994e1617.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "default",
+     "viewport": "984x633",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/bbf4357acb5685f6.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-open",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-empty",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-incomplete",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-partial",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-no-matches",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-loading",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    },
+    {
+     "surface": "settings-picker-save-error",
+     "scaling": 150,
+     "window": "minimum",
+     "viewport": "624x381",
+     "cut": {
+      "x": 0,
+      "y": 0
+     },
+     "clientWidth": 38,
+     "scrollWidth": 38,
+     "screenshot": "visible-shots/a981d8a429ba3439.png",
+     "coverer": "div.picker-body"
+    }
+   ],
+   "id": "V026"
+  }
+ ],
+ "counts": {
+  "rawVisibleObservations": 534,
+  "deduplicatedVisibleCases": 26,
+  "scannerArtifacts": 19786,
+  "coveredDiagnoses": 444,
+  "pairedReleaseCases": 13,
+  "rawFindingArtifacts": 12380,
+  "fittingOrNearEdgeChecks": 7406
+ }
+}

@@ -9,6 +9,7 @@ import (
 	"github.com/jchv/go-webview2/pkg/edge"
 	"github.com/lxn/win"
 
+	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/ui/webview/rpc"
 	"github.com/yanmad27/supcua-v2/ui/webview/serve"
 )
@@ -159,7 +160,8 @@ func (w *Window) serveRequest(req *edge.ICoreWebView2WebResourceRequest, args *e
 
 // bootstrapJS tells the page which window it is (injected before page scripts).
 func (w *Window) bootstrapJS() string {
-	return fmt.Sprintf("window.__role=%q;window.__gen=%d;", w.role.String(), w.gen)
+	lang := locale.Current()
+	return fmt.Sprintf("window.__role=%q;window.__gen=%d;window.__lang=%q;window.__i18nBoot=%s;", w.role.String(), w.gen, lang, locale.BootJSON(lang))
 }
 
 func (w *Window) closeBrowser() {

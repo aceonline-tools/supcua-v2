@@ -1,0 +1,48 @@
+[
+  {
+    "lang": "en",
+    "structured": {
+      "code": "HOTKEY_CONFLICT",
+      "message": "diagnostic",
+      "field": "stop_hotkey",
+      "conflicts": [
+        {
+          "scriptId": "other",
+          "name": "Other",
+          "field": "start_hotkey",
+          "hotkey": {
+            "modifiers": [],
+            "key": "up"
+          }
+        }
+      ]
+    },
+    "fallback": {
+      "code": "INTERNAL",
+      "message": "plain diagnostic"
+    }
+  },
+  {
+    "lang": "vi",
+    "structured": {
+      "code": "HOTKEY_CONFLICT",
+      "message": "diagnostic",
+      "field": "stop_hotkey",
+      "conflicts": [
+        {
+          "scriptId": "other",
+          "name": "Other",
+          "field": "start_hotkey",
+          "hotkey": {
+            "modifiers": [],
+            "key": "up"
+          }
+        }
+      ]
+    },
+    "fallback": {
+      "code": "INTERNAL",
+      "message": "plain diagnostic"
+    }
+  }
+]

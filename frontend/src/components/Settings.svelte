@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../i18n';
   import type { AppStore } from '../lib/store.svelte';
   import type { ThemeSetting } from '../api/types';
   import Icon from './Icon.svelte';
@@ -8,49 +9,51 @@
   import TextSetting from './TextSetting.svelte';
   import ProcessPicker from './ProcessPicker.svelte';
   import OverlayStyle from './OverlayStyle.svelte';
+  import LanguageSetting from './LanguageSetting.svelte';
   let { store }: { store: AppStore } = $props();
 
-  const themes: { id: ThemeSetting; label: string; icon: IconName }[] = [
-    { id: 'dark', label: 'Dark', icon: 'moon' }, { id: 'light', label: 'Light', icon: 'sun' }, { id: 'system', label: 'System', icon: 'monitor' },
+  const themes: { id: ThemeSetting; label: 'settings.dark' | 'settings.light' | 'settings.system'; icon: IconName }[] = [
+    { id: 'dark', label: 'settings.dark', icon: 'moon' }, { id: 'light', label: 'settings.light', icon: 'sun' }, { id: 'system', label: 'settings.system', icon: 'monitor' },
   ];
   const cfg = $derived(store.settings);
   const aa = $derived(store.state?.auto_active);
   const ov = $derived(store.state?.overlay);
   const uc = $derived(store.updateCheck);
-  const errText = { offline: "Can't reach GitHub", rate_limited: 'GitHub rate limit reached', other: 'Update check failed', stale: 'A newer update was found. Check again.' };
+  const errText = $derived( { offline: t('settings.offline'), rate_limited: t('settings.rateLimited'), other: t('settings.updateError'), stale: t('error.update_stale') });
   const updText = $derived(
-    uc.phase === 'checking' ? 'Checking…'
-    : uc.phase === 'up_to_date' ? `Up to date (${uc.current})`
-    : uc.phase === 'available' ? `Update available v${uc.tag}`
-    : uc.phase === 'applying' ? `Installing v${uc.tag}… ${uc.pct}%`
+    uc.phase === 'checking' ? t('settings.checking')
+    : uc.phase === 'up_to_date' ? t('settings.upToDate', { current: uc.current })
+    : uc.phase === 'available' ? t('settings.updateAvailable', { tag: uc.tag })
+    : uc.phase === 'applying' ? t('settings.updateInstalling', { tag: uc.tag, pct: uc.pct })
     : uc.phase === 'error' ? errText[uc.kind]
     : '');
 </script>
 
-<div class="page-head"><div><h1>Settings</h1><p>Appearance and game focus behavior.</p></div></div>
+<div class="page-head"><div><h1>{t('main.navSettings')}</h1><p>{t('settings.subtitle')}</p></div></div>
 
 <div class="card settings-card">
-  <div class="section-title"><h2>Appearance</h2></div>
+  <div class="section-title"><h2>{t('settings.appearance')}</h2></div>
   <div class="setting-row">
-    <div><strong>Theme</strong><p>Choose how supcua looks on your desktop.</p></div>
-    <div class="segments" role="radiogroup" aria-label="Theme">
-      {#each themes as t (t.id)}
-        <button role="radio" aria-checked={store.themeSetting === t.id} class:chosen={store.themeSetting === t.id}
-          onclick={() => store.setTheme(t.id)}><Icon name={t.icon} size={13} />{t.label}</button>
+    <div><strong>{t('settings.theme')}</strong><p>{t('settings.themeDesc')}</p></div>
+    <div class="segments" role="radiogroup" aria-label={t('settings.theme')}>
+      {#each themes as theme (theme.id)}
+        <button role="radio" aria-checked={store.themeSetting === theme.id} class:chosen={store.themeSetting === theme.id}
+          onclick={() => store.setTheme(theme.id)}><Icon name={theme.icon} size={13} />{t(theme.label)}</button>
       {/each}
     </div>
   </div>
+  <LanguageSetting {store} />
 </div>
 
 {#if aa}
   <div class="card settings-card">
-    <div class="section-title"><h2>Game focus</h2></div>
+    <div class="section-title"><h2>{t('settings.gameFocus')}</h2></div>
     <div class="setting-row">
-      <div><strong>Auto-active when game focused</strong><p>Automatically activate when the game has focus.</p></div>
-      <Toggle checked={aa.enabled} label="Auto-active when game focused" onchange={(v) => store.setAutoActive({ enabled: v })} />
+      <div><strong>{t('settings.autoActive')}</strong><p>{t('settings.autoActiveDesc')}</p></div>
+      <Toggle checked={aa.enabled} label={t('settings.autoActive')} onchange={(v) => store.setAutoActive({ enabled: v })} />
     </div>
     <div class="setting-row">
-      <div><strong>Game process name</strong><p>Executable that must be in the foreground.</p></div>
+      <div><strong>{t('settings.processName')}</strong><p>{t('settings.processDesc')}</p></div>
       <ProcessPicker {store} value={aa.process_name} />
     </div>
   </div>
@@ -58,23 +61,23 @@
 
 {#if ov}
   <div class="card settings-card">
-    <div class="section-title"><h2>Overlay</h2></div>
+    <div class="section-title"><h2>{t('settings.overlay')}</h2></div>
     <div class="setting-row">
-      <div><strong>Overlay enabled</strong><p>Show the on-screen status overlay feature.</p></div>
-      <Toggle checked={ov.enabled} label="Overlay enabled" onchange={(v) => store.setOverlay({ enabled: v })} />
+      <div><strong>{t('settings.overlayEnabled')}</strong><p>{t('settings.overlayDesc')}</p></div>
+      <Toggle checked={ov.enabled} label={t('settings.overlayEnabled')} onchange={(v) => store.setOverlay({ enabled: v })} />
     </div>
     <div class="setting-row">
-      <div><strong>Overlay visible</strong></div>
-      <Toggle checked={ov.visible} label="Overlay visible" disabled={!ov.enabled} onchange={(v) => store.setOverlay({ visible: v })} />
+      <div><strong>{t('settings.overlayVisible')}</strong></div>
+      <Toggle checked={ov.visible} label={t('settings.overlayVisible')} disabled={!ov.enabled} onchange={(v) => store.setOverlay({ visible: v })} />
     </div>
     <div class="setting-row">
-      <div><strong>Overlay draggable</strong></div>
-      <Toggle checked={ov.draggable} label="Overlay draggable" disabled={!ov.enabled} onchange={(v) => store.setOverlay({ draggable: v })} />
+      <div><strong>{t('settings.overlayDraggable')}</strong></div>
+      <Toggle checked={ov.draggable} label={t('settings.overlayDraggable')} disabled={!ov.enabled} onchange={(v) => store.setOverlay({ draggable: v })} />
     </div>
     {#if cfg}
       <div class="setting-row">
-        <div><strong>Overlay hotkey</strong></div>
-        <HotkeyRecorder label="Overlay hotkey" field="overlay_hotkey" value={cfg.overlay_hotkey} api={store.api} save={(d) => store.updateSettings({ overlay_hotkey: d })} />
+        <div><strong>{t('settings.overlayHotkey')}</strong></div>
+        <HotkeyRecorder label={t('settings.overlayHotkey')} field="overlay_hotkey" value={cfg.overlay_hotkey} api={store.api} save={(d) => store.updateSettings({ overlay_hotkey: d })} />
       </div>
     {/if}
     <OverlayStyle {store} />
@@ -83,48 +86,48 @@
 
 {#if cfg}
   <div class="card settings-card">
-    <div class="section-title"><h2>Configuration</h2></div>
+    <div class="section-title"><h2>{t('settings.configuration')}</h2></div>
     <div class="setting-row">
-      <div><strong>Global hotkey</strong></div>
-      <HotkeyRecorder label="Global hotkey" field="global_hotkey" value={cfg.global_hotkey} api={store.api} save={(d) => store.updateSettings({ global_hotkey: d })} />
+      <div><strong>{t('settings.globalHotkey')}</strong></div>
+      <HotkeyRecorder label={t('settings.globalHotkey')} field="global_hotkey" value={cfg.global_hotkey} api={store.api} save={(d) => store.updateSettings({ global_hotkey: d })} />
     </div>
     <div class="setting-row">
-      <div><strong>Capture hotkey</strong><p>Captures the cursor position.</p></div>
-      <HotkeyRecorder label="Capture hotkey" field="capture_hotkey" value={cfg.capture_hotkey} api={store.api} save={(d) => store.updateSettings({ capture_hotkey: d })} />
-    </div>
-    <div class="setting-row">
-      <div>
-        <strong>Key press duration (ms)</strong><span class="tag" class:pending={store.restartPending.includes('key_press_duration_ms')}>takes effect after restart</span>
-      </div>
-      <TextSetting label="Key press duration" numeric value={cfg.key_press_duration_ms} commit={(v) => store.updateSettings({ key_press_duration_ms: Number(v) })} />
+      <div><strong>{t('settings.captureHotkey')}</strong><p>{t('settings.captureDesc')}</p></div>
+      <HotkeyRecorder label={t('settings.captureHotkey')} field="capture_hotkey" value={cfg.capture_hotkey} api={store.api} save={(d) => store.updateSettings({ capture_hotkey: d })} />
     </div>
     <div class="setting-row">
       <div>
-        <strong>Scripts directory</strong><span class="tag" class:pending={store.restartPending.includes('scripts_dir')}>restart required</span>
+        <strong>{t('settings.keyDuration')}</strong><span class="tag" class:pending={store.restartPending.includes('key_press_duration_ms')}>{t('settings.afterRestart')}</span>
       </div>
-      <TextSetting label="Scripts directory" value={cfg.scripts_dir} commit={(v) => store.updateSettings({ scripts_dir: String(v) })} />
+      <TextSetting label={t('settings.keyDurationLabel')} numeric value={cfg.key_press_duration_ms} commit={(v) => store.updateSettings({ key_press_duration_ms: Number(v) })} />
+    </div>
+    <div class="setting-row">
+      <div>
+        <strong>{t('settings.scriptsDir')}</strong><span class="tag" class:pending={store.restartPending.includes('scripts_dir')}>{t('settings.restartRequired')}</span>
+      </div>
+      <TextSetting label={t('settings.scriptsDir')} value={cfg.scripts_dir} commit={(v) => store.updateSettings({ scripts_dir: String(v) })} />
     </div>
   </div>
 {/if}
 
 <div class="card settings-card">
-  <div class="section-title"><h2>License</h2></div>
+  <div class="section-title"><h2>{t('settings.license')}</h2></div>
   <div class="setting-row">
-    <div><strong>{store.boot?.mode === 'main' ? 'Licensed' : 'Not licensed'}</strong>
-      <p>Machine {store.boot?.macs[0] ?? '—'} · {store.boot?.version ?? ''} · WebView2 {store.boot?.runtimeVersion ?? '—'}</p></div>
+    <div><strong>{store.boot?.mode === 'main' ? t('settings.licensed') : t('settings.notLicensed')}</strong>
+      <p>{t('settings.machineInfo', { mac: store.boot?.macs[0] ?? '—', version: store.boot?.version ?? '', runtime: store.boot?.runtimeVersion ?? '—' })}</p></div>
   </div>
   {#if store.boot?.mode === 'main'}
     <div class="setting-row">
-      <div><strong>Version</strong><p>{store.boot?.version ?? ''}</p></div>
+      <div><strong>{t('settings.version')}</strong><p>{store.boot?.version ?? ''}</p></div>
       <div class="ctl upd-ctl">
         <span class="upd-status" class:upd-err={uc.phase === 'error'} role="status" aria-live="polite" title={updText}>{updText}</span>
         {#if uc.phase === 'available'}
-          <button type="button" class="primary upd-btn" aria-label="Install update" onclick={() => store.installCheckedUpdate()}><Icon name="download" size={14} />Install</button>
+          <button type="button" class="primary upd-btn" aria-label={t('settings.installUpdate')} onclick={() => store.installCheckedUpdate()}><Icon name="download" size={14} />{t('settings.install')}</button>
         {:else if uc.phase === 'applying'}
-          <button type="button" class="upd-btn" aria-label="Installing update" disabled><Icon name="download" size={14} />Installing…</button>
+          <button type="button" class="upd-btn" aria-label={t('settings.installingUpdate')} disabled><Icon name="download" size={14} />{t('settings.installing')}</button>
         {:else}
-          <button type="button" class="upd-btn" class:checking={uc.phase === 'checking'} aria-label="Check for updates" disabled={uc.phase === 'checking'}
-            onclick={() => store.checkForUpdates()}><Icon name="refresh-cw" size={14} />{uc.phase === 'checking' ? 'Checking…' : 'Check for updates'}</button>
+          <button type="button" class="upd-btn" data-testid="check-updates" class:checking={uc.phase === 'checking'} aria-label={t('settings.checkUpdates')} disabled={uc.phase === 'checking'}
+            onclick={() => store.checkForUpdates()}><Icon name="refresh-cw" size={14} />{uc.phase === 'checking' ? t('settings.checking') : t('settings.checkUpdates')}</button>
         {/if}
       </div>
     </div>

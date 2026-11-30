@@ -3,61 +3,61 @@
   import type { AppStore } from '../lib/store.svelte';
   import { runModeLabel } from '../lib/format';
   import Toggle from './Toggle.svelte';
+  import { errorMessage, t } from '../i18n';
   let { store }: { store: AppStore } = $props();
 
   const active = $derived(store.state?.global_active ?? false);
   const sub = $derived(
-    !active ? 'Inactive' : store.state?.running_name ? `Running: ${store.state.running_name}` : 'Ready for script hotkeys',
+    !active ? t('main.statusInactive') : store.state?.running_name ? t('main.statusRunning', { name: store.state.running_name }) : t('main.statusReady'),
   );
-  const lock = (v: boolean) => (v ? 'locked' : 'unlocked');
   const failed = $derived(Object.keys(store.unsaved).length);
 </script>
 
 <div class="page-head">
-  <div><h1>Scripts</h1><p>Your routines, one hotkey away.</p></div>
-  <button class="primary" onclick={() => store.openNew()}><Icon name="plus" />New</button>
+  <div><h1>{t('main.title')}</h1><p>{t('main.tagline')}</p></div>
+  <button class="primary" onclick={() => store.openNew()}><Icon name="plus" />{t('common.new')}</button>
 </div>
 
 <div class="card status">
   <span class="dot" class:on={active}></span>
-  <div class="st-text"><strong>Global Active</strong><div class="muted hint ellip" title={sub}>{sub}</div></div>
-  <Toggle checked={active} label="Global Active" onchange={(v) => store.setGlobalActive(v)} />
+  <div class="st-text"><strong>{t('main.globalActive')}</strong><div class="muted hint ellip" title={sub}>{sub}</div></div>
+  <Toggle checked={active} label={t('main.globalActive')} onchange={(v) => store.setGlobalActive(v)} />
   <span class="spacer"></span>
-  <span class="muted lk-m">Mouse: {lock(store.state?.mouse_locked ?? false)}</span>
-  <span class="muted lk-k">Keyboard: {lock(store.state?.keyboard_locked ?? false)}</span>
+  <span class="muted lk-m">{store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')}</span>
+  <span class="muted lk-k">{store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')}</span>
   <kbd>{store.settings?.global_hotkey ?? ''}</kbd>
 </div>
 
 <div class="toolbar">
-  <h2>Script library</h2>
+  <h2>{t('main.libraryTitle')}</h2>
   <span class="spacer"></span>
-  <button disabled={!store.selected} onclick={() => store.openEditor()}><Icon name="pencil" />Edit</button>
-  <button disabled={!store.selected} onclick={() => store.cloneSelected()}><Icon name="copy" />Clone script</button>
-  <button disabled={!store.selected} onclick={() => store.requestDelete()}><Icon name="trash-2" />Delete</button>
+  <button disabled={!store.selected} onclick={() => store.openEditor()}><Icon name="pencil" />{t('common.edit')}</button>
+  <button disabled={!store.selected} onclick={() => store.cloneSelected()}><Icon name="copy" />{t('main.cloneScript')}</button>
+  <button disabled={!store.selected} onclick={() => store.requestDelete()}><Icon name="trash-2" />{t('common.delete')}</button>
 </div>
 
 
 {#if store.scripts.length === 0}
   <div class="card empty">
-    <h2>No scripts yet</h2>
-    <p>Create your first script to bind actions to a hotkey.</p>
-    <button class="primary" onclick={() => store.openNew()}><Icon name="plus" />New</button>
+    <h2>{t('main.noScripts')}</h2>
+    <p>{t('main.noScriptsHint')}</p>
+    <button class="primary" onclick={() => store.openNew()}><Icon name="plus" />{t('common.new')}</button>
   </div>
 {:else}
-  <div class="card table" role="table" aria-label="Script library">
-    <div class="tr th" role="row"><span></span><span>Name</span><span>Hotkey</span><span>Mode</span></div>
+  <div class="card table" role="table" aria-label={t('main.libraryTitle')}>
+    <div class="tr th" role="row"><span></span><span>{t('main.colName')}</span><span>{t('main.colHotkey')}</span><span>{t('main.colMode')}</span></div>
     {#each store.rows as row (row.kind === 'group' ? 'g:' + row.group.name : row.script.id)}
       {#if row.kind === 'group'}
         <div class="tr group" role="row">
           <label class="hit">
-            <input class="cb" type="checkbox" aria-label={`Enable all in ${row.group.name}`}
+            <input class="cb" type="checkbox" aria-label={t('main.enableAllIn', { name: row.group.name })}
               checked={row.checked} indeterminate={row.indeterminate}
               onchange={() => store.setGroupEnabled(row.group.name, !row.checked)} />
           </label>
           <span>
-            <button class="chev" aria-expanded={!row.collapsed} aria-label={`${row.collapsed ? 'Expand' : 'Collapse'} ${row.group.name}`}
-              title={`${row.collapsed ? 'Expand' : 'Collapse'} ${row.group.name}`}
-              onclick={() => store.toggleCollapsed(row.group.name)}><Icon name={row.collapsed ? 'chevron-right' : 'chevron-down'} size={12} /></button>{row.group.name}<small>{row.group.count} {row.group.count === 1 ? 'script' : 'scripts'}</small>
+            <button class="chev" aria-expanded={!row.collapsed} aria-label={t(row.collapsed ? 'main.expandGroup' : 'main.collapseGroup', { name: row.group.name })}
+              title={t(row.collapsed ? 'main.expandGroup' : 'main.collapseGroup', { name: row.group.name })}
+              onclick={() => store.toggleCollapsed(row.group.name)}><Icon name={row.collapsed ? 'chevron-right' : 'chevron-down'} size={12} /></button>{row.group.name}<small>{t('main.scriptCount', { n: row.group.count })}</small>
           </span>
           <span></span><span></span>
         </div>
@@ -66,13 +66,13 @@
         <div class="tr row" class:selected={store.selectedId === sc.id} role="row" tabindex="0"
           onclick={(e) => { if (!(e.target as Element).closest('.hit')) store.select(sc.id); }} ondblclick={() => store.openEditor(sc.id)}
           onkeydown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter') store.openEditor(sc.id); else if (e.key === ' ') { e.preventDefault(); store.select(sc.id); } }}>
-          <label class="hit"><input class="cb" type="checkbox" aria-label={`Enable ${sc.name}`} checked={sc.enabled}
+          <label class="hit"><input class="cb" type="checkbox" aria-label={t('main.enableScript', { name: sc.name })} checked={sc.enabled}
             onclick={(e) => e.stopPropagation()} onchange={(e) => store.setEnabled(sc.id, e.currentTarget.checked)} /></label>
           <span class="name" class:tree={row.grouped}>
             {sc.name}
             {#if store.unsaved[sc.id]}
-              <span class="badge-unsaved" title={store.unsaved[sc.id]}>unsaved</span>
-              <button class="link" onclick={(e) => { e.stopPropagation(); store.retrySave(sc.id); }}><Icon name="refresh-cw" size={12} />Retry</button>
+              <span class="badge-unsaved" title={errorMessage(store.unsaved[sc.id])}>{t('main.unsaved')}</span>
+              <button class="link" onclick={(e) => { e.stopPropagation(); store.retrySave(sc.id); }}><Icon name="refresh-cw" size={12} />{t('common.retry')}</button>
             {/if}
           </span>
           <span><kbd>{sc.hotkey_label}</kbd></span>
@@ -82,9 +82,9 @@
     {/each}
   </div>
   <div class="table-foot">
-    <span>{store.scripts.length} {store.scripts.length === 1 ? 'script' : 'scripts'} · {store.enabledCount} enabled</span>
+    <span>{t('main.summary', { n: store.scripts.length, enabled: store.enabledCount })}</span>
     <span class="spacer"></span>
-    <span class="sel ellip" title={store.selected ? `Selected: ${store.selected.name}` : undefined}>{#if store.selected}Selected: {store.selected.name}{/if}</span>
-    <span>Double-click to edit</span>
+    <span class="sel ellip" title={store.selected ? t('main.selected', { name: store.selected.name }) : undefined}>{#if store.selected}{t('main.selected', { name: store.selected.name })}{/if}</span>
+    <span>{t('main.dblclickEdit')}</span>
   </div>
 {/if}

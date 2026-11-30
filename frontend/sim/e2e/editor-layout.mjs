@@ -1,3 +1,4 @@
+import { languageHarness } from './editor-i18n.mjs';
 // PLAYWRIGHT_DIR=<installation> PW_CHROME=<optional executable> node editor-layout.mjs <sim URL> <evidence dir>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -5,36 +6,39 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.json'));
 const { chromium } = require('playwright');
-const [base = 'http://127.0.0.1:5800', out = '/tmp/editor-layout-evidence'] = process.argv.slice(2);
+const [base = 'http://127.0.0.1:5800', out = '/tmp/editor-layout-evidence', lang = 'en'] = process.argv.slice(2);
+const { text: L, expose, initialize } = languageHarness(lang);
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : { channel: 'chrome' });
 const evidence = [];
 try {
   for (const scaling of [100, 125, 150]) {
-    const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
+    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     const errors = [];
     page.on('pageerror', e => { errors.push(String(e)); console.error(e); });
+    await expose(page);
     await page.goto(`${base}/?s=${scaling}`);
+    await initialize(page);
     const main = page.frameLocator('iframe[data-role=main]');
     const shell = page.locator('.win[data-role=editor]');
     const ed = page.frameLocator('iframe[data-role=editor]');
     async function open() {
       await main.getByText('Defense buff', { exact: true }).click();
-      await main.getByRole('button', { name: 'Edit', exact: true }).click();
+      await main.getByRole('button', { name: L('Edit'), exact: true }).click();
       await page.locator('.win[data-role=editor][data-state=open]').waitFor();
       await ed.locator('#ed-name').waitFor();
     }
     async function close() {
-      await ed.getByRole('button', { name: 'Close', exact: true }).click();
+      await ed.getByRole('button', { name: L('Close'), exact: true }).click();
       await shell.waitFor({ state: 'detached' });
     }
     async function setActions(n) {
-      await ed.getByRole('button', { name: 'Raw JSON', exact: true }).click();
-      const input = ed.getByLabel('Script JSON');
+      await ed.getByRole('button', { name: L('Raw JSON'), exact: true }).click();
+      const input = ed.getByLabel(L('Script JSON'));
       const script = JSON.parse(await input.inputValue());
       script.actions = Array.from({ length: n }, () => ({ type: 'delay', ms: 100 }));
       await input.fill(JSON.stringify(script));
-      await ed.getByRole('button', { name: 'Apply', exact: true }).click();
+      await ed.getByRole('button', { name: L('Apply'), exact: true }).click();
       await ed.getByRole('dialog').waitFor({ state: 'detached' });
       assert.equal(await ed.locator('.action-row').count(), n);
     }
@@ -98,18 +102,18 @@ try {
     // Exercise capture through real events. Long display is a renderer stress case, not a new valid hotkey rule.
     const heights = [];
     for (const [state, key] of [['empty', null], ['one', 'a'], ['several', 'Control+Shift+a']]) {
-      const clear = ed.getByRole('button', { name: 'Clear Toggle hotkey' });
+      const clear = ed.getByRole('button', { name: L('Clear Toggle hotkey') });
       if (await clear.count()) await clear.click();
       if (key) {
-        await ed.getByRole('button', { name: 'Raw JSON', exact: true }).click();
-        const input = ed.getByLabel('Script JSON');
+        await ed.getByRole('button', { name: L('Raw JSON'), exact: true }).click();
+        const input = ed.getByLabel(L('Script JSON'));
         const script = JSON.parse(await input.inputValue());
         script.toggle_hotkey = { modifiers: state === 'several' ? ['ctrl', 'shift'] : [], key: 'a' };
         await input.fill(JSON.stringify(script));
-        await ed.getByRole('button', { name: 'Apply', exact: true }).click();
+        await ed.getByRole('button', { name: L('Apply'), exact: true }).click();
         await ed.getByRole('dialog').waitFor({state:'detached'});
       }
-      const field = ed.getByLabel('Toggle hotkey', { exact: true });
+      const field = ed.getByLabel(L('Toggle hotkey'), { exact: true });
       heights.push(await field.evaluate(e => e.getBoundingClientRect().height));
       await ed.locator('.hk').screenshot({ path: path.join(out, `after-${scaling}-${state}.png`) });
       const padding = await field.evaluate(e => {
@@ -120,44 +124,44 @@ try {
       assert.ok(padding, 'chip touches field border');
     }
     assert.equal(new Set(heights).size, 1, 'capture height jumped');
-    await ed.getByLabel('Toggle hotkey', { exact: true }).evaluate(e => { e.querySelector('kbd').textContent = 'Ctrl+Shift+Alt+Win+VeryLongKeySequence'.repeat(8); });
-    assert.ok(await ed.getByLabel('Toggle hotkey', { exact: true }).evaluate(e => e.scrollWidth <= e.clientWidth), 'long chip escapes field');
+    await ed.getByLabel(L('Toggle hotkey'), { exact: true }).evaluate(e => { e.querySelector('kbd').textContent = 'Ctrl+Shift+Alt+Win+VeryLongKeySequence'.repeat(8); });
+    assert.ok(await ed.getByLabel(L('Toggle hotkey'), { exact: true }).evaluate(e => e.scrollWidth <= e.clientWidth), 'long chip escapes field');
     await ed.locator('.hk').screenshot({ path: path.join(out, `after-${scaling}-long.png`) });
     // The simulator mocks only Settings keyboard capture; builder height is checked directly.
-    assert.equal(await ed.getByLabel('Key', { exact: true }).evaluate(e => e.getBoundingClientRect().height), heights[0]);
+    assert.equal(await ed.getByLabel(L('Key'), { exact: true }).evaluate(e => e.getBoundingClientRect().height), heights[0]);
     // Real key-sequence editor: empty, one, several, and maximum length stay inside one field height.
-    await ed.getByRole('button', {name:'Raw JSON',exact:true}).click();
-    const rawInput = ed.getByLabel('Script JSON');
+    await ed.getByRole('button', {name: L('Raw JSON'),exact:true}).click();
+    const rawInput = ed.getByLabel(L('Script JSON'));
     const keyScript = JSON.parse(await rawInput.inputValue());
     keyScript.actions[0] = {type:'key_press', keys:Array.from({length:32},()=>({key:'a',mods:['ctrl','shift']})), key_delay_ms:50};
     await rawInput.fill(JSON.stringify(keyScript));
-    await ed.getByRole('button',{name:'Apply',exact:true}).click();
+    await ed.getByRole('button',{name: L('Apply'),exact:true}).click();
     await ed.getByRole('dialog').waitFor({state:'detached'});
     await ed.locator('.action-row').first().dblclick();
-    const preview = ed.getByLabel('Key sequence', {exact:true});
+    const preview = ed.getByLabel(L('Key sequence'), {exact:true});
     const sequenceHeights = [];
     for (const count of [32, 3, 1, 0]) {
-      while (await ed.locator('.chip').count() > count) await ed.locator('.chip button[aria-label^="Remove"]').last().click();
+      while (await ed.locator('.chip').count() > count) await ed.locator('.chip button:last-child').last().click();
       sequenceHeights.push(await preview.evaluate(e=>e.getBoundingClientRect().height));
       assert.ok(await preview.evaluate(e=>e.scrollWidth<=e.clientWidth), 'sequence escaped preview');
       await preview.screenshot({path:path.join(out,`sequence-${scaling}-${count}.png`)});
     }
     assert.equal(new Set(sequenceHeights).size,1);
-    await ed.getByRole('button',{name:'Cancel',exact:true}).click();
+    await ed.getByRole('button',{name: L('Cancel'),exact:true}).click();
     // Separate mode must preserve size and bottom alignment.
-    await ed.getByLabel('Separate', { exact: true }).check();
+    await ed.getByLabel(L('Separate'), { exact: true }).check();
     await ed.locator('.action-list .list').evaluate(e=>{e.scrollTop=e.scrollHeight;});
-    await ed.getByRole('button',{name:'Raw JSON',exact:true}).click();
-    const pairInput=ed.getByLabel('Script JSON');
+    await ed.getByRole('button',{name: L('Raw JSON'),exact:true}).click();
+    const pairInput=ed.getByLabel(L('Script JSON'));
     const pairScript=JSON.parse(await pairInput.inputValue());
     pairScript.start_hotkey={modifiers:[],key:'a'};
     pairScript.stop_hotkey={modifiers:['ctrl','shift'],key:'b'};
     await pairInput.fill(JSON.stringify(pairScript));
-    await ed.getByRole('button',{name:'Apply',exact:true}).click();
+    await ed.getByRole('button',{name: L('Apply'),exact:true}).click();
     await ed.getByRole('dialog').waitFor({state:'detached'});
     for(const label of ['Clear Start hotkey','Clear Stop hotkey']){
-      const clear=ed.getByRole('button',{name:label});
-      assert.ok(await clear.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>0 && e.textContent.includes('Clear')),'Clear hidden');
+      const clear=ed.getByRole('button',{name:L(label)});
+      assert.ok(await clear.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>0 && e.textContent.trim().length>0),'Clear hidden');
     }
     await ed.locator('.action-list .list').evaluate(e=>{e.scrollTop=e.scrollHeight;});
     const separate = await metrics();
@@ -166,14 +170,14 @@ try {
     assert.ok(Math.abs(separate.content[0].content-few.content[0].content)<=2,'mode natural content heights differ');
     await page.screenshot({path:path.join(out,`editor-${scaling}-separate.png`)});
     await close();
-    await main.getByRole('button', { name: 'Settings', exact: true }).click();
+    await main.getByRole('button', { name: L('Settings'), exact: true }).click();
     const settings = main.locator('.hk-rec-value');
     await settings.first().waitFor();
     const settingHeights = await settings.evaluateAll(es => es.map(e => e.getBoundingClientRect().height));
     assert.ok(settingHeights.every(h => h === heights[0]));
-    await main.getByRole('button', { name: 'Capture Capture hotkey', exact: true }).click();
+    await main.getByTestId('capture-capture_hotkey').click();
     await page.keyboard.press('Control+Shift+q');
-    await main.locator('.hk-rec-value[aria-label="Capture hotkey"] kbd').waitFor();
+    await main.locator('.hk-rec-value').last().locator('kbd').waitFor();
     assert.deepEqual(await settings.evaluateAll(es => es.map(e => e.getBoundingClientRect().height)), settingHeights);
     await main.locator('.hk-rec').last().screenshot({ path: path.join(out, `settings-${scaling}-several.png`) });
     assert.deepEqual(errors, []);
@@ -182,10 +186,12 @@ try {
   }
   // Force both width and height clamping. Each form control must be revealable inside its own scrollport.
   for(const [scale,ww,wh] of [[125,1366,400],[125,1366,728],[125,1280,728],[100,1024,720]]) {
-  const smallPage=await browser.newPage({viewport:{width:1920,height:1200}});
+  const smallPage=await browser.newPage({viewport:{width:1920,height:1080}});
+  await expose(smallPage);
   await smallPage.goto(`${base}/?s=${scale}&workw=${ww}&workh=${wh}`);
+  await initialize(smallPage);
   const sm=smallPage.frameLocator('iframe[data-role=main]');
-  await sm.getByRole('button',{name:'New',exact:true}).click();
+  await sm.getByRole('button',{name: L('New'),exact:true}).click();
   await smallPage.locator('.win[data-role=editor][data-state=open]').waitFor();
   const sf=smallPage.frames().find(f=>f.url().includes('window=editor'));
   const reach=await sf.evaluate(()=>{

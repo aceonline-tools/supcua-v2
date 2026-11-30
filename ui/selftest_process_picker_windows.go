@@ -293,21 +293,21 @@ func (s *SelfTest) processPickerSuite(h ProductionHooks, step func(string, bool,
 		return out
 	}
 	gotoPage := func(label string) string {
-		return str("pp-nav", `(function(){var b=document.querySelector('button.nav[aria-label="`+label+`"]');if(!b)return "nonav";b.click();return "ok"})()`, 5*time.Second)
+		return str("pp-nav", `(function(){var b=document.querySelector('button[data-testid="nav-`+strings.ToLower(label)+`"]');if(!b)return "nonav";b.click();return "ok"})()`, 5*time.Second)
 	}
 	savedName := func() string {
 		return str("pp-saved", `(async function(){return (await __st.call('settings.get')).auto_active_process_name})()`, 5*time.Second)
 	}
 	fieldValue := func() string {
-		return str("pp-field", `(async function(){for(var i=0;i<30;i++){var f=document.querySelector('input[aria-label="Game process name"]');if(f)return f.value;await __st.sleep(100)}return "nofield"})()`, 8*time.Second)
+		return str("pp-field", `(async function(){for(var i=0;i<30;i++){var f=document.querySelector('input[data-testid="game-process-name"]');if(f)return f.value;await __st.sleep(100)}return "nofield"})()`, 8*time.Second)
 	}
 	if r := gotoPage("Settings"); r != "ok" {
 		step(name("open Settings"), false, r)
 		return
 	}
 	q := fmt.Sprintf("%q", title)
-	listed := str("pp-open", `(async function(){var b=document.querySelector('button[aria-label="Pick from running processes"]');if(!b)return "nobutton";b.click();
-var f=null;for(var i=0;i<30&&!f;i++){f=document.querySelector('input[aria-label="Filter processes"]');await __st.sleep(50)}
+	listed := str("pp-open", `(async function(){var b=document.querySelector('button[data-testid="pick-process"]');if(!b)return "nobutton";b.click();
+var f=null;for(var i=0;i<30&&!f;i++){f=document.querySelector('input[data-testid="filter-processes"]');await __st.sleep(50)}
 if(!f)return "nofilter";f.value=`+q+`;f.dispatchEvent(new Event('input',{bubbles:true}));
 for(var j=0;j<60;j++){var rows=[].slice.call(document.querySelectorAll('.picker-row'));
 if(rows.some(function(r){return r.querySelector('.picker-title').textContent===`+q+`}))return "listed";await __st.sleep(100)}

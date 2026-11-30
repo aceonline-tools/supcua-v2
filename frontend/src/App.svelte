@@ -7,6 +7,7 @@
   import LicenseScreen from './components/LicenseScreen.svelte';
   import UpdateDialog from './components/UpdateDialog.svelte';
   import DeleteDialog from './components/DeleteDialog.svelte';
+  import { errorMessage, t } from './i18n';
 
   let { store, copy }: { store: AppStore; copy: (text: string) => Promise<void> } = $props();
   const failed = $derived(Object.keys(store.unsaved).length);
@@ -41,7 +42,7 @@
     <Sidebar {store} />
     <main>
       {#if !store.loaded}
-        <p class="muted">Loading…</p>
+        <p class="muted">{t('common.loading')}</p>
       {:else if store.route.name === 'settings'}
         <Settings {store} />
       {:else}
@@ -50,12 +51,12 @@
     </main>
   </div>
   {#if store.error || showUnsaved}
-    <div class="notices" role="region" aria-label="Notifications" bind:this={notices}>
+    <div class="notices" role="region" aria-label={t('main.notifications')} bind:this={notices}>
       {#if showUnsaved}
-        <div class="banner" role="alert" style:order={unsSeq}>{failed} {failed === 1 ? 'change' : 'changes'} not saved to disk.<button onclick={() => (hideUnsaved = true)}><Icon name="x" />Dismiss</button></div>
+        <div class="banner" role="alert" style:order={unsSeq}>{t('main.changesNotSaved', { n: failed })}<button onclick={() => (hideUnsaved = true)}><Icon name="x" />{t('common.dismiss')}</button></div>
       {/if}
       {#if store.error}
-        <div class="banner" role="alert" style:order={errSeq}>{store.error}<button onclick={() => (store.error = '')}><Icon name="x" />Dismiss</button></div>
+        <div class="banner" role="alert" style:order={errSeq}>{errorMessage(store.error)}<button onclick={() => (store.error = null)}><Icon name="x" />{t('common.dismiss')}</button></div>
       {/if}
     </div>
   {/if}

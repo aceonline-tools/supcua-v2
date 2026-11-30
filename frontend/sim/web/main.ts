@@ -6,7 +6,7 @@ import {
 import { decideMeasure, trustedMessage } from '../src/host';
 import { MockHub } from '../../src/api/mockHub';
 import { seedFromQuery } from '../../src/api/mock';
-import type { Transport } from '../../src/api/client';
+import { ApiError, type Transport } from '../../src/api/client';
 
 declare const __SIM_PORTS__: Record<string, number>;
 
@@ -357,7 +357,7 @@ window.addEventListener('message', (e: MessageEvent) => {
       if (win.role === 'editor' && m.method === 'editor.measured') result = onMeasured(win, m.params as never);
       reply({ ok: true, result });
     },
-    (err: { code?: string; message?: string }) => reply({ ok: false, error: { code: err.code ?? 'INTERNAL', message: err.message ?? 'Internal error' } }),
+    (err: { code?: string; message?: string }) => reply({ ok: false, error: err instanceof ApiError ? err.body : { code: err.code ?? 'INTERNAL', message: err.message ?? 'Internal error' } }),
   );
 });
 

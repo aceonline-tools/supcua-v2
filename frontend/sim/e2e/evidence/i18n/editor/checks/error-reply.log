@@ -1,0 +1,1 @@
+PASS en/vi: ApiError fields/conflicts round-trip; plain errors retain code/message fallback

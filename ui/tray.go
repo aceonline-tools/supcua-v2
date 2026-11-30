@@ -3,6 +3,7 @@
 package ui
 
 import (
+	"github.com/yanmad27/supcua-v2/locale"
 	"sync"
 
 	"github.com/lxn/walk"
@@ -33,6 +34,7 @@ type TrayIcon struct {
 	overlay       TrayOverlay
 	onExit        func()
 
+	actions    map[string]trayTextAction
 	dragAction *walk.Action
 	autoAction *walk.Action
 	once       sync.Once
@@ -49,6 +51,7 @@ func NewTrayIcon(owner walk.Form, host TrayHost, appController *app.Controller, 
 
 	trayIcon := &TrayIcon{
 		notifyIcon:    notifyIcon,
+		actions:       map[string]trayTextAction{},
 		appController: appController,
 		host:          host,
 		overlay:       overlay,
@@ -63,7 +66,7 @@ func NewTrayIcon(owner walk.Form, host TrayHost, appController *app.Controller, 
 		}
 	}
 
-	notifyIcon.SetToolTip("supcua-v2 - Inactive")
+	notifyIcon.SetToolTip(locale.T("tray.tooltipInactive"))
 	notifyIcon.SetVisible(true)
 
 	trayIcon.buildContextMenu()
@@ -85,7 +88,8 @@ func (trayIcon *TrayIcon) buildContextMenu() {
 	contextMenu := trayIcon.notifyIcon.ContextMenu()
 
 	toggleStatusAction := walk.NewAction()
-	toggleStatusAction.SetText("Toggle Active")
+	trayIcon.actions["tray.toggleActive"] = toggleStatusAction
+	toggleStatusAction.SetText(locale.T("tray.toggleActive"))
 	toggleStatusAction.Triggered().Attach(func() {
 		trayIcon.appController.ToggleGlobalStatus()
 		trayIcon.UpdateTooltip()
@@ -93,17 +97,19 @@ func (trayIcon *TrayIcon) buildContextMenu() {
 	contextMenu.Actions().Add(toggleStatusAction)
 
 	showWindowAction := walk.NewAction()
-	showWindowAction.SetText("Show Window")
+	trayIcon.actions["tray.showWindow"] = showWindowAction
+	showWindowAction.SetText(locale.T("tray.showWindow"))
 	showWindowAction.Triggered().Attach(func() { trayIcon.host.Show() })
 	contextMenu.Actions().Add(showWindowAction)
 
 	toggleOverlayAction := walk.NewAction()
-	toggleOverlayAction.SetText("Toggle Overlay")
+	trayIcon.actions["tray.toggleOverlay"] = toggleOverlayAction
+	toggleOverlayAction.SetText(locale.T("tray.toggleOverlay"))
 	toggleOverlayAction.Triggered().Attach(func() { trayIcon.overlay.ToggleVisibility() })
 	contextMenu.Actions().Add(toggleOverlayAction)
 
 	trayIcon.dragAction = walk.NewAction()
-	trayIcon.dragAction.SetText("Overlay: Drag OFF")
+	trayIcon.dragAction.SetText(locale.T("tray.dragOff"))
 	trayIcon.dragAction.Triggered().Attach(func() {
 		trayIcon.overlay.ToggleDraggable()
 		trayIcon.SyncOverlayLabel()
@@ -113,7 +119,8 @@ func (trayIcon *TrayIcon) buildContextMenu() {
 	contextMenu.Actions().Add(walk.NewSeparatorAction())
 
 	exitAction := walk.NewAction()
-	exitAction.SetText("Exit")
+	trayIcon.actions["tray.exit"] = exitAction
+	exitAction.SetText(locale.T("tray.exit"))
 	exitAction.Triggered().Attach(func() { trayIcon.onExit() })
 	contextMenu.Actions().Add(exitAction)
 }
@@ -124,16 +131,17 @@ func (trayIcon *TrayIcon) SyncOverlayLabel() {
 		return
 	}
 	if trayIcon.overlay.IsDraggable() {
-		trayIcon.dragAction.SetText("Overlay: Drag ON")
+		trayIcon.dragAction.SetText(locale.T("tray.dragOn"))
 	} else {
-		trayIcon.dragAction.SetText("Overlay: Drag OFF")
+		trayIcon.dragAction.SetText(locale.T("tray.dragOff"))
 	}
 }
 
 // AddAutoActiveToggle inserts a checkable "Auto Active" item right after "Toggle Active".
 func (trayIcon *TrayIcon) AddAutoActiveToggle(initiallyEnabled bool, onChange func(enabled bool) error) {
 	autoActiveAction := walk.NewAction()
-	autoActiveAction.SetText("Auto Active")
+	trayIcon.actions["tray.autoActive"] = autoActiveAction
+	autoActiveAction.SetText(locale.T("tray.autoActive"))
 	autoActiveAction.SetCheckable(true)
 	autoActiveAction.SetChecked(initiallyEnabled)
 	autoActiveAction.Triggered().Attach(func() {
@@ -157,7 +165,8 @@ func (trayIcon *TrayIcon) SetAutoActiveChecked(enabled bool) {
 // name is edited on the Settings page, so the item shows the window and navigates there.
 func (trayIcon *TrayIcon) AddAutoActiveProcessItem(openSettings func()) {
 	processAction := walk.NewAction()
-	processAction.SetText("Auto Active Process...")
+	trayIcon.actions["tray.autoActiveProcess"] = processAction
+	processAction.SetText(locale.T("tray.autoActiveProcess"))
 	processAction.Triggered().Attach(func() {
 		trayIcon.host.Show()
 		openSettings()
@@ -170,15 +179,7 @@ func (trayIcon *TrayIcon) UpdateTooltip() {
 	if trayIcon.disposed {
 		return
 	}
-	statusText := "Inactive"
-	if trayIcon.appController.IsGlobalActive() {
-		statusText = "Active"
-		runningScriptID := trayIcon.appController.GetRunningScriptID()
-		if runningScriptID != "" {
-			statusText += " - Running: " + runningScriptID
-		}
-	}
-	trayIcon.notifyIcon.SetToolTip("supcua-v2 - " + statusText)
+	trayIcon.notifyIcon.SetToolTip(trayTooltip(trayIcon.appController.IsGlobalActive(), trayIcon.appController.GetRunningScriptID()))
 }
 
 // Dispose removes the tray icon (idempotent).
@@ -191,3 +192,13 @@ func (trayIcon *TrayIcon) Dispose() {
 
 // Disposed reports whether the icon was removed.
 func (trayIcon *TrayIcon) Disposed() bool { return trayIcon.disposed }
+
+// ApplyLanguage only changes retained action text. UI thread only. Check state and callbacks stay intact.
+func (trayIcon *TrayIcon) ApplyLanguage() {
+	if trayIcon.disposed {
+		return
+	}
+	applyTrayLanguage(trayIcon.actions)
+	trayIcon.SyncOverlayLabel()
+	trayIcon.UpdateTooltip()
+}
