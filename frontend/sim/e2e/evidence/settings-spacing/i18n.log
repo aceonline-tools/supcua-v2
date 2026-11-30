@@ -1,0 +1,4 @@
+
+> supcua-frontend@0.0.0 i18n:check
+> node ../scripts/i18n-gen.mjs --check
+

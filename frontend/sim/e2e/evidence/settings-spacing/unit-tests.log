@@ -1,0 +1,17 @@
+
+> supcua-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/settings-spacing/frontend
+
+
+ Test Files  40 passed (40)
+      Tests  415 passed (415)
+   Start at  17:29:06
+   Duration  8.92s (environment 57%, tests 25%, import 10%, transform 7%, worker 1%)
+
+Environment  jsdom was created 40 times · 31.80s total, 57% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

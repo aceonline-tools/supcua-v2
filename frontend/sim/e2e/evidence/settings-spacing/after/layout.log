@@ -1,0 +1,7 @@
+100% default 984x921: 4 vi regressions, 393 vi / 393 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+100% minimum 624x381: 4 vi regressions, 899 vi / 907 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% default 984x777: 4 vi regressions, 512 vi / 512 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% minimum 624x381: 4 vi regressions, 899 vi / 907 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+150% default 984x633: 4 vi regressions, 630 vi / 630 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+150% minimum 624x381: 4 vi regressions, 899 vi / 907 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+vi regressions: 24 (report: /private/tmp/settings-spacing/frontend/sim/e2e/evidence/settings-spacing/after/layout/overflow-report.md)
