@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      tray_stress:
+        description: "Repeat 50 native menu clicks in en and vi, plain and garble"
+        type: boolean
+        default: false
       stress:
         description: "Also run the one-off E1b race-test stress proof (-count=500 on Windows)"
         type: boolean
@@ -148,6 +152,8 @@ jobs:
           if-no-files-found: error
 
   app-selftest:
+    env:
+      SUPCUA_TRAY_STRESS: ${{ github.event_name == 'workflow_dispatch' && inputs.tray_stress && '1' || '0' }}
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
