@@ -194,13 +194,32 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 			_ = SendHotkey(model.Hotkey{Key: "escape"})
 			return false
 		}
-		_, err := clickAt(int((rect.Left+rect.Right)/2), int((rect.Top+rect.Bottom)/2), 1)
+		x, y := (rect.Left+rect.Right)/2, (rect.Top+rect.Bottom)/2
+		// Visibility and a measured rectangle do not prove that the native menu
+		// has entered its input loop. Move first, then require that Windows itself
+		// highlights this item and owns the point before the single button pair.
+		win.SetCursorPos(x, y)
+		var state uintptr
+		ready := waitFor(3*time.Second, func() bool {
+			state, _, _ = user32DLL.NewProc("GetMenuState").Call(uintptr(menu), uintptr(index), win.MF_BYPOSITION)
+			return menuWindow() == popup && win.WindowFromPoint(win.POINT{X: x, Y: y}) == popup && state != 0xffffffff && state&0x80 != 0
+		})
+		if !ready {
+			detail = fmt.Sprintf("item=%d text=%q rect=%v not ready: state=%#x foreground=%#x pointWindow=%#x popup=%#x", index, shown, rect, state, win.GetForegroundWindow(), win.WindowFromPoint(win.POINT{X: x, Y: y}), popup)
+			_ = SendHotkey(model.Hotkey{Key: "escape"})
+			return false
+		}
+		err := SendMouseButton(false)
+		if err == nil {
+			err = SendMouseButton(true)
+		}
+
 		fired := waitFor(3*time.Second, func() bool { var n int; s.onUI(func() { n = counts[id] }); return n == before+1 })
 		closed := waitFor(3*time.Second, func() bool { return menuWindow() == 0 })
 		var after int
 		s.onUI(func() { after = counts[id] })
 		detail = fmt.Sprintf("item=%d text=%q rect=%v click=%v Triggered=%d→%d closed=%v foreground=%#x", index, shown, rect, err, before, after, closed, win.GetForegroundWindow())
-		return err == nil && fired && closed
+		return err == nil && fired && closed && after == before+1
 	}
 	// The preceding process-picker suite leaves auto-active watching powershell.exe. Disable it
 	// via the real tray action first so it cannot immediately undo a manual global toggle.
