@@ -38,4 +38,4 @@ func editorNavAllowed(uri string, gen uint64, fixture bool) bool {
 }
 
 // The editor's compact-density minimum window size in CSS px (bridge.MinCssW × MinCssH).
-const editorMinCssW = 720
+const editorMinCssW, editorMinCssH = 720, 240

@@ -32,7 +32,7 @@ func TestBoundsWidthClampAsksForRemeasureAtTheClampedCssWidth(t *testing.T) {
 
 func TestBoundsWidthFloorNaturalHeightAndTinyWorkArea(t *testing.T) {
 	o := computeEditorBounds(BoundsIn{CssW: 100, CssH: 100, DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, OwnerCX: 100, OwnerCY: 100})
-	if o.Outer.W() != MinCssW+16 || o.Outer.H() != 100+39 {
+	if o.Outer.W() != MinCssW+16 || o.Outer.H() != MinCssH+39 {
 		t.Fatalf("floor: %+v", o)
 	}
 	tiny := Rect{0, 0, 1024, 576} // 1024x576 work area at 150%: the minimum no longer fits

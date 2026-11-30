@@ -17,9 +17,6 @@ export function applyScrollbarMetrics(doc: Document = document): number {
   const w = scrollbarWidth(doc);
   const st = doc.documentElement.style;
   st.setProperty('--sbw', `${w}px`);
-  st.setProperty('--f1', `${360 + w}fr`);
-  st.setProperty('--f2', `${500 + w}fr`);
-  st.setProperty('--f3', '260fr');
   return w;
 }
 

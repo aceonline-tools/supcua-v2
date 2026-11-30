@@ -186,9 +186,9 @@ Distinguish the failing process:
 
 Default size = the editor's **intrinsic natural size at compact density**, measured in the page, converted by the host. No hard-coded size except the failure fallback (§5.4).
 
-- **Numeric floor:** minimum width `minCssW=720` CSS px. Height follows measured content; there is no 480 px minimum height. The editor is fixed-size and cannot maximize or snap. Main-window behavior is unchanged.
-- **"No empty space" criterion:** at natural size, the three card bottoms align within 1 CSS px and Script/Add action end within 12 CSS px of their last content block. Toggle and Separate have equal natural height within 2 px; switching mode never resizes the window. The root and document do not scroll. A work-area clamp enables internal form scrolling with stable gutters so every control remains reachable.
-- Script and Add action determine grid height. Add action places Mouse beside Keyboard, Wait & Loop and Lock in unchanged DOM/focus order. Separate Start/Stop captures share a row. Actions uses size containment, so action count cannot affect measurement; its list scrolls above a pinned single-row toolbar.
+- **Numeric floor:** minimum width `minCssW=720` CSS px. Height follows measured content above a 240 CSS px safety floor; the old 480 px floor is removed. The editor is fixed-size and cannot maximize or snap. Main-window behavior is unchanged.
+- **"No empty space" criterion:** at natural size, the three card bottoms align within 1 CSS px and Script/Add action end within 12 CSS px of their last content block. Toggle and Separate have equal natural height within 2 px; switching mode never resizes the window. The root and document do not scroll. A height clamp enables internal form scrolling with stable gutters. A width clamp enables horizontal grid scrolling while preserving natural column widths, so wrapping cannot create empty lower bands; every control remains reachable.
+- Script and Add action determine grid height. Add action places Mouse and Lock in its left sub-column, Keyboard and Wait & Loop in its right. DOM/focus order follows that visual order. Both sub-column content bottoms must end within 12 CSS px of the card bottom; every button label must fit fully. Separate Start/Stop captures share a row. Actions uses size containment, so action count cannot affect measurement; its list scrolls above a pinned single-row toolbar.
 
 ### 5.2 Page side (E2)
 

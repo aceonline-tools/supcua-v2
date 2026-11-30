@@ -147,7 +147,7 @@ export function resizeRect(start: Placement, edge: Edge, dx: number, dy: number,
 }
 
 // Editor window bounds: TypeScript port of bridge/bounds.go computeEditorBounds (no remembered-bounds layout-version branch).
-export const EDITOR_MIN_CSS = { w: 720, h: 1 } as const;
+export const EDITOR_MIN_CSS = { w: 720, h: 240 } as const;
 export const EDITOR_FALLBACK_CSS = { w: 960, h: 720 } as const;
 const MAX_CSS = 8192;
 export const scalePx = (css: number, dpi: number): number => Math.floor((css * dpi + 95) / 96);

@@ -269,9 +269,6 @@ describe('scrollbar metrics', () => {
     applyScrollbarMetrics();
     const st = document.documentElement.style;
     expect(st.getPropertyValue('--sbw')).toBe('0px');
-    expect(st.getPropertyValue('--f1')).toBe('360fr');
-    expect(st.getPropertyValue('--f2')).toBe('500fr');
-    expect(st.getPropertyValue('--f3')).toBe('260fr');
   });
 });
 

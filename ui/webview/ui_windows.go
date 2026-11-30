@@ -501,7 +501,7 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 				}
 				// Width keeps the compact floor; content controls height. Cap both at the work area.
 				fw, fh := frameSize(hwnd)
-				mw, mh := scaledMin(windowDPI(hwnd), editorMinCssW, 1, 0, 0)
+				mw, mh := scaledMin(windowDPI(hwnd), editorMinCssW, editorMinCssH, 0, 0)
 				mw, mh = capDim(mw+fw, aw), capDim(mh+fh, ah)
 				mm.PtMinTrackSize.X, mm.PtMinTrackSize.Y = int32(mw), int32(mh)
 				return 0

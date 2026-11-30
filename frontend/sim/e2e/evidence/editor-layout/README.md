@@ -1,41 +1,42 @@
 # Editor layout evidence
 
-Browser evidence: macOS arm64, Node 26.5.0, installed Google Chrome via Playwright. FHD Windows is simulated at 100%, 125% and 150%. Native WebView2 behavior is verified separately by Windows CI.
+Browser evidence uses macOS arm64, Node 26.5.0 and installed Chrome via Playwright. FHD Windows is simulated at 100/125/150%; native WebView2/font/scrollbar behavior is verified separately by Windows CI.
 
-The final layout uses Script / Add action / Actions. Mouse sits beside Keyboard, Wait & Loop and Lock inside Add action; DOM/focus order is unchanged. Start and Stop captures share one row. Toggling mode does not resize or refit the window.
+Script / Add action / Actions remain the three cards. Add action places Mouse and Lock in the left sub-column, Keyboard and Wait & Loop in the right. DOM/focus order follows that visual order. Start and Stop captures share one row; switching mode never resizes or refits the window. Clear remains visible for both filled captures, whose values can ellipsize with a full-value tooltip.
 
-`layout-results.json` records fresh window sizes with 3 and 30 actions, aligned card bottoms within 1 CSS px, content-vs-card gaps, unscrolled document/root/form columns at natural size, one-row tools, internal action-list overflow at 30 actions, and 24 CSS px capture heights. Content height below includes the card's top inset; leftover is measured conservatively to the outer bottom, including the 1 px border.
+## Measurements
 
-| Scaling | Mode | Script card / content / gap | Add action card / content / gap | Outer physical size |
-| --- | --- | --- | --- | --- |
-| 100% | Toggle and Separate | 344 / 335 / 9 CSS px | 344 / 335 / 9 CSS px | 1180 x 481 |
-| 125% | Toggle and Separate | 344 / 335 / 9 CSS px | 344 / 335 / 9 CSS px | 1475 x 602 |
-| 150% | Toggle and Separate | 344 / 335 / 9 CSS px | 344 / 335 / 9 CSS px | 1770 x 722 |
+`layout-results.json` asserts identical window dimensions with 3 and 30 actions, aligned bottoms within 1 CSS px, content gaps, both action sub-columns' actual final controls, no truncated button labels, and toolbar containment on both axes. Content offsets below include top inset; the conservative gap includes the bottom border.
 
-The 100% window fits a 1366 x 728 work area. There is no 480 CSS px height floor. Both modes have identical content height and unchanged viewport size.
+| Scaling | Mode | Script card/content/gap | Add action card/content/gap | Mouse+Lock content/gap | Keyboard+Wait content/gap | Outer size |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100% | Toggle / Separate | 346/335/11 | 346/337/9 | 337/9 | 337/9 | 1090 x 483 |
+| 125% | Toggle / Separate | 346/335/11 | 346/337/9 | 337/9 | 337/9 | 1363 x 604 |
+| 150% | Toggle / Separate | 346/335/11 | 346/337/9 | 337/9 | 337/9 | 1635 x 725 |
 
-`editor-<scaling>-3.png`, `editor-<scaling>-30.png`, and `editor-<scaling>-separate.png` show both layouts. The 30-action list is scrolled. `editor-clamped-125.png` exercises a 1366 x 400 physical work area: the 1365 x 400 editor uses form-only overflow, and every form control is scrolled into view and checked against its scrollport. The document/root still do not scroll. Stable gutters are present during measurement too.
+Card/content/gap units are CSS px; outer dimensions are simulated physical px. Width is 90 px narrower than the preceding candidate at 100%. The 125% simulator fits the 1366-wide work-area case without width clamping. Native scrollbar/font metrics may differ; its width clamp uses the same fallback when needed.
 
-`after-*`, `sequence-*` and `settings-*` show fixed capture geometry, including 32-key sequences. The long hotkey display is a renderer stress case, not a new valid hotkey rule. Settings capture uses real browser key events; the editor simulator lacks host keyboard capture, so editor hotkeys are set through Raw JSON. In paired captures the existing clear icon retains its accessible name.
+The grid retains natural column widths. Height clamping enables form scrolling, and width clamping enables internal horizontal grid scrolling instead of text reflow. Tests cover 1366x400 and 1366x728 at 125%, 1280x728 at 125%, and 1024x720 at 100%. Every form control is scrolled into view and checked against top/bottom and left/right edges. Width-only cases still require <=12px content gaps. Document/root never scroll. There is a 240 CSS px safety height floor.
 
-`before-*` applies base revision ac0e496 global CSS to unchanged HotkeyInput markup, with values set through Raw JSON. `before-heights.json` records the baseline. This isolates field styling from the screen regrouping.
+`editor-<scale>-3.png`, `editor-<scale>-30.png` and `editor-<scale>-separate.png` show both modes. The latter has both Start/Stop values filled and both Clear labels visible. `editor-clamped-<scale>-<width>-<height>.png` covers fallback cases. `after-*`, `sequence-*` and `settings-*` assert 24 CSS px capture heights, including 32-key sequences. Long key values are allowed to ellipsize; action button labels are not. Settings capture uses real browser events; editor values use Raw JSON because the simulator lacks host capture.
 
-Reproduce from `frontend/`:
+`before-*` isolates base ac0e496 global field styles on the unchanged HotkeyInput markup; `before-heights.json` records that baseline.
 
-```sh
-npm ci
-SIM_TAGS=none SIM_PORT=6140 npm run sim
-```
+## CI follow-up
+
+`ci-bcaaeca-failures.json` records the previous run's failures and fixes. The callback whitelist now includes the explicitly once-guarded helper callback. The aggregate latency failure was the 39px Script gap after width reflow, not timing, first-frame sizing, paint or blank frames. Horizontal fallback fixes that layout failure without relaxing any bounds. The previous Win32 helper window_creation_ms values were 213/237; the latest values await Windows CI.
+
+The helper has no package init hook. Main dispatches it only through explicit `-selftest-production -selftest-picker-helper <title>` handling, with a renamed executable check before any normal startup. Diagnostics, unique title, distinct process/basename, all picker assertions and the 20-second deadline remain.
+
+Local checks: 331 frontend tests, 55 simulator tests, 48 lifecycle assertions including a real border drag, Svelte check/build, full Go tests, Windows cross-build and Windows-targeted vet. Native gesture/content/latency proof runs in Windows CI. Existing action handlers and strings remain unchanged; the only UI heading changes remain Script, Add action, and Wait & Loop.
+
+## Reproduction
+
+From `frontend/`: `npm ci`, then `SIM_TAGS=none SIM_PORT=6240 npm run sim`.
 
 From the repository root in another terminal (PLAYWRIGHT_DIR contains node_modules/playwright):
 
 ```sh
-PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/editor-layout.mjs http://127.0.0.1:6140 /tmp/editor-layout-evidence
-PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/check.mjs http://127.0.0.1:6140 /tmp/editor-layout-lifecycle
+PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/editor-layout.mjs http://127.0.0.1:6240 /tmp/editor-layout-evidence
+PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/check.mjs http://127.0.0.1:6240 /tmp/editor-layout-lifecycle
 ```
-
-Local checks: 331 frontend tests, 55 simulator tests, 48 lifecycle assertions including an actual border drag, Svelte check/build, Go bridge tests, Windows cross-build and Windows-targeted vet. Existing action mappings pass unchanged. CSS tests now require internal form scrolling only when content overflows; simulator/native position tests retain the original saved-size and 120 x 60 overlap validity rule while ignoring remembered dimensions for sizing.
-
-Native Windows selftests assert fixed editor/main styles, SC_MAXIMIZE and ShowWindow(SW_MAXIMIZE), foreground-gated SendInput Win+Up/Left/Right and title-bar double-click, content gaps <=12 px in natural measure mode, first-frame/painted reveal, and unchanged latency bounds. The legacy-config bridge test loads an actual persisted maximized/size config. The picker fixture now uses a renamed selftest executable creating a plain Win32 window, avoiding variable cold PowerShell/WinForms startup. It retains stdout/stderr, exit status, window_creation_ms and the 20-second deadline. New native gesture results and helper timings await the latest CI run at handoff.
-
-Product strings remain: "Script Properties" becomes "Script"; new headings "Add action" and "Wait & Loop". No additional English string changes in the review repairs.
