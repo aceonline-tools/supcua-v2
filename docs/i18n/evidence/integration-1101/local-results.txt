@@ -17,4 +17,4 @@ save-notice en+vi: PASS, 48 Toggle/Separate FHD/clamped cases.
 editor-interactions: PASS, both languages natural and clamped.
 main-blur: PASS, six language/scale cases.
 status-bar: PASS, 24 cases.
-Full matrix and settings spacing pending; raw matrix baseline has known findings.
+Full matrix complete: baseline 513 vs candidate 861 raw language-relative findings; six documented new visible toast ellipsis cases, no unexpected visible clipping. Settings spacing comparator PASS. Raw scanners remain nonzero; known limits retained.
