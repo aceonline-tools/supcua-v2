@@ -29,6 +29,7 @@ try {
   const frame = page.frames().find(f => f.url().includes('window=editor'));
   // Navigation hotkey: inject the native capture event, save, close/reopen and read persistence.
   await ed.getByLabel(L('Toggle hotkey'), { exact: true }).click();
+  await frame.waitForFunction(()=>{const e=window.__editorTestStore.editor;return e.capturing==='toggle' && !e.capturePending();});
   await page.evaluate(() => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:b.currentCaptureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'Up' }); });
   await ed.locator('.hk-field kbd').getByText('UP', {exact:true}).waitFor();
   await ed.getByRole('button', { name:L('Close'), exact:true }).click();
