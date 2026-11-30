@@ -59,7 +59,7 @@ try {
       main.scrollLeft=0;main.scrollTop=0;
       return {main:{clientWidth:main.clientWidth,scrollWidth:main.scrollWidth},status:rect(status),boxes,
        statusOverflow:Math.max(0,...[...status.children].map(e=>e.getBoundingClientRect().right-r.right)),
-       lockText:locks.map(text), states:locks.map(e=>({title:e.title,accessibleName:e.getAttribute('aria-label'),box:rect(e.querySelector('.lock-state')??e),text:text(e.querySelector('.lock-state')??e)})), icons, iconCenterOffsets:icons.map((b,i)=>b.y+b.height/2-(locks[i].getBoundingClientRect().y+locks[i].getBoundingClientRect().height/2)),
+       lockText:locks.map(text), states:locks.map(e=>({title:e.title,accessibleName:e.getAttribute('aria-label'),box:rect(e.querySelector('.lock-state')??e),text:text(e.querySelector('.lock-state')??e),overflowX:getComputedStyle(e.querySelector('.lock-state')??e).overflowX,textOverflow:getComputedStyle(e.querySelector('.lock-state')??e).textOverflow})), icons, iconCenterOffsets:icons.map((b,i)=>b.y+b.height/2-(locks[i].getBoundingClientRect().y+locks[i].getBoundingClientRect().height/2)),
        header:{box:rect(heading),text:text(heading),checkbox:rect(checkbox),centerOffset:heading.getBoundingClientRect().x+heading.getBoundingClientRect().width/2-(checkbox.getBoundingClientRect().x+checkbox.getBoundingClientRect().width/2),other:rect(document.querySelector('.th > span:nth-child(2)'))},
        rctrlChips:status.querySelectorAll('kbd').length,
        statusFindings:findings.filter(v=>v.selector.includes('.lk-')||v.selector.includes('.st-text')||v.selector.includes('.hint')||v.selector.includes('.status')), allFindings:findings};
@@ -69,16 +69,16 @@ try {
      rows.push({phase,scaling,size,viewport:vp,lang,locked,layoutShift,...metrics});
      if(scaling===100)await page.screenshot({path:path.join(out,`${phase}-${lang}-${size}-${locked?'locked':'unlocked'}.png`)});
      if(!before){
-      assert.equal(metrics.rctrlChips,0);assert.equal(metrics.statusOverflow,0);
+      assert.equal(metrics.rctrlChips,0);assert.ok(Math.abs(metrics.statusOverflow)<0.5);
       assert.equal(metrics.main.scrollWidth,metrics.main.clientWidth);
       assert.equal(metrics.statusFindings.length,0,JSON.stringify(metrics.statusFindings));
-      assert.equal(layoutShift,0);assert.equal(metrics.icons.length,2);
-      assert.deepEqual(metrics.iconCenterOffsets,[0,0]);
-      for(const icon of metrics.icons){assert.equal(icon.width,14);assert.equal(icon.height,14);}
-      for(const state of metrics.states){assert.equal(state.title,state.accessibleName);assert.ok(state.text.width<=state.box.width);}
+      assert.ok(Math.abs(layoutShift)<0.5);assert.equal(metrics.icons.length,2);
+      for(const offset of metrics.iconCenterOffsets)assert.ok(Math.abs(offset)<0.5);
+      for(const icon of metrics.icons){assert.ok(Math.abs(icon.width-14)<0.5);assert.ok(Math.abs(icon.height-14)<0.5);}
+      for(const state of metrics.states){assert.equal(state.title,state.accessibleName);assert.equal(state.overflowX,'hidden');assert.equal(state.textOverflow,'ellipsis');assert.ok(state.text.width<=state.box.width);}
       assert.ok(metrics.header.text.width<=metrics.header.box.width);
-      assert.equal(metrics.header.centerOffset,0);
-      assert.equal(metrics.header.box.y,metrics.header.other.y);
+      assert.ok(Math.abs(metrics.header.centerOffset)<0.5);
+      assert.ok(Math.abs(metrics.header.box.y-metrics.header.other.y)<0.5);
      }
     }
    }

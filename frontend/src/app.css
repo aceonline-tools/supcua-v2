@@ -45,9 +45,9 @@ strong{font-weight:400}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card)}
 .status .st-text{flex:0 1 176px;min-width:0}
 .status .lk-m,.status .lk-k{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
-.status .lock-state{width:4.5em;font-size:12px;text-align:left}
+.status .lock-state{width:4.5em;font-size:12px;text-align:left;overflow:hidden;text-overflow:ellipsis}
 .status .icon,.status .dot{flex:none}
-.status{display:flex;align-items:center;padding:5px 8px;gap:6px;margin-bottom:8px}
+.status{display:flex;align-items:center;padding:5px 4px 5px var(--pad-x);gap:6px;margin-bottom:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .dot.on{background:var(--green)}
 .hint{font-size:12px;line-height:16px;margin-top:0}

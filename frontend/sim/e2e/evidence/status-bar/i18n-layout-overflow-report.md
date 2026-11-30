@@ -1,6 +1,6 @@
 # i18n overflow report (contract 7.3)
 
-Generated 2026-11-30T10:13:14.460Z. Viewports: main RULES.current/cssViewport; editor editor.measured -> editorBounds/editorFrame and EDITOR_MIN_CSS. Main minimum 624x381 and editor minimum 720x240 repeat at DPR 1/1.25/1.5; they are not independent layout widths. Baseline = the same surface in en; a vi finding counts if new or its per-axis overflow grows by more than 1px.
+Generated 2026-11-30T10:21:37.171Z. Viewports: main RULES.current/cssViewport; editor editor.measured -> editorBounds/editorFrame and EDITOR_MIN_CSS. Main minimum 624x381 and editor minimum 720x240 repeat at DPR 1/1.25/1.5; they are not independent layout widths. Baseline = the same surface in en; a vi finding counts if new or its per-axis overflow grows by more than 1px.
 
 en violations: 165, vi violations: 165, **vi regressions: 0**. Negative proof: an over-long vi string is detected as 2 new violation(s).
 

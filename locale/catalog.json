@@ -1570,12 +1570,14 @@
  "main.locked": {
   "en": "locked",
   "vi": "khóa",
-  "tight": true
+  "tight": true,
+  "ctx": "lock state after mouse/keyboard icon"
  },
  "main.unlocked": {
   "en": "unlocked",
   "vi": "mở khóa",
-  "tight": true
+  "tight": true,
+  "ctx": "lock state after mouse/keyboard icon"
  },
  "main.globalActive": {
   "en": "Global Active",

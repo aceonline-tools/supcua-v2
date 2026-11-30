@@ -28,37 +28,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -70,17 +70,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -88,7 +88,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -97,16 +97,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 861.296875
-          }
+            "right": 865.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -115,21 +117,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 939.296875
-          }
+            "right": 943.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -195,37 +199,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -237,17 +241,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -255,7 +259,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -264,16 +268,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 847.296875
-          }
+            "right": 851.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -282,21 +288,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 925.296875
-          }
+            "right": 929.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -362,37 +370,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -404,17 +412,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -422,7 +430,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -431,16 +439,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 858.203125
-          }
+            "right": 862.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -449,21 +459,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 936.203125
-          }
+            "right": 940.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -529,37 +541,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -571,17 +583,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -589,7 +601,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -598,16 +610,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 837.296875
-          }
+            "right": 841.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -616,21 +630,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 915.296875
-          }
+            "right": 919.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -696,37 +712,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -738,17 +754,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -756,7 +772,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -765,16 +781,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 501.296875
-          }
+            "right": 505.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -783,21 +801,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 579.296875
-          }
+            "right": 583.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -1117,37 +1137,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -1159,17 +1179,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -1177,7 +1197,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -1186,16 +1206,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 487.296875
-          }
+            "right": 491.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -1204,21 +1226,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 565.296875
-          }
+            "right": 569.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -1538,37 +1562,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -1580,17 +1604,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -1598,7 +1622,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -1607,16 +1631,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 498.203125
-          }
+            "right": 502.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -1625,21 +1651,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 576.203125
-          }
+            "right": 580.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -1959,37 +1987,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -2001,17 +2029,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -2019,7 +2047,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2028,16 +2056,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 477.296875
-          }
+            "right": 481.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2046,21 +2076,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 555.296875
-          }
+            "right": 559.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -2380,37 +2412,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -2422,17 +2454,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -2440,7 +2472,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2449,16 +2481,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 861.296875
-          }
+            "right": 865.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2467,21 +2501,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 939.296875
-          }
+            "right": 943.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -2547,37 +2583,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -2589,17 +2625,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -2607,7 +2643,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2616,16 +2652,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 847.296875
-          }
+            "right": 851.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2634,21 +2672,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 925.296875
-          }
+            "right": 929.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -2714,37 +2754,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -2756,17 +2796,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -2774,7 +2814,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2783,16 +2823,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 858.203125
-          }
+            "right": 862.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2801,21 +2843,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 936.203125
-          }
+            "right": 940.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -2881,37 +2925,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -2923,17 +2967,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -2941,7 +2985,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2950,16 +2994,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 837.296875
-          }
+            "right": 841.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -2968,21 +3014,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 915.296875
-          }
+            "right": 919.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -3048,37 +3096,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -3090,17 +3138,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -3108,7 +3156,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3117,16 +3165,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 501.296875
-          }
+            "right": 505.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3135,21 +3185,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 579.296875
-          }
+            "right": 583.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -3469,37 +3521,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -3511,17 +3563,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -3529,7 +3581,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3538,16 +3590,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 487.296875
-          }
+            "right": 491.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3556,21 +3610,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 565.296875
-          }
+            "right": 569.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -3890,37 +3946,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -3932,17 +3988,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -3950,7 +4006,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3959,16 +4015,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 498.203125
-          }
+            "right": 502.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -3977,21 +4035,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 576.203125
-          }
+            "right": 580.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -4311,37 +4371,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -4353,17 +4413,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -4371,7 +4431,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4380,16 +4440,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 477.296875
-          }
+            "right": 481.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4398,21 +4460,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 555.296875
-          }
+            "right": 559.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -4732,37 +4796,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -4774,17 +4838,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -4792,7 +4856,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4801,16 +4865,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 861.296875
-          }
+            "right": 865.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4819,21 +4885,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 939.296875
-          }
+            "right": 943.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -4899,37 +4967,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -4941,17 +5009,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -4959,7 +5027,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4968,16 +5036,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 847.296875
-          }
+            "right": 851.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -4986,21 +5056,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 925.296875
-          }
+            "right": 929.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -5066,37 +5138,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -5108,17 +5180,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -5126,7 +5198,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5135,16 +5207,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 858.203125
-          }
+            "right": 862.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5153,21 +5227,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 936.203125
-          }
+            "right": 940.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -5233,37 +5309,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 176,
           "height": 36
         },
         "2": {
-          "x": 395,
+          "x": 399,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 439,
+          "x": 443,
           "y": 82,
           "width": 347,
           "height": 0
         },
         "4": {
-          "x": 792,
+          "x": 796,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 870,
+          "x": 874,
           "y": 72,
           "width": 72,
           "height": 20
@@ -5275,17 +5351,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 792,
+          "x": 796,
           "y": 72,
-          "right": 864
+          "right": 868
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 870,
+          "x": 874,
           "y": 72,
-          "right": 942
+          "right": 946
         }
       ],
       "states": [
@@ -5293,7 +5369,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 810,
+            "x": 814,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5302,16 +5378,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 810,
+            "x": 814,
             "y": 74,
-            "right": 837.296875
-          }
+            "right": 841.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 888,
+            "x": 892,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5320,21 +5398,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 888,
+            "x": 892,
             "y": 74,
-            "right": 915.296875
-          }
+            "right": 919.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 792,
+          "x": 796,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 870,
+          "x": 874,
           "y": 75,
           "width": 14,
           "height": 14
@@ -5400,37 +5480,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -5442,17 +5522,17 @@
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "unlocked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -5460,7 +5540,7 @@
           "title": "Mouse: unlocked",
           "accessibleName": "Mouse: unlocked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5469,16 +5549,18 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 501.296875
-          }
+            "right": 505.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: unlocked",
           "accessibleName": "Keyboard: unlocked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5487,21 +5569,23 @@
             "text": "unlocked",
             "width": 51.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 579.296875
-          }
+            "right": 583.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -5821,37 +5905,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -5863,17 +5947,17 @@
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "locked",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -5881,7 +5965,7 @@
           "title": "Mouse: locked",
           "accessibleName": "Mouse: locked",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5890,16 +5974,18 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 487.296875
-          }
+            "right": 491.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Keyboard: locked",
           "accessibleName": "Keyboard: locked",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -5908,21 +5994,23 @@
             "text": "locked",
             "width": 37.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 565.296875
-          }
+            "right": 569.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -6242,37 +6330,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -6284,17 +6372,17 @@
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "mở khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -6302,7 +6390,7 @@
           "title": "Chuột: mở khóa",
           "accessibleName": "Chuột: mở khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -6311,16 +6399,18 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 498.203125
-          }
+            "right": 502.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: mở khóa",
           "accessibleName": "Bàn phím: mở khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -6329,21 +6419,23 @@
             "text": "mở khóa",
             "width": 48.203125,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 576.203125
-          }
+            "right": 580.203125
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14
@@ -6663,37 +6755,37 @@
       },
       "boxes": {
         "0": {
-          "x": 199,
+          "x": 203,
           "y": 78,
           "width": 8,
           "height": 8
         },
         "1": {
-          "x": 213,
+          "x": 217,
           "y": 64,
           "width": 163,
           "height": 36
         },
         "2": {
-          "x": 382,
+          "x": 386,
           "y": 71,
           "width": 38,
           "height": 22
         },
         "3": {
-          "x": 426,
+          "x": 430,
           "y": 82,
           "width": 0,
           "height": 0
         },
         "4": {
-          "x": 432,
+          "x": 436,
           "y": 72,
           "width": 72,
           "height": 20
         },
         "5": {
-          "x": 510,
+          "x": 514,
           "y": 72,
           "width": 72,
           "height": 20
@@ -6705,17 +6797,17 @@
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 432,
+          "x": 436,
           "y": 72,
-          "right": 504
+          "right": 508
         },
         {
           "text": "khóa",
           "width": 72,
           "height": 20,
-          "x": 510,
+          "x": 514,
           "y": 72,
-          "right": 582
+          "right": 586
         }
       ],
       "states": [
@@ -6723,7 +6815,7 @@
           "title": "Chuột: khóa",
           "accessibleName": "Chuột: khóa",
           "box": {
-            "x": 450,
+            "x": 454,
             "y": 72,
             "width": 54,
             "height": 20
@@ -6732,16 +6824,18 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 450,
+            "x": 454,
             "y": 74,
-            "right": 477.296875
-          }
+            "right": 481.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         },
         {
           "title": "Bàn phím: khóa",
           "accessibleName": "Bàn phím: khóa",
           "box": {
-            "x": 528,
+            "x": 532,
             "y": 72,
             "width": 54,
             "height": 20
@@ -6750,21 +6844,23 @@
             "text": "khóa",
             "width": 27.296875,
             "height": 15,
-            "x": 528,
+            "x": 532,
             "y": 74,
-            "right": 555.296875
-          }
+            "right": 559.296875
+          },
+          "overflowX": "hidden",
+          "textOverflow": "ellipsis"
         }
       ],
       "icons": [
         {
-          "x": 432,
+          "x": 436,
           "y": 75,
           "width": 14,
           "height": 14
         },
         {
-          "x": 510,
+          "x": 514,
           "y": 75,
           "width": 14,
           "height": 14

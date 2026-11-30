@@ -4,4 +4,4 @@
 125% minimum 624x381: 0 vi regressions, 55 vi / 55 en violations, loader 
 150% default 984x633: 0 vi regressions, 0 vi / 0 en violations, loader 
 150% minimum 624x381: 0 vi regressions, 55 vi / 55 en violations, loader 
-vi regressions: 0 (report: /tmp/status-bar-main-final/overflow-report.md)
+vi regressions: 0 (report: /tmp/status-bar-repair-audit/overflow-report.md)
