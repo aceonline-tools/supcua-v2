@@ -350,7 +350,7 @@ Validity: saved bounds accepted only if `W,H ≥ scaledMin` and the rect interse
 | **E1b** session/watchdog/shutdown/checkpoints | state machine, modality, `openWindow/closeDecision/measured/measureAck/checkpoint/guardActive`, close timers, `failEditor`, recovery + `recoverPersist`, shutdown D1–D3, bounds maths, config, capture targeting incl. mouse gate, tray/minimise, **native host files**: `ui/webview/{window,host}_windows.go` (timers, WM_CLOSE/DPI/DISPLAYCHANGE), `ui/webview/hotkey/capture*` (mouse gate), tray handler | `bridge/editor.go`, new `bridge/{editor_window,checkpoint,recover}.go`, `bridge/bridge.go` (shutdown), `model/config.go`, `ui/capture_backend_windows.go`, `ui/webview/*_windows.go`, tray file, `main.go` (`Recovery` role-awareness) |
 | **E2** frontend editor mode | `?window=editor`, intrinsic measurement + `data-measure`, checkpoint sender, decision-only close (remove `finish()`/`editor.close` from the page and the in-main editor route), `guardActive` pings, `editor.closeRequested` | `frontend/src/lib/{editor.svelte,store.svelte}.ts`, `frontend/src/components/EditorScreen.svelte`, `frontend/src/api/{validate,types}.ts`, tests. **Not** `api/mock.ts` (E3's). |
 | **E1c** native Windows evidence | host-fixture evidence may start after E1b; **final integrated acceptance runs after E2** | `.github/workflows/*selftest*`, `tools/selftest/**`, a **measurement hook** (`window.__editorMetrics()` exposing `{scrollW,clientW,scrollH,clientH,lastBlockBottom}`) and an **input hook** (a SendInput driver) agreed between E2 and E1c before E2 starts |
-| **E3** simulator | second window in dev sim and Vercel | `tools/sim/**`, `frontend/src/api/mock.ts`, vercel config. Starts after E2. |
+| **E3** simulator | second window in dev sim | `tools/sim/**`, `frontend/src/api/mock.ts`. Starts after E2. |
 | **Integrated acceptance** | one pass on the real app after E3 | CI artifacts (§13) |
 
 Ordering: E1a.2 → E1b → E2 → E3; E1c host-fixture alongside E1b/E2, final E1c after E2; integrated acceptance last. `ui/webview/serve*` untouched.
@@ -367,7 +367,7 @@ Ordering: E1a.2 → E1b → E2 → E3; E1c host-fixture alongside E1b/E2, final 
 
 **E2:** **B** intrinsic measurement is independent of viewport size (resize the real browser viewport, identical result), bounded actions height, after fonts/render; remeasure/budget; `data-measure` exit incl. fallback and hung host; "no empty space" metrics; reflow at natural/min/work-area (screenshots); U checkpoint debounce/max-wait/revision/clear-on-save; U decision-only close (save/discard/cancel/conflict), `guardActive` ping cadence only while responsive; the in-main editor route is gone (no references).
 
-**E3:** dev sim and Vercel show the editor as a second window with the same handshake; close returns to main.
+**E3:** dev sim shows the editor as a second window with the same handshake; close returns to main.
 
 **Integrated (after E3):** one W run on the shipped binary with the real frontend covering the full E1b W list plus size-fit metrics.
 
