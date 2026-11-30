@@ -1,6 +1,6 @@
 
 > supcua-frontend@0.0.0 test
-> vitest run
+> vitest run --maxWorkers=2 --testTimeout=30000
 
 
  RUN  v5.1.0 /private/tmp/status-bar/frontend
@@ -8,10 +8,10 @@
 
  Test Files  40 passed (40)
       Tests  415 passed (415)
-   Start at  17:21:18
-   Duration  8.70s (environment 46%, tests 28%, transform 14%, import 11%, worker 1%)
+   Start at  17:34:55
+   Duration  32.17s (environment 57%, tests 26%, import 11%, transform 4%)
 
-Environment  jsdom was created 40 times · 25.47s total, 46% of tracked time
+Environment  jsdom was created 40 times · 32.34s total, 57% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 

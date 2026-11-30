@@ -8,53 +8,46 @@ import Scripts from './Scripts.svelte';
 let mock: MockBackend;
 let store: AppStore;
 let host: HTMLElement;
-
 const count = (m: string) => mock.calls.filter((c) => c.method === m).length;
 const settle = async () => { await Promise.resolve(); await Promise.resolve(); flushSync(); };
-
 beforeEach(async () => {
-  host = document.createElement('div');
-  document.body.replaceChildren(host);
   mock = new MockBackend();
   store = new AppStore(createClient(mock));
   await store.init();
+  host = document.createElement('div');
+  document.body.replaceChildren(host);
   mount(Scripts, { target: host, props: { store } });
   flushSync();
+  mock.calls.length = 0;
 });
 
-describe('checkbox hit target', () => {
-  it('clicking the label cell around a script checkbox toggles it once and does not select the row', async () => {
-    const row = host.querySelector<HTMLElement>('.tr.row')!;
-    const id = store.scripts[0].id;
-    const before = store.scripts[0].enabled;
-    const hit = row.querySelector<HTMLElement>('label.hit')!;
-    hit.click();
-    await settle();
+describe('script-list switches', () => {
+  it('toggles a script once without selecting its row and exposes its state', async () => {
+    const sw = host.querySelector<HTMLButtonElement>('[data-testid=script-enable] [role=switch]')!;
+    const selected = store.selectedId;
+    const initial = sw.getAttribute('aria-checked');
+    expect(sw.getAttribute('aria-label')).toContain(store.scripts[0].name);
+    sw.click(); await settle();
     expect(count('scripts.setEnabled')).toBe(1);
-    expect(store.scripts.find((s) => s.id === id)!.enabled).toBe(!before);
-    expect(store.selectedId).toBeNull();
+    expect(sw.getAttribute('aria-checked')).not.toBe(initial);
+    expect(store.selectedId).toBe(selected);
   });
-
-  it('clicking the checkbox itself still toggles once without selecting', async () => {
-    const cb = host.querySelector<HTMLInputElement>('.tr.row input.cb')!;
-    cb.click();
-    await settle();
-    expect(count('scripts.setEnabled')).toBe(1);
-    expect(store.selectedId).toBeNull();
-  });
-
-  it('clicking the name selects the row and does not toggle the checkbox', async () => {
-    const row = host.querySelector<HTMLElement>('.tr.row')!;
-    row.querySelector<HTMLElement>('.name')!.click();
-    await settle();
-    expect(store.selectedId).toBe(store.scripts[0].id);
+  it('clicking the name selects the row without toggling it', async () => {
+    host.querySelector<HTMLElement>('.tr.row .name')!.click(); await settle();
+    expect(store.selectedId).not.toBeNull();
     expect(count('scripts.setEnabled')).toBe(0);
   });
-
-  it('clicking the label cell of a group checkbox toggles the whole group once', async () => {
-    host.querySelector<HTMLElement>('.tr.group label.hit')!.click();
-    await settle();
+  it('toggles the whole group once through the group switch', async () => {
+    host.querySelector<HTMLButtonElement>('[data-testid=group-enable] [role=switch]')!.click(); await settle();
     expect(count('scripts.setGroupEnabled')).toBe(1);
     expect(count('scripts.setEnabled')).toBe(0);
+  });
+  it('retains a partial-state cue and announces the enabled count for mixed groups', async () => {
+    const grouped = store.scripts.filter(s => s.group === store.scripts.find(s => s.group)!.group);
+    grouped.forEach((s, i) => { s.enabled = i === 0; });
+    flushSync();
+    const group = host.querySelector('[data-testid=group-enable].mixed');
+    expect(group).not.toBeNull();
+    expect(group!.querySelector('[role=switch]')!.getAttribute('aria-label')).toContain('1');
   });
 });

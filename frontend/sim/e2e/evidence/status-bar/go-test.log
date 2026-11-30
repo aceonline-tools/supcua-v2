@@ -2,18 +2,18 @@ ok  	github.com/yanmad27/supcua-v2	(cached)
 ok  	github.com/yanmad27/supcua-v2/app	(cached)
 ok  	github.com/yanmad27/supcua-v2/app/status	(cached)
 ok  	github.com/yanmad27/supcua-v2/autoactive	(cached)
-ok  	github.com/yanmad27/supcua-v2/bridge	4.320s
+ok  	github.com/yanmad27/supcua-v2/bridge	(cached)
 ?   	github.com/yanmad27/supcua-v2/capture	[no test files]
 ok  	github.com/yanmad27/supcua-v2/executor	(cached)
 ok  	github.com/yanmad27/supcua-v2/hotkey	(cached)
 ok  	github.com/yanmad27/supcua-v2/image	(cached)
 ?   	github.com/yanmad27/supcua-v2/latency	[no test files]
 ?   	github.com/yanmad27/supcua-v2/license	[no test files]
-ok  	github.com/yanmad27/supcua-v2/locale	2.998s
+ok  	github.com/yanmad27/supcua-v2/locale	4.088s
 ok  	github.com/yanmad27/supcua-v2/model	(cached)
 ?   	github.com/yanmad27/supcua-v2/otrace	[no test files]
 ok  	github.com/yanmad27/supcua-v2/storage	(cached)
-ok  	github.com/yanmad27/supcua-v2/ui	3.611s
+ok  	github.com/yanmad27/supcua-v2/ui	(cached)
 ok  	github.com/yanmad27/supcua-v2/ui/webview	(cached)
 ok  	github.com/yanmad27/supcua-v2/ui/webview/assets	(cached)
 ?   	github.com/yanmad27/supcua-v2/ui/webview/cmd/hostprobe	[no test files]

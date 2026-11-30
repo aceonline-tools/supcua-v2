@@ -145,30 +145,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -316,30 +316,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -487,30 +487,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -658,30 +658,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -829,30 +829,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -861,14 +861,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -884,7 +884,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -907,7 +907,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -930,14 +930,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -953,7 +953,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -976,7 +976,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -999,14 +999,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -1022,7 +1022,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -1045,7 +1045,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -1068,7 +1068,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -1091,7 +1091,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -1254,30 +1254,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -1286,14 +1286,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -1309,7 +1309,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -1332,7 +1332,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -1355,14 +1355,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -1378,7 +1378,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -1424,14 +1424,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -1447,7 +1447,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -1470,7 +1470,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -1493,7 +1493,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -1516,7 +1516,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -1679,30 +1679,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -1711,14 +1711,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -1734,7 +1734,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -1757,7 +1757,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -1780,14 +1780,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -1803,7 +1803,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -1826,7 +1826,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -1849,14 +1849,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -1872,7 +1872,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -1895,7 +1895,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -1918,7 +1918,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -1941,7 +1941,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,
@@ -2104,30 +2104,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -2136,14 +2136,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -2159,7 +2159,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -2182,7 +2182,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -2205,14 +2205,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -2228,7 +2228,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -2251,7 +2251,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -2274,14 +2274,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -2297,7 +2297,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -2320,7 +2320,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -2343,7 +2343,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -2366,7 +2366,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,
@@ -2529,30 +2529,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -2700,30 +2700,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -2871,30 +2871,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -3042,30 +3042,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -3213,30 +3213,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -3245,14 +3245,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -3268,7 +3268,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -3291,7 +3291,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -3314,14 +3314,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -3337,7 +3337,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -3360,7 +3360,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -3383,14 +3383,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -3406,7 +3406,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -3429,7 +3429,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -3452,7 +3452,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -3475,7 +3475,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -3638,30 +3638,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -3670,14 +3670,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -3693,7 +3693,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -3716,7 +3716,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -3739,14 +3739,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -3762,7 +3762,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -3785,7 +3785,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -3808,14 +3808,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -3831,7 +3831,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -3854,7 +3854,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -3877,7 +3877,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -3900,7 +3900,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -4063,30 +4063,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -4095,14 +4095,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -4118,7 +4118,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -4141,7 +4141,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -4164,14 +4164,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -4187,7 +4187,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -4210,7 +4210,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -4233,14 +4233,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -4256,7 +4256,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -4279,7 +4279,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -4302,7 +4302,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -4325,7 +4325,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,
@@ -4488,30 +4488,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -4520,14 +4520,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -4543,7 +4543,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -4566,7 +4566,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -4589,14 +4589,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -4612,7 +4612,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -4635,7 +4635,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -4658,14 +4658,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -4681,7 +4681,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -4704,7 +4704,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -4727,7 +4727,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -4750,7 +4750,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,
@@ -4913,30 +4913,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -5084,30 +5084,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -5255,30 +5255,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -5426,30 +5426,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 194.5,
-          "width": 16,
-          "height": 16
+          "y": 191.5,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 423,
+          "width": 417,
           "height": 16
         }
       },
@@ -5597,30 +5597,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -5629,14 +5629,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -5652,7 +5652,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -5675,7 +5675,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -5698,14 +5698,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -5721,7 +5721,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -5744,7 +5744,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -5767,14 +5767,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -5790,7 +5790,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -5813,7 +5813,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -5836,7 +5836,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -5859,7 +5859,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -6022,30 +6022,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "On",
           "width": 16.265625,
           "height": 15,
-          "x": 202.859375,
+          "x": 213.859375,
           "y": 147.5,
-          "right": 219.125
+          "right": 230.125
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -6054,14 +6054,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -6077,7 +6077,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -6100,7 +6100,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Infinite",
           "tooltip": null,
@@ -6123,14 +6123,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -6146,7 +6146,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -6169,7 +6169,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -6192,14 +6192,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -6215,7 +6215,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -6238,7 +6238,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Once",
           "tooltip": null,
@@ -6261,7 +6261,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 scripts · 4 enabled",
           "tooltip": null,
@@ -6284,7 +6284,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Double-click to edit",
           "tooltip": null,
@@ -6447,30 +6447,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -6479,14 +6479,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -6502,7 +6502,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -6525,7 +6525,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -6548,14 +6548,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -6571,7 +6571,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -6594,7 +6594,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -6617,14 +6617,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -6640,7 +6640,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -6663,7 +6663,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -6686,7 +6686,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -6709,7 +6709,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,
@@ -6872,30 +6872,30 @@
       ],
       "header": {
         "box": {
-          "x": 200,
+          "x": 203,
           "y": 147.5,
-          "width": 22,
+          "width": 38,
           "height": 16
         },
         "text": {
           "text": "Bật",
           "width": 18.875,
           "height": 15,
-          "x": 201.5625,
+          "x": 212.5625,
           "y": 147.5,
-          "right": 220.4375
+          "right": 231.4375
         },
-        "checkbox": {
+        "control": {
           "x": 203,
-          "y": 244,
-          "width": 16,
-          "height": 16
+          "y": 241,
+          "width": 38,
+          "height": 22
         },
         "centerOffset": 0,
         "other": {
-          "x": 235,
+          "x": 241,
           "y": 147.5,
-          "width": 63,
+          "width": 57,
           "height": 16
         }
       },
@@ -6904,14 +6904,14 @@
       "allFindings": [
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=140]",
+          "selector": "span.name.svelte-1y42p0j[element-index=151]",
           "detail": "clipped by body[element-index=15]",
           "text": "Auto attack",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 380,
-            "right": 319.15625,
+            "right": 325.15625,
             "bottom": 417
           },
           "clipBox": {
@@ -6927,7 +6927,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=142]",
+          "selector": "kbd.svelte-1y42p0j[element-index=153]",
           "detail": "clipped by body[element-index=15]",
           "text": "F1",
           "tooltip": null,
@@ -6950,7 +6950,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=143]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=154]",
           "detail": "clipped by body[element-index=15]",
           "text": "Lặp vô hạn",
           "tooltip": null,
@@ -6973,14 +6973,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=147]",
+          "selector": "span.name.svelte-1y42p0j[element-index=160]",
           "detail": "clipped by body[element-index=15]",
           "text": "Collect loot",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 421,
-            "right": 324.390625,
+            "right": 330.390625,
             "bottom": 458
           },
           "clipBox": {
@@ -6996,7 +6996,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=149]",
+          "selector": "kbd.svelte-1y42p0j[element-index=162]",
           "detail": "clipped by body[element-index=15]",
           "text": "Ctrl + Shift + 1",
           "tooltip": null,
@@ -7019,7 +7019,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=150]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=163]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -7042,14 +7042,14 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.name.svelte-1y42p0j[element-index=154]",
+          "selector": "span.name.svelte-1y42p0j[element-index=170]",
           "detail": "clipped by body[element-index=15]",
           "text": "Repair cycle",
           "tooltip": null,
           "textBox": {
-            "left": 279,
+            "left": 285,
             "top": 462,
-            "right": 320.109375,
+            "right": 326.109375,
             "bottom": 499
           },
           "clipBox": {
@@ -7065,7 +7065,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "kbd.svelte-1y42p0j[element-index=156]",
+          "selector": "kbd.svelte-1y42p0j[element-index=172]",
           "detail": "clipped by body[element-index=15]",
           "text": "F3",
           "tooltip": null,
@@ -7088,7 +7088,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.muted.svelte-1y42p0j[element-index=157]",
+          "selector": "span.muted.svelte-1y42p0j[element-index=173]",
           "detail": "clipped by body[element-index=15]",
           "text": "Một lần",
           "tooltip": null,
@@ -7111,7 +7111,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=159]",
+          "selector": "span.svelte-1y42p0j[element-index=175]",
           "detail": "clipped by body[element-index=15]",
           "text": "5 script · 4 đang bật",
           "tooltip": null,
@@ -7134,7 +7134,7 @@
         },
         {
           "kind": "text-outside-clip",
-          "selector": "span.svelte-1y42p0j[element-index=162]",
+          "selector": "span.svelte-1y42p0j[element-index=178]",
           "detail": "clipped by body[element-index=15]",
           "text": "Nhấp đúp để sửa",
           "tooltip": null,

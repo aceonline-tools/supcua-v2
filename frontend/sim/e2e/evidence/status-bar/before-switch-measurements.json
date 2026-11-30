@@ -1,0 +1,4413 @@
+{
+  "environment": {
+    "browser": "158.0.8127.37",
+    "node": "v26.5.0",
+    "platform": "darwin"
+  },
+  "rows": [
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "default",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "default",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 206.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 434.375,
+            "y": 191.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 485.21875,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 352.78125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 212.015625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 440.171875,
+            "y": 215.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 491.015625,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 346.984375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 196.40625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 424.5625,
+            "y": 263.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.40625,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.59375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 196.28125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 424.4375,
+            "y": 287.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.28125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.71875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 201.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 429.375,
+            "y": 312,
+            "width": 50.84375,
+            "height": 22,
+            "right": 480.21875,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 357.78125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "default",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "default",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 214.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 435.46875,
+            "y": 191.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 493.75,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 344.25,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 220.546875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 441.265625,
+            "y": 215.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 499.546875,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 338.453125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 204.9375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 425.65625,
+            "y": 263.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.9375,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 204.8125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 425.53125,
+            "y": 287.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.8125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.1875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 209.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 430.46875,
+            "y": 312,
+            "width": 58.28125,
+            "height": 22,
+            "right": 488.75,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 349.25,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "minimum",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "minimum",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 175.921875,
+          "spill": 156.921875,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 404.078125,
+            "y": 241,
+            "width": 50.84375,
+            "height": 22,
+            "right": 454.921875,
+            "bottom": 263
+          },
+          "retryBeyondName": 156.921875,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 23.078125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 168.375,
+          "spill": 149.375,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 396.53125,
+            "y": 282,
+            "width": 50.84375,
+            "height": 22,
+            "right": 447.375,
+            "bottom": 304
+          },
+          "retryBeyondName": 149.375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 30.625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 162.703125,
+          "spill": 143.703125,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 390.859375,
+            "y": 388,
+            "width": 50.84375,
+            "height": 22,
+            "right": 441.703125,
+            "bottom": 410
+          },
+          "retryBeyondName": 143.703125,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 36.296875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 167.9375,
+          "spill": 148.9375,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 396.09375,
+            "y": 429,
+            "width": 50.84375,
+            "height": 22,
+            "right": 446.9375,
+            "bottom": 451
+          },
+          "retryBeyondName": 148.9375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 31.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 163.65625,
+          "spill": 144.65625,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 391.8125,
+            "y": 470,
+            "width": 50.84375,
+            "height": 22,
+            "right": 442.65625,
+            "bottom": 492
+          },
+          "retryBeyondName": 144.65625,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 35.34375,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 100,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 184.453125,
+          "spill": 165.453125,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 405.171875,
+            "y": 241,
+            "width": 58.28125,
+            "height": 22,
+            "right": 463.453125,
+            "bottom": 263
+          },
+          "retryBeyondName": 165.453125,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 14.546875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 176.90625,
+          "spill": 157.90625,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 397.625,
+            "y": 282,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.90625,
+            "bottom": 304
+          },
+          "retryBeyondName": 157.90625,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.09375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 171.234375,
+          "spill": 152.234375,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 391.953125,
+            "y": 388,
+            "width": 58.28125,
+            "height": 22,
+            "right": 450.234375,
+            "bottom": 410
+          },
+          "retryBeyondName": 152.234375,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 27.765625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 176.46875,
+          "spill": 157.46875,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 397.1875,
+            "y": 429,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.46875,
+            "bottom": 451
+          },
+          "retryBeyondName": 157.46875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.53125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 172.1875,
+          "spill": 153.1875,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 392.90625,
+            "y": 470,
+            "width": 58.28125,
+            "height": 22,
+            "right": 451.1875,
+            "bottom": 492
+          },
+          "retryBeyondName": 153.1875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 26.8125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "default",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "default",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 206.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 434.375,
+            "y": 191.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 485.21875,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 352.78125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 212.015625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 440.171875,
+            "y": 215.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 491.015625,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 346.984375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 196.40625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 424.5625,
+            "y": 263.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.40625,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.59375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 196.28125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 424.4375,
+            "y": 287.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.28125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.71875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 201.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 429.375,
+            "y": 312,
+            "width": 50.84375,
+            "height": 22,
+            "right": 480.21875,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 357.78125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "default",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "default",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 214.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 435.46875,
+            "y": 191.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 493.75,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 344.25,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 220.546875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 441.265625,
+            "y": 215.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 499.546875,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 338.453125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 204.9375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 425.65625,
+            "y": 263.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.9375,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 204.8125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 425.53125,
+            "y": 287.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.8125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.1875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 209.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 430.46875,
+            "y": 312,
+            "width": 58.28125,
+            "height": 22,
+            "right": 488.75,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 349.25,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "minimum",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "minimum",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 175.921875,
+          "spill": 156.921875,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 404.078125,
+            "y": 241,
+            "width": 50.84375,
+            "height": 22,
+            "right": 454.921875,
+            "bottom": 263
+          },
+          "retryBeyondName": 156.921875,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 23.078125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 168.375,
+          "spill": 149.375,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 396.53125,
+            "y": 282,
+            "width": 50.84375,
+            "height": 22,
+            "right": 447.375,
+            "bottom": 304
+          },
+          "retryBeyondName": 149.375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 30.625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 162.703125,
+          "spill": 143.703125,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 390.859375,
+            "y": 388,
+            "width": 50.84375,
+            "height": 22,
+            "right": 441.703125,
+            "bottom": 410
+          },
+          "retryBeyondName": 143.703125,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 36.296875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 167.9375,
+          "spill": 148.9375,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 396.09375,
+            "y": 429,
+            "width": 50.84375,
+            "height": 22,
+            "right": 446.9375,
+            "bottom": 451
+          },
+          "retryBeyondName": 148.9375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 31.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 163.65625,
+          "spill": 144.65625,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 391.8125,
+            "y": 470,
+            "width": 50.84375,
+            "height": 22,
+            "right": 442.65625,
+            "bottom": 492
+          },
+          "retryBeyondName": 144.65625,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 35.34375,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 125,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 184.453125,
+          "spill": 165.453125,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 405.171875,
+            "y": 241,
+            "width": 58.28125,
+            "height": 22,
+            "right": 463.453125,
+            "bottom": 263
+          },
+          "retryBeyondName": 165.453125,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 14.546875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 176.90625,
+          "spill": 157.90625,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 397.625,
+            "y": 282,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.90625,
+            "bottom": 304
+          },
+          "retryBeyondName": 157.90625,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.09375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 171.234375,
+          "spill": 152.234375,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 391.953125,
+            "y": 388,
+            "width": 58.28125,
+            "height": 22,
+            "right": 450.234375,
+            "bottom": 410
+          },
+          "retryBeyondName": 152.234375,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 27.765625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 176.46875,
+          "spill": 157.46875,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 397.1875,
+            "y": 429,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.46875,
+            "bottom": 451
+          },
+          "retryBeyondName": 157.46875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.53125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 172.1875,
+          "spill": 153.1875,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 392.90625,
+            "y": 470,
+            "width": 58.28125,
+            "height": 22,
+            "right": 451.1875,
+            "bottom": 492
+          },
+          "retryBeyondName": 153.1875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 26.8125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "default",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "default",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 206.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 434.375,
+            "y": 191.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 485.21875,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 352.78125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 212.015625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 440.171875,
+            "y": 215.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 491.015625,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 346.984375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 196.40625,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 424.5625,
+            "y": 263.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.40625,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.59375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 196.28125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 424.4375,
+            "y": 287.5,
+            "width": 50.84375,
+            "height": 22,
+            "right": 475.28125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 362.71875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 201.21875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 429.375,
+            "y": 312,
+            "width": 50.84375,
+            "height": 22,
+            "right": 480.21875,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 357.78125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "default",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 83.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 89.46875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 73.859375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 73.734375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 78.671875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "default",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 423px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 194.5,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 210.5
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 191.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 213.5
+          },
+          "textWidth": 214.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 193.5,
+            "width": 28.296875,
+            "height": 19,
+            "right": 686.296875,
+            "bottom": 212.5
+          },
+          "retry": {
+            "x": 435.46875,
+            "y": 191.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 493.75,
+            "bottom": 213.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 344.25,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 215.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 237.5
+          },
+          "textWidth": 220.546875,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 217.5,
+            "width": 59.65625,
+            "height": 19,
+            "right": 717.65625,
+            "bottom": 236.5
+          },
+          "retry": {
+            "x": 441.265625,
+            "y": 215.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 499.546875,
+            "bottom": 237.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 338.453125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 263.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 285.5
+          },
+          "textWidth": 204.9375,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 265.5,
+            "width": 26.4375,
+            "height": 19,
+            "right": 684.4375,
+            "bottom": 284.5
+          },
+          "retry": {
+            "x": 425.65625,
+            "y": 263.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.9375,
+            "bottom": 285.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 287.5,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 309.5
+          },
+          "textWidth": 204.8125,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 289.5,
+            "width": 95.125,
+            "height": 19,
+            "right": 753.125,
+            "bottom": 308.5
+          },
+          "retry": {
+            "x": 425.53125,
+            "y": 287.5,
+            "width": 58.28125,
+            "height": 22,
+            "right": 483.8125,
+            "bottom": 309.5
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 354.1875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 312,
+            "width": 423,
+            "height": 22,
+            "right": 658,
+            "bottom": 334
+          },
+          "textWidth": 209.75,
+          "spill": 0,
+          "hotkey": {
+            "x": 658,
+            "y": 314,
+            "width": 28.28125,
+            "height": 19,
+            "right": 686.28125,
+            "bottom": 333
+          },
+          "retry": {
+            "x": 430.46875,
+            "y": 312,
+            "width": 58.28125,
+            "height": 22,
+            "right": 488.75,
+            "bottom": 334
+          },
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": 349.25,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 797,
+        "clientWidth": 797
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "minimum",
+      "lang": "en",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "minimum",
+      "lang": "en",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 175.921875,
+          "spill": 156.921875,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 404.078125,
+            "y": 241,
+            "width": 50.84375,
+            "height": 22,
+            "right": 454.921875,
+            "bottom": 263
+          },
+          "retryBeyondName": 156.921875,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 23.078125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 168.375,
+          "spill": 149.375,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 396.53125,
+            "y": 282,
+            "width": 50.84375,
+            "height": 22,
+            "right": 447.375,
+            "bottom": 304
+          },
+          "retryBeyondName": 149.375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 30.625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 162.703125,
+          "spill": 143.703125,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 390.859375,
+            "y": 388,
+            "width": 50.84375,
+            "height": 22,
+            "right": 441.703125,
+            "bottom": 410
+          },
+          "retryBeyondName": 143.703125,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 36.296875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 167.9375,
+          "spill": 148.9375,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 396.09375,
+            "y": 429,
+            "width": 50.84375,
+            "height": 22,
+            "right": 446.9375,
+            "bottom": 451
+          },
+          "retryBeyondName": 148.9375,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 31.0625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 163.65625,
+          "spill": 144.65625,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 391.8125,
+            "y": 470,
+            "width": 50.84375,
+            "height": 22,
+            "right": 442.65625,
+            "bottom": 492
+          },
+          "retryBeyondName": 144.65625,
+          "retryHotkeyCellOverlap": 50.84375,
+          "retryGapToMode": 35.34375,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": false,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 53.375,
+          "spill": 34.375,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 45.828125,
+          "spill": 26.828125,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 40.15625,
+          "spill": 21.15625,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 45.390625,
+          "spill": 26.390625,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 41.109375,
+          "spill": 22.109375,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": null,
+          "retryBeyondName": 0,
+          "retryHotkeyCellOverlap": 0,
+          "retryGapToMode": null,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "phase": "before-switch",
+      "scaling": 150,
+      "size": "minimum",
+      "lang": "vi",
+      "retry": true,
+      "tracks": "32px 63px 180px 100px",
+      "control": {
+        "x": 203,
+        "y": 244,
+        "width": 16,
+        "height": 16,
+        "right": 219,
+        "bottom": 260
+      },
+      "heading": {
+        "x": 203,
+        "y": 147.5,
+        "width": 32,
+        "height": 16,
+        "right": 235,
+        "bottom": 163.5
+      },
+      "centerOffset": 8,
+      "names": [
+        {
+          "name": "Defense buff",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 232,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 272
+          },
+          "textWidth": 184.453125,
+          "spill": 165.453125,
+          "hotkey": {
+            "x": 298,
+            "y": 243,
+            "width": 28.296875,
+            "height": 19,
+            "right": 326.296875,
+            "bottom": 262
+          },
+          "retry": {
+            "x": 405.171875,
+            "y": 241,
+            "width": 58.28125,
+            "height": 22,
+            "right": 463.453125,
+            "bottom": 263
+          },
+          "retryBeyondName": 165.453125,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 14.546875,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Shield refresh",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 273,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 313
+          },
+          "textWidth": 176.90625,
+          "spill": 157.90625,
+          "hotkey": {
+            "x": 298,
+            "y": 284,
+            "width": 59.65625,
+            "height": 19,
+            "right": 357.65625,
+            "bottom": 303
+          },
+          "retry": {
+            "x": 397.625,
+            "y": 282,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.90625,
+            "bottom": 304
+          },
+          "retryBeyondName": 157.90625,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.09375,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Auto attack",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 379,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 419
+          },
+          "textWidth": 171.234375,
+          "spill": 152.234375,
+          "hotkey": {
+            "x": 298,
+            "y": 390,
+            "width": 26.4375,
+            "height": 19,
+            "right": 324.4375,
+            "bottom": 409
+          },
+          "retry": {
+            "x": 391.953125,
+            "y": 388,
+            "width": 58.28125,
+            "height": 22,
+            "right": 450.234375,
+            "bottom": 410
+          },
+          "retryBeyondName": 152.234375,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 27.765625,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Collect loot",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 420,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 460
+          },
+          "textWidth": 176.46875,
+          "spill": 157.46875,
+          "hotkey": {
+            "x": 298,
+            "y": 431,
+            "width": 95.125,
+            "height": 19,
+            "right": 393.125,
+            "bottom": 450
+          },
+          "retry": {
+            "x": 397.1875,
+            "y": 429,
+            "width": 58.28125,
+            "height": 22,
+            "right": 455.46875,
+            "bottom": 451
+          },
+          "retryBeyondName": 157.46875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 22.53125,
+          "retryOverlap": 0
+        },
+        {
+          "name": "Repair cycle",
+          "grouped": true,
+          "box": {
+            "x": 235,
+            "y": 461,
+            "width": 63,
+            "height": 40,
+            "right": 298,
+            "bottom": 501
+          },
+          "textWidth": 172.1875,
+          "spill": 153.1875,
+          "hotkey": {
+            "x": 298,
+            "y": 472,
+            "width": 28.28125,
+            "height": 19,
+            "right": 326.28125,
+            "bottom": 491
+          },
+          "retry": {
+            "x": 392.90625,
+            "y": 470,
+            "width": 58.28125,
+            "height": 22,
+            "right": 451.1875,
+            "bottom": 492
+          },
+          "retryBeyondName": 153.1875,
+          "retryHotkeyCellOverlap": 58.28125,
+          "retryGapToMode": 26.8125,
+          "retryOverlap": 0
+        }
+      ],
+      "main": {
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    }
+  ]
+}

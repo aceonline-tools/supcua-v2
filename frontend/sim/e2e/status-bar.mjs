@@ -51,7 +51,7 @@ try {
       const boxes = Object.fromEntries([...status.children].map((e,i)=>[i,rect(e)]));
       const r=status.getBoundingClientRect();
       const text = e => { const range=document.createRange();range.selectNodeContents(e);const b=range.getBoundingClientRect();return {text:e.textContent,width:b.width,height:b.height,x:b.x,y:b.y,right:b.right}; };
-      const heading=document.querySelector('.th > span'), checkbox=document.querySelector('.row .cb');
+      const heading=document.querySelector('.th > span'), enableControl=document.querySelector('[data-testid=script-enable] [role=switch],.row .cb');
       const icons=[...status.querySelectorAll('.lk-m .icon,.lk-k .icon')].map(rect);
       const locks=[...status.querySelectorAll('.lk-m,.lk-k')];
       const {scanLayout}=await import('/src/lib/layoutScan.ts');
@@ -60,7 +60,7 @@ try {
       return {main:{clientWidth:main.clientWidth,scrollWidth:main.scrollWidth},status:rect(status),boxes,
        statusOverflow:Math.max(0,...[...status.children].map(e=>e.getBoundingClientRect().right-r.right)),
        lockText:locks.map(text), states:locks.map(e=>({title:e.title,accessibleName:e.getAttribute('aria-label'),box:rect(e.querySelector('.lock-state')??e),text:text(e.querySelector('.lock-state')??e),overflowX:getComputedStyle(e.querySelector('.lock-state')??e).overflowX,textOverflow:getComputedStyle(e.querySelector('.lock-state')??e).textOverflow})), icons, iconCenterOffsets:icons.map((b,i)=>b.y+b.height/2-(locks[i].getBoundingClientRect().y+locks[i].getBoundingClientRect().height/2)),
-       header:{box:rect(heading),text:text(heading),checkbox:rect(checkbox),centerOffset:heading.getBoundingClientRect().x+heading.getBoundingClientRect().width/2-(checkbox.getBoundingClientRect().x+checkbox.getBoundingClientRect().width/2),other:rect(document.querySelector('.th > span:nth-child(2)'))},
+       header:{box:rect(heading),text:text(heading),control:rect(enableControl),centerOffset:heading.getBoundingClientRect().x+heading.getBoundingClientRect().width/2-(enableControl.getBoundingClientRect().x+enableControl.getBoundingClientRect().width/2),other:rect(document.querySelector('.th > span:nth-child(2)'))},
        rctrlChips:status.querySelectorAll('kbd').length,
        statusFindings:findings.filter(v=>v.selector.includes('.lk-')||v.selector.includes('.st-text')||v.selector.includes('.hint')||v.selector.includes('.status')), allFindings:findings};
      });
