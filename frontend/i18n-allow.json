@@ -58,5 +58,20 @@
     "file": "src/lib/editorWindow.ts",
     "match": ".action-list .list",
     "reason": "css"
+  },
+  {
+    "file": "src/components/EditorScreen.svelte",
+    "match": "8px",
+    "reason": "css"
+  },
+  {
+    "file": "src/components/EditorScreen.svelte",
+    "match": "6px",
+    "reason": "css"
+  },
+  {
+    "file": "src/lib/keySequence.ts",
+    "match": "Key Press: ",
+    "reason": "diagnostic"
   }
 ]

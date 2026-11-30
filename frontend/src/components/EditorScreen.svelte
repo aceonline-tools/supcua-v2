@@ -163,15 +163,15 @@
             </div></div>
           {#if sc.hotkey_mode === 'toggle'}
             <div class="field"><span class="lbl">{t('editor.toggleHint')}</span>
-              <HotkeyInput label={t('editor.saveToggleHotkey')} hotkey={hk('toggle')} capturing={ed.capturing === 'toggle'}
+              <HotkeyInput label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" hotkey={hk('toggle')} capturing={ed.capturing === 'toggle'}
                 onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} /></div>
           {:else}
             <div class="field"><span class="lbl">{t('editor.separateHint')}</span>
               <div class="hotkey-pair"><div class="inline"><span>{t('editor.start')}</span>
-                <HotkeyInput label={t('editor.saveStartHotkey')} hotkey={hk('start')} capturing={ed.capturing === 'start'}
+                <HotkeyInput label={t('editor.saveStartHotkey')} testId="editor-hotkey-start" hotkey={hk('start')} capturing={ed.capturing === 'start'}
                   onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} /></div>
               <div class="inline"><span>{t('editor.stop')}</span>
-                <HotkeyInput label={t('editor.saveStopHotkey')} hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
+                <HotkeyInput label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
                   onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div></div>
           {/if}
           <div class="muted small">{t('editor.hotkeyHint')}</div>
@@ -183,7 +183,7 @@
         <div class="action-section">
         <section>
           <h3>{t('editor.mouse')}</h3>
-          <div class="inline" style="margin-bottom:8px"><span>{t('editor.paramx')} {ed.mouse.x}</span><span>{t('editor.paramy')} {ed.mouse.y}</span><span class="spacer"></span>
+          <div class="inline" style:margin-bottom="8px"><span>{t('editor.paramx')} {ed.mouse.x}</span><span>{t('editor.paramy')} {ed.mouse.y}</span><span class="spacer"></span>
             <button onclick={() => ed.addMouseMove()}><Icon name="move" size={12} />{t('editor.move')}</button></div>
           <div class="button-grid">{#each mouseButtons as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
           <div class="muted small tight">{t('editor.capturePosition', { key: store.settings?.capture_hotkey ?? 'P' })}</div>
@@ -200,7 +200,7 @@
         <div class="action-section keyboard-section">
         <section>
           <h3>{t('editor.keyboard')}</h3>
-          <div class="inline" style="margin-bottom:6px">
+          <div class="inline" style:margin-bottom="6px">
             <button type="button" class="input hk-field" class:capturing={ed.capturing === 'key'} aria-label={t('editor.key')}
               onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />{#if ed.capturing === 'key'}<span class="accent">{t('editor.pressKey')}</span>{:else if ed.builder.key}<span class="capture-text">{ed.builder.key}</span>{:else}<span class="muted">{t('editor.clickKey')}</span>{/if}</button>
             <button onclick={() => ed.addKey('key_press')}><Icon name="corner-down-left" size={12} />{t('editor.press')}</button>
@@ -244,7 +244,7 @@
       </div>
     </div>
 
-    <div class="editor-foot"><button onclick={() => ed.openRaw()}><Icon name="braces" />{t('editor.rawJSON')}</button><span class="spacer"></span>
+    <div class="editor-foot"><button data-testid="editor-raw-json" onclick={() => ed.openRaw()}><Icon name="braces" />{t('editor.rawJSON')}</button><span class="spacer"></span>
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button></div>
   </main>
   <ActionDialog {ed} />

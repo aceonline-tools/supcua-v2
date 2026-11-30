@@ -193,7 +193,6 @@ func main() {
 	}
 	if *prodFlag && *pickerHelperTitle != "" {
 		os.Exit(ui.RunProcessPickerHelper(*pickerHelperTitle))
-
 	}
 
 	if *selftestFlag || *noRuntimeFlag || *prodFlag {

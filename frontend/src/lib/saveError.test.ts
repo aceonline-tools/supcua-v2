@@ -107,3 +107,14 @@ it('translates matched fields and every shared save-reason branch without backen
     i18n.set('en');
   }
 });
+
+it.each(['en', 'vi'] as const)('keeps no-hotkey round-trips structural and mock descriptions English in %s', async lang => {
+  const { formatHotkey, parseHotkey } = await import('./format');
+  const { describeKeyPress } = await import('./keySequence');
+  i18n.set(lang);
+  try {
+    expect(parseHotkey(formatHotkey(null))).toBeNull();
+    expect(parseHotkey('(none)')).toBeNull();
+    expect(describeKeyPress({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }] })).toBe('Key Press: ctrl+a');
+  } finally { i18n.set('en'); }
+});

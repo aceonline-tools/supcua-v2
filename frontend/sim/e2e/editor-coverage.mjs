@@ -84,7 +84,7 @@ try {
   await ef.evaluate(()=>window.__editorTestStore.editor.markDirty());
   await ed.getByRole('button',{name:L('Close'),exact:true}).click();
   await ed.getByRole('alertdialog').waitFor();
-  assert.ok((await ed.locator('.dialog-body p').first().textContent()).includes(lang==='vi'?'bật':'Start'));
+  assert.ok((await ed.locator('.dialog-body p').first().textContent()).includes(lang==='vi'?'chạy':'Start'));
   await page.screenshot({path:path.join(out,`${lang}-conflict-start-field.png`)});
   await ed.getByRole('button',{name:L('No'),exact:true}).click();
   await ed.getByRole('alertdialog').waitFor({state:'detached'});

@@ -41,7 +41,7 @@ export const formatSequence = (keys: readonly KeyStroke[]) => keys.map(formatStr
 /** Same shape as bridge/format.go describeKeyPress. */
 export function describeKeyPress(a: KeyPressAction): string {
   const parts = sequenceOf(a).map((k) => [...canonMods(k.mods), k.key].join('+'));
-  return t('editor.actionKeyPress', { keys: parts.join(' \u2192 ') });
+  return 'Key Press: ' + parts.join(' \u2192 ');
 }
 
 /** Parses "Ctrl+Shift+A" (or "ctrl++") into a stroke; null when unusable. */

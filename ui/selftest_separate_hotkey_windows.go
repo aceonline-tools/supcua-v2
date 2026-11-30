@@ -44,13 +44,13 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 		_, deleteErr := s.call("scripts.delete", fmt.Sprintf(`{"id":%q}`, id))
 		step(name+": remove fixture", deleteErr == nil, fmt.Sprint(deleteErr))
 	}()
-	_, err = s.driveEd(`(function(){var b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Raw JSON'));b.click();return true})()`, 5*time.Second)
+	_, err = s.driveEd(`(function(){var b=document.querySelector('button[data-testid="editor-raw-json"]');b.click();return true})()`, 5*time.Second)
 	if err != nil {
 		step(name+": open JSON", false, err.Error())
 		return
 	}
 	ready := waitFor(3*time.Second, func() bool {
-		raw, e := s.driveEd(`!!document.querySelector('textarea[aria-label="Script JSON"]')`, time.Second)
+		raw, e := s.driveEd(`!!document.querySelector('textarea[data-testid="editor-script-json"]')`, time.Second)
 		return e == nil && string(raw) == "true"
 	})
 	if !step(name+": JSON ready", ready, "") {
@@ -58,14 +58,14 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	}
 	sc := model.Script{Name: fixtureName, Enabled: true, RunMode: model.RunModeInfinite, HotkeyMode: model.HotkeyModeSeparate, StartHotkey: &model.Hotkey{Key: "UP"}, StopHotkey: &model.Hotkey{Key: "DOWN"}, Actions: []model.Action{{Type: model.ActionDelay, DelayMs: 1000}}}
 	data, _ := json.Marshal(sc)
-	_, err = s.driveEd(fmt.Sprintf(`(function(){var a=document.querySelector('textarea[aria-label="Script JSON"]');a.value=%q;a.dispatchEvent(new Event('input',{bubbles:true}));return true})()`, string(data)), 5*time.Second)
+	_, err = s.driveEd(fmt.Sprintf(`(function(){var a=document.querySelector('textarea[data-testid="editor-script-json"]');a.value=%q;a.dispatchEvent(new Event('input',{bubbles:true}));return true})()`, string(data)), 5*time.Second)
 	if err != nil {
 		step(name+": edit JSON", false, err.Error())
 		return
 	}
 	_, err = s.driveEd(`(function(){document.querySelector('.dialog-footer .primary').click();return true})()`, 5*time.Second)
 	applied := err == nil && waitFor(3*time.Second, func() bool {
-		raw, e := s.driveEd(`!!document.querySelector('button[aria-label="Start hotkey"]')`, time.Second)
+		raw, e := s.driveEd(`!!document.querySelector('button[data-testid="editor-hotkey-start"]')`, time.Second)
 		return e == nil && string(raw) == "true"
 	})
 	if !step(name+": apply Separate UP/DOWN", applied, fmt.Sprint(err)) {
@@ -82,7 +82,7 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	if !step(name+": reopen", err == nil, fmt.Sprint(err)) {
 		return
 	}
-	raw, err := s.driveEd(`['Start hotkey','Stop hotkey'].map(l=>document.querySelector('button[aria-label="'+l+'"]').textContent)`, 5*time.Second)
+	raw, err := s.driveEd(`['start','stop'].map(l=>document.querySelector('button[data-testid="editor-hotkey-'+l+'"]').textContent)`, 5*time.Second)
 	var values []string
 	json.Unmarshal(raw, &values)
 	if !step(name+": UP/DOWN retained on reopen", err == nil && len(values) == 2 && strings.Contains(strings.ToUpper(values[0]), "UP") && strings.Contains(strings.ToUpper(values[1]), "DOWN"), string(raw)) {

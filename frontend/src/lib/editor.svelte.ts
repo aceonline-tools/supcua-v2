@@ -32,7 +32,7 @@ export class EditorStore {
   script = $state<Script | null>(null);
   catalog = $state<ActionSpec[]>([]);
   private englishLabels = $state<string[]>([]);
-  get labels(): string[] { return i18n.lang === 'en' ? this.englishLabels : (this.script?.actions.map(describeEditorAction) ?? []); }
+  labels = $derived(i18n.lang === 'en' ? this.englishLabels : (this.script?.actions.map(describeEditorAction) ?? []));
   selected = $state(-1);
   dirty = $state(false);
   saveFailed = $state(false);
@@ -62,8 +62,9 @@ export class EditorStore {
   private pingBusy = false;
   private checkpoint = new CheckpointSender(() => this.sendCheckpoint());
   private discardOpen = $state(false);
-  get discardPrompt(): string | null { return this.discardOpen ? this.saveError ?? t('editor.saveTooFast') : null; }
-  set discardPrompt(value: null) { this.discardOpen = false; }
+  private discardFailure = $state.raw<{ error: unknown; script: Script } | null>(null);
+  get discardPrompt(): string | null { return this.discardOpen ? this.discardFailure ? saveErrorMessage(this.discardFailure.error, this.discardFailure.script) : t('editor.saveTooFast') : null; }
+  set discardPrompt(value: null) { this.discardOpen = false; this.discardFailure = null; }
   // Host-side capture is single-mode (bridge/capture.go). Every start returns a monotonic capture_id and
   // every capture event carries one; only events for the current capture are acted on. Transitions are
   // serialized on `chain`, and events that arrive while a start is in flight are buffered until its
@@ -554,6 +555,7 @@ export class EditorStore {
   }
 
   private waitDiscard(): Promise<boolean> {
+    this.discardFailure = this.saveFailure;
     this.discardOpen = true;
     this.startPing();
     return new Promise((resolve) => { this.discardWaiter = resolve; });

@@ -1,10 +1,9 @@
 import type { Action, Hotkey, HotkeyMode, RunMode } from '../api/types';
-import { t } from '../i18n';
+import { t, type MsgId } from '../i18n';
 
 export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? t('main.runInfinite') : t('main.runOnce'));
 export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t('main.hotkeySeparate') : t('main.hotkeyToggle'));
 
-// Parity with ui/hotkey_input.go FormatHotkey.
 export function formatHotkey(h: Hotkey | null | undefined): string {
   if (!h) return t('common.none');
   const mods = h.modifiers.map((m) => m.charAt(0).toUpperCase() + m.slice(1));
@@ -13,7 +12,7 @@ export function formatHotkey(h: Hotkey | null | undefined): string {
 
 export function parseHotkey(text: string): Hotkey | null {
   const parts = text.split(' + ').map((p) => p.trim()).filter(Boolean);
-  if (parts.length === 0 || text === '(none)') return null;
+  if (parts.length === 0 || text === '(none)' || text === t('common.none')) return null;
   const key = parts[parts.length - 1].toLowerCase().replace(/^arrow(up|down|left|right)$/, '$1');
   return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key };
 }
@@ -47,3 +46,30 @@ export function describeEditorAction(a: Action): string {
     default: return a.type;
   }
 }
+
+const ACTION_TYPE_LABELS: Record<string, MsgId> = {
+  "mouse_move": "editor.typeMouseMove",
+  "mouse_left_click": "editor.typeMouseLeftClick",
+  "mouse_right_click": "editor.typeMouseRightClick",
+  "mouse_left_double": "editor.typeMouseLeftDouble",
+  "mouse_right_double": "editor.typeMouseRightDouble",
+  "mouse_left_down": "editor.typeMouseLeftDown",
+  "mouse_left_up": "editor.typeMouseLeftUp",
+  "mouse_right_down": "editor.typeMouseRightDown",
+  "mouse_right_up": "editor.typeMouseRightUp",
+  "mouse_store_pos": "editor.typeMouseStorePos",
+  "mouse_move_stored": "editor.typeMouseMoveStored",
+  "key_press": "editor.typeKeyPress",
+  "key_down": "editor.typeKeyDown",
+  "key_up": "editor.typeKeyUp",
+  "delay": "editor.typeDelay",
+  "loop": "editor.typeLoop",
+  "loop_end": "editor.typeLoopEnd",
+  "wait_for_image": "editor.typeWaitForImage",
+  "if_image": "editor.typeIfImage",
+  "lock_mouse": "editor.typeLockMouse",
+  "unlock_mouse": "editor.typeUnlockMouse",
+  "lock_keyboard": "editor.typeLockKeyboard",
+  "unlock_keyboard": "editor.typeUnlockKeyboard"
+};
+export const actionTypeLabel = (type: string): string => ACTION_TYPE_LABELS[type] ? t(ACTION_TYPE_LABELS[type]) : type;

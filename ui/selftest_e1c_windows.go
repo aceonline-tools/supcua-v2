@@ -544,7 +544,7 @@ func (s *SelfTest) captureTargeting(h uintptr) {
 			fmt.Sprintf("SKIPPED/UNVERIFIED: Windows did not grant the editor the foreground (foreground=%#x); SendInput was not sent", win.GetForegroundWindow()))
 		return
 	}
-	_, err := s.driveEd(`(function(){var b=document.querySelector('button[aria-label="Toggle hotkey"]');if(!b)return false;b.click();return true})()`, 5*time.Second)
+	_, err := s.driveEd(`(function(){var b=document.querySelector('button[data-testid="editor-hotkey-toggle"]');if(!b)return false;b.click();return true})()`, 5*time.Second)
 	if err != nil {
 		s.estep("capture targeting: start a hotkey capture in the editor", false, err.Error())
 		return
@@ -556,7 +556,7 @@ func (s *SelfTest) captureTargeting(h uintptr) {
 	}
 	var text string
 	ok := waitFor(4*time.Second, func() bool {
-		raw, e := s.driveEd(`document.querySelector('button[aria-label="Toggle hotkey"]').textContent`, 3*time.Second)
+		raw, e := s.driveEd(`document.querySelector('button[data-testid="editor-hotkey-toggle"]').textContent`, 3*time.Second)
 		if e != nil || json.Unmarshal(raw, &text) != nil {
 			return false
 		}

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t, i18n } from '../i18n';
-  import { describeEditorAction } from '../lib/format';
+  import { t } from '../i18n';
+  import { actionTypeLabel } from '../lib/format';
   import Icon from './Icon.svelte';
   import type { EditorStore } from '../lib/editor.svelte';
   import KeySequenceInput from './KeySequenceInput.svelte';
@@ -44,7 +44,7 @@
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ad-title">
     <form
       onsubmit={(e) => { e.preventDefault(); if (!invalid) submit(); }}>
-      <div class="dialog-title" id="ad-title">{t('editor.editAction', { type: i18n.lang === 'en' ? d.action.type : describeEditorAction(d.action) })}</div>
+      <div class="dialog-title" id="ad-title">{t('editor.editAction', { type: actionTypeLabel(d.action.type) })}</div>
       <div class="dialog-body">
         {#if isKeyPress && kp}
           <KeySequenceInput bind:first keys={sequenceOf(kp)} delay={delayText} errors={keyErrors} recording={ed.capturing === 'keys'} note={ed.recordNote}

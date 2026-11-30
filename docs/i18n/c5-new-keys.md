@@ -1,6 +1,6 @@
 # C5 editor message additions
 
-135 new keys. Existing English baseline values are unchanged.
+135 original keys. Type-only title labels added in the repair are listed separately in the catalogue.
 
 | Key | English | Tiếng Việt |
 |---|---|---|
@@ -59,8 +59,8 @@
 | editor.editScript | Edit Script | Sửa script |
 | editor.enabled | Enabled: | Bật: |
 | editor.endLoop | End Loop | Kết thúc lặp |
-| editor.fieldStart | Start | bật |
-| editor.fieldStop | Stop | tắt |
+| editor.fieldStart | Start | chạy |
+| editor.fieldStop | Stop | dừng |
 | editor.fieldToggle | Toggle | bật/tắt |
 | editor.group | Group: | Nhóm: |
 | editor.groups | Groups | Nhóm |
@@ -121,9 +121,9 @@
 | editor.script | Script | Script |
 | editor.scriptJSON | Script JSON | JSON của script |
 | editor.separateHint | Start / Stop Hotkeys (click & press keys) | Hotkey bật / tắt (click và bấm phím) |
-| editor.start | Start: | Bật: |
+| editor.start | Start: | Chạy: |
 | editor.startLoop | Start Loop | Bắt đầu lặp |
-| editor.stop | Stop: | Tắt: |
+| editor.stop | Stop: | Dừng: |
 | editor.stopRecording | Stop recording | Dừng ghi |
 | editor.toggleHint | Toggle Hotkey (click & press keys) | Hotkey bật/tắt (click và bấm phím) |
 | editor.unknownKey | Unknown key name. | Tên phím không hợp lệ. |

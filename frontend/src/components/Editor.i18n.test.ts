@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
+import { ApiError } from '../api/client';
+import { saveErrorMessage } from '../lib/saveError';
 import { MockBackend } from '../api/mock';
 import { editorStore } from '../lib/test-editor';
 import type { AppStore } from '../lib/store.svelte';
@@ -68,4 +70,51 @@ it('covers every action, loop end, found-position, sequences and validation bran
 it('rejects a removed Vietnamese editor key (negative proof)', () => {
   const broken = structuredClone(catalog); delete (broken['editor.saveTitle'] as Partial<typeof broken[string]>).vi;
   expect(validateCatalog(broken).problems.some(p => p.includes('editor.saveTitle'))).toBe(true);
+});
+
+it.each(['en', 'vi'] as const)('retains the %s close-dialog reason after the toast is dismissed', async lang => {
+  i18n.set(lang); mock.failSaveFor.add('s3'); store.editor.markDirty();
+  const closing = store.editor.guard();
+  await vi.waitFor(() => expect(store.editor.discardPrompt).not.toBeNull()); flushSync();
+  const original = store.editor.discardPrompt;
+  store.editor.saveError = null; flushSync();
+  expect(store.editor.saveError).toBeNull();
+  expect(store.editor.discardPrompt).toBe(original);
+  expect(host.querySelector('.dialog-body p')?.textContent).toBe(original);
+  i18n.set(lang === 'en' ? 'vi' : 'en'); flushSync();
+  expect(store.editor.discardPrompt).not.toBe(original);
+  expect(store.editor.discardPrompt).toBe(saveErrorMessage(new ApiError({ code: 'SAVE_FAILED', message: 'ignored' }), store.editor.script!));
+  store.editor.keepEditing(); await closing;
+});
+
+it('memoizes Vietnamese labels across per-row reads and preserves the English array', () => {
+  store.editor.script!.actions = Array.from({ length: 1000 }, () => ({ type: 'delay', ms: 1 }));
+  i18n.set('vi'); const labels = store.editor.labels;
+  expect(labels).toHaveLength(1000);
+  for (let row = 0; row < 1000; row++) expect(store.editor.labels).toBe(labels);
+  store.editor.script!.actions[0].ms = 2;
+  expect(store.editor.labels[0]).toBe('Chờ: 2ms');
+  expect(store.editor.labels).not.toBe(labels);
+  i18n.set('en'); const english = store.editor.labels;
+  for (let row = 0; row < 1000; row++) expect(store.editor.labels).toBe(english);
+});
+
+it('keeps action titles type-only as parameters change', () => {
+  const ed = store.editor;
+  ed.script!.actions = [{ type: 'key_down', key: 'a' }]; ed.selectAction(0); ed.editSelected(); flushSync();
+  expect(host.querySelector('#ad-title')?.textContent).toBe('Edit: key_down');
+  i18n.set('vi'); flushSync(); const title = host.querySelector('#ad-title')?.textContent;
+  expect(title).toBe('Sửa: Nhấn giữ phím');
+  ed.actionDialog!.action.key = 'b'; flushSync();
+  expect(host.querySelector('#ad-title')?.textContent).toBe(title);
+});
+
+it.each(['en', 'vi'] as const)('exposes Windows self-test editor hooks in %s', async lang => {
+  i18n.set(lang); flushSync();
+  expect(host.querySelector('button[data-testid="editor-hotkey-toggle"]')).not.toBeNull();
+  store.editor.script!.hotkey_mode = 'separate'; flushSync();
+  expect(host.querySelector('button[data-testid="editor-hotkey-start"]')).not.toBeNull();
+  expect(host.querySelector('button[data-testid="editor-hotkey-stop"]')).not.toBeNull();
+  host.querySelector<HTMLButtonElement>('button[data-testid="editor-raw-json"]')!.click();
+  await vi.waitFor(() => expect(host.querySelector('textarea[data-testid="editor-script-json"]')).not.toBeNull());
 });

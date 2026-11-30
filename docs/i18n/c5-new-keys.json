@@ -386,14 +386,14 @@
   },
   "editor.fieldStart": {
     "en": "Start",
-    "vi": "bật",
+    "vi": "chạy",
     "scope": [
       "web"
     ]
   },
   "editor.fieldStop": {
     "en": "Stop",
-    "vi": "tắt",
+    "vi": "dừng",
     "scope": [
       "web"
     ]
@@ -828,7 +828,7 @@
   },
   "editor.start": {
     "en": "Start:",
-    "vi": "Bật:",
+    "vi": "Chạy:",
     "scope": [
       "web"
     ]
@@ -842,7 +842,7 @@
   },
   "editor.stop": {
     "en": "Stop:",
-    "vi": "Tắt:",
+    "vi": "Dừng:",
     "scope": [
       "web"
     ]

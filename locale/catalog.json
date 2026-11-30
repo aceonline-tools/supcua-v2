@@ -13,7 +13,7 @@
  },
  "common.capture": {
   "en": "Capture",
-  "vi": "Gán phím"
+  "vi": "Lấy"
  },
  "common.clear": {
   "en": "Clear",
@@ -29,7 +29,7 @@
  },
  "common.copied": {
   "en": "Copied",
-  "vi": "Đã sao chép"
+  "vi": "Đã chép"
  },
  "common.copy": {
   "en": "Copy",
@@ -481,14 +481,14 @@
  },
  "editor.fieldStart": {
   "en": "Start",
-  "vi": "bật",
+  "vi": "chạy",
   "scope": [
    "web"
   ]
  },
  "editor.fieldStop": {
   "en": "Stop",
-  "vi": "tắt",
+  "vi": "dừng",
   "scope": [
    "web"
   ]
@@ -985,7 +985,7 @@
  },
  "editor.start": {
   "en": "Start:",
-  "vi": "Bật:",
+  "vi": "Chạy:",
   "scope": [
    "web"
   ]
@@ -999,7 +999,7 @@
  },
  "editor.stop": {
   "en": "Stop:",
-  "vi": "Tắt:",
+  "vi": "Dừng:",
   "scope": [
    "web"
   ]
@@ -1017,6 +1017,190 @@
   "scope": [
    "web"
   ]
+ },
+ "editor.typeDelay": {
+  "en": "delay",
+  "vi": "Chờ",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeIfImage": {
+  "en": "if_image",
+  "vi": "Nếu có ảnh",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyDown": {
+  "en": "key_down",
+  "vi": "Nhấn giữ phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyPress": {
+  "en": "key_press",
+  "vi": "Nhấn phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeKeyUp": {
+  "en": "key_up",
+  "vi": "Nhả phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLockKeyboard": {
+  "en": "lock_keyboard",
+  "vi": "Khóa bàn phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLockMouse": {
+  "en": "lock_mouse",
+  "vi": "Khóa chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLoop": {
+  "en": "loop",
+  "vi": "Lặp",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeLoopEnd": {
+  "en": "loop_end",
+  "vi": "Kết thúc lặp",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftClick": {
+  "en": "mouse_left_click",
+  "vi": "Click chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftDouble": {
+  "en": "mouse_left_double",
+  "vi": "Click đúp chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftDown": {
+  "en": "mouse_left_down",
+  "vi": "Giữ chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseLeftUp": {
+  "en": "mouse_left_up",
+  "vi": "Nhả chuột trái",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseMove": {
+  "en": "mouse_move",
+  "vi": "Di chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseMoveStored": {
+  "en": "mouse_move_stored",
+  "vi": "Về tọa độ đã lưu",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightClick": {
+  "en": "mouse_right_click",
+  "vi": "Click chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightDouble": {
+  "en": "mouse_right_double",
+  "vi": "Click đúp chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightDown": {
+  "en": "mouse_right_down",
+  "vi": "Giữ chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseRightUp": {
+  "en": "mouse_right_up",
+  "vi": "Nhả chuột phải",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeMouseStorePos": {
+  "en": "mouse_store_pos",
+  "vi": "Lưu tọa độ chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeUnlockKeyboard": {
+  "en": "unlock_keyboard",
+  "vi": "Mở khóa bàn phím",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeUnlockMouse": {
+  "en": "unlock_mouse",
+  "vi": "Mở khóa chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeWaitForImage": {
+  "en": "wait_for_image",
+  "vi": "Chờ ảnh",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
  },
  "editor.unknownKey": {
   "en": "Unknown key name.",
