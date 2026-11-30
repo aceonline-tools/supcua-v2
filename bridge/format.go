@@ -8,9 +8,8 @@ import (
 	"github.com/yanmad27/supcua-v2/storage"
 )
 
-// validKeys is the key vocabulary hotkey.Manager can register (hotkey/manager.go
-// convertKeyNameToVirtualKeyCode); it is mirrored here because that package is Windows-only.
-var validKeys = func() map[string]bool {
+// settingsKeys preserves the pre-navigation Settings hotkey vocabulary.
+var settingsKeys = func() map[string]bool {
 	m := map[string]bool{}
 	for _, k := range []string{
 		"space", "enter", "escape", "tab", "lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt", "lwin", "rwin",
@@ -30,12 +29,29 @@ var validKeys = func() map[string]bool {
 	return m
 }()
 
+// Scripts accept every key the script capture field can emit.
+var validKeys = func() map[string]bool {
+	m := map[string]bool{}
+	for key := range settingsKeys {
+		m[key] = true
+	}
+	for _, key := range []string{"backspace", "delete", "insert", "home", "end", "pageup", "pagedown", "left", "up", "right", "down"} {
+		m[key] = true
+	}
+	return m
+}()
+
+var hotkeyAliases = map[string]string{"arrowup": "up", "arrowdown": "down", "arrowleft": "left", "arrowright": "right"}
+
 var modifierOrder = []string{"ctrl", "alt", "shift", "win"}
 
 // normalizeHotkey lowercases, de-duplicates and canonically orders modifiers and checks the key
 // against the manager vocabulary. It reports false for an unusable hotkey.
 func normalizeHotkey(hk *model.Hotkey) bool {
 	key := strings.ToLower(hk.Key)
+	if alias, ok := hotkeyAliases[key]; ok {
+		key = alias
+	}
 	if !validKeys[key] || len(hk.Modifiers) > len(modifierOrder) {
 		return false
 	}
@@ -288,9 +304,14 @@ func validateScript(s *model.Script, known map[string]bool) *Error {
 	if s.HotkeyMode != model.HotkeyModeToggle && s.HotkeyMode != model.HotkeyModeSeparate {
 		return badRequest()
 	}
-	for _, hk := range []*model.Hotkey{s.ToggleHotkey, s.StartHotkey, s.StopHotkey} {
-		if hk != nil && !normalizeHotkey(hk) {
-			return badRequest()
+	for _, field := range []struct {
+		name string
+		hk   *model.Hotkey
+	}{{"toggle_hotkey", s.ToggleHotkey}, {"start_hotkey", s.StartHotkey}, {"stop_hotkey", s.StopHotkey}} {
+		if field.hk != nil && !normalizeHotkey(field.hk) {
+			e := newErr(CodeHotkeyInvalid)
+			e.Field = field.name
+			return e
 		}
 	}
 	if s.Actions == nil {

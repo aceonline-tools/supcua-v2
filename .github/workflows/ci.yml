@@ -241,7 +241,12 @@ jobs:
             if (Test-Path -LiteralPath $j) { Copy-Item -LiteralPath $j (Join-Path $results "$v-prod.json") -Force }
             else { Write-Host "::error::missing $j"; $fail = 1 }
             if (Test-Path -LiteralPath $j) {
-              $steps = @((Get-Content -LiteralPath $j -Raw | ConvertFrom-Json).steps | Where-Object { $_.name -like "process picker:*" })
+              $allSteps = @((Get-Content -LiteralPath $j -Raw | ConvertFrom-Json).steps)
+              foreach ($name in @("save and close", "UP/DOWN retained on reopen", "SendInput UP starts saved script", "SendInput DOWN stops saved script")) {
+                $arrow = @($allSteps | Where-Object { $_.name -eq "Separate arrow hotkeys: $name" })
+                if ($arrow.Count -ne 1 -or -not $arrow[0].ok) { Write-Host "::error::$v Separate arrow hotkeys: $name missing or failed"; $fail = 1 }
+              }
+              $steps = @($allSteps | Where-Object { $_.name -like "process picker:*" })
               $picked = @{ steps = $steps.Count; failed = @($steps | Where-Object { -not $_.ok }).Count }
               Write-Host "$v process picker steps: $($picked | ConvertTo-Json -Compress)"
               $steps | ForEach-Object { Write-Host ("  [{0}] {1} {2}" -f $(if ($_.ok) { "ok" } else { "FAIL" }), $_.name, $_.detail) }

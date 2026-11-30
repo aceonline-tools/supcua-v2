@@ -13,5 +13,6 @@ export function formatHotkey(h: Hotkey | null | undefined): string {
 export function parseHotkey(text: string): Hotkey | null {
   const parts = text.split(' + ').map((p) => p.trim()).filter(Boolean);
   if (parts.length === 0 || text === '(none)') return null;
-  return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key: parts[parts.length - 1].toLowerCase() };
+  const key = parts[parts.length - 1].toLowerCase().replace(/^arrow(up|down|left|right)$/, '$1');
+  return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key };
 }

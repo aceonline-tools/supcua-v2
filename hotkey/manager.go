@@ -18,11 +18,11 @@ import (
 )
 
 var (
-	user32DLL            = syscall.NewLazyDLL("user32.dll")
-	procRegisterHotKey   = user32DLL.NewProc("RegisterHotKey")
-	procUnregisterHotKey = user32DLL.NewProc("UnregisterHotKey")
-	procPeekMessage      = user32DLL.NewProc("PeekMessageW")
-	procGetAsyncKeyState = user32DLL.NewProc("GetAsyncKeyState")
+	user32DLL              = syscall.NewLazyDLL("user32.dll")
+	procRegisterHotKey     = user32DLL.NewProc("RegisterHotKey")
+	procUnregisterHotKey   = user32DLL.NewProc("UnregisterHotKey")
+	procPeekMessage        = user32DLL.NewProc("PeekMessageW")
+	procGetAsyncKeyState   = user32DLL.NewProc("GetAsyncKeyState")
 	procGetCurrentThreadID = syscall.NewLazyDLL("kernel32.dll").NewProc("GetCurrentThreadId")
 )
 
@@ -155,7 +155,11 @@ func convertKeyNameToVirtualKeyCode(keyName string) uint32 {
 		"k": 0x4B, "l": 0x4C, "m": 0x4D, "n": 0x4E, "o": 0x4F,
 		"p": 0x50, "q": 0x51, "r": 0x52, "s": 0x53, "t": 0x54,
 		"u": 0x55, "v": 0x56, "w": 0x57, "x": 0x58, "y": 0x59,
-		"z": 0x5A,
+		"z":         0x5A,
+		"backspace": 0x08, "delete": 0x2E, "insert": 0x2D,
+		"home": 0x24, "end": 0x23, "pageup": 0x21, "pagedown": 0x22,
+		"left": 0x25, "up": 0x26, "right": 0x27, "down": 0x28,
+		"arrowleft": 0x25, "arrowup": 0x26, "arrowright": 0x27, "arrowdown": 0x28,
 		"space": 0x20, "enter": 0x0D, "escape": 0x1B, "tab": 0x09,
 		"lctrl": 0xA2, "rctrl": 0xA3,
 		"lshift": 0xA0, "rshift": 0xA1,
