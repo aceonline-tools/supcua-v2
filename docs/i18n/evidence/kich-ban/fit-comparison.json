@@ -1,0 +1,52 @@
+{
+ "base": "1ee3284a619efb1dcd6107ea1da876426aff1451",
+ "baselineEnvironment": {
+  "browser": "158.0.8127.37",
+  "node": "v26.5.0",
+  "platform": "darwin",
+  "arch": "arm64"
+ },
+ "candidateEnvironment": {
+  "browser": "158.0.8127.37",
+  "node": "v26.5.0",
+  "platform": "darwin",
+  "arch": "arm64"
+ },
+ "baselineRawRegressions": 513,
+ "candidateRawRegressions": 465,
+ "newOrWorsened": 0,
+ "complete": true,
+ "cells": [
+  {
+   "scale": 100,
+   "window": "default",
+   "newOrWorsened": 0
+  },
+  {
+   "scale": 100,
+   "window": "minimum",
+   "newOrWorsened": 0
+  },
+  {
+   "scale": 125,
+   "window": "default",
+   "newOrWorsened": 0
+  },
+  {
+   "scale": 125,
+   "window": "minimum",
+   "newOrWorsened": 0
+  },
+  {
+   "scale": 150,
+   "window": "default",
+   "newOrWorsened": 0
+  },
+  {
+   "scale": 150,
+   "window": "minimum",
+   "newOrWorsened": 0
+  }
+ ],
+ "changes": []
+}

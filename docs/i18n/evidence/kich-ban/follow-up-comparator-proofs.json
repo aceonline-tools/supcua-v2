@@ -1,0 +1,7 @@
+{
+  "matchedBlockMismatchGrowthDetected": true,
+  "matchedScrollGrowthDetected": true,
+  "unchangedFindingsNotFlagged": true,
+  "improvementsNotFlagged": true,
+  "changedUnquantifiedScrollFlaggedForReview": true
+}

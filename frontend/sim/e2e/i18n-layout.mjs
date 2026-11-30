@@ -39,7 +39,7 @@ if (!base) {
   base = 'http://127.0.0.1:5790';
 }
 
-const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 
 // Expose the store in the page by editing the served entry module (browser-side only).
 async function exposeStore(ctx) {
@@ -304,7 +304,7 @@ const shotsFor = [];
   const page = await openApp(ctx, `${base}/`, { width: vp.w, height: vp.h });
   const surface = { id: 'sensitivity-proof-scripts', setup: '' };
   const en = await runSurface(page, surface, 'en');
-  await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản script này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ script trên toàn cục'; });
+  await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản kịch bản này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ kịch bản trên toàn cục'; });
   const vi = await runSurface(page, surface, 'vi');
   const seen = new Set(en.violations.map((v) => `${v.kind}|${v.selector}`));
   report.sensitivityProof = vi.violations.filter((v) => !seen.has(`${v.kind}|${v.selector}`)).length + compareMetrics(en.metrics, vi.metrics).length;

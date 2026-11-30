@@ -1,0 +1,35 @@
+
+> supcua-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/vi-kichban/frontend
+
+ ❯ src/i18n/i18n.test.ts (19 tests | 1 failed) 7331ms
+   ❯ catalogue parity (contract 7.1) (6)
+     × requires Vietnamese for every catalog id (negative proofs) 5652ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/i18n/i18n.test.ts > catalogue parity (contract 7.1) > requires Vietnamese for every catalog id (negative proofs)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/i18n/i18n.test.ts:37:3
+     35|   });
+     36|
+     37|   it('requires Vietnamese for every catalog id (negative proofs)', () …
+       |   ^
+     38|     for (const id of Object.keys(catalog)) {
+     39|       const c = structuredClone(catalog);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 39 passed (40)
+      Tests  1 failed | 414 passed (415)
+   Start at  17:59:26
+   Duration  46.72s (environment 38%, transform 26%, tests 23%, import 13%)
+
+Environment  jsdom was created 40 times · 112.04s total, 38% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

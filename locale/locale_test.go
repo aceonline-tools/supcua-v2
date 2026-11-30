@@ -137,13 +137,13 @@ func TestInterpolateAndPlural(t *testing.T) {
 	if got := Interpolate("a {x} b {y} {z}", Params{"x": "{y}", "y": 3}); got != "a {y} b 3 {z}" {
 		t.Errorf("single-pass interpolation: %q", got)
 	}
-	c := Catalog{"x.count": {EN: Text{Forms: map[string]string{"one": "{n} script", "other": "{n} scripts"}}, VI: Text{Forms: map[string]string{"other": "{n} script"}}}}
+	c := Catalog{"x.count": {EN: Text{Forms: map[string]string{"one": "{n} script", "other": "{n} scripts"}}, VI: Text{Forms: map[string]string{"other": "{n} kịch bản"}}}}
 	e := c["x.count"]
 	for _, tc := range []struct {
 		l    Locale
 		n    int
 		want string
-	}{{EN, 1, "1 script"}, {EN, 0, "0 scripts"}, {EN, 2, "2 scripts"}, {VI, 1, "1 script"}, {VI, 5, "5 script"}} {
+	}{{EN, 1, "1 script"}, {EN, 0, "0 scripts"}, {EN, 2, "2 scripts"}, {VI, 1, "1 kịch bản"}, {VI, 5, "5 kịch bản"}} {
 		p := Params{"n": tc.n}
 		if got := Interpolate(pick(e.text(tc.l), tc.l, p), p); got != tc.want {
 			t.Errorf("%v n=%d: %q want %q", tc.l, tc.n, got, tc.want)

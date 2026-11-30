@@ -1,0 +1,1 @@
+PASS: 24 Toggle/Separate FHD/clamped cases; short/long floating toasts avoid controls and header text; editor/footer/Close bounds unchanged at 100%, 125% and 150%

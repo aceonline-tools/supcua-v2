@@ -1,0 +1,2 @@
+Editor heading: Kịch bản mới
+PASS editor title and conflict wording; screenshots /tmp/vi-kichban/docs/i18n/evidence/kich-ban/screenshots

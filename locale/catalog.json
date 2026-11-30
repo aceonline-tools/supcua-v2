@@ -390,7 +390,7 @@
  },
  "editor.conflictBody": {
   "en": "Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”.",
-  "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của script “{name}”.",
+  "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của kịch bản “{name}”.",
   "scope": [
    "web"
   ]
@@ -460,7 +460,7 @@
  },
  "editor.editScript": {
   "en": "Edit Script",
-  "vi": "Sửa script",
+  "vi": "Sửa kịch bản",
   "scope": [
    "web"
   ]
@@ -742,7 +742,7 @@
  },
  "editor.newScript": {
   "en": "New Script",
-  "vi": "Script mới",
+  "vi": "Kịch bản mới",
   "scope": [
    "web"
   ]
@@ -872,7 +872,7 @@
  },
  "editor.saveBadRequest": {
   "en": "Script settings contain an unsupported value. Check the hotkeys and actions, then try again.",
-  "vi": "Cài đặt script chứa giá trị không được hỗ trợ. Hãy kiểm tra hotkey và các thao tác, rồi thử lại."
+  "vi": "Cài đặt kịch bản chứa giá trị không được hỗ trợ. Hãy kiểm tra hotkey và các thao tác, rồi thử lại."
  },
  "editor.saveFailed": {
   "en": "Not saved: save failed",
@@ -883,7 +883,7 @@
  },
  "editor.saveFileFailed": {
   "en": "Script file could not be written. Check free disk space and folder permissions, then try again.",
-  "vi": "Không thể ghi tệp script. Hãy kiểm tra dung lượng đĩa trống và quyền truy cập thư mục, rồi thử lại."
+  "vi": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại."
  },
  "editor.saveHotkey": {
   "en": "Hotkey",
@@ -893,7 +893,7 @@
  },
  "editor.saveHotkeyConflict": {
   "en": "{label} {hotkey} is already used by script “{name}”. Choose another hotkey or replace it.",
-  "vi": "{label} {hotkey} đã được script “{name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó."
+  "vi": "{label} {hotkey} đã được kịch bản “{name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó."
  },
  "editor.saveHotkeyInvalid": {
   "en": "{label} {hotkey} cannot be used. Capture another key.",
@@ -905,27 +905,27 @@
  },
  "editor.saveInternal": {
   "en": "Script could not be saved because the app encountered an error. Keep editing and try again.",
-  "vi": "Không thể lưu script vì ứng dụng gặp lỗi. Hãy tiếp tục sửa và thử lại."
+  "vi": "Không thể lưu kịch bản vì ứng dụng gặp lỗi. Hãy tiếp tục sửa và thử lại."
  },
  "editor.saveNameEmpty": {
   "en": "Script name is required. Enter a name.",
-  "vi": "Script phải có tên. Hãy nhập tên."
+  "vi": "Kịch bản phải có tên. Hãy nhập tên."
  },
  "editor.saveNameTaken": {
   "en": "Script name is already used. Enter a different name.",
-  "vi": "Tên script đã được sử dụng. Hãy nhập tên khác."
+  "vi": "Tên kịch bản đã được sử dụng. Hãy nhập tên khác."
  },
  "editor.saveNoReply": {
   "en": "Script could not be saved: the app did not respond. Try again.",
-  "vi": "Không thể lưu script: ứng dụng không phản hồi. Hãy thử lại."
+  "vi": "Không thể lưu kịch bản: ứng dụng không phản hồi. Hãy thử lại."
  },
  "editor.saveSessionClosed": {
   "en": "Script editor session has closed. Keep editing and reopen the editor to try again.",
-  "vi": "Phiên soạn thảo script đã đóng. Hãy tiếp tục sửa và mở lại trình soạn thảo để thử lại."
+  "vi": "Phiên soạn thảo kịch bản đã đóng. Hãy tiếp tục sửa và mở lại trình soạn thảo để thử lại."
  },
  "editor.saveShuttingDown": {
   "en": "Script could not be saved while the app is closing. Keep editing and try again.",
-  "vi": "Không thể lưu script khi ứng dụng đang đóng. Hãy tiếp tục sửa và thử lại."
+  "vi": "Không thể lưu kịch bản khi ứng dụng đang đóng. Hãy tiếp tục sửa và thử lại."
  },
  "editor.saveStartHotkey": {
   "en": "Start hotkey",
@@ -937,7 +937,7 @@
  },
  "editor.saveTitle": {
   "en": "Script not saved",
-  "vi": "Chưa lưu script",
+  "vi": "Chưa lưu kịch bản",
   "scope": [
    "web"
   ]
@@ -948,7 +948,7 @@
  },
  "editor.saveTooFast": {
   "en": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
-  "vi": "Chưa lưu được script: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
+  "vi": "Chưa lưu được kịch bản: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
   "scope": [
    "web"
   ]
@@ -962,7 +962,7 @@
  },
  "editor.script": {
   "en": "Script",
-  "vi": "Script",
+  "vi": "Kịch bản",
   "scope": [
    "web"
   ],
@@ -971,7 +971,7 @@
  },
  "editor.scriptJSON": {
   "en": "Script JSON",
-  "vi": "JSON của script",
+  "vi": "JSON của kịch bản",
   "scope": [
    "web"
   ]
@@ -1307,7 +1307,7 @@
  },
  "error.hotkey_conflict": {
   "en": "hotkey conflicts with another script",
-  "vi": "Hotkey trùng với script khác"
+  "vi": "Hotkey trùng với kịch bản khác"
  },
  "error.hotkey_invalid": {
   "en": "key cannot be used as a hotkey",
@@ -1331,14 +1331,14 @@
  },
  "error.internal.editorClose": {
   "en": "Could not close the editor.",
-  "vi": "Không đóng được trình sửa script.",
+  "vi": "Không đóng được trình soạn thảo kịch bản.",
   "scope": [
    "web"
   ]
  },
  "error.internal.editorOpen": {
   "en": "Failed to open editor",
-  "vi": "Không mở được trình sửa script",
+  "vi": "Không mở được trình soạn thảo kịch bản",
   "scope": [
    "web"
   ]
@@ -1352,7 +1352,7 @@
  },
  "error.internal.editorReset": {
   "en": "The editor session was reset; unsaved changes were lost.",
-  "vi": "Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất.",
+  "vi": "Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất.",
   "scope": [
    "web"
   ]
@@ -1395,11 +1395,11 @@
  },
  "error.name_empty": {
   "en": "script name cannot be empty",
-  "vi": "Tên script không được để trống"
+  "vi": "Tên kịch bản không được để trống"
  },
  "error.name_taken": {
   "en": "a script with this name already exists",
-  "vi": "Đã có script trùng tên"
+  "vi": "Đã có kịch bản trùng tên"
  },
  "error.not_found": {
   "en": "not found",
@@ -1411,7 +1411,7 @@
  },
  "error.save_failed": {
   "en": "could not write script file",
-  "vi": "Không ghi được file script"
+  "vi": "Không ghi được tệp kịch bản"
  },
  "error.session_closing": {
   "en": "editor session is closing",
@@ -1471,11 +1471,11 @@
  },
  "loader.loadingScripts": {
   "en": "Loading scripts…",
-  "vi": "Đang tải script…"
+  "vi": "Đang tải kịch bản…"
  },
  "loader.scriptsFailed": {
   "en": "Couldn't load your scripts: {error}",
-  "vi": "Không tải được script: {error}",
+  "vi": "Không tải được kịch bản: {error}",
   "scope": [
    "web",
    "boot"
@@ -1543,7 +1543,7 @@
  },
  "main.deleteTitle": {
   "en": "Delete script",
-  "vi": "Xóa script"
+  "vi": "Xóa kịch bản"
  },
  "main.enableAllIn": {
   "en": "Enable all in {name}",
@@ -1611,7 +1611,7 @@
  },
  "main.libraryTitle": {
   "en": "Script library",
-  "vi": "Thư viện script"
+  "vi": "Thư viện kịch bản"
  },
  "main.mouseLocked": {
   "en": "Mouse: locked",
@@ -1629,11 +1629,11 @@
  },
  "main.noScripts": {
   "en": "No scripts yet",
-  "vi": "Chưa có script nào"
+  "vi": "Chưa có kịch bản nào"
  },
  "main.noScriptsHint": {
   "en": "Create your first script to bind actions to a hotkey.",
-  "vi": "Tạo script đầu tiên để gán thao tác cho hotkey."
+  "vi": "Tạo kịch bản đầu tiên để gán thao tác cho hotkey."
  },
  "main.notifications": {
   "en": "Notifications",
@@ -1653,7 +1653,7 @@
    "other": "{n} scripts"
   },
   "vi": {
-   "other": "{n} script"
+   "other": "{n} kịch bản"
   },
   "tight": true,
   "ctx": "Group row badge"
@@ -1670,7 +1670,7 @@
  },
  "main.statusReady": {
   "en": "Ready for script hotkeys",
-  "vi": "Sẵn sàng nhận hotkey script",
+  "vi": "Chờ hotkey kịch bản",
   "tight": true
  },
  "main.statusRunning": {
@@ -1690,7 +1690,7 @@
    "other": "{n} scripts · {enabled} enabled"
   },
   "vi": {
-   "other": "{n} script · {enabled} đang bật"
+   "other": "{n} kịch bản · {enabled} đang bật"
   },
   "tight": true,
   "ctx": "Table footer"
@@ -1703,7 +1703,7 @@
  },
  "main.title": {
   "en": "Scripts",
-  "vi": "Script"
+  "vi": "Kịch bản"
  },
  "main.unsaved": {
   "en": "unsaved",
@@ -1727,7 +1727,7 @@
  },
  "native.editorTitle": {
   "en": "Script editor",
-  "vi": "Trình soạn thảo script",
+  "vi": "Trình soạn thảo kịch bản",
   "scope": [
    "native"
   ]
@@ -2284,7 +2284,7 @@
  },
  "settings.scriptsDir": {
   "en": "Scripts directory",
-  "vi": "Thư mục script",
+  "vi": "Thư mục kịch bản",
   "scope": [
    "web"
   ],
