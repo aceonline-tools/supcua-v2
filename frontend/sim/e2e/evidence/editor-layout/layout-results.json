@@ -1,0 +1,443 @@
+[
+  {
+    "scaling": 100,
+    "outer": "960x656",
+    "few": {
+      "viewport": [
+        944,
+        617
+      ],
+      "bottoms": [
+        577,
+        577,
+        577
+      ],
+      "doc": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "root": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "list": {
+        "client": 445,
+        "scroll": 445,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 519,
+          "scroll": 519,
+          "overflow": "hidden"
+        },
+        {
+          "client": 517,
+          "scroll": 517,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        944,
+        617
+      ],
+      "bottoms": [
+        577,
+        577,
+        577
+      ],
+      "doc": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "root": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "list": {
+        "client": 445,
+        "scroll": 750,
+        "top": 305
+      },
+      "buttons": [
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 519,
+          "scroll": 519,
+          "overflow": "hidden"
+        },
+        {
+          "client": 517,
+          "scroll": 517,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "scaling": 125,
+    "outer": "1200x821",
+    "few": {
+      "viewport": [
+        944,
+        618
+      ],
+      "bottoms": [
+        578,
+        578,
+        578
+      ],
+      "doc": [
+        944,
+        944,
+        618,
+        618
+      ],
+      "root": [
+        944,
+        944,
+        618,
+        618
+      ],
+      "list": {
+        "client": 446,
+        "scroll": 446,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 520,
+          "scroll": 520,
+          "overflow": "hidden"
+        },
+        {
+          "client": 518,
+          "scroll": 518,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        944,
+        618
+      ],
+      "bottoms": [
+        578,
+        578,
+        578
+      ],
+      "doc": [
+        944,
+        944,
+        618,
+        618
+      ],
+      "root": [
+        944,
+        944,
+        618,
+        618
+      ],
+      "list": {
+        "client": 446,
+        "scroll": 750,
+        "top": 304
+      },
+      "buttons": [
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 545,
+          "bottom": 569,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 520,
+          "scroll": 520,
+          "overflow": "hidden"
+        },
+        {
+          "client": 518,
+          "scroll": 518,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "scaling": 150,
+    "outer": "1440x985",
+    "few": {
+      "viewport": [
+        944,
+        617
+      ],
+      "bottoms": [
+        577,
+        577,
+        577
+      ],
+      "doc": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "root": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "list": {
+        "client": 445,
+        "scroll": 445,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 519,
+          "scroll": 519,
+          "overflow": "hidden"
+        },
+        {
+          "client": 517,
+          "scroll": 517,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        944,
+        617
+      ],
+      "bottoms": [
+        577,
+        577,
+        577
+      ],
+      "doc": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "root": [
+        944,
+        944,
+        617,
+        617
+      ],
+      "list": {
+        "client": 445,
+        "scroll": 750,
+        "top": 305
+      },
+      "buttons": [
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 544,
+          "bottom": 568,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 519,
+          "scroll": 519,
+          "overflow": "hidden"
+        },
+        {
+          "client": 517,
+          "scroll": 517,
+          "overflow": "hidden"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  }
+]

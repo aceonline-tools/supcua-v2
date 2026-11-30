@@ -83,7 +83,7 @@ class SimWindow {
     ico.className = 'ico';
     this.text.className = 'txt';
     this.titleEl.append(ico, this.text);
-    for (const g of ['–', '□', '✕']) {
+    for (const g of (role === 'editor' ? ['–', '✕'] : ['–', '□', '✕'])) {
       const b = document.createElement('div');
       b.className = 'g';
       b.textContent = g;
@@ -96,7 +96,7 @@ class SimWindow {
     this.blocker.addEventListener('mousedown', (e) => { e.preventDefault(); editor?.focus(); });
     this.clientEl.append(this.iframe);
     this.el.append(this.titleEl, this.clientEl, this.blocker);
-    for (const edge of EDGES) {
+    for (const edge of (role === 'editor' ? [] : EDGES)) {
       const h = document.createElement('div');
       h.className = 'h';
       h.dataset.edge = edge;
@@ -173,6 +173,7 @@ class SimWindow {
     Object.assign(this.iframe.style, { width: px(css.w), height: px(css.h), transform: `scale(${d / 96})` });
     this.el.dataset.outer = `${this.place.w}x${this.place.h}`;
     this.el.dataset.css = `${css.w}x${css.h}`;
+    if (this.role === 'editor') return;
     const b = Math.max(border, 6);
     const t = 2 * b;
     const set = (edge: string, s: Partial<CSSStyleDeclaration>) => Object.assign(this.el.querySelector<HTMLElement>(`[data-edge="${edge}"]`)!.style, s);

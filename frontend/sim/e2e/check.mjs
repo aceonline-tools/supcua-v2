@@ -79,13 +79,10 @@ for (const scaling of [100, 150]) {
 
     // resize the editor from its east edge and move it
     const before = await box(win(page, 'editor'));
-    const east = await box(win(page, 'editor').locator('[data-edge="e"]'));
-    await page.mouse.move(east.x + east.width / 2, east.y + east.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(east.x + east.width / 2 + 60, east.y + east.height / 2, { steps: 5 });
-    await page.mouse.up();
+    ok(`${tag} editor has no resize handles`, await win(page, 'editor').locator('[data-edge]').count() === 0);
+    ok(`${tag} main retains resize handles`, await win(page, 'main').locator('[data-edge]').count() === 8);
     const after = await box(win(page, 'editor'));
-    ok(`${tag} editor resizable`, after.width > before.width + 20, `${Math.round(before.width)} -> ${Math.round(after.width)}`);
+    ok(`${tag} editor fixed size`, after.width === before.width && after.height === before.height);
     const title = await box(win(page, 'editor').locator('.title'));
     await page.mouse.move(title.x + 150, title.y + title.height / 2);
     await page.mouse.down();

@@ -53,37 +53,20 @@ func TestBoundsPlacementCentresOnOwnerInsideWorkArea(t *testing.T) {
 	}
 }
 
-func TestRememberedBoundsPrecedenceValidityAndCorrection(t *testing.T) {
-	m := model.EditorWindow{X: 100, Y: 100, W: 900, H: 700, Version: model.EditorLayoutVersion}
-	o := computeEditorBounds(BoundsIn{CssW: 1200, CssH: 900, DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, Remembered: m})
-	if !o.FromMemory || o.Outer != (Rect{100, 100, 1000, 800}) {
-		t.Fatalf("%+v", o)
-	}
-	m.X = 1800 // mostly off the right edge: corrected into the work area
-	o = computeEditorBounds(BoundsIn{DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, Remembered: m})
-	if !o.FromMemory || o.Outer.R != 1920 {
-		t.Fatalf("%+v", o)
-	}
-	for name, bad := range map[string]model.EditorWindow{
-		"old layout": {X: 0, Y: 0, W: 900, H: 700, Version: 0},
-		"too small":  {X: 0, Y: 0, W: 300, H: 200, Version: model.EditorLayoutVersion},
-		"off screen": {X: 5000, Y: 5000, W: 900, H: 700, Version: model.EditorLayoutVersion},
-		"unset":      {},
-	} {
-		if ValidRemembered(bad, 96, work1080) {
-			t.Errorf("%s accepted", name)
+func TestRememberedSizeAndMaximizedAreAlwaysIgnored(t *testing.T) {
+	for _, version := range []int{0, model.EditorLayoutVersion} {
+		m := model.EditorWindow{X: 100, Y: 100, W: 1800, H: 1000, Maximized: true, Version: version}
+		o := computeEditorBounds(BoundsIn{CssW: 900, CssH: 600, DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, Remembered: m})
+		if o.Outer != (Rect{100, 100, 1016, 739}) {
+			t.Fatalf("version=%d: %+v", version, o)
 		}
-	}
-	o = computeEditorBounds(BoundsIn{CssW: 1000, CssH: 700, DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, OwnerCX: 960, OwnerCY: 520, Remembered: model.EditorWindow{X: 5000, Y: 5000, W: 900, H: 700, Version: model.EditorLayoutVersion}})
-	if o.FromMemory {
-		t.Fatal("off-screen memory must fall back to measurement")
 	}
 }
 
 func TestLayoutVersionMismatchInvalidatesTheSizeButKeepsThePosition(t *testing.T) {
 	old := model.EditorWindow{X: 300, Y: 200, W: 900, H: 700, Version: model.EditorLayoutVersion - 1}
 	o := computeEditorBounds(BoundsIn{CssW: 1000, CssH: 600, DPI: 96, FrameW: 16, FrameH: 39, Work: work1080, OwnerCX: 960, OwnerCY: 520, Remembered: old})
-	if o.FromMemory || o.Outer.W() != 1016 || o.Outer.H() != 639 {
+	if o.Outer.W() != 1016 || o.Outer.H() != 639 {
 		t.Fatalf("size must come from measurement: %+v", o)
 	}
 	if o.Outer.L != 300 || o.Outer.T != 200 {

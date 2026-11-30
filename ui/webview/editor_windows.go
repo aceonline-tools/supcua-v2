@@ -59,6 +59,8 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 	if err != nil {
 		return nil, err
 	}
+	win.SetWindowLong(hwnd, win.GWL_STYLE, win.GetWindowLong(hwnd, win.GWL_STYLE)&^(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX))
+	win.SetWindowPos(hwnd, 0, 0, 0, 0, 0, win.SWP_NOMOVE|win.SWP_NOSIZE|win.SWP_NOZORDER|win.SWP_NOACTIVATE|win.SWP_FRAMECHANGED)
 	w := &Window{host: u, role: rpc.RoleEditor, gen: u.genSeq.Add(1), owner: u.Window, hwnd: hwnd,
 		fixtureHTML: o.Fixture}
 	w.onCloseRequest = func() {
@@ -186,7 +188,7 @@ const wsExLayered = 0x00080000
 // loads, lays out and paints while nothing is visible; ShowEditorWindow then reveals it. UI thread.
 func (w *Window) stageEditor() {
 	ex := win.GetWindowLong(w.hwnd, win.GWL_EXSTYLE)
-	// NOACTIVATE keeps every show (a remembered-maximised one included) from taking focus while transparent.
+	// NOACTIVATE keeps staging from taking focus while transparent.
 	win.SetWindowLong(w.hwnd, win.GWL_EXSTYLE, ex|wsExLayered|wsExNoActivate)
 	if r, _, _ := procSetLayeredWindowAttributes.Call(uintptr(w.hwnd), 0, 0, 2); r == 0 {
 		win.SetWindowLong(w.hwnd, win.GWL_EXSTYLE, ex)
@@ -279,7 +281,7 @@ func (u *UI) PrepareEditorWindow(gen uint64, remembered *[4]int) (MonitorFacts, 
 	}
 	var mon win.HMONITOR
 	if remembered != nil {
-		r := win.RECT{Left: int32(remembered[0]), Top: int32(remembered[1]), Right: int32(remembered[2]), Bottom: int32(remembered[3])}
+		r := win.RECT{Left: int32(remembered[0]), Top: int32(remembered[1]), Right: int32(remembered[0]) + 1, Bottom: int32(remembered[1]) + 1}
 		h, _, _ := procMonitorFromRect.Call(uintptr(unsafe.Pointer(&r)), 0)
 		mon = win.HMONITOR(h)
 	}
@@ -298,7 +300,7 @@ func (u *UI) PrepareEditorWindow(gen uint64, remembered *[4]int) (MonitorFacts, 
 	w.preparing = false
 	f.DPI = windowDPI(w.hwnd)
 	var fr win.RECT
-	procAdjustWindowRectExForDpi.Call(uintptr(unsafe.Pointer(&fr)), uintptr(win.WS_OVERLAPPEDWINDOW), 0, 0, uintptr(f.DPI))
+	procAdjustWindowRectExForDpi.Call(uintptr(unsafe.Pointer(&fr)), uintptr(uint32(win.GetWindowLong(w.hwnd, win.GWL_STYLE))), 0, 0, uintptr(f.DPI))
 	f.FrameW, f.FrameH = int(fr.Right-fr.Left), int(fr.Bottom-fr.Top)
 	var or win.RECT
 	if win.GetWindowRect(u.hwnd, &or) && win.IsWindowVisible(u.hwnd) && !win.IsIconic(u.hwnd) {
@@ -310,32 +312,9 @@ func (u *UI) PrepareEditorWindow(gen uint64, remembered *[4]int) (MonitorFacts, 
 }
 
 // PlaceEditorWindow sets the outer rectangle of the hidden editor. UI thread only.
-func (u *UI) PlaceEditorWindow(gen uint64, l, t, r, b int, maximized bool) {
+func (u *UI) PlaceEditorWindow(gen uint64, l, t, r, b int, _ bool) {
 	if w := u.editor; w != nil && w.gen == gen && w.hwnd != 0 {
 		win.SetWindowPos(w.hwnd, 0, int32(l), int32(t), int32(r-l), int32(b-t), win.SWP_NOZORDER|win.SWP_NOACTIVATE)
-		w.wantMax = maximized
-		if w.staged && maximized && !w.shownOnce {
-			// Maximise now, while transparent, with the intended NORMAL rectangle as the restore
-			// position (workspace coordinates), so the page lays out and paints at the final size and
-			// the reveal changes nothing but opacity. WS_EX_NOACTIVATE is set on the staged window.
-			dx, dy := workOffset(w.hwnd)
-			wp := win.WINDOWPLACEMENT{ShowCmd: win.SW_SHOWMAXIMIZED, RcNormalPosition: win.RECT{Left: int32(l) - dx, Top: int32(t) - dy, Right: int32(r) - dx, Bottom: int32(b) - dy}}
-			wp.Length = uint32(unsafe.Sizeof(wp))
-			prev := win.GetForegroundWindow()
-			if !win.SetWindowPlacement(w.hwnd, &wp) {
-				win.ShowWindow(w.hwnd, win.SW_SHOWMAXIMIZED)
-			}
-			// Maximising activates whatever the extended styles say; hand the focus straight back, the
-			// reveal activates the window for real.
-			if win.GetForegroundWindow() == w.hwnd && prev != w.hwnd {
-				switch {
-				case prev == 0 || !isWindow(prev) || !win.IsWindowVisible(prev):
-					log.Printf("webview: editor focus hand-back skipped: previous foreground window %#x is gone or hidden; the editor keeps it until the reveal", uintptr(prev))
-				case !win.SetForegroundWindow(prev) || win.GetForegroundWindow() != prev:
-					log.Printf("webview: editor focus hand-back to %#x failed (foreground is %#x); the editor keeps it until the reveal", uintptr(prev), uintptr(win.GetForegroundWindow()))
-				}
-			}
-		}
 	}
 }
 
@@ -357,8 +336,6 @@ func (u *UI) ShowEditorWindow(gen uint64) bool {
 	switch {
 	case win.IsIconic(w.hwnd):
 		win.ShowWindow(w.hwnd, win.SW_RESTORE)
-	case !win.IsWindowVisible(w.hwnd) && w.wantMax && !w.shownOnce:
-		win.ShowWindow(w.hwnd, win.SW_SHOWMAXIMIZED)
 	case !win.IsWindowVisible(w.hwnd):
 		win.ShowWindow(w.hwnd, win.SW_SHOW)
 	}

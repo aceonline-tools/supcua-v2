@@ -433,7 +433,7 @@ func (c *windowCtl) measured(token uint64, cssW, cssH int) (measuredResult, erro
 		return measuredResult{Next: "show"}, nil
 	}
 	out := computeEditorBounds(c.boundsInLocked(cssW, cssH))
-	if out.WidthClamped && !out.FromMemory && c.tries < maxMeasureTries {
+	if out.WidthClamped && c.tries < maxMeasureTries {
 		c.tries++
 		c.token++
 		c.armMeasureLocked(gen)
@@ -467,7 +467,7 @@ func (c *windowCtl) present(gen uint64, out BoundsOut) {
 		}
 	}
 	c.mu.Unlock()
-	c.h.PlaceEditor(gen, out.Outer, out.Maximized)
+	c.h.PlaceEditor(gen, out.Outer, false)
 	otrace.At("placed")
 	if !c.h.EditorStaged(gen) {
 		c.h.ShowEditor(gen)
@@ -780,7 +780,7 @@ func (c *windowCtl) saveBounds(r Rect, maximized bool) {
 	if c.b.d.Config == nil || r.W() <= 0 || r.H() <= 0 {
 		return
 	}
-	want := model.EditorWindow{X: r.L, Y: r.T, W: r.W(), H: r.H(), Maximized: maximized, Version: model.EditorLayoutVersion}
+	want := model.EditorWindow{X: r.L, Y: r.T, W: r.W(), H: r.H(), Maximized: false, Version: model.EditorLayoutVersion}
 	if c.b.d.Config.Get().EditorWindow == want {
 		return
 	}

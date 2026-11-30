@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
+	"github.com/yanmad27/supcua-v2/storage"
 )
 
 // ---- fakes ----
@@ -624,7 +625,7 @@ func TestMeasureAckShowsAFallbackImmediately(t *testing.T) {
 	}
 }
 
-func TestBoundsPersistedOnCloseAndRememberedOnReopen(t *testing.T) {
+func TestBoundsPersistedOnCloseButOnlyPositionRememberedOnReopen(t *testing.T) {
 	e := newEdRig(t, edScript("a"))
 	e.openAll(t, "a")
 	e.h.bounds = Rect{200, 100, 1100, 800}
@@ -636,8 +637,8 @@ func TestBoundsPersistedOnCloseAndRememberedOnReopen(t *testing.T) {
 		t.Fatalf("%+v", got)
 	}
 	e.openAll(t, "a")
-	if e.h.bounds != (Rect{200, 100, 1100, 800}) {
-		t.Fatalf("remembered bounds take precedence: %+v", e.h.bounds)
+	if e.h.bounds != (Rect{200, 100, 1216, 839}) {
+		t.Fatalf("measured size at remembered position: %+v", e.h.bounds)
 	}
 }
 
@@ -1289,17 +1290,25 @@ func TestFailedRevealRollsTheEditorBackAndReEnablesMain(t *testing.T) {
 	}
 }
 
-func TestRememberedMaximizedStagedWindowIsNotShownBeforePainted(t *testing.T) {
+func TestOldMaximizedAndSizeIgnoredWhileStagedUntilPainted(t *testing.T) {
 	e := newEdRig(t, edScript("a"))
 	e.h.staged = true
-	e.b.d.Config.Update(func(a *model.AppConfig) {
-		a.EditorWindow = model.EditorWindow{X: 10, Y: 10, W: 1000, H: 700, Maximized: true, Version: model.EditorLayoutVersion}
-	})
+	persisted := storage.NewConfigStore(filepath.Join(t.TempDir(), "config.json"))
+	cfg := model.DefaultConfig()
+	cfg.EditorWindow = model.EditorWindow{X: 10, Y: 10, W: 1800, H: 1000, Maximized: true, Version: model.EditorLayoutVersion}
+	if err := persisted.Save(cfg); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := NewConfigService(persisted)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.b.d.Config = loaded
 	e.mustCall(t, "editor.openWindow", `{"id":"a"}`)
 	e.mustCall(t, "editor.windowReady", ``)
 	e.mustCall(t, "editor.measured", `{"token":1,"cssW":1000,"cssH":700,"dpr":1}`)
-	if !e.h.maximized || e.h.countLog("show") != 0 {
-		t.Fatalf("placed maximised, but nothing activates before painted: max=%v %v", e.h.maximized, e.h.log)
+	if e.h.maximized || e.h.countLog("show") != 0 || e.h.bounds.W() != 1016 || e.h.bounds.H() != 739 {
+		t.Fatalf("old maximized state ignored, nothing activates before painted: max=%v %v", e.h.maximized, e.h.log)
 	}
 	e.mustCall(t, "editor.painted", ``)
 	if e.h.countLog("show") != 1 {

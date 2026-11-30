@@ -171,10 +171,10 @@ describe('editor window bounds (bridge/bounds.go computeEditorBounds)', () => {
     expect([small.place.w, small.place.h]).toEqual([mw, mh]);
     expect(mw).toBe(EDITOR_MIN_CSS.w + 16);
   });
-  it('uses remembered bounds (clamped into the work area) and ignores the measured size', () => {
+  it('uses measured size and only remembers the position (clamped into the work area)', () => {
     const b = editorBounds(980, 760, 96, workArea(100), owner, { x: 1900, y: 1000, w: 800, h: 600 });
-    expect(b.fromMemory).toBe(true);
-    expect(b.place).toEqual({ x: 1120, y: 432, w: 800, h: 600 });
+    expect(b.fromMemory).toBe(false);
+    expect(b.place).toEqual({ x: 924, y: 233, w: 996, h: 799 });
   });
   it('only the editor-window version gets the second window', () => {
     expect(['v1.2.1', 'v1.2.3', 'v1.3.0'].some((v) => hasEditorWindow(v as never))).toBe(false);
