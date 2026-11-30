@@ -3,7 +3,7 @@ import { flushSync, mount, unmount } from 'svelte';
 import { createClient, type Client } from '../api/client';
 import { MockBackend } from '../api/mock';
 import { AppStore } from './store.svelte';
-import { applyScrollbarMetrics, MeasureController, scrollbarWidth } from './measure';
+import { MeasureController } from './measure';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { pageGen, pageRole } from './role';
 import { decisions, editorStore } from './test-editor';
@@ -13,6 +13,7 @@ import EditorApp from '../components/EditorApp.svelte';
 import typesSrc from '../api/types.ts?raw';
 import storeSrc from './store.svelte.ts?raw';
 import appSrc from '../App.svelte?raw';
+import cssSrc from '../app.css?raw';
 
 const settle = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); flushSync(); };
 const calls = (m: MockBackend, name: string) => m.calls.filter((c) => c.method === name);
@@ -263,12 +264,13 @@ describe('measure handshake', () => {
   });
 });
 
-describe('scrollbar metrics', () => {
-  it('publishes the scrollbar width and the matching column weights (0 for overlay scrollbars)', () => {
-    expect(scrollbarWidth()).toBe(0);
-    applyScrollbarMetrics();
-    const st = document.documentElement.style;
-    expect(st.getPropertyValue('--sbw')).toBe('0px');
+describe('fixed editor tracks', () => {
+  it('keeps 320/460/250px tracks independent of native scrollbars', () => {
+    expect(cssSrc).toMatch(/\.editor-grid\{[^}]*grid-template-columns:320px 460px 250px/);
+    expect(cssSrc).not.toContain('--sbw');
+    const columns = cssSrc.match(/\.editor-col\{[^}]*\}/)?.[0];
+    expect(columns).toContain('overflow-y:auto');
+    expect(columns).not.toContain('scrollbar-gutter:stable');
   });
 });
 

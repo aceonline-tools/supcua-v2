@@ -5,7 +5,7 @@ import keyseq from '../components/KeySequenceInput.svelte?raw';
 
 describe('layout stability rules', () => {
   it('reserves scrollbar space on every scroll container', () => {
-    for (const s of ['main', '.action-list .list', '.combo-list', '.dialog-body', 'textarea']) {
+    for (const s of ['main', '.combo-list', '.dialog-body', 'textarea']) {
       expect(css).toMatch(new RegExp(`${s.replace('.', '\\.')}[^{]*\\{scrollbar-gutter:stable`));
     }
     expect(keyseq).toContain('scrollbar-gutter: stable');
@@ -31,13 +31,13 @@ describe('layout stability rules', () => {
   });
   it('the editor root never scrolls; form overflow stays reachable when clamped', () => {
     expect(css).toMatch(/\.editor-main>\.editor-grid\{flex:1 1 0;min-height:0;grid-template-rows:minmax\(0,1fr\)\}/);
-    expect(css).toMatch(/\.editor-col\{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-gutter:stable\}/);
+    expect(css).toMatch(/\.editor-col\{display:flex;flex-direction:column;gap:8px;overflow-y:auto\}/);
     expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
     expect(css).toMatch(/html\[data-measure\] \.editor-main>\.editor-grid\{flex:none/);
     expect(css).not.toMatch(/html\[data-measure\] \.editor-col\{overflow:visible\}/); // form columns remain non-scrolling during measurement
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
-    expect(css).toContain('grid-template-columns:calc(320px + var(--sbw,0px)) calc(460px + var(--sbw,0px)) 250px');
+    expect(css).toContain('grid-template-columns:320px 460px 250px');
   });
   it('never changes box metrics on selection', () => {
     expect(css).not.toMatch(/\.(nav\.active|chosen|selected)\{[^}]*(font-weight|border-width|padding|margin)/);

@@ -3,23 +3,6 @@ import type { Client } from '../api/client';
 const MAX_ROUNDS = 4;
 const clampPx = (v: number) => Math.min(8192, Math.max(1, Math.ceil(v)));
 
-// Reserve form gutters during natural measurement too, so clamping cannot change wrapping.
-export function scrollbarWidth(doc: Document = document): number {
-  const probe = doc.createElement('div');
-  probe.style.cssText = 'position:absolute;visibility:hidden;overflow:scroll;width:100px;height:100px;top:-200px';
-  doc.body.append(probe);
-  const w = probe.offsetWidth - probe.clientWidth;
-  probe.remove();
-  return Math.max(0, w);
-}
-
-export function applyScrollbarMetrics(doc: Document = document): number {
-  const w = scrollbarWidth(doc);
-  const st = doc.documentElement.style;
-  st.setProperty('--sbw', `${w}px`);
-  return w;
-}
-
 export interface MeasureEnv {
   root: () => HTMLElement | null;
   ready: () => Promise<void>;
