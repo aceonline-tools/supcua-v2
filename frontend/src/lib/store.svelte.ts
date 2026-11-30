@@ -159,10 +159,9 @@ export class AppStore {
       }),
     );
     // Modality is independent of the renderer-health app.ready handshake.
-    let mainSync: Promise<unknown> | undefined;
     if (this.role === 'main') {
       this.disposers.push(this.api.on('main.enabled', (e) => { this.mainEnabled = e.enabled; }));
-      mainSync = this.api.call('main.syncEnabled');
+      void this.api.call('main.syncEnabled').catch(() => {});
     }
     if (this.role === 'main') this.disposers.push(
       this.api.on('scripts.changed', () => void this.loadScripts()),
@@ -190,7 +189,6 @@ export class AppStore {
       this.api.on('app.closing', () => void this.onAppClosing()),
     );
     try {
-      if (mainSync) await mainSync;
       this.boot = await this.api.call('app.getBootState');
       if (this.boot.mode !== 'main') {
         await this.api.call('app.ready');

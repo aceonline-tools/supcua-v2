@@ -24,7 +24,7 @@ A main-renderer reset intentionally leaves a separate live editor untouched. It 
 
 ## Single source and latency
 
-`ui/webview/window_windows.go` calls the asynchronous publisher immediately after its existing `EnableWindow`. That native enabled bit is the sole source. Close teardown and startup rollback already re-enable main before destroy. The hotkey gate can remain raised during recovery, so `state.editor_open` is deliberately not used. A separate main-only `main.syncEnabled` RPC requests this publication immediately after subscribing, before boot/state/scripts/settings loads. It never calls recovery.Ready or marks boot healthy. `app.ready` remains success-only inside the original init try block. Four failed-load cases assert no app.ready; a pending-boot case proves blur resync precedes load completion. Main-only `main.enabled` events update AppStore; only App.svelte owns the blur wrapper. Tray and game overlay do not load this component.
+`ui/webview/window_windows.go` calls the asynchronous publisher immediately after its existing `EnableWindow`. That native enabled bit is the sole source. Close teardown and startup rollback already re-enable main before destroy. The hotkey gate can remain raised during recovery, so `state.editor_open` is deliberately not used. A separate main-only `main.syncEnabled` RPC requests this publication immediately after subscribing, before boot/state/scripts/settings loads. It is fire-and-forget and never gates boot, calls recovery.Ready or marks boot healthy. `app.ready` remains success-only inside the original init try block. Four failed-load cases assert no app.ready; a pending-reply case proves boot and readiness proceed without waiting for modality; a rejected-sync case proves sync failure does not stop healthy initialization. Main-only `main.enabled` events update AppStore; only App.svelte owns the blur wrapper. Tray and game overlay do not load this component.
 
 The added open-path work is one nonblocking queue post. The Win32 read, encoding, event dispatch, Svelte update and paint run afterward. There is no RPC, await, sleep, COM call or frontend measurement added before editor show. `ui/open_latency_selftest_windows.go` and editor layout/sizing are unchanged. Actual Windows latency remains for existing CI to measure.
 
@@ -32,7 +32,7 @@ The added open-path work is one nonblocking queue post. The Win32 read, encoding
 
 - `go test ./...`: pass.
 - `npm ci`: pass, zero vulnerabilities reported.
-- `npm test`: 41 files, 425 tests passed.
+- `npm test`: 41 files, 426 tests passed.
 - `npm run check`: zero errors/warnings.
 - `npm run i18n:check`: pass.
 - `npm run sim:test`: 55 tests passed.

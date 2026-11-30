@@ -1,5 +1,4 @@
-R1 source: independent early main.syncEnabled; app.ready only on successful initialization.
-Mutation: replace `this.mainEnabled = e.enabled` with `if (!e.enabled) this.mainEnabled = false`.
+Final fire-and-forget source. Mutation: suppress mainEnabled=true handling.
 Command: npm test -- --run src/lib/mainBlur.test.ts
 Result: exit 1; eight clear assertions fail. Source restored immediately afterward.
 
@@ -10,21 +9,21 @@ Result: exit 1; eight clear assertions fail. Source restored immediately afterwa
 
  RUN  v5.1.0 /private/tmp/main-blur/frontend
 
- ❯ src/lib/mainBlur.test.ts (10 tests | 8 failed) 296ms
-   ❯ main content blur follows native modality (10)
-     × opens blurred and clears on save 85ms
-     × opens blurred and clears on discard 20ms
-     × opens blurred and clears on error-recovery 45ms
-     × restores disabled state when main attaches/reloads during an editor session 26ms
-     × resyncs native modality after reload when app.getBootState fails 8ms
-     × resyncs native modality after reload when state.get fails 27ms
-     × resyncs native modality after reload when scripts.list fails 21ms
-     × resyncs native modality after reload when settings.get fails 29ms
+ ❯ src/lib/mainBlur.test.ts (11 tests | 8 failed) 1175ms
+   ❯ main content blur follows native modality (11)
+     × opens blurred and clears on save 328ms
+     × opens blurred and clears on discard 28ms
+     × opens blurred and clears on error-recovery 204ms
+     × restores disabled state when main attaches/reloads during an editor session 127ms
+     × resyncs native modality after reload when app.getBootState fails 321ms
+     × resyncs native modality after reload when state.get fails 54ms
+     × resyncs native modality after reload when scripts.list fails 26ms
+     × resyncs native modality after reload when settings.get fails 14ms
 
  Test Files  1 failed (1)
-      Tests  8 failed | 2 passed (10)
-   Start at  17:26:16
-   Duration  2.70s (transform 41%, environment 37%, tests 11%, import 10%)
+      Tests  8 failed | 3 passed (11)
+   Start at  17:31:01
+   Duration  5.86s (transform 35%, environment 34%, tests 24%, import 7%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
@@ -81,13 +80,13 @@ AssertionError: expected false to be true // Object.is equality
 - true
 + false
 
- ❯ src/lib/mainBlur.test.ts:103:38
-    101|         expect(reloaded.mainEnabled).toBe(false);
-    102|         s.hub.failWindow('renderer', 'recovery');
-    103|         expect(reloaded.mainEnabled).toBe(true);
+ ❯ src/lib/mainBlur.test.ts:136:38
+    134|         expect(reloaded.mainEnabled).toBe(false);
+    135|         s.hub.failWindow('renderer', 'recovery');
+    136|         expect(reloaded.mainEnabled).toBe(true);
        |                                      ^
-    104|       } finally { reloaded?.dispose(); s.store.dispose(); await unmoun…
-    105|     });
+    137|       } finally { reloaded?.dispose(); s.store.dispose(); await unmoun…
+    138|     });
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
 
