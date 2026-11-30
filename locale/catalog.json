@@ -182,8 +182,8 @@
   "vi": "Trình soạn thảo đã dừng: không còn phản hồi"
  },
  "error.internal.editor_reveal": {
-  "en": "the editor window could not be shown",
-  "vi": "Không hiện được cửa sổ soạn thảo"
+  "en": "The editor stopped: the editor window could not be shown",
+  "vi": "Trình soạn thảo đã dừng: không hiện được cửa sổ soạn thảo"
  },
  "error.internal.editor_stopped": {
   "en": "The editor stopped",

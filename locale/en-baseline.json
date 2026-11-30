@@ -41,7 +41,7 @@
  "error.internal.editor_measure": "The editor stopped: could not prepare the editor window",
  "error.internal.editor_recovered": "The editor stopped; your draft was saved to {path}",
  "error.internal.editor_renderer": "The editor stopped: the editor stopped responding",
- "error.internal.editor_reveal": "the editor window could not be shown",
+ "error.internal.editor_reveal": "The editor stopped: the editor window could not be shown",
  "error.internal.editor_stopped": "The editor stopped",
  "error.internal.editor_timeout": "The editor stopped: the editor window did not start in time",
  "error.invalid_setting": "invalid setting",

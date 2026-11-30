@@ -121,11 +121,11 @@ it('maps every emitted Go editor failure stage and recovery paths without render
     mock.push('editor.windowFailed', { gen: 1, stage, message: 'server-only english' });
     expect(store.error?.field).toBe(`editor_${stage}`);
     i18n.set('en');
-    expect(errorMessage(store.error!)).toContain(message);
-    if (stage === 'reveal') expect(errorMessage(store.error!)).toBe(message);
+    expect(errorMessage(store.error!)).toBe(`The editor stopped: ${message}`);
     i18n.set('vi');
     flushSync();
     expect(errorMessage(store.error!)).not.toMatch(/server-only english|Lỗi nội bộ/);
+    if (stage === 'reveal') expect(errorMessage(store.error!)).toBe('Trình soạn thảo đã dừng: không hiện được cửa sổ soạn thảo');
   }
   mock.push('editor.windowFailed', { gen: 1, stage: 'future', message: 'server-only english' });
   expect(errorMessage(store.error!)).toBe('Trình soạn thảo đã dừng');
@@ -165,6 +165,33 @@ it('ignores an older settings response arriving after the latest response', asyn
   flushSync();
   expect(i18n.lang).toBe('vi');
   expect(store.settings?.language).toBe('vi');
+  expect(host.querySelector('h1')?.textContent).toBe('Script');
+});
+
+it.each(['before', 'after'])('keeps an older successful settings response when a newer request fails %s it applies', async (when) => {
+  const { store } = await boot();
+  const original = { ...store.settings };
+  let older!: (v: unknown) => void;
+  let rejectNewer!: (e: Error) => void;
+  store.api.call = vi.fn()
+    .mockImplementationOnce(() => new Promise((r) => { older = r; }))
+    .mockImplementationOnce(() => new Promise((_, reject) => { rejectNewer = reject; }));
+  const a = store.loadSettings();
+  const b = store.loadSettings().catch((e) => e);
+  if (when === 'before') {
+    rejectNewer(new TypeError('newer request failed'));
+    expect(await b).toBeInstanceOf(TypeError);
+  }
+  older({ ...original, language: 'vi' });
+  await a;
+  expect(store.settings?.language).toBe('vi');
+  expect(i18n.lang).toBe('vi');
+  if (when === 'after') {
+    rejectNewer(new TypeError('newer request failed'));
+    expect(await b).toBeInstanceOf(TypeError);
+  }
+  flushSync();
+  expect(i18n.lang).toBe('vi');
   expect(host.querySelector('h1')?.textContent).toBe('Script');
 });
 

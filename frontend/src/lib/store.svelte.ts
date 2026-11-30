@@ -213,19 +213,21 @@ export class AppStore {
   }
 
   private settingsSeq = 0;
+  private settingsApplied = 0;
 
   async loadSettings(): Promise<void> {
     const request = ++this.settingsSeq;
     const seq = this.sidebarSeq;
     const confirms = this.ovConfirms;
     const next = await this.api.call('settings.get');
-    if (request !== this.settingsSeq) return;
+    if (request < this.settingsApplied) return;
     if (this.sidebarSeq !== seq || this.sidebarPending > 0) next.sidebar_collapsed = this.settings?.sidebar_collapsed ?? next.sidebar_collapsed;
     const stale = this.ovServer !== null && confirms !== this.ovConfirms;
     if (!stale) this.ovServer = { ...next.overlay_style };
     const lang = parseLocale(next.language);
     if (lang && next.language !== this.settings?.language) i18n.set(lang);
     this.settings = next;
+    this.settingsApplied = request;
     this.composeOverlay();
     if (stale) void this.loadSettings();
   }

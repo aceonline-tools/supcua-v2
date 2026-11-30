@@ -7,7 +7,7 @@ The main-window UI (excluding the Settings body and editor) translates live into
 ## Results
 
 - macOS 26.6 arm64, Node 26.5.0, installed Google Chrome through Playwright.
-- `npm test`: 37 files, 366 tests passed, including comparison/conditional literal-scan negative proofs, saved-language startup, retained-error rendering without calls, update stale/apply failures, client timeout/disconnection, save.failed, and editor stage/recovery mapping.
+- `npm test`: 37 files, 368 tests passed, including comparison/conditional literal-scan negative proofs, saved-language startup, retained-error rendering without calls, update stale/apply failures, client timeout/disconnection, save.failed, and editor stage/recovery mapping.
 - `npm run check`: 0 errors, 0 warnings.
 - `npm run build` and `npm run sim:build`: passed. The simulator compiler fix affects its shell build configuration; the app build configuration is unchanged.
 - `npm run sim:test`: 2 files, 53 tests passed.
@@ -55,11 +55,11 @@ The room journal rejected task `i18n-c3` with `unknown-task`; this does not affe
 
 ## Review revision after 6fadc72
 
-S1: `reveal` maps to `error.internal.editor_reveal`, with English exactly `the editor window could not be shown`, matching Go. Unknown stages map to `error.internal.editor_stopped` (`The editor stopped`). The integration test reads the current Go failure stages, checks their mappings and the exact reveal message, and verifies that shutdown is suppressed before event emission.
+S1: `reveal` maps to `error.internal.editor_reveal`, with English `The editor stopped: the editor window could not be shown`, preserving the prefix and exact Go message. Unknown stages map to `error.internal.editor_stopped` (`The editor stopped`). The integration test reads the current Go failure stages, asserts every stage equals `The editor stopped: ${message}` and checks the Vietnamese reveal message, and verifies that shutdown is suppressed before event emission.
 
 S2: non-ApiError exceptions retain the `error.something_wrong` identity; a thrown TypeError is rendered as `Something went wrong` / `Đã xảy ra lỗi`, without exposing diagnostic text.
 
-N3: a request sequence rejects older `settings.get` responses before they mutate settings or language. A controlled out-of-order response test proves that a late English response cannot overwrite the newer Vietnamese one.
+N3: a request sequence rejects `settings.get` responses older than the last successfully applied response before they mutate settings or language. The applied counter advances only after settings are assigned, so a newer failed request cannot discard an older success. Two failure-order tests cover a newer failure both before and after the older response applies. A controlled out-of-order response test proves that a late English response cannot overwrite the newer Vietnamese one.
 
 N5: layout keys now include the document element index, so two generic paragraphs cannot mask each other. Every Vietnamese finding in the final JSON/Markdown is explicitly classified against the same English element and viewport. No scan-artifact exemptions or ellipsis markers were introduced.
 
