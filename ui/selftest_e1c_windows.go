@@ -352,6 +352,14 @@ func (s *SelfTest) realEditorSuite() {
 		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerColumn=%v columnH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
 	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())
+	layoutRaw, layoutErr := s.driveEd(`(function(){var cols=[].slice.call(document.querySelector('.editor-grid').children);var bottoms=cols.map(function(e,i){return (i===0?e.firstElementChild:e).getBoundingClientRect().bottom});var tops=[].slice.call(document.querySelectorAll('.action-tools button')).map(function(e){return e.getBoundingClientRect().top});return {equal:Math.max.apply(null,bottoms)-Math.min.apply(null,bottoms)<=1,singleRow:Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1,bottoms:bottoms,tops:tops}})()`, 5*time.Second)
+	var layout struct {
+		Equal     bool `json:"equal"`
+		SingleRow bool `json:"singleRow"`
+	}
+	layoutParse := json.Unmarshal(layoutRaw, &layout)
+	s.estep("three card bottoms align within 1px and action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
+
 	s.shot("1-new-natural-editor", h)
 	s.shot("1-new-natural-main-disabled", s.UI.HWND())
 

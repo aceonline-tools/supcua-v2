@@ -172,14 +172,6 @@ export function editorBounds(
   const f = editorFrame(dpi);
   const [minW, minH] = editorMinSize(dpi, work);
   const clampTo = (v: number, lo: number, hi: number) => clampInt(v, lo, Math.max(lo, hi));
-  if (remembered) {
-    const w = clampTo(remembered.w, minW, ww);
-    const h = clampTo(remembered.h, minH, wh);
-    return {
-      place: { w, h, x: clampTo(remembered.x, work.L, work.R - w), y: clampTo(remembered.y, work.T, work.B - h) },
-      clamped: false, widthClamped: false, remeasureCssW: 0, fromMemory: true,
-    };
-  }
   const cw = clampTo(cssW, EDITOR_MIN_CSS.w, MAX_CSS);
   const ch = clampTo(cssH, EDITOR_MIN_CSS.h, MAX_CSS);
   let w = scalePx(cw, dpi) + f.w;
@@ -195,7 +187,7 @@ export function editorBounds(
   w = Math.max(w, minW);
   h = Math.max(h, minH);
   return {
-    place: { w, h, x: clampTo(owner.cx - Math.trunc(w / 2), work.L, work.R - w), y: clampTo(owner.cy - Math.trunc(h / 2), work.T, work.B - h) },
+    place: { w, h, x: clampTo(remembered?.x ?? owner.cx - Math.trunc(w / 2), work.L, work.R - w), y: clampTo(remembered?.y ?? owner.cy - Math.trunc(h / 2), work.T, work.B - h) },
     clamped, widthClamped, remeasureCssW, fromMemory: false,
   };
 }

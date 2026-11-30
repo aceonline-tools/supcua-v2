@@ -14,7 +14,6 @@ const (
 	// FallbackCssW × FallbackCssH is the failure-only size when measurement does not complete.
 	FallbackCssW, FallbackCssH = 960, 720
 	maxCss                     = 8192
-	minVisibleW, minVisibleH   = 120, 60 // a remembered rect must overlap a work area by at least this
 )
 
 // BoundsIn is everything computeEditorBounds needs; the host fills the monitor facts.
@@ -33,8 +32,6 @@ type BoundsOut struct {
 	Clamped       bool // the outer size was reduced to fit the work area
 	WidthClamped  bool // the width was reduced: the content reflows, so ask for a remeasure
 	RemeasureCssW int  // CSS width to lay out at when WidthClamped
-	FromMemory    bool // remembered bounds were used (measured size ignored)
-	Maximized     bool
 }
 
 func scalePx(css, dpi int) int { return (css*dpi + 95) / 96 } // ceil(css*dpi/96)
@@ -52,34 +49,15 @@ func clampInt(v, lo, hi int) int {
 	return v
 }
 
-// ValidRemembered reports whether remembered bounds may be reused: set, current layout version,
-// at least the minimum size and overlapping the work area by minVisibleW × minVisibleH.
-func ValidRemembered(m model.EditorWindow, dpi int, work Rect) bool {
-	if m.Version != model.EditorLayoutVersion {
-		return false
-	}
-	return validRect(m, dpi, work)
-}
-
-// validRect is the geometric part: set, at least the minimum size, overlapping the work area.
-func validRect(m model.EditorWindow, dpi int, work Rect) bool {
-	if m.W <= 0 || m.H <= 0 {
-		return false
-	}
-	if dpi <= 0 {
-		dpi = 96
-	}
-	if m.W < scalePx(MinCssW, dpi) || m.H < scalePx(MinCssH, dpi) {
-		return false
-	}
-	ox := min(m.X+m.W, work.R) - max(m.X, work.L)
-	oy := min(m.Y+m.H, work.B) - max(m.Y, work.T)
-	return ox >= minVisibleW && oy >= minVisibleH
+// rememberedPosition accepts a stored on-screen origin; old dimensions only indicate that a
+// position was saved. Their magnitudes and the layout version never affect the measured size.
+func rememberedPosition(m model.EditorWindow, work Rect) bool {
+	return m.W > 0 && m.H > 0 && m.X >= work.L && m.X < work.R && m.Y >= work.T && m.Y < work.B
 }
 
 // computeEditorBounds converts the page's natural CSS size into the editor's outer rectangle:
 // scale by the real DPI, add the frame, raise to the minimum, clamp to the work area and place it.
-// Remembered valid bounds take precedence (corrected into the work area).
+// A remembered position may be reused; remembered size and maximized state are ignored.
 func computeEditorBounds(in BoundsIn) BoundsOut {
 	dpi := in.DPI
 	if dpi <= 0 {
@@ -89,17 +67,8 @@ func computeEditorBounds(in BoundsIn) BoundsOut {
 	minW := min(scalePx(MinCssW, dpi)+in.FrameW, workW)
 	minH := min(scalePx(MinCssH, dpi)+in.FrameH, workH)
 
-	if ValidRemembered(in.Remembered, dpi, in.Work) {
-		w := clampInt(in.Remembered.W, minW, workW)
-		h := clampInt(in.Remembered.H, minH, workH)
-		x := clampInt(in.Remembered.X, in.Work.L, in.Work.R-w)
-		y := clampInt(in.Remembered.Y, in.Work.T, in.Work.B-h)
-		return BoundsOut{Outer: Rect{x, y, x + w, y + h}, FromMemory: true, Maximized: in.Remembered.Maximized}
-	}
-
-	// A layout-version change invalidates the remembered SIZE only: the measured size is used at the
-	// remembered position (corrected into the work area), per contract §9.
-	keepPos := in.Remembered.Version != model.EditorLayoutVersion && validRect(in.Remembered, dpi, in.Work)
+	// Remember only a reachable position. Size and maximized state always come from content.
+	keepPos := rememberedPosition(in.Remembered, in.Work)
 
 	cssW := clampInt(in.CssW, MinCssW, maxCss)
 	cssH := clampInt(in.CssH, MinCssH, maxCss)

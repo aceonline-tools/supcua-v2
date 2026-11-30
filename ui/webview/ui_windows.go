@@ -428,6 +428,11 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 		u := w.host
 		switch msg {
 		case win.WM_SIZE:
+			if w.role == rpc.RoleEditor && wp == 2 /* SIZE_MAXIMIZED */ {
+				// ShowWindow(SW_MAXIMIZE) bypasses WM_SYSCOMMAND; restore synchronously.
+				win.ShowWindow(hwnd, win.SW_RESTORE)
+				return 0
+			}
 			w.browser.Resize()
 		case win.WM_SHOWWINDOW:
 			if wp != 0 {
@@ -464,6 +469,10 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 		}
 		if w.role == rpc.RoleEditor {
 			switch msg {
+			case win.WM_SYSCOMMAND:
+				if wp&0xFFF0 == win.SC_MAXIMIZE || wp&0xFFF0 == win.SC_SIZE {
+					return 0
+				}
 			case wmDisplayChange: // a monitor was removed or rearranged
 				u.RecoverEditorOnScreen()
 			case wmExitSizeMove:
