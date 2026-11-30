@@ -1,0 +1,13 @@
+
+> supcua-frontend@0.0.0 sim:test
+> vitest run --config sim/vitest.config.ts
+
+
+ RUN  v5.1.0 /private/tmp/status-bar/frontend/sim
+
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  17:12:34
+   Duration  186ms (import 47%, tests 22%, transform 20%, worker 10%)
+

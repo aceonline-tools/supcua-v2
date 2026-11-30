@@ -1561,6 +1561,22 @@
   "en": "Expand sidebar",
   "vi": "Mở rộng thanh bên"
  },
+ "main.colEnabled": {
+  "en": "On",
+  "vi": "Bật",
+  "tight": true,
+  "ctx": "32px enable column header"
+ },
+ "main.locked": {
+  "en": "locked",
+  "vi": "khóa",
+  "tight": true
+ },
+ "main.unlocked": {
+  "en": "unlocked",
+  "vi": "mở khóa",
+  "tight": true
+ },
  "main.globalActive": {
   "en": "Global Active",
   "vi": "Bật toàn cục",

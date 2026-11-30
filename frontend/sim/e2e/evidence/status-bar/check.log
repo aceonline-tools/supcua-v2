@@ -1,0 +1,8 @@
+
+> supcua-frontend@0.0.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /private/tmp/status-bar/frontend
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings

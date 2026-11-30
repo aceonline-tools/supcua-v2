@@ -43,10 +43,11 @@ strong{font-weight:400}
 .page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .page-head p{min-height:16px;margin:0;color:var(--muted);font-size:13px;line-height:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card)}
-.status .st-text{width:176px}
-.status .lk-m{min-width:8.5em;text-align:right}
-.status .lk-k{min-width:10em;text-align:right}
-.status{display:flex;align-items:center;padding:5px var(--pad-x);gap:var(--gap);margin-bottom:8px}
+.status .st-text{flex:0 1 176px;min-width:0}
+.status .lk-m,.status .lk-k{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
+.status .lock-state{width:4.5em;font-size:12px;text-align:left}
+.status .icon,.status .dot{flex:none}
+.status{display:flex;align-items:center;padding:5px 8px;gap:6px;margin-bottom:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .dot.on{background:var(--green)}
 .hint{font-size:12px;line-height:16px;margin-top:0}

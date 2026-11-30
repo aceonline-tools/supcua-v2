@@ -1,0 +1,6753 @@
+{
+  "environment": {
+    "browser": "158.0.8127.37",
+    "node": "v26.5.0",
+    "platform": "darwin"
+  },
+  "rows": [
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 921
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 629.90625,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 759.890625,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 921
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 645.9375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 775.9375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 921
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 637.59375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 764.375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 921
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 661.53125,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 788.3125,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 419.515625,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 549.5,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 435.546875,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 565.546875,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 449.875,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 576.65625,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 100,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 473.8125,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 600.59375,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 777
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 629.90625,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 759.890625,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 777
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 645.9375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 775.9375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 777
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 637.59375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 764.375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 777
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 661.53125,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 788.3125,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 419.515625,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 549.5,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 435.546875,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 565.546875,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 449.875,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 576.65625,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 125,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 473.8125,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 600.59375,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 633
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 629.90625,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 759.890625,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 633
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 645.9375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 775.9375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 633
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 637.59375,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 764.375,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "default",
+      "viewport": {
+        "w": 984,
+        "h": 633
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 797,
+        "scrollWidth": 797
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 761,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 8,
+          "height": 8
+        },
+        "1": {
+          "x": 219,
+          "y": 64,
+          "width": 176,
+          "height": 36
+        },
+        "2": {
+          "x": 403,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 449,
+          "y": 82,
+          "width": 163.59375,
+          "height": 0
+        },
+        "4": {
+          "x": 620.59375,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 747.59375,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 895.59375,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 0,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 661.53125,
+          "y": 73,
+          "right": 739.59375
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 788.3125,
+          "y": 73,
+          "right": 887.59375
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 194.5,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 423,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [],
+      "allFindings": []
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: unlocked",
+          "width": 109.6875,
+          "height": 17,
+          "x": 419.515625,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: unlocked",
+          "width": 127.703125,
+          "height": 17,
+          "x": 549.5,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: unlocked",
+          "tooltip": null,
+          "textBox": {
+            "left": 549.5,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "en",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 556
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 137.203125,
+          "height": 36
+        },
+        "2": {
+          "x": 356.203125,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 402.203125,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 410.203125,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 537.203125,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 685.203125,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 136.609375,
+      "lockText": [
+        {
+          "text": "Mouse: locked",
+          "width": 93.65625,
+          "height": 17,
+          "x": 435.546875,
+          "y": 73,
+          "right": 529.203125
+        },
+        {
+          "text": "Keyboard: locked",
+          "width": 111.65625,
+          "height": 17,
+          "x": 565.546875,
+          "y": 73,
+          "right": 677.203125
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Keyboard: locked",
+          "tooltip": null,
+          "textBox": {
+            "left": 565.546875,
+            "top": 73,
+            "right": 677.203125,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 53.203125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 692.203125,
+            "top": 74,
+            "right": 720.609375,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 96.609375,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Infinite",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 521.859375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 512.203125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Once",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 512.203125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 scripts · 4 enabled",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 305.671875,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Double-click to edit",
+          "tooltip": null,
+          "textBox": {
+            "left": 479.65625,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": false,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: mở khóa",
+          "width": 102,
+          "height": 17,
+          "x": 449.875,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: mở khóa",
+          "width": 123.21875,
+          "height": 17,
+          "x": 576.65625,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: mở khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 576.65625,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    },
+    {
+      "phase": "before",
+      "scaling": 150,
+      "size": "minimum",
+      "viewport": {
+        "w": 624,
+        "h": 381
+      },
+      "lang": "vi",
+      "locked": true,
+      "layoutShift": 0,
+      "main": {
+        "clientWidth": 437,
+        "scrollWidth": 578
+      },
+      "status": {
+        "x": 190,
+        "y": 58,
+        "width": 401,
+        "height": 48
+      },
+      "boxes": {
+        "0": {
+          "x": 203,
+          "y": 78,
+          "width": 0,
+          "height": 8
+        },
+        "1": {
+          "x": 211,
+          "y": 64,
+          "width": 159.875,
+          "height": 36
+        },
+        "2": {
+          "x": 378.875,
+          "y": 71,
+          "width": 38,
+          "height": 22
+        },
+        "3": {
+          "x": 424.875,
+          "y": 82,
+          "width": 0,
+          "height": 0
+        },
+        "4": {
+          "x": 432.875,
+          "y": 72,
+          "width": 119,
+          "height": 20
+        },
+        "5": {
+          "x": 559.875,
+          "y": 72,
+          "width": 140,
+          "height": 20
+        },
+        "6": {
+          "x": 707.875,
+          "y": 72,
+          "width": 42.40625,
+          "height": 20
+        }
+      },
+      "statusOverflow": 159.28125,
+      "lockText": [
+        {
+          "text": "Chuột: khóa",
+          "width": 78.0625,
+          "height": 17,
+          "x": 473.8125,
+          "y": 73,
+          "right": 551.875
+        },
+        {
+          "text": "Bàn phím: khóa",
+          "width": 99.28125,
+          "height": 17,
+          "x": 600.59375,
+          "y": 73,
+          "right": 699.875
+        }
+      ],
+      "icons": [],
+      "iconCenterOffsets": [],
+      "header": {
+        "box": {
+          "x": 203,
+          "y": 155.5,
+          "width": 32,
+          "height": 0
+        },
+        "text": {
+          "text": "",
+          "width": 0,
+          "height": 0,
+          "x": 0,
+          "y": 0,
+          "right": 0
+        },
+        "checkbox": {
+          "x": 203,
+          "y": 244,
+          "width": 16,
+          "height": 16
+        },
+        "centerOffset": 8,
+        "other": {
+          "x": 235,
+          "y": 147.5,
+          "width": 63,
+          "height": 16
+        }
+      },
+      "rctrlChips": 1,
+      "statusFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        }
+      ],
+      "allFindings": [
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted.lk-k[element-index=62]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Bàn phím: khóa",
+          "tooltip": null,
+          "textBox": {
+            "left": 600.59375,
+            "top": 73,
+            "right": 699.875,
+            "bottom": 90
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 75.875,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=63]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "RCtrl",
+          "tooltip": null,
+          "textBox": {
+            "left": 714.875,
+            "top": 74,
+            "right": 743.28125,
+            "bottom": 89
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 119.28125,
+            "y": 0
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=125]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Auto attack",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 380,
+            "right": 319.15625,
+            "bottom": 417
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 36
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=127]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 392,
+            "right": 317.4375,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=128]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Lặp vô hạn",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 390,
+            "right": 548.3125,
+            "bottom": 407
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 26
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=132]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Collect loot",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 421,
+            "right": 324.390625,
+            "bottom": 458
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 77
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=134]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Ctrl + Shift + 1",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 433,
+            "right": 386.125,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=135]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 431,
+            "right": 525.921875,
+            "bottom": 448
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 67
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.name.tree[element-index=139]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Repair cycle",
+          "tooltip": null,
+          "textBox": {
+            "left": 279,
+            "top": 462,
+            "right": 320.109375,
+            "bottom": 499
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 118
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "kbd[element-index=141]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "F3",
+          "tooltip": null,
+          "textBox": {
+            "left": 305,
+            "top": 474,
+            "right": 319.28125,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span.muted[element-index=142]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Một lần",
+          "tooltip": null,
+          "textBox": {
+            "left": 478,
+            "top": 472,
+            "right": 525.921875,
+            "bottom": 489
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 108
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=144]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "5 script · 4 đang bật",
+          "tooltip": null,
+          "textBox": {
+            "left": 190,
+            "top": 508,
+            "right": 304.765625,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        },
+        {
+          "kind": "text-outside-clip",
+          "selector": "span[element-index=147]",
+          "detail": "clipped by body[element-index=14]",
+          "text": "Nhấp đúp để sửa",
+          "tooltip": null,
+          "textBox": {
+            "left": 494.3125,
+            "top": 508,
+            "right": 591,
+            "bottom": 523
+          },
+          "clipBox": {
+            "left": 0,
+            "top": 0,
+            "right": 624,
+            "bottom": 381
+          },
+          "overflow": {
+            "x": 0,
+            "y": 142
+          }
+        }
+      ]
+    }
+  ]
+}
