@@ -1,0 +1,1 @@
+21 compact rows/status measured across 24 viewport/sidebar/language combinations; 0 vi regressions

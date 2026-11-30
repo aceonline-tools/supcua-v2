@@ -27,7 +27,7 @@ describe('MockHub role enforcement (bridge/roles.go)', () => {
     expect(await code(main.call('editor.save', {}))).toBe('FORBIDDEN_ROLE');
     expect(await code(main.call('editor.close', {}))).toBe('FORBIDDEN_ROLE'); // selftest-only gen-0 route
     const { ed } = await open();
-    for (const m of ['scripts.list', 'scripts.delete', 'settings.update', 'editor.openWindow', 'editor.close', 'overlay.set', 'nope.unknown']) {
+    for (const m of ['main.syncEnabled', 'scripts.list', 'scripts.delete', 'settings.update', 'editor.openWindow', 'editor.close', 'overlay.set', 'nope.unknown']) {
       expect(await code(ed.call(m, {})), m).toBe('FORBIDDEN_ROLE');
     }
     expect(await code(ed.call('settings.get', {}))).toBe('ok');
@@ -84,7 +84,8 @@ describe('MockHub events per window', () => {
     hub.backend.push('state', { x: 1 });
     hub.backend.push('update.available', { tag: 'v9' });
     expect(edEv.map((e) => e[0])).toEqual(['editor.measureRequest', 'state']);
-    expect(mainEv.map((e) => e[0])).toEqual(['state', 'update.available']);
+    expect(mainEv.map((e) => e[0])).toEqual(['main.enabled', 'state', 'update.available']);
+    expect(mainEv[0]).toEqual(['main.enabled', { enabled: false }]);
   });
 
   it('closes with editor.windowClosed to main only, and a late editor event is dropped', async () => {

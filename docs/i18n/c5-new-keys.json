@@ -295,7 +295,7 @@
   },
   "editor.conflictBody": {
     "en": "Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”.",
-    "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của script “{name}”.",
+    "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của kịch bản “{name}”.",
     "scope": [
       "web"
     ]
@@ -365,7 +365,7 @@
   },
   "editor.editScript": {
     "en": "Edit Script",
-    "vi": "Sửa script",
+    "vi": "Sửa kịch bản",
     "scope": [
       "web"
     ]
@@ -647,7 +647,7 @@
   },
   "editor.newScript": {
     "en": "New Script",
-    "vi": "Script mới",
+    "vi": "Kịch bản mới",
     "scope": [
       "web"
     ]
@@ -784,14 +784,14 @@
   },
   "editor.saveTitle": {
     "en": "Script not saved",
-    "vi": "Chưa lưu script",
+    "vi": "Chưa lưu kịch bản",
     "scope": [
       "web"
     ]
   },
   "editor.saveTooFast": {
     "en": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
-    "vi": "Chưa lưu được script: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
+    "vi": "Chưa lưu được kịch bản: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
     "scope": [
       "web"
     ]
@@ -805,7 +805,7 @@
   },
   "editor.script": {
     "en": "Script",
-    "vi": "Script",
+    "vi": "Kịch bản",
     "scope": [
       "web"
     ],
@@ -814,7 +814,7 @@
   },
   "editor.scriptJSON": {
     "en": "Script JSON",
-    "vi": "JSON của script",
+    "vi": "JSON của kịch bản",
     "scope": [
       "web"
     ]
@@ -926,14 +926,14 @@
   },
   "error.internal.editorClose": {
     "en": "Could not close the editor.",
-    "vi": "Không đóng được trình sửa script.",
+    "vi": "Không đóng được trình soạn thảo kịch bản.",
     "scope": [
       "web"
     ]
   },
   "error.internal.editorOpen": {
     "en": "Failed to open editor",
-    "vi": "Không mở được trình sửa script",
+    "vi": "Không mở được trình soạn thảo kịch bản",
     "scope": [
       "web"
     ]
@@ -947,7 +947,7 @@
   },
   "error.internal.editorReset": {
     "en": "The editor session was reset; unsaved changes were lost.",
-    "vi": "Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất.",
+    "vi": "Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất.",
     "scope": [
       "web"
     ]

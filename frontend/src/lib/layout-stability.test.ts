@@ -31,13 +31,13 @@ describe('layout stability rules', () => {
   });
   it('the editor root never scrolls; form overflow stays reachable when clamped', () => {
     expect(css).toMatch(/\.editor-main>\.editor-grid\{flex:1 1 0;min-height:0;grid-template-rows:minmax\(0,1fr\)\}/);
-    expect(css).toMatch(/\.editor-col\{display:flex;flex-direction:column;gap:8px;overflow-y:auto\}/);
+    expect(css).toMatch(/\.editor-left\{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto\}/);
     expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
     expect(css).toMatch(/html\[data-measure\] \.editor-main>\.editor-grid\{flex:none/);
-    expect(css).not.toMatch(/html\[data-measure\] \.editor-col\{overflow:visible\}/); // form columns remain non-scrolling during measurement
+    expect(css).not.toMatch(/html\[data-measure\][^{]*\.editor-left\s*\{[^}]*overflow(?:-y)?:\s*visible/); // natural measurement must not disable reachability
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
-    expect(css).toContain('grid-template-columns:320px 460px 250px');
+    expect(css).toContain('grid-template-columns:minmax(580px,600px) minmax(250px,260px)');
   });
   it('never changes box metrics on selection', () => {
     expect(css).not.toMatch(/\.(nav\.active|chosen|selected)\{[^}]*(font-weight|border-width|padding|margin)/);

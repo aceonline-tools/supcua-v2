@@ -174,6 +174,7 @@ func (a *autoActiveProxy) SetProcessName(n string) {
 func main() {
 	selftestFlag := flag.Bool("selftest", false, "run the headless UI self-test and exit (0 = pass)")
 	noRuntimeFlag := flag.Bool("selftest-noruntime", false, "self-test the missing-WebView2-runtime path and exit")
+	defaultLanguageFlag := flag.Bool("selftest-default-language", false, "check production language resolution with a fresh disposable profile")
 	prodFlag := flag.Bool("selftest-production", false, "run the production startup sequence against a fixture data dir and exit (0 = pass)")
 	pickerHelperTitle := flag.String("selftest-picker-helper", "", "window title for the isolated production-selftest fixture")
 	fixtureDir := flag.String("fixture", "", "fixture data directory copied into the throw-away data dir (-selftest-production)")
@@ -188,6 +189,20 @@ func main() {
 		}
 	}
 	selftesting := *selftestFlag || *prodFlag || *noRuntimeFlag
+	// This isolated probe uses production language resolution, not the English-forced suites.
+	defaultLanguageDir := ""
+	if *defaultLanguageFlag {
+		if selftesting || *langFlag != "" || *fixtureDir != "" {
+			log.Fatal("-selftest-default-language cannot be combined with another selftest, -lang or -fixture")
+		}
+		var err error
+		defaultLanguageDir, err = os.MkdirTemp("", "supcua-default-language-")
+		if err != nil {
+			log.Fatalf("fresh language profile: %v", err)
+		}
+		defer os.RemoveAll(defaultLanguageDir)
+		locale.Set(startupLanguage(defaultLanguageDir, false, "", locale.DefaultDetector))
+	}
 	if selftesting || *langFlag != "" {
 		locale.Set(startupLanguage("", selftesting, *langFlag, locale.DefaultDetector))
 	}
@@ -195,15 +210,18 @@ func main() {
 		os.Exit(ui.RunProcessPickerHelper(*pickerHelperTitle))
 	}
 
-	if *selftestFlag || *noRuntimeFlag || *prodFlag {
+	if *selftestFlag || *noRuntimeFlag || *prodFlag || *defaultLanguageFlag {
 		webview.AttachParentConsole()
 	}
 	if *noRuntimeFlag {
 		os.Exit(webview.RunNoRuntimeSelftest(webview.NewResult(*label, "selftest-noruntime"), *timeout))
 	}
-	policy := ui.NewPolicy(*selftestFlag)
+	policy := ui.NewPolicy(*selftestFlag || *defaultLanguageFlag)
 	var res *webview.Result
-	if *prodFlag {
+	if *defaultLanguageFlag {
+		res = webview.NewResult(*label, "selftest-default-language")
+		res.ArmWatchdog(*timeout)
+	} else if *prodFlag {
 		policy = ui.NewProductionSelfTestPolicy()
 		res = webview.NewResult(*label, "selftest-production")
 		res.ArmWatchdog(*timeout)
@@ -231,8 +249,15 @@ func main() {
 		log.Fatalf("failed to get executable path: %v", err)
 	}
 	applicationDirectory := filepath.Dir(executablePath)
-	bootLang := startupLanguage(applicationDirectory, selftesting, *langFlag, locale.DefaultDetector)
+	bootLanguageDir := applicationDirectory
+	if *defaultLanguageFlag {
+		bootLanguageDir = defaultLanguageDir
+	}
+	bootLang := startupLanguage(bootLanguageDir, selftesting, *langFlag, locale.DefaultDetector)
 	locale.Set(bootLang)
+	if *defaultLanguageFlag {
+		res.Step("fresh profile: early production locale is vi", bootLang == locale.VI, string(bootLang))
+	}
 
 	// Log to file since -H windowsgui hides console
 	logFile, logErr := newRotatingWriter(filepath.Join(applicationDirectory, "supcua-v2.log"), 5<<20)
@@ -372,7 +397,10 @@ func main() {
 
 	// Storage: the self-test uses a throw-away directory, never the user's config or scripts.
 	dataDirectory := applicationDirectory
-	if !policy.UseUserData {
+	if *defaultLanguageFlag {
+		dataDirectory = defaultLanguageDir
+	}
+	if !policy.UseUserData && !*defaultLanguageFlag {
 		if dataDirectory, err = os.MkdirTemp("", "supcua-selftest-"); err != nil {
 			res.Step("temp data dir", false, err.Error())
 			os.Exit(res.Finish(1))
@@ -856,7 +884,9 @@ func main() {
 		selftest.UI, selftest.Tray = webUI, tray
 		selftest.Host, selftest.RecoveredDir = edHost, filepath.Join(dataDirectory, "recovered")
 		selftest.EditOpen = func() bool { return appController.Snapshot().EditDialogOpen }
-		if *prodFlag {
+		if *defaultLanguageFlag {
+			go selftest.RunDefaultLanguage()
+		} else if *prodFlag {
 			probe := model.Hotkey{Modifiers: []string{"ctrl", "alt", "shift"}, Key: "f11"}
 			go selftest.RunProduction(ui.ProductionHooks{
 				Mounted: kit.mounted, HotkeysDone: hotkeysDone,

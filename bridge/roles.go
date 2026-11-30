@@ -37,7 +37,7 @@ func Roles() RoleLists {
 			"app.getBootState", "app.ready", "state.get", "actions.catalog", "clipboard.write", "settings.get", "app.closingReady",
 		},
 		MainOnly: []string{
-			"app.setGlobalActive", "app.exit", "window.hide", "window.show", "window.reportBounds",
+			"main.syncEnabled", "app.setGlobalActive", "app.exit", "window.hide", "window.show", "window.reportBounds",
 			"scripts.list", "scripts.get", "scripts.setEnabled", "scripts.setGroupEnabled", "scripts.setGroupCollapsed",
 			"scripts.clone", "scripts.delete", "scripts.retrySave",
 			"settings.update", "settings.setSidebarCollapsed", "settings.capture.start", "settings.capture.stop",

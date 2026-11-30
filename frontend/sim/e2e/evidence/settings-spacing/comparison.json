@@ -1,0 +1,76 @@
+{
+  "matchedLayouts": 12,
+  "newVisibleFindings": [],
+  "baselineVisibleFindings": 444,
+  "afterVisibleFindings": 396,
+  "layoutRegressions": [
+    {
+      "scale": 100,
+      "window": "default",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    },
+    {
+      "scale": 100,
+      "window": "minimum",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    },
+    {
+      "scale": 125,
+      "window": "default",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    },
+    {
+      "scale": 125,
+      "window": "minimum",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    },
+    {
+      "scale": 150,
+      "window": "default",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    },
+    {
+      "scale": 150,
+      "window": "minimum",
+      "findings": [
+        [
+          "settings-update-stale",
+          4
+        ]
+      ]
+    }
+  ],
+  "cardAndRowInternalsUnchanged": true,
+  "interCardGapBefore": 8,
+  "interCardGapAfter": 20,
+  "iconCentreOffset": 0,
+  "newScrolling": false,
+  "newTightRowFindings": [],
+  "baselineTightRegressions": 0,
+  "afterTightRegressions": 0
+}

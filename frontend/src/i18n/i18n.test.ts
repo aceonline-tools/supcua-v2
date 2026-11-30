@@ -81,10 +81,10 @@ describe('runtime', () => {
     expect(render('vi', 'tray.tooltipRunning', { script: 'Farm' })).toBe('supcua-v2 - Đang bật - Đang chạy: Farm');
     expect(render('en', 'no.such.id')).toBe('no.such.id');
     const c = catalog as Record<string, unknown>;
-    c['x.count'] = { en: { one: '{n} script', other: '{n} scripts' }, vi: { other: '{n} script' } };
+    c['x.count'] = { en: { one: '{n} script', other: '{n} scripts' }, vi: { other: '{n} kịch bản' } };
     expect(render('en', 'x.count', { n: 1 })).toBe('1 script');
     expect(render('en', 'x.count', { n: 3 })).toBe('3 scripts');
-    expect(render('vi', 'x.count', { n: 3 })).toBe('3 script');
+    expect(render('vi', 'x.count', { n: 3 })).toBe('3 kịch bản');
     delete c['x.count'];
   });
 
@@ -124,7 +124,7 @@ describe('retained errors re-render on a language switch', () => {
     const ref = toErrorRef(new ApiError({ code: 'NAME_TAKEN', message: 'server english' }));
     expect(errorMessage(ref)).toBe('a script with this name already exists');
     i18n.set('vi');
-    expect(errorMessage(ref)).toBe('Đã có script trùng tên');
+    expect(errorMessage(ref)).toBe('Đã có kịch bản trùng tên');
     expect(errorMessage(toErrorRef(new Error('boom')))).toBe('Đã xảy ra lỗi');
     const unknown = { code: 'FUTURE_CODE' as never, fallback: 'server text' };
     expect(errorId(unknown)).toBe('');

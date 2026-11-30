@@ -43,10 +43,11 @@ strong{font-weight:400}
 .page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .page-head p{min-height:16px;margin:0;color:var(--muted);font-size:13px;line-height:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card)}
-.status .st-text{width:176px}
-.status .lk-m{min-width:8.5em;text-align:right}
-.status .lk-k{min-width:10em;text-align:right}
-.status{display:flex;align-items:center;padding:5px var(--pad-x);gap:var(--gap);margin-bottom:8px}
+.status .st-text{flex:0 1 176px;min-width:0}
+.status .lk-m,.status .lk-k{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
+.status .lock-state{width:4.5em;font-size:12px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.status .icon,.status .dot{flex:none}
+.status{display:flex;align-items:center;padding:5px 4px 5px var(--pad-x);gap:6px;margin-bottom:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .dot.on{background:var(--green)}
 .hint{font-size:12px;line-height:16px;margin-top:0}
@@ -83,7 +84,9 @@ strong{font-weight:400}
 .notices{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;width:max-content;max-width:min(640px,calc(100vw - 32px));max-height:40vh;overflow-y:auto}
 .banner{background:var(--surface);box-shadow:var(--shadow);margin:0;padding:4px 10px;border:1px solid var(--danger);border-radius:var(--radius);color:var(--danger);display:flex;gap:var(--gap);align-items:center}
 .banner button{margin-left:auto}
-.settings-card{margin-bottom:8px}
+.settings-card{margin-bottom:20px}
+.settings-card:last-child{margin-bottom:8px}
+.settings-card .section-title h2{display:flex;align-items:center;gap:6px}
 .section-title{padding:5px var(--pad-x);border-bottom:1px solid var(--line)}
 .setting-row{display:flex;align-items:center;gap:var(--gap);justify-content:space-between;padding:var(--pad-y) var(--pad-x)}
 .setting-row+.setting-row{border-top:1px solid var(--line)}
@@ -133,21 +136,23 @@ strong{font-weight:400}
 .editor-main .page-head{margin-bottom:8px}
 .indicator{white-space:nowrap;font-size:12px;line-height:16px;color:var(--danger)}
 .indicator.ok{color:var(--green)}
-.editor-grid{display:grid;grid-template-columns:320px 460px 250px;gap:8px;overflow-x:auto;overflow-y:hidden}
+.editor-grid{display:grid;grid-template-columns:minmax(580px,600px) minmax(250px,260px);gap:8px;overflow-x:auto;overflow-y:hidden}
 .editor-grid>*{min-width:0;min-height:0}
-.editor-col{display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.script-col>.card{flex:1 0 auto}
-.add-col{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto auto;align-content:start;gap:4px 8px}
+.editor-left{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto}
+.script-col,.add-col{flex:none;min-width:0}
+.script-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.script-fields>.field{min-width:0;margin:3px 0}
+.script-fields>.enabled-field{display:flex;align-items:center;gap:8px}
+.script-fields>.enabled-field>label{margin:0}
+.add-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:start;gap:4px 12px}
 .add-col>h3{grid-column:1/-1}
-.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start}
+.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:stretch}
 .action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
-.keyboard-section .inline{flex-direction:column;align-items:stretch;gap:0}
-.keyboard-section .inline .input{flex:none;width:100%}
-.keyboard-section .button-grid{grid-template-columns:1fr;gap:0}
-.wait-section .inline{row-gap:6px;column-gap:4px}
-.wait-section .side{flex-basis:100%;width:auto}
-.key-column .wait-section .loop-row .input{flex:0 0 100%;width:100%;min-width:0}
-.key-column .wait-section button{padding:1px 2px}
+.keyboard-section .inline{gap:4px}
+.keyboard-section .button-grid{gap:4px}
+.wait-section .inline{row-gap:4px;column-gap:4px}
+.wait-section .side{flex-basis:auto;width:auto}
+.key-column .wait-section .loop-row .input{flex:1;width:auto;min-width:36px}
 .add-col .button-grid>button:has(>.icon){padding-left:5px}
 .hotkey-pair{display:flex;gap:8px}
 .hotkey-pair>.inline{flex:1;min-width:0;gap:3px}
@@ -266,3 +271,25 @@ button.switch:has(>.icon){display:block}
 .add-column>.action-section:last-child>section:last-child{margin-bottom:0}
 .mouse-column .button-grid>button{padding:1px 3px}
 .mouse-column .button-grid>button:has(>.icon){padding-left:3px;gap:2px}
+
+/* Main page only; paint changes preserve boxes and scrollbar geometry. */
+.main-content{display:contents}
+.main-content.editor-blocked>*{filter:blur(3px) brightness(.72);pointer-events:none}
+/* Compact the two-column editor without changing text or capture-field sizes. */
+.script-fields>.field{margin-top:1px;margin-bottom:1px}
+.script-fields>.run-mode-field,.script-fields>.hotkey-mode-field{display:flex;align-items:center;gap:6px}
+.script-fields>.run-mode-field>.lbl,.script-fields>.hotkey-mode-field>.lbl{margin-bottom:0}
+.script-card>.small{margin-top:4px}
+.add-column{gap:2px}
+.add-col .button-grid{gap:2px 4px}
+.add-col section{margin-bottom:4px}
+.add-col .action-section+.action-section{padding-top:3px}
+
+/* Shared title convention: decorative icons align with the title line box. */
+.editor-main h1,.editor-main h3{display:flex;align-items:center;gap:6px}
+.editor-main h1>.icon,.editor-main h3>.icon{flex:none}
+
+/* Balance real Mouse controls against the taller Keyboard/Wait/Lock stack. */
+.mouse-column>.action-section{display:flex;flex:1;min-height:0}
+.mouse-column>.action-section>section{display:flex;flex-direction:column;flex:1;min-height:0}
+.mouse-column section>.button-grid{flex:1;grid-auto-rows:var(--ctl-h);align-content:space-between}

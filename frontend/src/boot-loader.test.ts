@@ -20,7 +20,7 @@ beforeEach(() => {
 afterEach(() => { if (cmp) unmount(cmp); cmp = undefined; });
 
 describe('loader hand-off on the integrated store', () => {
-  it('not licensed: only getBootState and app.ready are called, the loader settles clean, the licence screen renders', async () => {
+  it('not licensed: only modality sync, getBootState and app.ready are called, the loader settles clean, the licence screen renders', async () => {
     const backend = new StrictNotLicensedBackend();
     const { client, loads } = trackFirstCalls(createClient(backend), TRACKED);
     const store = new AppStore(client);

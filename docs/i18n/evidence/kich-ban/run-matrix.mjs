@@ -1,0 +1,13 @@
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const root=process.env.MATRIX_ROOT;
+const port=Number(process.env.MATRIX_PORT);
+const require=createRequire(path.join(process.env.PLAYWRIGHT_DIR,'package.json'));
+const {chromium}=require('playwright');
+const launch=chromium.launch.bind(chromium);
+chromium.launch=options=>launch({...options,headless:true});
+const {createServer}=await import(root+'/frontend/node_modules/vite/dist/node/index.js');
+const server=await createServer({root:root+'/frontend',cacheDir:'/tmp/kichban-vite-'+port,logLevel:'error',server:{host:'127.0.0.1',port,strictPort:true,fs:{allow:[root,'/tmp/vi-kichban']}}});
+await server.listen();
+process.argv=['node',root+'/frontend/sim/e2e/i18n-layout.mjs','--base','http://127.0.0.1:'+port,'--out',process.env.MATRIX_OUT];
+await import(root+'/frontend/sim/e2e/i18n-layout.mjs');

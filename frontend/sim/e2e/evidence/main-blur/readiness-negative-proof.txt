@@ -1,0 +1,63 @@
+Final fire-and-forget source. Mutation: restore app.ready in finally.
+Command: npm test -- --run src/lib/mainBlur.test.ts -t "resyncs native modality after reload when"
+Result: exit 1; all four failed-load cases fail. Source restored immediately afterward.
+
+
+> supcua-frontend@0.0.0 test
+> vitest run --run src/lib/mainBlur.test.ts -t resyncs native modality after reload when
+
+
+ RUN  v5.1.0 /private/tmp/main-blur/frontend
+
+ ❯ src/lib/mainBlur.test.ts (11 tests | 4 failed | 7 skipped) 389ms
+   ❯ main content blur follows native modality (11)
+     × resyncs native modality after reload when app.getBootState fails 127ms
+     × resyncs native modality after reload when state.get fails 133ms
+     × resyncs native modality after reload when scripts.list fails 15ms
+     × resyncs native modality after reload when settings.get fails 110ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 skipped (11)
+   Start at  17:31:10
+   Duration  5.38s (transform 50%, environment 31%, import 9%, tests 9%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when app.getBootState fails
+AssertionError: expected [ 'main.syncEnabled', …(2) ] to not include 'app.ready'
+ ❯ src/lib/mainBlur.test.ts:133:27
+    131|         expect(calls[0]).toBe('main.syncEnabled');
+    132|         expect(calls.filter(m => m === 'main.syncEnabled')).toHaveLeng…
+    133|         expect(calls).not.toContain('app.ready');
+       |                           ^
+    134|         expect(reloaded.mainEnabled).toBe(false);
+    135|         s.hub.failWindow('renderer', 'recovery');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when state.get fails
+AssertionError: expected [ 'main.syncEnabled', …(3) ] to not include 'app.ready'
+ ❯ src/lib/mainBlur.test.ts:133:27
+    131|         expect(calls[0]).toBe('main.syncEnabled');
+    132|         expect(calls.filter(m => m === 'main.syncEnabled')).toHaveLeng…
+    133|         expect(calls).not.toContain('app.ready');
+       |                           ^
+    134|         expect(reloaded.mainEnabled).toBe(false);
+    135|         s.hub.failWindow('renderer', 'recovery');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when scripts.list fails
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when settings.get fails
+AssertionError: expected [ 'main.syncEnabled', …(5) ] to not include 'app.ready'
+ ❯ src/lib/mainBlur.test.ts:133:27
+    131|         expect(calls[0]).toBe('main.syncEnabled');
+    132|         expect(calls.filter(m => m === 'main.syncEnabled')).toHaveLeng…
+    133|         expect(calls).not.toContain('app.ready');
+       |                           ^
+    134|         expect(reloaded.mainEnabled).toBe(false);
+    135|         s.hub.failWindow('renderer', 'recovery');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+

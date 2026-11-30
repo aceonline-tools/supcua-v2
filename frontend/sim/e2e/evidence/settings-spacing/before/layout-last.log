@@ -1,0 +1,2 @@
+150% minimum 624x381: 4 vi regressions, 898 vi / 898 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+vi regressions: 4 (report: /private/tmp/settings-spacing/frontend/sim/e2e/evidence/settings-spacing/before/layout-last/overflow-report.md)

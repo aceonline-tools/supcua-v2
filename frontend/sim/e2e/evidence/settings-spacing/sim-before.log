@@ -1,0 +1,12 @@
+
+> supcua-frontend@0.0.0 sim:test
+> vitest run --config sim/vitest.config.ts
+
+
+ RUN  v5.1.0 /private/tmp/settings-spacing/frontend/sim
+
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  17:09:21
+   Duration  266ms (transform 66%, import 23%, tests 6%, worker 5%)

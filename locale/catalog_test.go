@@ -279,3 +279,42 @@ func TestReferencedIDsExistAndNoDeadIDs(t *testing.T) {
 		t.Errorf("dead id %s: not referenced (mark pending:<chunk> if a later chunk will use it)", id)
 	}
 }
+
+// Owner glossary decision, 2026-11-30: parameter names are contracts;
+// visible Vietnamese terminology must use kịch bản. User content is not scanned.
+func vietnameseScriptLoanwords(c Catalog) []string {
+	var ids []string
+	loanword := regexp.MustCompile(`(?i)script`)
+	param := regexp.MustCompile(`\{[^{}]+\}`)
+	for id, e := range c {
+		texts := []string{e.VI.Plain}
+		for _, text := range e.VI.Forms {
+			texts = append(texts, text)
+		}
+		for _, text := range texts {
+			if loanword.MatchString(param.ReplaceAllString(text, "")) {
+				ids = append(ids, id)
+				break
+			}
+		}
+	}
+	sort.Strings(ids)
+	return ids
+}
+
+func TestVietnameseScriptTerminology(t *testing.T) {
+	if ids := vietnameseScriptLoanwords(Embedded()); len(ids) != 0 {
+		t.Fatalf("Vietnamese must use kịch bản instead of script: %v", ids)
+	}
+	for _, text := range []Text{
+		{Plain: "Sửa script"}, {Plain: "Script mới"}, {Plain: "script.json"},
+		{Forms: map[string]string{"other": "{n} script"}},
+	} {
+		if ids := vietnameseScriptLoanwords(Catalog{"negative.proof": {VI: text}}); len(ids) != 1 {
+			t.Fatalf("loanword regression escaped detection: %+v", text)
+		}
+	}
+	if ids := vietnameseScriptLoanwords(Catalog{"allowed.param": {VI: Text{Plain: "Kịch bản: {script}"}}}); len(ids) != 0 {
+		t.Fatalf("contract parameter incorrectly flagged: %v", ids)
+	}
+}

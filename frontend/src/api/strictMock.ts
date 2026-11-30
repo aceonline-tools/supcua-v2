@@ -2,8 +2,8 @@ import { ApiError, type Transport } from './client';
 import notLicensed from './fixtures/notLicensedMethods.json';
 import { defaultSeed, type MockSeed } from './mock';
 
-// main.go also installs the diagnostics RPCs (app.mounted, app.log) on the not-licensed host.
-export const NOT_LICENSED_ALLOWED: readonly string[] = [...notLicensed, 'app.mounted', 'app.log'];
+// The native UI also installs main.syncEnabled; main.go installs the diagnostics RPCs (app.mounted, app.log) on the not-licensed host.
+export const NOT_LICENSED_ALLOWED: readonly string[] = [...notLicensed, 'main.syncEnabled', 'app.mounted', 'app.log'];
 
 // Mirrors the host in not-licensed mode: serves only the allow-list, everything else is UNKNOWN_METHOD.
 export class StrictNotLicensedBackend implements Transport {

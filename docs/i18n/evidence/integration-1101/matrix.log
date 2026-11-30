@@ -1,0 +1,13 @@
+editor matrix 100% default: 23 action types
+100% default 984x921: 12 vi regressions, 649 vi / 683 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+editor matrix 100% minimum: 23 action types
+100% minimum 624x381: 275 vi regressions, 2143 vi / 2213 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+editor matrix 125% default: 23 action types
+125% default 984x777: 12 vi regressions, 768 vi / 802 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+editor matrix 125% minimum: 23 action types
+125% minimum 624x381: 275 vi regressions, 2143 vi / 2213 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+editor matrix 150% default: 23 action types
+150% default 984x633: 12 vi regressions, 886 vi / 920 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+editor matrix 150% minimum: 23 action types
+150% minimum 624x381: 275 vi regressions, 2143 vi / 2213 en violations, loader starting=Đang tải kịch bản…/Tiếp tục failed=Không tải được kịch bản: settings.get failed (simulated)/Tiếp tục
+vi regressions: 861 (report: /tmp/integration-1101-evidence/matrix/overflow-report.md)

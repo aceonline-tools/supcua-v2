@@ -15,7 +15,8 @@ type Detector struct {
 	Preferred  func() []string
 }
 
-// DefaultDetector is the production detector (Windows) or an always-English one elsewhere.
+// DefaultDetector retains the platform detection boundary for compatibility.
+// Resolve deliberately ignores it; detection never selects the app language.
 var DefaultDetector = platformDetector()
 
 // customRange reports LANGIDs that carry no real primary language: LOCALE_CUSTOM_DEFAULT (0x0C00),

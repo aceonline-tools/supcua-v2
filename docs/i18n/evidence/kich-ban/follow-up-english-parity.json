@@ -1,0 +1,10 @@
+{
+  "locale/catalog.json": {
+    "rawEnglishValuesUnchanged": true,
+    "sha256": "f6e1ad8171924886e11000953d4bc588b0ee85dc69fe95ab8d104c924a067d63"
+  },
+  "docs/i18n/c5-new-keys.json": {
+    "rawEnglishValuesUnchanged": true,
+    "sha256": "c77efd2bbd15d485ae256f28bceffc62d438b86c4785bbaefb12ba3d2ac9d9c0"
+  }
+}

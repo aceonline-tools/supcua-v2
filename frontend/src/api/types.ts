@@ -226,6 +226,7 @@ export interface ApiErrorBody {
 
 export interface Methods {
   'app.getBootState': { params: undefined; result: BootState };
+  'main.syncEnabled': { params: undefined; result: Record<string, never> };
   'app.ready': { params: undefined; result: Record<string, never> };
   'state.get': { params: undefined; result: StateDTO };
   'app.setGlobalActive': { params: { active: boolean }; result: StateDTO };
@@ -294,6 +295,7 @@ export interface Events {
   'editor.measureRequest': { token: number };
   'editor.measureAbort': { reason: 'fallback' | 'dpi' | 'timeout' };
   'editor.windowFailed': { gen: number; stage: string; message: string; recoveredPath?: string };
+  'main.enabled': { enabled: boolean };
   'editor.windowClosed': { gen: number; saved: boolean; forced: boolean; recoveredPath?: string; reason?: string };
   'update.available': { tag: string };
   'update.progress': { pct: number };

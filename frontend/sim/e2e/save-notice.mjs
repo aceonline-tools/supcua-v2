@@ -10,10 +10,10 @@ const { chromium } = require('playwright');
 const [base, shots, lang = 'en'] = process.argv.slice(2);
 const { text: L, expose, initialize } = languageHarness(lang);
 fs.mkdirSync(shots, { recursive: true });
-const browser = await chromium.launch({ headless: false, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 const results = [];
 try {
-  for (const scaling of [100, 150]) {
+  for (const scaling of [100, 125, 150]) {
     for (const mode of ['Toggle', 'Separate']) {
       for (const clamped of [false, true]) {
         for (const reason of ['short', 'long']) {
@@ -99,7 +99,7 @@ try {
     }
   }
   fs.writeFileSync(path.join(shots, 'results.json'), JSON.stringify(results, null, 2));
-  console.log('PASS: 16 Toggle/Separate FHD/clamped cases; short/long floating toasts avoid controls and header text; editor/footer/Close bounds unchanged at 100% and 150%');
+  console.log('PASS: 24 Toggle/Separate FHD/clamped cases; short/long floating toasts avoid controls and header text; editor/footer/Close bounds unchanged at 100%, 125% and 150%');
 } finally {
   await browser.close();
 }

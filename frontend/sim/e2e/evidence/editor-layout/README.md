@@ -1,3 +1,5 @@
+> Historical three-column evidence. Current two-column screenshots, measurements and checks: [editor-tall](../editor-tall/README.md).
+
 # Editor layout evidence
 
 Browser evidence uses macOS arm64, Node 26.5.0 and installed Chrome via Playwright. FHD Windows is simulated at 100/125/150%; native WebView2/font/scrollbar behavior is verified separately by Windows CI.

@@ -7,7 +7,7 @@ type Target = 'both' | 'main' | 'editor';
 // Mirrors bridge/roles.go Roles(): main = Both + MainOnly, editor = Both + EditorOnly, anything else denied for the editor.
 const BOTH = ['app.getBootState', 'app.ready', 'state.get', 'actions.catalog', 'clipboard.write', 'settings.get', 'app.closingReady'];
 const MAIN_ONLY = [
-  'app.setGlobalActive', 'app.exit', 'window.hide', 'window.show', 'window.reportBounds',
+  'main.syncEnabled', 'app.setGlobalActive', 'app.exit', 'window.hide', 'window.show', 'window.reportBounds',
   'scripts.list', 'scripts.get', 'scripts.setEnabled', 'scripts.setGroupEnabled', 'scripts.setGroupCollapsed',
   'scripts.clone', 'scripts.delete', 'scripts.retrySave', 'settings.update', 'settings.setSidebarCollapsed',
   'overlay.set', 'overlay.setStyle', 'overlay.resetStyle', 'autoactive.set', 'update.apply', 'update.skip', 'update.check',
@@ -27,7 +27,7 @@ const ALLOWED: Record<HubRole, Set<string>> = {
 
 // Contract §2.4 event routing table.
 const EVENT_TARGET: Record<string, Target> = {
-  state: 'both', 'scripts.changed': 'both', 'settings.changed': 'both', 'save.failed': 'both', 'app.closing': 'both',
+  'main.enabled': 'main', state: 'both', 'scripts.changed': 'both', 'settings.changed': 'both', 'save.failed': 'both', 'app.closing': 'both',
   'editor.windowFailed': 'main', 'editor.windowClosed': 'main', 'update.available': 'main', 'update.progress': 'main', 'update.failed': 'main', 'nav.goto': 'main',
   'settings.capture.hotkey': 'main', 'settings.capture.ended': 'main',
 };
@@ -93,6 +93,7 @@ export class MockHub {
   private endWindow(gen: number): void {
     if (this.liveGen !== gen) return;
     this.liveGen = 0;
+    this.route('main.enabled', { enabled: true });
     this.detach(gen);
     this.host.destroyEditorWindow(gen);
   }
@@ -120,10 +121,15 @@ export class MockHub {
     if (method === 'editor.openWindow' && p.id !== undefined && typeof p.id !== 'string') {
       throw new ApiError({ code: 'BAD_REQUEST', message: 'id must be a string' });
     }
+    if (method === 'main.syncEnabled') {
+      this.route('main.enabled', { enabled: this.liveGen === 0 });
+      return {};
+    }
     const result = await this.backend.call(method, params);
     if (method === 'editor.openWindow' && (result as { status: string }).status === 'opening') {
       const gen = (result as { gen: number }).gen;
       this.liveGen = gen;
+      this.route('main.enabled', { enabled: false });
       this.host.createEditorWindow(gen, typeof p.id === 'string' ? p.id : null);
     } else if (method === 'editor.closeDecision' && ch.role === 'editor' && p.decision !== 'cancel') {
       const gen = this.liveGen;

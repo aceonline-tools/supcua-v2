@@ -32,7 +32,7 @@
 <div class="page-head"><div><h1>{t('main.navSettings')}</h1><p>{t('settings.subtitle')}</p></div></div>
 
 <div class="card settings-card">
-  <div class="section-title"><h2>{t('settings.appearance')}</h2></div>
+  <div class="section-title"><h2><Icon name="sun" size={14} /><span>{t('settings.appearance')}</span></h2></div>
   <div class="setting-row">
     <div><strong>{t('settings.theme')}</strong><p>{t('settings.themeDesc')}</p></div>
     <div class="segments" role="radiogroup" aria-label={t('settings.theme')}>
@@ -47,7 +47,7 @@
 
 {#if aa}
   <div class="card settings-card">
-    <div class="section-title"><h2>{t('settings.gameFocus')}</h2></div>
+    <div class="section-title"><h2><Icon name="locate-fixed" size={14} /><span>{t('settings.gameFocus')}</span></h2></div>
     <div class="setting-row">
       <div><strong>{t('settings.autoActive')}</strong><p>{t('settings.autoActiveDesc')}</p></div>
       <Toggle checked={aa.enabled} label={t('settings.autoActive')} onchange={(v) => store.setAutoActive({ enabled: v })} />
@@ -61,7 +61,7 @@
 
 {#if ov}
   <div class="card settings-card">
-    <div class="section-title"><h2>{t('settings.overlay')}</h2></div>
+    <div class="section-title"><h2><Icon name="monitor" size={14} /><span>{t('settings.overlay')}</span></h2></div>
     <div class="setting-row">
       <div><strong>{t('settings.overlayEnabled')}</strong><p>{t('settings.overlayDesc')}</p></div>
       <Toggle checked={ov.enabled} label={t('settings.overlayEnabled')} onchange={(v) => store.setOverlay({ enabled: v })} />
@@ -86,7 +86,7 @@
 
 {#if cfg}
   <div class="card settings-card">
-    <div class="section-title"><h2>{t('settings.configuration')}</h2></div>
+    <div class="section-title"><h2><Icon name="settings" size={14} /><span>{t('settings.configuration')}</span></h2></div>
     <div class="setting-row">
       <div><strong>{t('settings.globalHotkey')}</strong></div>
       <HotkeyRecorder label={t('settings.globalHotkey')} field="global_hotkey" value={cfg.global_hotkey} api={store.api} save={(d) => store.updateSettings({ global_hotkey: d })} />
@@ -111,7 +111,7 @@
 {/if}
 
 <div class="card settings-card">
-  <div class="section-title"><h2>{t('settings.license')}</h2></div>
+  <div class="section-title"><h2><Icon name="key" size={14} /><span>{t('settings.license')}</span></h2></div>
   <div class="setting-row">
     <div><strong>{store.boot?.mode === 'main' ? t('settings.licensed') : t('settings.notLicensed')}</strong>
       <p>{t('settings.machineInfo', { mac: store.boot?.macs[0] ?? '—', version: store.boot?.version ?? '', runtime: store.boot?.runtimeVersion ?? '—' })}</p></div>

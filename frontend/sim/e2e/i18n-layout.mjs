@@ -1,10 +1,12 @@
 // i18n overflow/clipping matrix (contract 7.3): main, Settings, and editor.
 //   PLAYWRIGHT_DIR=<dir with node_modules/playwright> node sim/e2e/i18n-layout.mjs [--out <dir>] [--base <url>] [--sim <shellUrl> --shots <dir>]
+// --settings limits surfaces to Settings; --scaling 100|125|150 and --window default|minimum select a viewport.
 // Without --base it starts its own Vite dev server on the working tree (MockBackend, no host). The page's
 // window.__store is exposed by rewriting the served main.ts in the browser only; nothing in src/ changes.
 // For scaling 100/125/150 it uses the reduced logical viewport the real window gets (sim/src/sizing.ts: the default
 // window and the minimum window, cssViewport) with deviceScaleFactor = scaling/100, scans every surface in en then
 // live-switches to vi and reports the vi violations that en did not have. Exit 1 on any regression.
+// --main: limit the audit to scripts surfaces (no Settings, editor, dialogs, or loader).
 // --sim/--shots: also screenshots every surface in vi inside the FHD simulator shell (`SIM_TAGS=none npm run sim`).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +22,7 @@ const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const outDir = path.resolve(opt('--out') ?? path.join(frontend, '../docs/i18n/evidence/c3'));
 const settingsOnly = args.includes('--settings');
+const mainOnly = args.includes('--main');
 const simUrl = opt('--sim');
 const shotsDir = opt('--shots') ? path.resolve(opt('--shots')) : path.join(outDir, 'shots');
 fs.mkdirSync(outDir, { recursive: true });
@@ -37,7 +40,7 @@ if (!base) {
   base = 'http://127.0.0.1:5790';
 }
 
-const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 
 // Expose the store in the page by editing the served entry module (browser-side only).
 async function exposeStore(ctx) {
@@ -97,6 +100,7 @@ const settingsSurfaces = [
   `, filter: id === 'no-matches', saveError: id === 'save-error' })),
 ];
 SURFACES = settingsOnly ? settingsSurfaces : [...SURFACES.filter(s => !s.id.startsWith('settings')), ...settingsSurfaces];
+if (mainOnly) SURFACES = SURFACES.filter(s => s.id.startsWith('scripts'));
 const RESET = "(s) => { if (s.api.__c4Call) s.api.call = s.api.__c4Call; document.querySelector('[data-testid=pick-process][aria-expanded=true]')?.click(); s.updateCheck = { phase: 'idle' }; s.boot = { ...s.boot, mode: 'main' }; s.go({ name: 'scripts' }); s.error = null; for (const k of Object.keys(s.unsaved)) delete s.unsaved[k]; s.update = null; if (s.pendingDelete) s.cancelDelete(); s.setSidebarCollapsed(false); for (const g of s.rows.filter((r) => r.kind === 'group' && r.collapsed)) s.toggleCollapsed(g.group.name); }";
 
 const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
@@ -301,7 +305,7 @@ const shotsFor = [];
   const page = await openApp(ctx, `${base}/`, { width: vp.w, height: vp.h });
   const surface = { id: 'sensitivity-proof-scripts', setup: '' };
   const en = await runSurface(page, surface, 'en');
-  await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản script này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ script trên toàn cục'; });
+  await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản kịch bản này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ kịch bản trên toàn cục'; });
   const vi = await runSurface(page, surface, 'vi');
   const seen = new Set(en.violations.map((v) => `${v.kind}|${v.selector}`));
   report.sensitivityProof = vi.violations.filter((v) => !seen.has(`${v.kind}|${v.selector}`)).length + compareMetrics(en.metrics, vi.metrics).length;
@@ -310,12 +314,12 @@ const shotsFor = [];
 }
 
 
-for (const scaling of [100, 125, 150]) {
+for (const scaling of [100, 125, 150].filter(s => !opt('--scaling') || s === Number(opt('--scaling')))) {
   const dpi = dpiOf(scaling);
   const work = workArea(scaling);
   const def = RULES.current.initial(dpi, work);
   const [mw, mh] = RULES.current.minSize(dpi, work);
-  for (const [kind, outer] of [['default', { w: def.w, h: def.h }], ['minimum', { w: mw, h: mh }]]) {
+  for (const [kind, outer] of [['default', { w: def.w, h: def.h }], ['minimum', { w: mw, h: mh }]].filter(([kind]) => !opt('--window') || kind === opt('--window'))) {
     currentScaling=scaling;currentWindow=kind;
     const vp = cssViewport(outer.w, outer.h, dpi);
     const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: scaling / 100 });
@@ -333,7 +337,7 @@ for (const scaling of [100, 125, 150]) {
       report.regressions += regress.length;
       combo.surfaces.push({ id: surface.id, info: surface.info, enViolations: en.violations, viViolations: vi.violations, regressions: regress, });
     }
-    const editors = await editorMatrix(ctx, vp, scaling, kind);
+    const editors = (mainOnly || settingsOnly) ? [] : await editorMatrix(ctx, vp, scaling, kind);
     for (const entry of editors) {
       report.enTotal += entry.enViolations.length;
       report.viTotal += entry.viViolations.length;
@@ -368,7 +372,7 @@ for (const scaling of [100, 125, 150]) {
       await lp.close();
       return { texts, violations };
     };
-    for (const [name, query] of [['starting', '?loaderDelay=4000'], ['failed', '?loaderFail=settings.get']]) {
+    for (const [name, query] of (mainOnly ? [] : [['starting', '?loaderDelay=4000'], ['failed', '?loaderFail=settings.get']])) {
       const en = await loaderScan(name, query, 'en');
       const vi = await loaderScan(name, query, 'vi');
       const regressions=newInVietnamese(en.violations,vi.violations), changed=new Set(regressions);
@@ -390,7 +394,7 @@ fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(repor
 
 if (simUrl) {
   fs.mkdirSync(shotsDir, { recursive: true });
-  for (const scaling of [100, 125, 150]) {
+  for (const scaling of [100, 125, 150].filter(s => !opt('--scaling') || s === Number(opt('--scaling')))) {
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     await exposeStore(ctx);
     const page = await ctx.newPage();

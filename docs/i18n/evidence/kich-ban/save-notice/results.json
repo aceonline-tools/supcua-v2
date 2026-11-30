@@ -1,0 +1,4754 @@
+[
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 353.5258483886719,
+      "width": 1050.4496688842773,
+      "height": 465.4744567871094
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 780.453125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 780.453125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 353.5258483886719,
+      "width": 1050.4496688842773,
+      "height": 465.4744567871094
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 780.453125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 780.453125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 263,
+        "top": 58,
+        "right": 334,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 263,
+        "top": 58,
+        "right": 802,
+        "bottom": 321,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 263,
+        "top": 58,
+        "right": 1060,
+        "bottom": 321,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 65.375,
+      "width": 1050.4496688842773,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 412.3125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 412.3125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 263,
+        "top": 58,
+        "right": 334,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 263,
+        "top": 58,
+        "right": 802,
+        "bottom": 321,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 263,
+        "top": 58,
+        "right": 1060,
+        "bottom": 321,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 65.375,
+      "width": 1050.4496688842773,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 412.3125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 412.3125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 353.5258483886719,
+      "width": 1050.4496688842773,
+      "height": 465.4744567871094
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 780.453125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 780.453125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 353.5258483886719,
+      "width": 1050.4496688842773,
+      "height": 465.4744567871094
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 780.453125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 780.453125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 263,
+        "top": 58,
+        "right": 334,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 263,
+        "top": 58,
+        "right": 802,
+        "bottom": 321,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 263,
+        "top": 58,
+        "right": 1060,
+        "bottom": 321,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 65.375,
+      "width": 1050.4496688842773,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 412.3125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 412.3125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 263,
+        "top": 58,
+        "right": 334,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 263,
+        "top": 58,
+        "right": 802,
+        "bottom": 321,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 263,
+        "top": 58,
+        "right": 1060,
+        "bottom": 321,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 49.283851623535156,
+      "y": 65.375,
+      "width": 1050.4496688842773,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 70.484375,
+      "y": 412.3125,
+      "width": 1008.046875,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 1004.359375,
+      "y": 412.3125,
+      "width": 74.171875,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 38.682987213134766,
+      "y": 265.8277587890625,
+      "width": 1313.5439414978027,
+      "height": 582.0840454101562
+    },
+    "footerBefore": {
+      "x": 65.1875,
+      "y": 799.71875,
+      "width": 1260.0625,
+      "height": 28.921875
+    },
+    "closeBefore": {
+      "x": 1232.515625,
+      "y": 799.71875,
+      "width": 92.734375,
+      "height": 28.921875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 38.682987213134766,
+      "y": 265.8277587890625,
+      "width": 1313.5439414978027,
+      "height": 582.0840454101562
+    },
+    "footerBefore": {
+      "x": 65.1875,
+      "y": 799.71875,
+      "width": 1260.0625,
+      "height": 28.921875
+    },
+    "closeBefore": {
+      "x": 1232.515625,
+      "y": 799.71875,
+      "width": 92.734375,
+      "height": 28.921875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 183,
+        "top": 58,
+        "right": 334,
+        "bottom": 241,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 183,
+        "top": 58,
+        "right": 802,
+        "bottom": 241,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 183,
+        "top": 58,
+        "right": 1060,
+        "bottom": 241,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 37.719268798828125,
+      "y": 65.375,
+      "width": 1313.5439147949219,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 64.21875,
+      "y": 402.921875,
+      "width": 1260.0625,
+      "height": 28.90625
+    },
+    "closeBefore": {
+      "x": 1231.5625,
+      "y": 402.921875,
+      "width": 92.71875,
+      "height": 28.90625
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 183,
+        "top": 58,
+        "right": 334,
+        "bottom": 241,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 183,
+        "top": 58,
+        "right": 802,
+        "bottom": 241,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 183,
+        "top": 58,
+        "right": 1060,
+        "bottom": 241,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 37.719268798828125,
+      "y": 65.375,
+      "width": 1313.5439147949219,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 64.21875,
+      "y": 402.921875,
+      "width": 1260.0625,
+      "height": 28.90625
+    },
+    "closeBefore": {
+      "x": 1231.5625,
+      "y": 402.921875,
+      "width": 92.71875,
+      "height": 28.90625
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 38.682987213134766,
+      "y": 265.8277587890625,
+      "width": 1313.5439414978027,
+      "height": 582.0840454101562
+    },
+    "footerBefore": {
+      "x": 65.1875,
+      "y": 799.71875,
+      "width": 1260.0625,
+      "height": 28.921875
+    },
+    "closeBefore": {
+      "x": 1232.515625,
+      "y": 799.71875,
+      "width": 92.734375,
+      "height": 28.921875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 38.682987213134766,
+      "y": 265.8277587890625,
+      "width": 1313.5439414978027,
+      "height": 582.0840454101562
+    },
+    "footerBefore": {
+      "x": 65.1875,
+      "y": 799.71875,
+      "width": 1260.0625,
+      "height": 28.921875
+    },
+    "closeBefore": {
+      "x": 1232.515625,
+      "y": 799.71875,
+      "width": 92.734375,
+      "height": 28.921875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 183,
+        "top": 58,
+        "right": 334,
+        "bottom": 241,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 183,
+        "top": 58,
+        "right": 802,
+        "bottom": 241,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 183,
+        "top": 58,
+        "right": 1060,
+        "bottom": 241,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 37.719268798828125,
+      "y": 65.375,
+      "width": 1313.5439147949219,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 64.21875,
+      "y": 402.921875,
+      "width": 1260.0625,
+      "height": 28.90625
+    },
+    "closeBefore": {
+      "x": 1231.5625,
+      "y": 402.921875,
+      "width": 92.71875,
+      "height": 28.90625
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 125,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 183,
+        "top": 58,
+        "right": 334,
+        "bottom": 241,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 183,
+        "top": 58,
+        "right": 802,
+        "bottom": 241,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 183,
+        "top": 58,
+        "right": 1060,
+        "bottom": 241,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 37.719268798828125,
+      "y": 65.375,
+      "width": 1313.5439147949219,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 64.21875,
+      "y": 402.921875,
+      "width": 1260.0625,
+      "height": 28.90625
+    },
+    "closeBefore": {
+      "x": 1231.5625,
+      "y": 402.921875,
+      "width": 92.71875,
+      "height": 28.90625
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 281
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 34.828125,
+      "y": 202.22256469726562,
+      "width": 1575.6744384765625,
+      "height": 698.6935729980469
+    },
+    "footerBefore": {
+      "x": 66.625,
+      "y": 843.09375,
+      "width": 1512.078125,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1467.4375,
+      "y": 843.09375,
+      "width": 111.265625,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 34.828125,
+      "y": 202.22256469726562,
+      "width": 1575.6744384765625,
+      "height": 698.6935729980469
+    },
+    "footerBefore": {
+      "x": 66.625,
+      "y": 843.09375,
+      "width": 1512.078125,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1467.4375,
+      "y": 843.09375,
+      "width": 111.265625,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 129,
+        "top": 58,
+        "right": 334,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 129,
+        "top": 58,
+        "right": 802,
+        "bottom": 187,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 129,
+        "top": 58,
+        "right": 1060,
+        "bottom": 187,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1208.203125,
+      "y": 392.5625,
+      "width": 111.25,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 758.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 758.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 758.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 758.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 129,
+        "top": 58,
+        "right": 334,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 129,
+        "top": 58,
+        "right": 802,
+        "bottom": 187,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 129,
+        "top": 58,
+        "right": 1060,
+        "bottom": 187,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1208.203125,
+      "y": 392.5625,
+      "width": 111.25,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 774.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 774.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 774.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 774.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 34.828125,
+      "y": 202.22256469726562,
+      "width": 1575.6744384765625,
+      "height": 698.6935729980469
+    },
+    "footerBefore": {
+      "x": 66.625,
+      "y": 843.09375,
+      "width": 1512.078125,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1467.4375,
+      "y": 843.09375,
+      "width": 111.265625,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 938.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 938.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 346,
+        "top": 58,
+        "right": 334,
+        "bottom": 404,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 346,
+        "top": 58,
+        "right": 802,
+        "bottom": 404,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 346,
+        "top": 58,
+        "right": 1060,
+        "bottom": 404,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 34.828125,
+      "y": 202.22256469726562,
+      "width": 1575.6744384765625,
+      "height": 698.6935729980469
+    },
+    "footerBefore": {
+      "x": 66.625,
+      "y": 843.09375,
+      "width": 1512.078125,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1467.4375,
+      "y": 843.09375,
+      "width": 111.265625,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 716,
+        "height": 24,
+        "top": 10,
+        "right": 880,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 1074,
+        "height": 444
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 1046,
+        "height": 40,
+        "top": 10,
+        "right": 1060,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 954.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 1060,
+            "bottom": 37,
+            "left": 954.578125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 129,
+        "top": 58,
+        "right": 334,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 129,
+        "top": 58,
+        "right": 802,
+        "bottom": 187,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 129,
+        "top": 58,
+        "right": 1060,
+        "bottom": 187,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1208.203125,
+      "y": 392.5625,
+      "width": 111.25,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 758.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 758.65625
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Kịch bản phải có tên. Hãy nhập tên.",
+      "text": "Kịch bản phải có tên. Hãy nhập tên.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: thiếu tên",
+          "rect": {
+            "x": 758.65625,
+            "y": 22,
+            "width": 121.34375,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 758.65625
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 320,
+        "height": 129,
+        "top": 58,
+        "right": 334,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 342,
+        "y": 58,
+        "width": 460,
+        "height": 129,
+        "top": 58,
+        "right": 802,
+        "bottom": 187,
+        "left": 342
+      },
+      {
+        "x": 810,
+        "y": 58,
+        "width": 250,
+        "height": 129,
+        "top": 58,
+        "right": 1060,
+        "bottom": 187,
+        "left": 810
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1208.203125,
+      "y": 392.5625,
+      "width": 111.25,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 774.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 774.578125
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Sửa kịch bản",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 113.609375,
+            "height": 23,
+            "top": 10,
+            "right": 127.609375,
+            "bottom": 33,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Chưa lưu: lỗi lưu",
+          "rect": {
+            "x": 774.578125,
+            "y": 22,
+            "width": 105.421875,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 774.578125
+          }
+        }
+      ]
+    }
+  }
+]

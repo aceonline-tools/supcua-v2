@@ -1,0 +1,3010 @@
+[
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 290.8843688964844,
+      "width": 878.9083251953125,
+      "height": 590.7574768066406
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 843.09375,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 843.09375,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 290.8843688964844,
+      "width": 878.9083251953125,
+      "height": 590.7574768066406
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 843.09375,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 843.09375,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 263,
+        "top": 58,
+        "right": 614,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 263,
+        "top": 58,
+        "right": 882,
+        "bottom": 321,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 65.375,
+      "width": 878.9083251953125,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 412.3125,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 412.3125,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 263,
+        "top": 58,
+        "right": 614,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 263,
+        "top": 58,
+        "right": 882,
+        "bottom": 321,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 65.375,
+      "width": 878.9083251953125,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 412.3125,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 412.3125,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 290.8843688964844,
+      "width": 878.9083251953125,
+      "height": 590.7574768066406
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 843.09375,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 843.09375,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 290.8843688964844,
+      "width": 878.9083251953125,
+      "height": 590.7574768066406
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 843.09375,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 843.09375,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 263,
+        "top": 58,
+        "right": 614,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 263,
+        "top": 58,
+        "right": 882,
+        "bottom": 321,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 65.375,
+      "width": 878.9083251953125,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 412.3125,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 412.3125,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 100,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 263,
+        "top": 58,
+        "right": 614,
+        "bottom": 321,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 263,
+        "top": 58,
+        "right": 882,
+        "bottom": 321,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 135.05450439453125,
+      "y": 65.375,
+      "width": 878.9083251953125,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 156.25,
+      "y": 412.3125,
+      "width": 836.515625,
+      "height": 23.125
+    },
+    "closeBefore": {
+      "x": 917.1875,
+      "y": 412.3125,
+      "width": 75.578125,
+      "height": 23.125
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 361
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 156.25625610351562,
+      "y": 107.77847290039062,
+      "width": 1318.3625183105469,
+      "height": 886.6180114746094
+    },
+    "footerBefore": {
+      "x": 188.0625,
+      "y": 936.578125,
+      "width": 1254.75,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1329.453125,
+      "y": 936.578125,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 156.25625610351562,
+      "y": 107.77847290039062,
+      "width": 1318.3625183105469,
+      "height": 886.6180114746094
+    },
+    "footerBefore": {
+      "x": 188.0625,
+      "y": 936.578125,
+      "width": 1254.75,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1329.453125,
+      "y": 936.578125,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 598,
+        "height": 129,
+        "top": 58,
+        "right": 612,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 620,
+        "y": 58,
+        "width": 260,
+        "height": 129,
+        "top": 58,
+        "right": 880,
+        "bottom": 187,
+        "left": 620
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1206.09375,
+      "y": 392.5625,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 720.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 720.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 720.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 720.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Toggle",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 598,
+        "height": 129,
+        "top": 58,
+        "right": 612,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 620,
+        "y": 58,
+        "width": 260,
+        "height": 129,
+        "top": 58,
+        "right": 880,
+        "bottom": 187,
+        "left": 620
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1206.09375,
+      "y": 392.5625,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 741.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 741.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 741.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 741.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 156.25625610351562,
+      "y": 107.77847290039062,
+      "width": 1318.3625183105469,
+      "height": 886.6180114746094
+    },
+    "footerBefore": {
+      "x": 188.0625,
+      "y": 936.578125,
+      "width": 1254.75,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1329.453125,
+      "y": 936.578125,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 722.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 722.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": false,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 600,
+        "height": 476,
+        "top": 58,
+        "right": 614,
+        "bottom": 534,
+        "left": 14
+      },
+      {
+        "x": 622,
+        "y": 58,
+        "width": 260,
+        "height": 476,
+        "top": 58,
+        "right": 882,
+        "bottom": 534,
+        "left": 622
+      }
+    ],
+    "before": {
+      "x": 156.25625610351562,
+      "y": 107.77847290039062,
+      "width": 1318.3625183105469,
+      "height": 886.6180114746094
+    },
+    "footerBefore": {
+      "x": 188.0625,
+      "y": 936.578125,
+      "width": 1254.75,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1329.453125,
+      "y": 936.578125,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 538,
+        "height": 24,
+        "top": 10,
+        "right": 702,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 896,
+        "height": 574
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 868,
+        "height": 40,
+        "top": 10,
+        "right": 882,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 743.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 882,
+            "bottom": 37,
+            "left": 743.5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "short",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 598,
+        "height": 129,
+        "top": 58,
+        "right": 612,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 620,
+        "y": 58,
+        "width": 260,
+        "height": 129,
+        "top": 58,
+        "right": 880,
+        "bottom": 187,
+        "left": 620
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1206.09375,
+      "y": 392.5625,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 720.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 720.234375
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script name is required. Enter a name.",
+      "text": "Script name is required. Enter a name.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": " / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 42.890625,
+            "height": 16,
+            "top": 34,
+            "right": 56.890625,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: name required",
+          "rect": {
+            "x": 720.234375,
+            "y": 22,
+            "width": 159.765625,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 720.234375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scaling": 150,
+    "mode": "Separate",
+    "clamped": true,
+    "reason": "long",
+    "cardsBefore": [
+      {
+        "x": 14,
+        "y": 58,
+        "width": 598,
+        "height": 129,
+        "top": 58,
+        "right": 612,
+        "bottom": 187,
+        "left": 14
+      },
+      {
+        "x": 620,
+        "y": 58,
+        "width": 260,
+        "height": 129,
+        "top": 58,
+        "right": 880,
+        "bottom": 187,
+        "left": 620
+      }
+    ],
+    "before": {
+      "x": 35.791839599609375,
+      "y": 65.375,
+      "width": 1315.4713439941406,
+      "height": 385.4861145019531
+    },
+    "footerBefore": {
+      "x": 67.59375,
+      "y": 392.5625,
+      "width": 1251.859375,
+      "height": 34.6875
+    },
+    "closeBefore": {
+      "x": 1206.09375,
+      "y": 392.5625,
+      "width": 113.359375,
+      "height": 34.6875
+    },
+    "withDialog": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 741.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 741.5
+          }
+        }
+      ]
+    },
+    "alone": {
+      "overlaps": [],
+      "rect": {
+        "x": 164,
+        "y": 10,
+        "width": 536,
+        "height": 24,
+        "top": 10,
+        "right": 700,
+        "bottom": 34,
+        "left": 164
+      },
+      "title": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+      "ellipsizes": true,
+      "viewport": {
+        "width": 894,
+        "height": 227
+      },
+      "header": {
+        "x": 14,
+        "y": 10,
+        "width": 866,
+        "height": 40,
+        "top": 10,
+        "right": 880,
+        "bottom": 50,
+        "left": 14
+      },
+      "occupiedHeader": [
+        {
+          "text": "Edit Script",
+          "rect": {
+            "x": 14,
+            "y": 10,
+            "width": 112.125,
+            "height": 24,
+            "top": 10,
+            "right": 126.125,
+            "bottom": 34,
+            "left": 14
+          }
+        },
+        {
+          "text": "Defense buff edited / Buffs",
+          "rect": {
+            "x": 14,
+            "y": 34,
+            "width": 163.125,
+            "height": 16,
+            "top": 34,
+            "right": 177.125,
+            "bottom": 50,
+            "left": 14
+          }
+        },
+        {
+          "text": "● Not saved: save failed",
+          "rect": {
+            "x": 741.5,
+            "y": 22,
+            "width": 138.5,
+            "height": 15,
+            "top": 22,
+            "right": 880,
+            "bottom": 37,
+            "left": 741.5
+          }
+        }
+      ]
+    }
+  }
+]

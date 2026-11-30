@@ -8,7 +8,7 @@ const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.jso
 const { chromium } = require('playwright');
 const [base = 'http://127.0.0.1:5800', out = '/tmp/editor-coverage'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 const results = [];
 try {
  for (const lang of ['en','vi']) {
@@ -29,8 +29,9 @@ try {
   const frame = page.frames().find(f => f.url().includes('window=editor'));
   // Navigation hotkey: inject the native capture event, save, close/reopen and read persistence.
   await ed.getByLabel(L('Toggle hotkey'), { exact: true }).click();
-  await frame.waitForFunction(()=>{const e=window.__editorTestStore.editor;return e.capturing==='toggle' && !e.capturePending();});
-  await page.evaluate(() => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:b.currentCaptureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'Up' }); });
+  await frame.waitForFunction(()=>{const e=window.__editorTestStore.editor;return e.capturing==='toggle' && !e.capturePending() && e.curKind==='hotkey' && e.curId!==null;});
+  const captureId=await frame.evaluate(()=>window.__editorTestStore.editor.curId);
+  await page.evaluate(captureId => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:captureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'Up' }); }, captureId);
   await ed.locator('.hk-field kbd').getByText('UP', {exact:true}).waitFor();
   await ed.getByRole('button', { name:L('Close'), exact:true }).click();
   await page.locator('.win[data-role=editor]').waitFor({state:'detached'});

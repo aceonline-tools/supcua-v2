@@ -12,6 +12,7 @@ const hotkey = (v: unknown) => isObj(v) && Array.isArray(v.modifiers) && v.modif
 const overlay = (v: unknown) => isObj(v) && bool(v.enabled) && bool(v.visible) && bool(v.draggable) && num(v.x) && num(v.y);
 
 const validators: Record<EventName, (v: Obj) => boolean> = {
+  'main.enabled': (v) => typeof v.enabled === 'boolean',
   state: (v) =>
     bool(v.global_active) && str(v.running_id) && str(v.running_name) && bool(v.editor_open) && overlay(v.overlay) &&
     oneOf(v.theme, ['light', 'dark', 'system']) && bool(v.mouse_locked) && bool(v.keyboard_locked) &&
