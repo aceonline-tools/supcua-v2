@@ -43,6 +43,34 @@ colH:[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){ret
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null};
 if(!had)delete de.dataset.measure;await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});return out})()`
 
+// Test-only probe: each control is brought into view through its own scroll ancestors, then
+// all four edges are checked against every clipping ancestor and the viewport. Restore scroll
+// positions so the probe does not alter subsequent screenshots or editor interactions.
+const edReachJS = `(function(){
+var root=document.getElementById('editor-root'),de=document.documentElement;
+var saved=[de,document.body,root].concat([].slice.call(root.querySelectorAll('*'))).map(function(e){return {e:e,x:e.scrollLeft,y:e.scrollTop}});
+try {
+ var controls=[].slice.call(root.querySelectorAll('button,input,textarea,select,[role="button"],[role="option"]'));
+ var bad=[];
+ controls.forEach(function(e){
+  e.scrollIntoView({block:'nearest',inline:'nearest'});
+  var r=e.getBoundingClientRect(),clip={left:0,top:0,right:innerWidth,bottom:innerHeight};
+  for(var p=e.parentElement;p;p=p.parentElement){
+   var st=getComputedStyle(p),b=p.getBoundingClientRect();
+   if(st.overflowX!=='visible'){clip.left=Math.max(clip.left,b.left+p.clientLeft);clip.right=Math.min(clip.right,b.left+p.clientLeft+p.clientWidth)}
+   if(st.overflowY!=='visible'){clip.top=Math.max(clip.top,b.top+p.clientTop);clip.bottom=Math.min(clip.bottom,b.top+p.clientTop+p.clientHeight)}
+  }
+  if(r.left<clip.left-1||r.right>clip.right+1||r.top<clip.top-1||r.bottom>clip.bottom+1)
+   bad.push({label:e.getAttribute('aria-label')||e.id||e.textContent.trim(),rect:[r.left,r.top,r.right,r.bottom],clip:clip});
+ });
+ var ports=[].slice.call(root.querySelectorAll('.editor-col')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
+ var grid=root.querySelector('.editor-grid');
+ return {viewport:[innerWidth,innerHeight],checked:controls.length,unreachable:bad,ports:ports,
+ horizontal:[grid.scrollWidth,grid.clientWidth],root:[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight],
+ doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],rootScroll:[root.scrollLeft,root.scrollTop],docScroll:[de.scrollLeft,de.scrollTop]};
+} finally {saved.forEach(function(p){p.e.scrollLeft=p.x;p.e.scrollTop=p.y})}
+})()`
+
 type edIntrinsic struct {
 	W, H         float64
 	Blank        []float64 `json:"blank"`
@@ -423,8 +451,22 @@ func (s *SelfTest) realEditorSuite() {
 	win.SetWindowPos(win.HWND(h), 0, 0, 0, 200, 150, win.SWP_NOMOVE|win.SWP_NOZORDER|win.SWP_NOACTIVATE)
 	floor, _ := s.waitSettled(5 * time.Second)
 	cw, ch, dpi := clientCSS(h)
-	s.estep("smaller: clamped at the 720×480 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
+	s.estep("smaller: clamped at the 720×240 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
 		fmt.Sprintf("client css=%.0fx%.0f dpi=%d; %s", cw, ch, dpi, floor))
+	reachRaw, reachErr := s.driveEd(edReachJS, 5*time.Second)
+	var reach struct {
+		Checked     int               `json:"checked"`
+		Unreachable []json.RawMessage `json:"unreachable"`
+		Root        []float64         `json:"root"`
+		Doc         []float64         `json:"doc"`
+		RootScroll  [2]int            `json:"rootScroll"`
+		DocScroll   [2]int            `json:"docScroll"`
+	}
+	reachParse := json.Unmarshal(reachRaw, &reach)
+	noOverflow := func(v []float64) bool { return len(v) == 4 && v[0] <= v[1]+1 && v[2] <= v[3]+1 }
+	s.estep("720x240 clamp: every control reachable on all four edges; no root/document overflow or scrolling",
+		reachErr == nil && reachParse == nil && reach.Checked > 0 && len(reach.Unreachable) == 0 && noOverflow(reach.Root) && noOverflow(reach.Doc) && reach.RootScroll == [2]int{} && reach.DocScroll == [2]int{},
+		fmt.Sprintf("err=%v parse=%v reach=%s", reachErr, reachParse, reachRaw))
 	s.shot("3-existing-floor-editor", h)
 	s.shot("3-existing-floor-main-disabled", s.UI.HWND())
 
