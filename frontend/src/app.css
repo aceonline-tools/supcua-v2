@@ -139,11 +139,11 @@ strong{font-weight:400}
 .script-col,.add-col{flex:none;min-width:0}
 .script-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .script-fields>.field{min-width:0;margin:3px 0}
-.script-fields>.field:nth-child(3){display:flex;align-items:center;gap:8px}
-.script-fields>.field:nth-child(3)>label{margin:0}
+.script-fields>.enabled-field{display:flex;align-items:center;gap:8px}
+.script-fields>.enabled-field>label{margin:0}
 .add-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:start;gap:4px 12px}
 .add-col>h3{grid-column:1/-1}
-.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start}
+.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:stretch}
 .action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
 .keyboard-section .inline{gap:4px}
 .keyboard-section .button-grid{gap:4px}
@@ -271,8 +271,8 @@ button.switch:has(>.icon){display:block}
 
 /* Compact the two-column editor without changing text or capture-field sizes. */
 .script-fields>.field{margin-top:1px;margin-bottom:1px}
-.script-fields>.field:nth-child(4),.script-fields>.field:nth-child(5){display:flex;align-items:center;gap:6px}
-.script-fields>.field:nth-child(4)>.lbl,.script-fields>.field:nth-child(5)>.lbl{margin-bottom:0}
+.script-fields>.run-mode-field,.script-fields>.hotkey-mode-field{display:flex;align-items:center;gap:6px}
+.script-fields>.run-mode-field>.lbl,.script-fields>.hotkey-mode-field>.lbl{margin-bottom:0}
 .script-card>.small{margin-top:4px}
 .add-column{gap:2px}
 .add-col .button-grid{gap:2px 4px}
@@ -282,3 +282,8 @@ button.switch:has(>.icon){display:block}
 /* Shared title convention: decorative icons align with the title line box. */
 .editor-main h1,.editor-main h3{display:flex;align-items:center;gap:6px}
 .editor-main h1>.icon,.editor-main h3>.icon{flex:none}
+
+/* Balance real Mouse controls against the taller Keyboard/Wait/Lock stack. */
+.mouse-column>.action-section{display:flex;flex:1;min-height:0}
+.mouse-column>.action-section>section{display:flex;flex-direction:column;flex:1;min-height:0}
+.mouse-column section>.button-grid{flex:1;grid-auto-rows:minmax(var(--ctl-h),1fr)}

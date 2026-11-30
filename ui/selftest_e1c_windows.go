@@ -21,25 +21,51 @@ import (
 
 const edShotsEnv = "SUPCUA_EDITOR_SHOTS"
 
+// edCardSlackJS measures actual controls/hints, including the pinned Actions toolbar.
+// Callers require exactly three cards so an obsolete selector cannot pass vacuously.
+const edCardSlackJS = `(function(){return [].slice.call(document.querySelectorAll('.script-card,.add-col,.action-list')).map(function(c){
+ var leaves=[].slice.call(c.querySelectorAll('button,input,.small')).filter(function(e){return e.getBoundingClientRect().height>0});
+ return c.getBoundingClientRect().bottom-Math.max.apply(null,leaves.map(function(e){return e.getBoundingClientRect().bottom}));
+})})()`
+
+const edAddSlackJS = `(function(){var card=document.querySelector('.add-col').getBoundingClientRect();
+ return [].slice.call(document.querySelectorAll('.add-column')).map(function(c){
+  return card.bottom-Math.max.apply(null,[].slice.call(c.querySelectorAll('button,input,.tight')).map(function(e){return e.getBoundingClientRect().bottom}));
+ });
+})()`
+
+// edLayoutJS compares the two visible columns, not the nested Script card.
+const edLayoutJS = `(function(){
+ var grid=document.querySelector('.editor-grid');
+ var left=grid.querySelector(':scope > .editor-left'),actions=grid.querySelector(':scope > .action-list');
+ var valid=grid.children.length===2&&left&&actions&&left.querySelector('.script-card')&&left.querySelector('.add-col');
+ if(!valid)return {equal:false,singleRow:false,bottoms:[],tops:[]};
+ var a=actions.getBoundingClientRect(),l=left.getBoundingClientRect(),contentBottom=left.querySelector('.add-col').getBoundingClientRect().bottom,clamped=left.scrollHeight>left.clientHeight+1;
+ var bottoms=[clamped?l.bottom:contentBottom,a.bottom];
+ var tools=[].slice.call(actions.querySelectorAll('.action-tools button')).map(function(e){return e.getBoundingClientRect()});
+ var tops=tools.map(function(r){return r.top});
+ return {equal:Math.abs(bottoms[0]-bottoms[1])<=1&&Math.abs(l.bottom-a.bottom)<=1,singleRow:tools.length===4&&Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1&&tools.every(function(r){return r.width>0&&r.left>=a.left&&r.right<=a.right&&r.bottom<=a.bottom}),bottoms:bottoms,tops:tops,contentBottom:contentBottom,portBottom:l.bottom,clamped:clamped};
+})()`
+
 // edMetricsJS reads the page's layout: the page's own __editorMetrics, the blank height at the bottom
-// of every column (column box bottom minus its last child's bottom), the root and document scroll
+// of every card (card bottom minus its last control/hint bottom), the root and document scroll
 // extents, and the font actually used.
 const edMetricsJS = `(function(){var m=window.__editorMetrics?window.__editorMetrics():null;var root=document.getElementById('editor-root');
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=` + edCardSlackJS + `;
 var de=document.documentElement;
-return {m:m,blank:cols,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
+return {m:m,blank:cols,layout:` + edLayoutJS + `,addGaps:` + edAddSlackJS + `,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null}})()`
 
 // edIntrinsicJS reads the same values in the page's own measure mode (data-measure on <html>, the
 // viewport-independent natural layout the host sizes the window from), then restores the shown
-// layout. The per-column blank of the contract is defined here, independent of the work area.
+// layout. The per-card slack of the contract is defined here, independent of the work area.
 const edIntrinsicJS = `(async function(){var de=document.documentElement,had=('measure' in de.dataset);de.dataset.measure='';
 await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});
 var root=document.getElementById('editor-root'),rr=root.getBoundingClientRect();
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=` + edCardSlackJS + `;
 var list=document.querySelector('.action-list .list'),card=document.querySelector('.card.action-list');
 var out={w:Math.round(rr.width),h:Math.round(rr.height),blank:cols,actionsListH:list?list.clientHeight:0,actionCardH:card?Math.round(card.getBoundingClientRect().height):0,
-colH:[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
+colH:[].slice.call(document.querySelectorAll('.script-card,.add-col,.action-list')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null};
 if(!had)delete de.dataset.measure;await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});return out})()`
 
@@ -63,7 +89,7 @@ try {
   if(r.left<clip.left-1||r.right>clip.right+1||r.top<clip.top-1||r.bottom>clip.bottom+1)
    bad.push({label:e.getAttribute('aria-label')||e.id||e.textContent.trim(),rect:[r.left,r.top,r.right,r.bottom],clip:clip});
  });
- var ports=[].slice.call(root.querySelectorAll('.editor-col')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
+ var ports=[].slice.call(root.querySelectorAll('.editor-left,.action-list .list')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
  var grid=root.querySelector('.editor-grid');
  return {viewport:[innerWidth,innerHeight],checked:controls.length,unreachable:bad,ports:ports,
  horizontal:[grid.scrollWidth,grid.clientWidth],root:[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight],
@@ -90,14 +116,17 @@ func (s *SelfTest) edIntrinsic() (edIntrinsic, error) {
 	return m, json.Unmarshal(raw, &m)
 }
 
-func (m edIntrinsic) maxBlank() float64 {
-	x := 0.0
-	for _, b := range m.Blank {
-		if b > x {
-			x = b
+// Strict for all three cards; empty/missing probe results must fail.
+func editorCardSlackOK(gaps []float64) bool {
+	if len(gaps) != 3 {
+		return false
+	}
+	for _, gap := range gaps {
+		if !(gap >= 9 && gap <= 12) {
+			return false
 		}
 	}
-	return x
+	return true
 }
 
 type edMetrics struct {
@@ -110,11 +139,16 @@ type edMetrics struct {
 		CssW         float64 `json:"cssW"`
 		CssH         float64 `json:"cssH"`
 	} `json:"m"`
-	Blank []float64 `json:"blank"`
-	Root  []float64 `json:"root"`
-	Doc   []float64 `json:"doc"`
-	Font  string    `json:"font"`
-	Segoe *bool     `json:"segoe"`
+	Blank  []float64 `json:"blank"`
+	Layout *struct {
+		Equal     bool `json:"equal"`
+		SingleRow bool `json:"singleRow"`
+	} `json:"layout"`
+	AddGaps []float64 `json:"addGaps"`
+	Root    []float64 `json:"root"`
+	Doc     []float64 `json:"doc"`
+	Font    string    `json:"font"`
+	Segoe   *bool     `json:"segoe"`
 }
 
 func (m edMetrics) noScroll() bool {
@@ -122,22 +156,24 @@ func (m edMetrics) noScroll() bool {
 	return in(m.Root) && in(m.Doc)
 }
 
-func (m edMetrics) maxBlank() float64 {
-	x := 0.0
-	for _, b := range m.Blank {
-		if b > x {
-			x = b
+func (m edMetrics) layoutOK() bool {
+	if m.Layout == nil || !m.Layout.Equal || !m.Layout.SingleRow || !editorCardSlackOK(m.Blank) || len(m.AddGaps) != 2 {
+		return false
+	}
+	for _, gap := range m.AddGaps {
+		if !(gap >= 9 && gap <= 12) {
+			return false
 		}
 	}
-	return x
+	return true
 }
 
 func (m edMetrics) String() string {
 	if m.M == nil {
 		return "no metrics"
 	}
-	return fmt.Sprintf("viewport=%.0fx%.0f content=%.0fx%.0f blankPerColumn=%v root[sw,cw,sh,ch]=%v doc=%v actionsListH=%.0f font=%q segoeAvailable=%v",
-		m.M.ViewportW, m.M.ViewportH, m.M.CssW, m.M.CssH, m.Blank, m.Root, m.Doc, m.M.ActionsListH, m.Font, m.Segoe != nil && *m.Segoe)
+	return fmt.Sprintf("viewport=%.0fx%.0f content=%.0fx%.0f blankPerCard=%v root[sw,cw,sh,ch]=%v doc=%v actionsListH=%.0f font=%q segoeAvailable=%v layout=%+v addGaps=%v",
+		m.M.ViewportW, m.M.ViewportH, m.M.CssW, m.M.CssH, m.Blank, m.Root, m.Doc, m.M.ActionsListH, m.Font, m.Segoe != nil && *m.Segoe, m.Layout, m.AddGaps)
 }
 
 // awaitReport waits for the driver report with this tag (main or editor page).
@@ -376,17 +412,17 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	s.estep("shown window: content, client/outer bounds, DPI, work area (evidence)", true,
 		fmt.Sprintf("shown as %s; outer=%v client=%v (css %.0fx%.0f) dpi=%d work=%v; shown layout: %s", shownAs, g.Outer, g.Client, cw0, ch0, g.DPI, g.Work, m))
-	s.estep("intrinsic natural size: no empty space (≤12px content gap per card, measure mode)", ierr == nil && in.W > 0 && in.maxBlank() <= 12,
-		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerColumn=%v columnH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
+	s.estep("intrinsic natural size: all three cards have 9–12px content slack (measure mode)", ierr == nil && in.W > 0 && editorCardSlackOK(in.Blank),
+		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerCard=%v cardH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
 	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())
-	layoutRaw, layoutErr := s.driveEd(`(function(){var cols=[].slice.call(document.querySelector('.editor-grid').children);var bottoms=cols.map(function(e,i){return (i===0?e.firstElementChild:e).getBoundingClientRect().bottom});var tops=[].slice.call(document.querySelectorAll('.action-tools button')).map(function(e){return e.getBoundingClientRect().top});return {equal:Math.max.apply(null,bottoms)-Math.min.apply(null,bottoms)<=1,singleRow:Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1,bottoms:bottoms,tops:tops}})()`, 5*time.Second)
+	layoutRaw, layoutErr := s.driveEd(edLayoutJS, 5*time.Second)
 	var layout struct {
 		Equal     bool `json:"equal"`
 		SingleRow bool `json:"singleRow"`
 	}
 	layoutParse := json.Unmarshal(layoutRaw, &layout)
-	s.estep("three card bottoms align within 1px and action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
+	s.estep("left-column and Actions bottoms align within 1px and four action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
 
 	// Inspect native Segoe UI clipping, including descendant labels hidden by text-overflow.
 	// Captured hotkey values (kbd/capture-text) are deliberately omitted from descendant checks.
@@ -397,12 +433,8 @@ func (s *SelfTest) realEditorSuite() {
  var labels=[].slice.call(root.querySelectorAll('button .btn-label'));
  var nodes=buttons.concat(placeholders,labels),clipped=[];
  nodes.forEach(function(e){if(e.scrollWidth>e.clientWidth)clipped.push({text:e.getAttribute('aria-label')||e.textContent||e.getAttribute('placeholder'),scroll:e.scrollWidth,client:e.clientWidth})});
- var card=root.querySelector('.add-col').getBoundingClientRect();
- var gaps=[].slice.call(root.querySelectorAll('.add-column')).map(function(c){
-  var leaves=[].slice.call(c.querySelectorAll('button,input,.tight'));
-  return card.bottom-Math.max.apply(null,leaves.map(function(e){return e.getBoundingClientRect().bottom}));
- });
- return {clipped:clipped,buttons:buttons.length,placeholders:placeholders.length,gaps:gaps,
+ var gaps=`+edAddSlackJS+`;
+ return {clipped:clipped,buttons:buttons.length,placeholders:placeholders.length,gaps:gaps,cardGaps:`+edCardSlackJS+`,
  font:getComputedStyle(document.body).fontFamily,segoe:document.fonts&&document.fonts.check('12px "Segoe UI"'),
  viewport:innerWidth,content:root.getBoundingClientRect().width,tracks:getComputedStyle(root.querySelector('.editor-grid')).gridTemplateColumns};
  })()`, 5*time.Second)
@@ -411,6 +443,7 @@ func (s *SelfTest) realEditorSuite() {
 		Buttons      int               `json:"buttons"`
 		Placeholders int               `json:"placeholders"`
 		Gaps         []float64         `json:"gaps"`
+		CardGaps     []float64         `json:"cardGaps"`
 		Segoe        bool              `json:"segoe"`
 	}
 	clippingParse := json.Unmarshal(clippingRaw, &clipping)
@@ -418,9 +451,11 @@ func (s *SelfTest) realEditorSuite() {
 	s.estep("native Segoe UI: every editor button and placeholder fits (key values may ellipsize)", clippingOK && clipping.Segoe && clipping.Buttons > 0 && clipping.Placeholders > 0 && len(clipping.Clipped) == 0, fmt.Sprintf("err=%v parse=%v layout=%s", clippingErr, clippingParse, clippingRaw))
 	gapsOK := len(clipping.Gaps) == 2
 	for _, gap := range clipping.Gaps {
-		gapsOK = gapsOK && gap >= 0 && gap <= 12
+		gapsOK = gapsOK && gap >= 9 && gap <= 12
 	}
-	s.estep("native Add action: both sub-column content gaps are <=12px", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
+	s.estep("native Add action: both sub-column content gaps are 9–12px", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
+
+	s.estep("native Script, Add action and Actions: all card content gaps are 9–12px", clippingOK && editorCardSlackOK(clipping.CardGaps), fmt.Sprintf("err=%v cardGaps=%v", clippingErr, clipping.CardGaps))
 
 	s.shot("1-new-natural-editor", h)
 	s.shot("1-new-natural-main-disabled", s.UI.HWND())

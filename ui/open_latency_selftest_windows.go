@@ -432,8 +432,8 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 				step(fmt.Sprintf("open latency: %s #%d never showed a blank frame", kind, i), false, tr.Frame.String())
 				okAll = false
 			}
-			if m, merr := s.edMetrics(); merr != nil || m.M == nil || !m.noScroll() || m.maxBlank() > 24 {
-				step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no scroll, <=24px blank per column)", kind, i), false, fmt.Sprint(merr, " ", m))
+			if m, merr := s.edMetrics(); merr != nil || m.M == nil || !m.noScroll() || !m.layoutOK() {
+				step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no root scroll, equal column bottoms, one-row tools, 9–12px card/sub-column slack)", kind, i), false, fmt.Sprint(merr, " ", m))
 				okAll = false
 			}
 			if i == 0 {

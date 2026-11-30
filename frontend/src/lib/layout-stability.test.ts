@@ -34,7 +34,7 @@ describe('layout stability rules', () => {
     expect(css).toMatch(/\.editor-left\{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto\}/);
     expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
     expect(css).toMatch(/html\[data-measure\] \.editor-main>\.editor-grid\{flex:none/);
-    expect(css).not.toMatch(/html\[data-measure\] \.editor-col\{overflow:visible\}/); // natural measurement must not disable reachability
+    expect(css).not.toMatch(/html\[data-measure\][^{]*\.editor-left\s*\{[^}]*overflow(?:-y)?:\s*visible/); // natural measurement must not disable reachability
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
     expect(css).toContain('grid-template-columns:minmax(580px,600px) minmax(250px,260px)');

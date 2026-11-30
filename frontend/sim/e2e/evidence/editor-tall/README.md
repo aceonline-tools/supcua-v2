@@ -11,7 +11,8 @@ the right (~70:30), with 8px between columns. At the HD 150% width clamp, left
 is 598px and right stays 260px. Script contains only its settings; Add action
 retains all four builder sections. Both visible columns end level (0px offset).
 Natural Script/Add heights are 174/294px, with 9px bottom insets after their
-last control/hint. Capture fields are 24px high. Changing Enabled or switching
+last control/hint. Both Add sub-columns now end at 9px too: Mouse button rows
+share the available height instead of leaving the former 55px bottom gap. Capture fields are 24px high. Changing Enabled or switching
 Toggle/Separate leaves Script height and window bounds unchanged. New Script
 and Edit Script also measure to the same size.
 
@@ -41,7 +42,8 @@ it is outside the supported screen/scale matrix.
 ## Switch and title icons
 
 Enabled reuses the existing Settings `Toggle`, its `.switch` styling and the
-`editor.enabled` accessible label. Space changes the bound script value,
+`editor.enabled` text. A label linked by id/for and aria-labelledby toggles it;
+the colon is decorative and excluded from its accessible name. Space changes the bound script value,
 produces a draft checkpoint, and persists through Close/reopen. The focus ring
 is visible. Measured Script card height remains 174→174px.
 
@@ -59,6 +61,9 @@ All eight icons measure 14×14px, 6px gap, centre offset 0px, aria-hidden=true,
 and inherited title colour. Title weights stay unchanged. No icon paths or
 catalog strings were added. The longer Vietnamese “kịch bản” wording remains
 owned by the separate language PR; these titles have room for it.
+
+See [native-layout-repair.md](native-layout-repair.md) for CI/run 46402996766
+repairs, exact before/after numbers and the follow-up review changes.
 
 ## Verification
 
@@ -112,7 +117,8 @@ cannot establish those outcomes. No CI watch, release, merge or tags performed.
   interaction and toast results; `unit-tests.txt`: local suite output.
 
 From `frontend`, start `SIM_TAGS=none SIM_PORT=5810 npm run sim`. Then run from
-repository root (PLAYWRIGHT_DIR points to an installation with Playwright):
+repository root (PLAYWRIGHT_DIR points to an installation with Playwright; install its bundled
+Chromium, or set PW_CHROME to an explicit headless-compatible Chrome executable):
 
 ```sh
 PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/editor-layout.mjs http://127.0.0.1:5810 frontend/sim/e2e/evidence/editor-tall en

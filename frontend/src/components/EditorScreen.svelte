@@ -14,6 +14,7 @@
   import DiscardDialog from './DiscardDialog.svelte';
   let { store }: { store: AppStore } = $props();
   const ed = $derived(store.editor);
+  const enabledLabel = $derived(t('editor.enabled').replace(/:$/, ''));
   const groupNames = $derived(ed.groups);
   const sc = $derived(ed.script);
   const num = (i: number) => String(i + 1).padStart(2, '0');
@@ -152,14 +153,14 @@
             <input id="ed-name" class="input full" bind:value={sc.name} oninput={() => ed.markDirty()} /></div>
           <div class="field"><label for="ed-group">{t('editor.group')}</label>
             <GroupCombobox id="ed-group" bind:value={sc.group} options={groupNames} onchange={() => ed.markDirty()} /></div>
-          <div class="field enabled-field"><span class="lbl">{t('editor.enabled')}</span>
-            <Toggle checked={sc.enabled} label={t('editor.enabled')} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} /></div>
-          <div class="field"><span class="lbl" id="rm">{t('editor.runMode')}</span>
+          <div class="field enabled-field"><label for="ed-enabled" id="ed-enabled-label">{enabledLabel}<span aria-hidden="true">:</span></label>
+            <Toggle id="ed-enabled" labelledby="ed-enabled-label" checked={sc.enabled} label={enabledLabel} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} /></div>
+          <div class="field run-mode-field"><span class="lbl" id="rm">{t('editor.runMode')}</span>
             <div class="radio-line" role="radiogroup" aria-labelledby="rm">
               <label><input type="radio" value="once" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runOnce')}</label>
               <label><input type="radio" value="infinite" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runInfinite')}</label>
             </div></div>
-          <div class="field"><span class="lbl" id="hm">{t('editor.hotkeyMode')}</span>
+          <div class="field hotkey-mode-field"><span class="lbl" id="hm">{t('editor.hotkeyMode')}</span>
             <div class="radio-line" role="radiogroup" aria-labelledby="hm">
               <label><input type="radio" value="toggle" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeyToggle')}</label>
               <label><input type="radio" value="separate" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeySeparate')}</label>

@@ -8,10 +8,10 @@
 
  Test Files  40 passed (40)
       Tests  415 passed (415)
-   Start at  17:42:04
-   Duration  112.36s (environment 50%, tests 22%, import 15%, transform 13%, worker 1%)
+   Start at  18:03:19
+   Duration  17.71s (environment 53%, tests 28%, import 12%, transform 7%, worker 1%)
 
-Environment  jsdom was created 40 times · 101.15s total, 50% of tracked time
+Environment  jsdom was created 40 times · 15.84s total, 53% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -37,5 +37,19 @@ svelte-check found 0 errors and 0 warnings
 
  Test Files  2 passed (2)
       Tests  55 passed (55)
-   Start at  17:44:02
-   Duration  215ms (import 40%, tests 26%, transform 25%, worker 8%)
+   Start at  18:03:42
+   Duration  169ms (import 31%, transform 29%, tests 24%, worker 12%, environment 4%)
+
+Focused check after improving the negative-selector regex:
+
+> supcua-frontend@0.0.0 test
+> vitest run src/lib/layout-stability.test.ts --maxWorkers=1
+
+
+ RUN  v5.1.0 /private/tmp/editor-tall/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  18:04:39
+   Duration  414ms (environment 93%, transform 4%, import 2%, tests 1%, worker 1%)

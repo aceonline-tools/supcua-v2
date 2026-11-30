@@ -8,7 +8,7 @@ const require=createRequire(path.join(process.env.PLAYWRIGHT_DIR,'package.json')
 const {chromium}=require('playwright');
 const [base='http://127.0.0.1:5810',out='/tmp/editor-interactions']=process.argv.slice(2);
 fs.mkdirSync(out,{recursive:true});
-const browser=await chromium.launch({headless:true,channel:'chrome'}),results=[];
+const browser=await chromium.launch({headless:true,...(process.env.PW_CHROME?{executablePath:process.env.PW_CHROME}:{})}),results=[];
 try{
  for(const lang of ['en','vi'])for(const clamped of [false,true]){
   const h=languageHarness(lang),L=h.text,page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];
@@ -48,7 +48,7 @@ try{
   await ed.locator('.action-row').first().dblclick();const preview=ed.getByLabel(L('Key sequence'),{exact:true}),heights=[];
   for(const count of [32,3,1,0]){while(await ed.locator('.chip').count()>count)await ed.locator('.chip button:last-child').last().click();heights.push(await preview.evaluate(e=>e.getBoundingClientRect().height));assert.ok(await preview.evaluate(e=>e.scrollWidth<=e.clientWidth));}
   assert.equal(new Set(heights).size,1);await ed.getByRole('button',{name:L('Cancel'),exact:true}).click();
-  const enabled=ed.getByRole('switch',{name:L('Enabled:'),exact:true}),old=await enabled.getAttribute('aria-checked');await enabled.focus();await page.keyboard.press('Space');assert.notEqual(await enabled.getAttribute('aria-checked'),old);
+  const enabled=ed.getByRole('switch',{name:L('Enabled:').replace(/:$/, ''),exact:true}),old=await enabled.getAttribute('aria-checked');await enabled.focus();await page.keyboard.press('Space');assert.notEqual(await enabled.getAttribute('aria-checked'),old);
   await page.waitForFunction(old=>window.__interactionBackend.calls.some(c=>c.method==='editor.checkpoint'&&String(c.params.script.enabled)!==old),old);
   await ed.getByRole('button',{name:L('Close'),exact:true}).click();await shell.waitFor({state:'detached'});await open();assert.notEqual(await enabled.getAttribute('aria-checked'),old);
   assert.deepEqual(errors,[]);results.push({lang,clamped,buttons:cases.map(([label,action])=>({label,action})),dragOrder:true,insertionCaret:true,checkpoint:true,closeReopen:true,enabledSpacePersisted:true,capture,sequenceHeights:heights,errors});await page.close();

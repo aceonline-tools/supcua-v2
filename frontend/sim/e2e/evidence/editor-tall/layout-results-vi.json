@@ -26,6 +26,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -135,6 +139,10 @@
       "leftScroll": [
         476,
         476
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -248,6 +256,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -354,7 +366,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -578,6 +590,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   },
   {
@@ -607,6 +758,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -716,6 +871,10 @@
       "leftScroll": [
         476,
         476
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -829,6 +988,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -935,7 +1098,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -1159,6 +1322,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   },
   {
@@ -1188,6 +1490,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -1297,6 +1603,10 @@
       "leftScroll": [
         476,
         476
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -1410,6 +1720,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -1516,7 +1830,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -1740,6 +2054,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   },
   {
@@ -1769,6 +2222,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -1878,6 +2335,10 @@
       "leftScroll": [
         476,
         476
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -1991,6 +2452,10 @@
         476,
         476
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -2097,7 +2562,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -2321,6 +2786,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   },
   {
@@ -2349,6 +2953,10 @@
       "leftScroll": [
         476,
         429
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -2462,6 +3070,10 @@
         476,
         429
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -2575,6 +3187,10 @@
         476,
         429
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -2682,7 +3298,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -2816,7 +3432,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -3039,6 +3655,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        487,
+        487
+      ],
+      "tops": [
+        454,
+        454,
+        454,
+        454
+      ],
+      "contentBottom": 534,
+      "portBottom": 487,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 527,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 527,
+        "clientH": 527,
+        "lastBlockBottom": 519,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 527,
+        "actionsListH": 355,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          487,
+          487
+        ],
+        "tops": [
+          454,
+          454,
+          454,
+          454
+        ],
+        "contentBottom": 534,
+        "portBottom": 487,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        527
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 429,
+          "scroll": 476
+        },
+        {
+          "client": 355,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   },
   {
@@ -3067,6 +3822,10 @@
       "leftScroll": [
         476,
         327
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -3179,6 +3938,10 @@
       "leftScroll": [
         476,
         327
+      ],
+      "subGaps": [
+        9,
+        9
       ],
       "cards": [
         {
@@ -3293,6 +4056,10 @@
         476,
         327
       ],
+      "subGaps": [
+        9,
+        9
+      ],
       "cards": [
         {
           "rect": {
@@ -3400,7 +4167,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -3534,7 +4301,7 @@
         "reachable": true
       },
       {
-        "label": "Bật:",
+        "label": "ed-enabled",
         "reachable": true
       },
       {
@@ -3757,6 +4524,145 @@
       }
     ],
     "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        385,
+        385
+      ],
+      "tops": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "contentBottom": 534,
+      "portBottom": 385,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 894,
+        "cssH": 425,
+        "dpr": 1,
+        "scrollW": 894,
+        "clientW": 894,
+        "scrollH": 425,
+        "clientH": 425,
+        "lastBlockBottom": 417,
+        "measuring": false,
+        "viewportW": 894,
+        "viewportH": 425,
+        "actionsListH": 253,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          385,
+          385
+        ],
+        "tops": [
+          352,
+          352,
+          352,
+          352
+        ],
+        "contentBottom": 534,
+        "portBottom": 385,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        894,
+        425
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 327,
+          "scroll": 476
+        },
+        {
+          "client": 253,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        866,
+        866
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
     "errors": []
   }
 ]
