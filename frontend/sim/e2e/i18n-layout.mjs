@@ -1,5 +1,6 @@
 // i18n overflow/clipping matrix (contract 7.3): main, Settings, and editor.
 //   PLAYWRIGHT_DIR=<dir with node_modules/playwright> node sim/e2e/i18n-layout.mjs [--out <dir>] [--base <url>] [--sim <shellUrl> --shots <dir>]
+// --settings limits surfaces to Settings; --scaling 100|125|150 and --window default|minimum select a viewport.
 // Without --base it starts its own Vite dev server on the working tree (MockBackend, no host). The page's
 // window.__store is exposed by rewriting the served main.ts in the browser only; nothing in src/ changes.
 // For scaling 100/125/150 it uses the reduced logical viewport the real window gets (sim/src/sizing.ts: the default
@@ -37,7 +38,7 @@ if (!base) {
   base = 'http://127.0.0.1:5790';
 }
 
-const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 
 // Expose the store in the page by editing the served entry module (browser-side only).
 async function exposeStore(ctx) {
@@ -310,12 +311,12 @@ const shotsFor = [];
 }
 
 
-for (const scaling of [100, 125, 150]) {
+for (const scaling of [100, 125, 150].filter(s => !opt('--scaling') || s === Number(opt('--scaling')))) {
   const dpi = dpiOf(scaling);
   const work = workArea(scaling);
   const def = RULES.current.initial(dpi, work);
   const [mw, mh] = RULES.current.minSize(dpi, work);
-  for (const [kind, outer] of [['default', { w: def.w, h: def.h }], ['minimum', { w: mw, h: mh }]]) {
+  for (const [kind, outer] of [['default', { w: def.w, h: def.h }], ['minimum', { w: mw, h: mh }]].filter(([kind]) => !opt('--window') || kind === opt('--window'))) {
     currentScaling=scaling;currentWindow=kind;
     const vp = cssViewport(outer.w, outer.h, dpi);
     const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: scaling / 100 });
@@ -333,7 +334,7 @@ for (const scaling of [100, 125, 150]) {
       report.regressions += regress.length;
       combo.surfaces.push({ id: surface.id, info: surface.info, enViolations: en.violations, viViolations: vi.violations, regressions: regress, });
     }
-    const editors = await editorMatrix(ctx, vp, scaling, kind);
+    const editors = settingsOnly ? [] : await editorMatrix(ctx, vp, scaling, kind);
     for (const entry of editors) {
       report.enTotal += entry.enViolations.length;
       report.viTotal += entry.viViolations.length;
@@ -390,7 +391,7 @@ fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(repor
 
 if (simUrl) {
   fs.mkdirSync(shotsDir, { recursive: true });
-  for (const scaling of [100, 125, 150]) {
+  for (const scaling of [100, 125, 150].filter(s => !opt('--scaling') || s === Number(opt('--scaling')))) {
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     await exposeStore(ctx);
     const page = await ctx.newPage();
