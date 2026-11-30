@@ -29,11 +29,23 @@ describe('LanguageSetting', () => {
     unmount(c);
   });
 
+  it('shows the effective Vietnamese default without persisting on mount', () => {
+    i18n.set('vi');
+    const call = vi.fn().mockResolvedValue({});
+    const c = mount(LanguageSetting, { target: document.body, props: { store: fakeStore('vi', call) } });
+    flushSync();
+    expect(document.body.querySelector('select')!.value).toBe('vi');
+    expect(document.body.querySelector('strong')!.textContent).toBe('Ngôn ngữ');
+    expect(call).not.toHaveBeenCalled();
+    unmount(c);
+  });
+
   it('uses the store-initialized language and reverts when saving fails', async () => {
     i18n.set('vi');
     const c = mount(LanguageSetting, { target: document.body, props: { store: fakeStore('vi') } });
     flushSync();
     expect(i18n.lang).toBe('vi');
+    expect(document.body.querySelector('select')!.value).toBe('vi');
     unmount(c);
 
     i18n.set('en');

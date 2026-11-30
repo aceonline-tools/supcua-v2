@@ -61,8 +61,8 @@ func TestResolveOrder(t *testing.T) {
 		d         Detector
 		want      Locale
 	}{
-		{"", vi, VI}, {"", en, EN}, {"en", vi, EN}, {"vi", en, VI}, {"VI-vn", en, VI},
-		{"fr", vi, VI}, {"garbage", en, EN}, {"  ", vi, VI},
+		{"", vi, VI}, {"", en, VI}, {"en", vi, EN}, {"en", en, EN}, {"vi", vi, VI}, {"vi", en, VI}, {"VI-vn", en, VI},
+		{"fr", vi, VI}, {"garbage", en, VI}, {"  ", vi, VI},
 	} {
 		if got := Resolve(c.persisted, c.d); got != c.want {
 			t.Errorf("Resolve(%q) = %v want %v", c.persisted, got, c.want)
@@ -92,15 +92,19 @@ func TestEarly(t *testing.T) {
 	}{
 		{"persisted vi", `{"language":"vi"}`, enWin, VI},
 		{"persisted en on vi windows", `{"language":"en"}`, viWin, EN},
-		{"unset detects", `{"theme":"dark"}`, viWin, VI},
-		{"missing file", "\x00missing", viWin, VI},
+		{"unset defaults", `{"theme":"dark"}`, viWin, VI},
+		{"missing file", "\x00missing", enWin, VI},
+		{"unset on English Windows", `{}`, enWin, VI},
+		{"empty on English Windows", `{"language":""}`, enWin, VI},
+		{"unknown on English Windows", `{"language":"fr"}`, enWin, VI},
+		{"persisted en on English Windows", `{"language":"en"}`, enWin, EN},
 		{"corrupt json", `{"language":`, viWin, VI},
-		{"not an object", `[1,2]`, enWin, EN},
+		{"not an object", `[1,2]`, enWin, VI},
 		{"wrong type number", `{"language":5}`, viWin, VI},
 		{"wrong type null", `{"language":null}`, viWin, VI},
 		{"unsupported value", `{"language":"fr"}`, viWin, VI},
 		{"other keys wrong typed are ignored", `{"theme":5,"language":"vi"}`, enWin, VI},
-		{"oversized file", huge, enWin, EN},
+		{"oversized file", huge, enWin, VI},
 	} {
 		Set(EN)
 		if got := Early(writeCfg(t, c.cfg), c.d); got != c.want || Current() != c.want {
@@ -169,5 +173,33 @@ func TestBootJSON(t *testing.T) {
 	}
 	if strings.Contains(en, "tray.") {
 		t.Errorf("boot json leaked non-boot ids: %s", en)
+	}
+}
+
+func TestResolveNeverCallsDetector(t *testing.T) {
+	fail := func() { t.Fatal("resolution consulted Windows display language") }
+	d := Detector{
+		UILanguage: func() (uint16, bool) { fail(); return 0, false },
+		Preferred:  func() []string { fail(); return nil },
+	}
+	for _, value := range []string{"", "fr", "en", "vi"} {
+		_ = Resolve(value, d)
+	}
+}
+
+func TestEarlyDoesNotPersistDefault(t *testing.T) {
+	old := Current()
+	t.Cleanup(func() { Set(old) })
+	for _, content := range []string{"\x00missing", `{}`, `{"language":""}`, `{"language":"unknown"}`} {
+		dir := writeCfg(t, content)
+		path := filepath.Join(dir, "config.json")
+		before, beforeErr := os.ReadFile(path)
+		if got := Early(dir, Detector{UILanguage: ui(0x0409, true)}); got != VI {
+			t.Fatalf("Early = %s, want vi", got)
+		}
+		after, afterErr := os.ReadFile(path)
+		if string(before) != string(after) || os.IsNotExist(beforeErr) != os.IsNotExist(afterErr) {
+			t.Fatalf("Early wrote the language: before=%q (%v), after=%q (%v)", before, beforeErr, after, afterErr)
+		}
 	}
 }
