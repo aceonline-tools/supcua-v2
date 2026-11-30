@@ -78,7 +78,7 @@ it('translates matched fields and every shared save-reason branch without backen
   i18n.set('vi');
   try {
     const cases = [
-      ['HOTKEY_INVALID', 'Không thể dùng Hotkey bắt đầu UP'],
+      ['HOTKEY_INVALID', 'Hotkey bắt đầu UP không dùng được'],
       ['HOTKEY_CONFLICT', 'Hotkey bắt đầu đã được sử dụng'],
       ['NAME_EMPTY', 'Script phải có tên'],
       ['NAME_TAKEN', 'Tên script đã được sử dụng'],
@@ -94,7 +94,7 @@ it('translates matched fields and every shared save-reason branch without backen
       expect(saveErrorMessage(new ApiError({ code, field: 'start_hotkey', message: 'unrelated server text' }), script)).toContain(expected);
     }
     const conflict = new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'ignored', conflicts: [{ scriptId: 'x', name: 'Defense {name}', field: 'start_hotkey', hotkey: script.stop_hotkey! }] });
-    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được script “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế.');
+    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được script “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
     expect(saveErrorMessage(new Error(), script)).toBe('Không thể lưu script: ứng dụng không phản hồi. Hãy thử lại.');
   } finally {
     i18n.set('en');

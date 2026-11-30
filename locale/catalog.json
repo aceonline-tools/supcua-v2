@@ -117,11 +117,11 @@
  },
  "editor.saveHotkeyConflict": {
   "en": "{label} {hotkey} is already used by script “{name}”. Choose another hotkey or replace it.",
-  "vi": "{label} {hotkey} đã được script “{name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế."
+  "vi": "{label} {hotkey} đã được script “{name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó."
  },
  "editor.saveHotkeyInvalid": {
   "en": "{label} {hotkey} cannot be used. Capture another key.",
-  "vi": "Không thể dùng {label} {hotkey}. Hãy ghi phím khác."
+  "vi": "{label} {hotkey} không dùng được. Hãy chọn phím khác."
  },
  "editor.saveHotkeyUsed": {
   "en": "{label} is already used. Choose another hotkey.",
@@ -129,7 +129,7 @@
  },
  "editor.saveInternal": {
   "en": "Script could not be saved because the app encountered an error. Keep editing and try again.",
-  "vi": "Không thể lưu script vì ứng dụng gặp lỗi. Hãy chọn tiếp tục sửa và thử lại."
+  "vi": "Không thể lưu script vì ứng dụng gặp lỗi. Hãy tiếp tục sửa và thử lại."
  },
  "editor.saveNameEmpty": {
   "en": "Script name is required. Enter a name.",
@@ -145,11 +145,11 @@
  },
  "editor.saveSessionClosed": {
   "en": "Script editor session has closed. Keep editing and reopen the editor to try again.",
-  "vi": "Phiên soạn thảo script đã đóng. Hãy chọn tiếp tục sửa và mở lại trình soạn thảo để thử lại."
+  "vi": "Phiên soạn thảo script đã đóng. Hãy tiếp tục sửa và mở lại trình soạn thảo để thử lại."
  },
  "editor.saveShuttingDown": {
   "en": "Script could not be saved while the app is closing. Keep editing and try again.",
-  "vi": "Không thể lưu script khi ứng dụng đang đóng. Hãy chọn tiếp tục sửa và thử lại."
+  "vi": "Không thể lưu script khi ứng dụng đang đóng. Hãy tiếp tục sửa và thử lại."
  },
  "editor.saveStartHotkey": {
   "en": "Start hotkey",
@@ -209,7 +209,7 @@
  },
  "error.hotkey_invalid": {
   "en": "key cannot be used as a hotkey",
-  "vi": "không thể dùng phím này làm hotkey"
+  "vi": "Không thể dùng phím này làm hotkey"
  },
  "error.hotkey_register_failed": {
   "en": "could not register hotkey",
