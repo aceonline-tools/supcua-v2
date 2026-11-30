@@ -8,5 +8,16 @@
   "candidateProductionCommit": "457cedd8a3a0af7533b36843c092e9064e699ba7",
   "candidateSourceCommitAtRunStart": "159767efea7d2c0a87237e365d5e739be3682e55",
   "nonProductionChangesDuringRun": "Terminology negative-proof test strengthened; evidence scripts and documentation only.",
-  "allFinalBrowserChecksHeadless": true
+  "allFinalBrowserChecksHeadless": true,
+  "followUp": {
+    "reviewedBase": "5c017483d4b31541946922c3e2d0c9961919d026",
+    "catalogSha256": "ee1af907fe769df27defcf8a1bfa78d39a6183c2cfec791cee6ad93d880f3900",
+    "browserMode": "headless: true",
+    "changedValues": {
+      "error.save_failed": "Không ghi được tệp kịch bản",
+      "error.internal.editorOpen": "Không mở được trình soạn thảo kịch bản",
+      "error.internal.editorClose": "Không đóng được trình soạn thảo kịch bản.",
+      "error.internal.editorReset": "Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất."
+    }
+  }
 }

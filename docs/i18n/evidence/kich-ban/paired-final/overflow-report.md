@@ -1,6 +1,6 @@
 # i18n overflow report (contract 7.3)
 
-Generated 2026-11-30T10:22:15.071Z. Viewports: main RULES.current/cssViewport; editor editor.measured -> editorBounds/editorFrame and EDITOR_MIN_CSS. Main minimum 624x381 and editor minimum 720x240 repeat at DPR 1/1.25/1.5; they are not independent layout widths. Baseline = the same surface in en; a vi finding counts if new or its per-axis overflow grows by more than 1px.
+Generated 2026-11-30T10:58:09.458Z. Viewports: main RULES.current/cssViewport; editor editor.measured -> editorBounds/editorFrame and EDITOR_MIN_CSS. Main minimum 624x381 and editor minimum 720x240 repeat at DPR 1/1.25/1.5; they are not independent layout widths. Baseline = the same surface in en; a vi finding counts if new or its per-axis overflow grows by more than 1px.
 
 en violations: 9785, vi violations: 9461, **vi regressions: 465**. Negative proof: an over-long vi string is detected as 2 new violation(s).
 
@@ -19,4 +19,4 @@ Regression = a new layoutScan violation or same-key per-axis overflow growth >1p
 
 ## Full findings
 
-The complete findings, text boxes, clip boxes, and per-axis overflow measurements are retained in `overflow-report.json.gz`. This Markdown file retains the matrix summary.
+Full text/clip boxes and per-axis measurements are retained in `overflow-report.json.gz`.

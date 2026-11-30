@@ -23,12 +23,12 @@ Owner decision: 2026-11-30. Base: `1ee3284a619efb1dcd6107ea1da876426aff1451`.
 | editor.script | Script | Kịch bản |
 | editor.scriptJSON | JSON của script | JSON của kịch bản |
 | error.hotkey_conflict | Hotkey trùng với script khác | Hotkey trùng với kịch bản khác |
-| error.internal.editorClose | Không đóng được trình sửa script. | Không đóng được trình sửa kịch bản. |
-| error.internal.editorOpen | Không mở được trình sửa script | Không mở được trình sửa kịch bản |
-| error.internal.editorReset | Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất. | Phiên sửa kịch bản đã đặt lại; các thay đổi chưa lưu đã mất. |
+| error.internal.editorClose | Không đóng được trình sửa script. | Không đóng được trình soạn thảo kịch bản. |
+| error.internal.editorOpen | Không mở được trình sửa script | Không mở được trình soạn thảo kịch bản |
+| error.internal.editorReset | Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất. | Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất. |
 | error.name_empty | Tên script không được để trống | Tên kịch bản không được để trống |
 | error.name_taken | Đã có script trùng tên | Đã có kịch bản trùng tên |
-| error.save_failed | Không ghi được file script | Không ghi được file kịch bản |
+| error.save_failed | Không ghi được file script | Không ghi được tệp kịch bản |
 | loader.loadingScripts | Đang tải script… | Đang tải kịch bản… |
 | loader.scriptsFailed | Không tải được script: {error} | Không tải được kịch bản: {error} |
 | main.deleteTitle | Xóa script | Xóa kịch bản |

@@ -41,3 +41,5 @@ The full six-cell paired matrix is complete: **0 new or worsened Vietnamese find
 | 100% | 0 | 0 |
 | 125% | 0 | 0 |
 | 150% | 0 | 0 |
+
+Review follow-up: [four consistency edits, C5 evidence synchronization, comparator hardening, and fresh fit results](follow-up-changes.md). All final browser checks remain headless.

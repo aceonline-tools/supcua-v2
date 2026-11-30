@@ -46,7 +46,7 @@
 | editor.buttonUnlockMouse | Unlock Mouse | Mở khóa chuột |
 | editor.capturePosition | Press {key} to capture cursor position | Bấm {key} để lấy tọa độ chuột |
 | editor.clickKey | Click & press key | Click và bấm phím |
-| editor.conflictBody | Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”. | Hotkey “{hotkey}” trùng với hotkey {field} của script “{name}”. |
+| editor.conflictBody | Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”. | Hotkey “{hotkey}” trùng với hotkey {field} của kịch bản “{name}”. |
 | editor.conflictOverride | Override and remove it from “{name}”? | Ghi đè và gỡ hotkey khỏi “{name}”? |
 | editor.createGroup | Create "{name}" | Tạo "{name}" |
 | editor.delayRange | Delay must be a whole number from 0 to {max} ms. | Thời gian chờ phải là số nguyên từ 0 đến {max} ms. |
@@ -56,7 +56,7 @@
 | editor.down | Down | Xuống |
 | editor.dragReorder | Drag to reorder | Kéo để đổi thứ tự |
 | editor.editAction | Edit: {type} | Sửa: {type} |
-| editor.editScript | Edit Script | Sửa script |
+| editor.editScript | Edit Script | Sửa kịch bản |
 | editor.enabled | Enabled: | Bật: |
 | editor.endLoop | End Loop | Kết thúc lặp |
 | editor.fieldStart | Start | chạy |
@@ -96,7 +96,7 @@
 | editor.name | Name: | Tên: |
 | editor.nameRequired | Not saved: name required | Chưa lưu: thiếu tên |
 | editor.nameTaken | Not saved: name taken | Chưa lưu: trùng tên |
-| editor.newScript | New Script | Script mới |
+| editor.newScript | New Script | Kịch bản mới |
 | editor.noKeys | (no keys) | (chưa có phím) |
 | editor.notSaved | Not saved | Chưa lưu |
 | editor.notifications | Notifications | Thông báo |
@@ -115,11 +115,11 @@
 | editor.removeKey | Remove {key} | Xóa {key} |
 | editor.runMode | Run Mode: | Chế độ chạy: |
 | editor.saveFailed | Not saved: save failed | Chưa lưu: lỗi lưu |
-| editor.saveTitle | Script not saved | Chưa lưu script |
-| editor.saveTooFast | Script could not be saved: changes are arriving too quickly. Stop editing and try again. | Chưa lưu được script: thay đổi quá nhanh. Dừng sửa rồi thử lại. |
+| editor.saveTitle | Script not saved | Chưa lưu kịch bản |
+| editor.saveTooFast | Script could not be saved: changes are arriving too quickly. Stop editing and try again. | Chưa lưu được kịch bản: thay đổi quá nhanh. Dừng sửa rồi thử lại. |
 | editor.saved | Saved | Đã lưu |
-| editor.script | Script | Script |
-| editor.scriptJSON | Script JSON | JSON của script |
+| editor.script | Script | Kịch bản |
+| editor.scriptJSON | Script JSON | JSON của kịch bản |
 | editor.separateHint | Start / Stop Hotkeys (click & press keys) | Hotkey bật / tắt (click và bấm phím) |
 | editor.start | Start: | Chạy: |
 | editor.startLoop | Start Loop | Bắt đầu lặp |
@@ -135,7 +135,7 @@
 | editor.waitLoop | Wait & Loop | Chờ và lặp |
 | editor.waitMs | Wait ms | Chờ ms |
 | editor.zeroInfinite | 0 = infinite | 0 = lặp mãi |
-| error.internal.editorClose | Could not close the editor. | Không đóng được trình sửa script. |
-| error.internal.editorOpen | Failed to open editor | Không mở được trình sửa script |
+| error.internal.editorClose | Could not close the editor. | Không đóng được trình soạn thảo kịch bản. |
+| error.internal.editorOpen | Failed to open editor | Không mở được trình soạn thảo kịch bản |
 | error.internal.editorRaw | Could not open the raw editor. | Không mở được trình sửa JSON. |
-| error.internal.editorReset | The editor session was reset; unsaved changes were lost. | Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất. |
+| error.internal.editorReset | The editor session was reset; unsaved changes were lost. | Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất. |

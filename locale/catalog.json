@@ -1331,14 +1331,14 @@
  },
  "error.internal.editorClose": {
   "en": "Could not close the editor.",
-  "vi": "Không đóng được trình sửa kịch bản.",
+  "vi": "Không đóng được trình soạn thảo kịch bản.",
   "scope": [
    "web"
   ]
  },
  "error.internal.editorOpen": {
   "en": "Failed to open editor",
-  "vi": "Không mở được trình sửa kịch bản",
+  "vi": "Không mở được trình soạn thảo kịch bản",
   "scope": [
    "web"
   ]
@@ -1352,7 +1352,7 @@
  },
  "error.internal.editorReset": {
   "en": "The editor session was reset; unsaved changes were lost.",
-  "vi": "Phiên sửa kịch bản đã đặt lại; các thay đổi chưa lưu đã mất.",
+  "vi": "Phiên soạn thảo kịch bản đã được đặt lại; các thay đổi chưa lưu đã mất.",
   "scope": [
    "web"
   ]
@@ -1411,7 +1411,7 @@
  },
  "error.save_failed": {
   "en": "could not write script file",
-  "vi": "Không ghi được file kịch bản"
+  "vi": "Không ghi được tệp kịch bản"
  },
  "error.session_closing": {
   "en": "editor session is closing",

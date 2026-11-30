@@ -54,7 +54,7 @@ describe('retained errors re-render on a language switch without a server call',
     flushSync();
     expect(banners()).toEqual(['1 thay đổi chưa lưu vào đĩa.', 'Đã có kịch bản trùng tên']);
     expect(host.querySelector('.dialog .err')?.textContent).toBe('Đã có bản cập nhật mới hơn. Hãy kiểm tra lại.');
-    expect(host.querySelector('.badge-unsaved')?.getAttribute('title')).toBe('Không ghi được file kịch bản');
+    expect(host.querySelector('.badge-unsaved')?.getAttribute('title')).toBe('Không ghi được tệp kịch bản');
     expect(host.querySelector('.badge-unsaved')?.textContent).toBe('chưa\u00a0lưu');
     expect(mock.calls.length).toBe(calls);
 
@@ -104,7 +104,7 @@ describe('retained errors re-render on a language switch without a server call',
     expect(title()).toBe('could not write script file');
     i18n.set('vi');
     flushSync();
-    expect(title()).toBe('Không ghi được file kịch bản');
+    expect(title()).toBe('Không ghi được tệp kịch bản');
   });
 });
 

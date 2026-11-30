@@ -25,7 +25,34 @@ def worse(v,old):
         sizes=lambda x:list(map(int,re.findall(r'\d+',x['detail'])))
         a=sizes(v)
         return all(len(a)!=len(sizes(o)) or any(x>y+1 for x,y in zip(a[2:],sizes(o)[2:])) for o in old)
+    if v['kind']=='lines-length-mismatch':
+        def gap(finding):
+            en,vi=map(int,re.search(r'en (\d+) blocks -> vi (\d+)',finding['detail']).groups())
+            return abs(vi-en)
+        return gap(v)>max(map(gap,old))
+    if v['kind']=='scroll':
+        # Current scans report a boolean. If future scans quantify scrolling,
+        # preserve sensitivity to larger matched findings as well.
+        detail=v.get('detail','')
+        if any(detail==o.get('detail','') for o in old):return False
+        amounts=lambda finding:list(map(float,re.findall(r'\d+(?:\.\d+)?',finding.get('detail',''))))
+        current=amounts(v)
+        prior=[amounts(o) for o in old]
+        if current and all(len(x)==len(current) for x in prior):
+            return any(value>max(x[i] for x in prior) for i,value in enumerate(current))
+        return True  # A changed, unquantified scroll finding needs review.
     return False
+# Negative proofs: matched non-geometry findings must not conceal growth.
+for kind,before,after in [
+    ('lines-length-mismatch','en 10 blocks -> vi 12','en 10 blocks -> vi 14'),
+    ('scroll','scrolls in vi only: 10px','scrolls in vi only: 20px'),
+]:
+    old={'kind':kind,'detail':before}
+    new={'kind':kind,'detail':after}
+    assert worse(new,[old]), (kind,'growth was missed')
+    assert not worse(old,[old]), (kind,'unchanged finding was flagged')
+    assert not worse(old,[new]), (kind,'improvement was flagged')
+assert worse({'kind':'scroll','detail':'scrolls in vi on both axes'},[{'kind':'scroll','detail':'scrolls in vi only'}])
 changes=[];cells=[]
 for c in current['combos']:
     b=next(x for x in baseline['combos'] if x['scaling']==c['scaling'] and x['window']==c['window'])
