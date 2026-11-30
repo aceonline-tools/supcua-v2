@@ -3,6 +3,7 @@ import { flushSync, mount, unmount } from 'svelte';
 import { createClient, type Client } from '../api/client';
 import { MockBackend } from '../api/mock';
 import { AppStore } from './store.svelte';
+import { errorMessage } from '../i18n';
 import { applyScrollbarMetrics, MeasureController, scrollbarWidth } from './measure';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { pageGen, pageRole } from './role';
@@ -84,7 +85,7 @@ describe('main window opens the editor window', () => {
   it('a second open reports "Editor already open"', async () => {
     await main.openNew();
     await main.openEditor('s3');
-    expect(main.error).toBe('Editor already open');
+    expect(errorMessage(main.error!)).toBe('Editor already open');
   });
 
   it('refreshes the list when the host reports saved changes', async () => {
@@ -96,10 +97,10 @@ describe('main window opens the editor window', () => {
 
   it('toasts a recovered draft path from the editor window events', () => {
     mock.push('editor.windowClosed', { gen: 1, saved: false, forced: true, recoveredPath: 'C:\\r\\a.json' });
-    expect(main.error).toContain('C:\\r\\a.json');
-    main.error = '';
+    expect(errorMessage(main.error!)).toBe('Your draft was saved to C:\\r\\a.json');
+    main.error = null;
     mock.push('editor.windowFailed', { gen: 1, stage: 'renderer', message: 'gone' });
-    expect(main.error).toContain('gone');
+    expect(errorMessage(main.error!)).toBe('The editor stopped: the editor stopped responding');
   });
 
   it('the in-main editor route is gone', () => {

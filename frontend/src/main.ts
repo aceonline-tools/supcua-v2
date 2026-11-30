@@ -1,4 +1,5 @@
 import { mount, tick } from 'svelte';
+import { t } from './i18n';
 import './app.css';
 import App from './App.svelte';
 import { createAppClient } from './api/bootstrap';
@@ -35,7 +36,7 @@ void ready.then(() => loads.settled()).then(async (error) => {
   await tick();
   // A not-licensed host only serves app.getBootState/app.ready, so the other initial loads fail by design there.
   const failed = !!error && !loads.notLicensed();
-  if (failed) loader.fail(`Couldn't load your scripts: ${error}`);
+  if (failed) loader.fail(t('loader.scriptsFailed', { error }));
   else loader.done();
   reportLoader(client, failed ? 'error' : 'done');
 });

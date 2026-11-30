@@ -42,7 +42,7 @@ describe('not-licensed boot', () => {
 
     expect(host.textContent).toContain('Not Licensed');
     expect(host.querySelector<HTMLInputElement>('input[aria-label="Machine address"]')!.value).toBe('02:00:00:00:00:AA');
-    expect(store.error).toBe('');
+    expect(store.error).toBeNull();
     expect(store.loaded).toBe(true);
 
     host.querySelector<HTMLButtonElement>('button')!.click();
@@ -69,7 +69,7 @@ describe('licensed boot', () => {
     expect(methods.indexOf('state.get')).toBeGreaterThan(-1);
     expect(methods.indexOf('scripts.list')).toBeGreaterThan(methods.indexOf('state.get'));
     expect(methods.at(-1)).toBe('app.ready');
-    expect(store.error).toBe('');
+    expect(store.error).toBeNull();
   });
 });
 
@@ -82,7 +82,7 @@ describe('unsaved notice route', () => {
     await init;
     const has = () => host.textContent?.includes('not saved to disk') ?? false;
     expect(has()).toBe(false);
-    store.unsaved['a1'] = 'Could not write script file';
+    store.unsaved['a1'] = { code: 'SAVE_FAILED' };
     flushSync();
     expect(has()).toBe(true);
     store.go({ name: 'settings' });

@@ -1,11 +1,11 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import LanguageSetting from './LanguageSetting.svelte';
-import { i18n } from '../i18n';
+import { errorMessage, i18n, type ErrorRef } from '../i18n';
 import { ApiError } from '../api/client';
 
 function fakeStore(language: 'en' | 'vi', call = vi.fn().mockResolvedValue({})) {
-  return { settings: { language }, api: { call }, error: '' } as never;
+  return { settings: { language }, api: { call }, error: null } as never;
 }
 
 const pick = (s: HTMLSelectElement, v: string) => { s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -29,7 +29,8 @@ describe('LanguageSetting', () => {
     unmount(c);
   });
 
-  it('adopts the persisted language from settings and reverts when saving fails', async () => {
+  it('uses the store-initialized language and reverts when saving fails', async () => {
+    i18n.set('vi');
     const c = mount(LanguageSetting, { target: document.body, props: { store: fakeStore('vi') } });
     flushSync();
     expect(i18n.lang).toBe('vi');
@@ -43,7 +44,7 @@ describe('LanguageSetting', () => {
     await new Promise((r) => setTimeout(r, 0));
     flushSync();
     expect(i18n.lang).toBe('en');
-    expect((store as unknown as { error: string }).error).toBe('could not write script file');
+    expect(errorMessage((store as unknown as { error: ErrorRef }).error)).toBe('could not write script file');
     unmount(c2);
   });
 });

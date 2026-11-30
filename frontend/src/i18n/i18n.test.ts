@@ -131,6 +131,14 @@ describe('literal scan (contract 7.2)', () => {
     expect(scan('a.svelte', '<p class={on ? "active" : ""} data-x={"abc"}>{t(\'a.b\')}</p>')).toEqual([]);
   });
 
+  it('ignores comparison operands and conditional tests but still scans the displayed branches', () => {
+    expect(scan('a.svelte', '<p>{status === "idle" ? t(\'a.b\') : t(\'a.c\')}</p>')).toEqual([]);
+    expect(scan('a.svelte', '<input onkeydown={(e) => { if (e.key === "Enter") go(); }} />')).toEqual([]);
+    expect(scan('a.svelte', '<p>{kind !== "idle" && "Not idle"}</p>')).toEqual(['Not idle']);
+    expect(scan('a.svelte', '<p>{status === "idle" ? "Waiting here" : "Busy right now"}</p>')).toEqual(['Waiting here', 'Busy right now']);
+    expect(scan('a.svelte', '<p>{(a === "x" ? "Visible one" : "b") + (b == "Hello" ? t(\'a.b\') : t(\'a.c\'))}</p>')).toEqual(['Visible one', 'b']);
+  });
+
   it('ignores ids, css, calls to t(), types, comparisons, logs and imports', () => {
     expect(scan('a.svelte', '<script lang="ts">\n  import x from "./y";\n  type K = "Hello World";\n  const cls = "active";\n  console.warn("Something went wrong here");\n  if (k === "Escape") {}\n</script>\n<p class="x y">{t(\'a.b\')}</p>')).toEqual([]);
   });

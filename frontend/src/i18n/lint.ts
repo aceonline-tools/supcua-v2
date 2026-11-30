@@ -135,6 +135,15 @@ function scanExpr(expr: Node, src: string, file: string, hits: Hit[], allowShape
       const callee = o.callee as Node;
       if (callee.type === 'Identifier' && ['t', 'render', 'errorMessage'].includes(callee.name as string)) return;
     }
+    if (o.type === 'BinaryExpression' && ['===', '!==', '==', '!='].includes(o.operator as string)) {
+      for (const side of [o.left, o.right] as Node[]) if (side.type !== 'Literal') walk(side);
+      return;
+    }
+    if (o.type === 'ConditionalExpression') {
+      walk(o.consequent);
+      walk(o.alternate);
+      return;
+    }
     if (o.type === 'Literal' && typeof o.value === 'string') {
       if (hasLetter(o.value) && (allowShapeless || shaped(o.value))) hits.push({ file, line: lineOf(src, o.start ?? 0), text: o.value });
       return;

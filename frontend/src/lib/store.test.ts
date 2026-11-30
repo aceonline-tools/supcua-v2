@@ -82,7 +82,7 @@ describe('script actions', () => {
 
   it('flags a script unsaved on save.failed and clears it after retry', async () => {
     mock.push('save.failed', { scriptId: 's1', name: 'Defense buff', message: 'disk' });
-    expect(store.unsaved['s1']).toBe('disk');
+    expect(store.unsaved['s1']).toEqual({ code: 'SAVE_FAILED', fallback: 'disk' });
     await store.retrySave('s1');
     expect(store.unsaved['s1']).toBeUndefined();
   });

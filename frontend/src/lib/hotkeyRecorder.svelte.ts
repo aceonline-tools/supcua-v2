@@ -1,16 +1,17 @@
 import type { Client } from '../api/client';
 import type { SettingsHotkeyField } from '../api/types';
 import type { SettingResult } from './store.svelte';
+import type { MsgId } from '../i18n';
 
-export const RECORDING_TEXT = 'Press a key… (Esc to cancel)';
-// Short text for the field box (one ellipsized line), the full sentence for its tooltip.
-export const MSGS = {
-  invalid: { short: 'Invalid or already used', full: 'That hotkey is invalid or already used by another hotkey. The previous hotkey is kept.' },
-  register: { short: 'In use by another app', full: 'Could not register that hotkey; another app may be using it. The previous hotkey is kept.' },
-  restore: { short: 'Could not restore old hotkey', full: 'Could not register the new hotkey and could not restore the previous one. Restart the app.' },
-  busy: { short: 'Cannot record now', full: 'Cannot record right now.' },
+// Ids, not text, so a language switch re-renders a retained error: the short text goes in the field box
+// (one ellipsized line), the full sentence in its tooltip.
+export type RecorderMessage = { short: MsgId; full: MsgId };
+export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy', RecorderMessage> = {
+  invalid: { short: 'settings.hotkeyInvalid', full: 'settings.hotkeyInvalidFull' },
+  register: { short: 'settings.hotkeyInUse', full: 'settings.hotkeyInUseFull' },
+  restore: { short: 'settings.hotkeyRestoreFailed', full: 'settings.hotkeyRestoreFailedFull' },
+  busy: { short: 'settings.hotkeyBusy', full: 'settings.hotkeyBusyFull' },
 };
-export type RecorderMessage = { short: string; full: string };
 
 /**
  * Records one Settings hotkey through the host (settings.capture.*). The host mutes every global

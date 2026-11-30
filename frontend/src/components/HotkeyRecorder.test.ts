@@ -126,7 +126,7 @@ describe('Settings hotkey recorder', () => {
     await settle();
     expect(row('Global hotkey').querySelector('[role="alert"]')?.textContent).toMatch(/another app/i);
     expect(store.settings?.global_hotkey).toBe('RCtrl');
-    expect(store.error).toBe('');
+    expect(store.error).toBeNull();
     expect(mock.hotkeysMuted).toBe(false);
   });
 

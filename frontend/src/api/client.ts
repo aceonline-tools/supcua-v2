@@ -105,7 +105,7 @@ function createWebViewTransport(host: WebViewHost): Transport {
       return new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
           pending.delete(id);
-          reject(new ApiError({ code: 'BUSY', message: 'Request timed out' }));
+          reject(new ApiError({ code: 'CLIENT_TIMEOUT', message: 'Request timed out' }));
         }, CALL_TIMEOUT_MS);
         pending.set(id, { resolve, reject, timer });
         try {
@@ -138,7 +138,7 @@ function createBridgeTransport(): Transport {
     if (handler) inner.subscribe(handler);
     return inner;
   };
-  const unavailable = () => new ApiError({ code: 'INTERNAL', message: 'Disconnected from the application. Restart it and try again.' });
+  const unavailable = () => new ApiError({ code: 'CLIENT_DISCONNECTED', message: 'Disconnected from the application. Restart it and try again.' });
   connect();
   return {
     async call(method, params) {
