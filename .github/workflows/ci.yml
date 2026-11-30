@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tray_stress:
-        description: "Repeat 50 real tray clicks in en and vi, plain and garble"
+        description: "Repeat 50 native menu clicks in en and vi, plain and garble"
         type: boolean
         default: false
       stress:
@@ -153,7 +153,7 @@ jobs:
 
   app-selftest:
     env:
-      SUPCUA_TRAY_STRESS: ${{ inputs.tray_stress && '1' || '0' }}
+      SUPCUA_TRAY_STRESS: ${{ github.event_name == 'workflow_dispatch' && inputs.tray_stress && '1' || '0' }}
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
