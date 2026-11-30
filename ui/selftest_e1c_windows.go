@@ -360,6 +360,40 @@ func (s *SelfTest) realEditorSuite() {
 	layoutParse := json.Unmarshal(layoutRaw, &layout)
 	s.estep("three card bottoms align within 1px and action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
 
+	// Inspect native Segoe UI clipping, including descendant labels hidden by text-overflow.
+	// Captured hotkey values (kbd/capture-text) are deliberately omitted from descendant checks.
+	clippingRaw, clippingErr := s.driveEd(`(function(){
+ var root=document.getElementById('editor-root');
+ var buttons=[].slice.call(root.querySelectorAll('button'));
+ var placeholders=[].slice.call(root.querySelectorAll('.hk-field>.muted,input[placeholder],textarea[placeholder]'));
+ var labels=[].slice.call(root.querySelectorAll('button .btn-label'));
+ var nodes=buttons.concat(placeholders,labels),clipped=[];
+ nodes.forEach(function(e){if(e.scrollWidth>e.clientWidth)clipped.push({text:e.getAttribute('aria-label')||e.textContent||e.getAttribute('placeholder'),scroll:e.scrollWidth,client:e.clientWidth})});
+ var card=root.querySelector('.add-col').getBoundingClientRect();
+ var gaps=[].slice.call(root.querySelectorAll('.add-column')).map(function(c){
+  var leaves=[].slice.call(c.querySelectorAll('button,input,.tight'));
+  return card.bottom-Math.max.apply(null,leaves.map(function(e){return e.getBoundingClientRect().bottom}));
+ });
+ return {clipped:clipped,buttons:buttons.length,placeholders:placeholders.length,gaps:gaps,
+ font:getComputedStyle(document.body).fontFamily,segoe:document.fonts&&document.fonts.check('12px "Segoe UI"'),
+ viewport:innerWidth,content:root.getBoundingClientRect().width,tracks:getComputedStyle(root.querySelector('.editor-grid')).gridTemplateColumns};
+ })()`, 5*time.Second)
+	var clipping struct {
+		Clipped      []json.RawMessage `json:"clipped"`
+		Buttons      int               `json:"buttons"`
+		Placeholders int               `json:"placeholders"`
+		Gaps         []float64         `json:"gaps"`
+		Segoe        bool              `json:"segoe"`
+	}
+	clippingParse := json.Unmarshal(clippingRaw, &clipping)
+	clippingOK := clippingErr == nil && clippingParse == nil
+	s.estep("native Segoe UI: every editor button and placeholder fits (key values may ellipsize)", clippingOK && clipping.Segoe && clipping.Buttons > 0 && clipping.Placeholders > 0 && len(clipping.Clipped) == 0, fmt.Sprintf("err=%v parse=%v layout=%s", clippingErr, clippingParse, clippingRaw))
+	gapsOK := len(clipping.Gaps) == 2
+	for _, gap := range clipping.Gaps {
+		gapsOK = gapsOK && gap >= 0 && gap <= 12
+	}
+	s.estep("native Add action: both sub-column content gaps are <=12px", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
+
 	s.shot("1-new-natural-editor", h)
 	s.shot("1-new-natural-main-disabled", s.UI.HWND())
 

@@ -40,3 +40,11 @@ From the repository root in another terminal (PLAYWRIGHT_DIR contains node_modul
 PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/editor-layout.mjs http://127.0.0.1:6240 /tmp/editor-layout-evidence
 PLAYWRIGHT_DIR=/path/to/playwright node frontend/sim/e2e/check.mjs http://127.0.0.1:6240 /tmp/editor-layout-lifecycle
 ```
+
+## Final native scrollbar and clipping guard
+
+The editor uses fixed 320/460/250 CSS px tracks without reserved form/list gutters or any scrollbar-width compensation/probe. Scrollbars appear only for actual overflow. The fixed-track assertion in editorWindow.test.ts replaces the old dynamic weight checks.
+
+Native CI run 46356397183 on 4833b3e reported `natural=1104x444`, shown at `viewport=1008x459 content=1008x459` because its work area was only 1024 physical px wide. That old natural width included two 15px compensated gutters. Removing them gives fixed natural width 1074 CSS px. At 125%, `ceil(1074*1.25)+20 = 1363` outer physical px, fitting 1366 by 3px. This is the new fixed-width calculation; the latest native natural-width observation will come from CI.
+
+The native E1c selftest now requires Segoe UI availability, checks scrollWidth/clientWidth for every editor button, label and placeholder (captured hotkey values excluded from descendant checks), and asserts both action sub-column gaps are at most 12 CSS px. It logs the computed native tracks, viewport/content width, clipped-node details and sub-column gaps. New native execution is pending CI; simulator evidence is regenerated for this revision.
