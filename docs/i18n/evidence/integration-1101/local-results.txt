@@ -1,0 +1,20 @@
+Environment: macOS arm64, Node 26.5.0; headless installed Chrome via PW_CHROME.
+Fresh clone origin/main 1ee3284a619efb1dcd6107ea1da876426aff1451.
+All seven remote heads match brief pins.
+#60 clean; #61 clean; #62 clean; #63 clean.
+#64 conflict frontend/sim/e2e/i18n-layout.mjs: skip editor matrix if mainOnly OR settingsOnly.
+#65 conflict frontend/src/app.css: retained both main-only blur block and editor compaction/title/mouse rules.
+#66 clean. Catalog generator makes no changes.
+go test ./...: PASS (go.log).
+npm ci: PASS, zero vulnerabilities.
+npm test: PASS, 427 tests / 41 files.
+npm run check: PASS, zero errors / warnings.
+npm run i18n:check: PASS.
+npm run sim:test: PASS, 55 tests / 2 files.
+go test ./locale -run Terminology -v: PASS TestVietnameseScriptTerminology.
+editor-layout en+vi: PASS, 12 FHD/HD scale cases.
+save-notice en+vi: PASS, 48 Toggle/Separate FHD/clamped cases.
+editor-interactions: PASS, both languages natural and clamped.
+main-blur: PASS, six language/scale cases.
+status-bar: PASS, 24 cases.
+Full matrix and settings spacing pending; raw matrix baseline has known findings.

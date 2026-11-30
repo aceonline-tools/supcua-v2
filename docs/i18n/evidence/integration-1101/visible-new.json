@@ -1,0 +1,500 @@
+[
+ {
+  "surface": "save-toast",
+  "lang": "en",
+  "scaling": 100,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "rect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 390.921875,
+   "height": 16
+  },
+  "textRect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 801.84375,
+   "bottom": 29,
+   "width": 523.765625,
+   "height": 15
+  },
+  "clip": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133,
+   "y": 0
+  },
+  "scrollWidth": 524,
+  "clientWidth": 391,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "524x16 in 391x16",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "textBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 801.84375,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 132.84375,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/840e1b2a1f5eecb0.png"
+ },
+ {
+  "surface": "save-toast",
+  "lang": "vi",
+  "scaling": 100,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "rect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 381.84375,
+   "height": 16
+  },
+  "textRect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 802.046875,
+   "bottom": 29,
+   "width": 514.890625,
+   "height": 15
+  },
+  "clip": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133.046875,
+   "y": 0
+  },
+  "scrollWidth": 515,
+  "clientWidth": 382,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "515x16 in 382x16",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "textBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 802.046875,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 133.046875,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/2508da6c987d0e3f.png"
+ },
+ {
+  "surface": "save-toast",
+  "lang": "en",
+  "scaling": 125,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "rect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 390.921875,
+   "height": 16
+  },
+  "textRect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 801.84375,
+   "bottom": 29,
+   "width": 523.765625,
+   "height": 15
+  },
+  "clip": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133,
+   "y": 0
+  },
+  "scrollWidth": 524,
+  "clientWidth": 391,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "524x16 in 391x16",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "textBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 801.84375,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 132.84375,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/d6fe667b7d316542.png"
+ },
+ {
+  "surface": "save-toast",
+  "lang": "vi",
+  "scaling": 125,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "rect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 381.84375,
+   "height": 16
+  },
+  "textRect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 802.046875,
+   "bottom": 29,
+   "width": 514.890625,
+   "height": 15
+  },
+  "clip": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133.046875,
+   "y": 0
+  },
+  "scrollWidth": 515,
+  "clientWidth": 382,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "515x16 in 382x16",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "textBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 802.046875,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 133.046875,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/65b18a2d25793537.png"
+ },
+ {
+  "surface": "save-toast",
+  "lang": "en",
+  "scaling": 150,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+  "rect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 390.921875,
+   "height": 16
+  },
+  "textRect": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 801.84375,
+   "bottom": 29,
+   "width": 523.765625,
+   "height": 15
+  },
+  "clip": {
+   "left": 278.078125,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133,
+   "y": 0
+  },
+  "scrollWidth": 524,
+  "clientWidth": 391,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "524x16 in 391x16",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "tooltip": "Script file could not be written. Check free disk space and folder permissions, then try again.",
+    "textBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 801.84375,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 278.078125,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 132.84375,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/4d6e17cf94f1b6b4.png"
+ },
+ {
+  "surface": "save-toast",
+  "lang": "vi",
+  "scaling": 150,
+  "window": "default",
+  "viewport": "896x574",
+  "family": "editor",
+  "index": 29,
+  "selector": "span.save-reason.svelte-18zr8c6",
+  "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+  "rect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30,
+   "width": 381.84375,
+   "height": 16
+  },
+  "textRect": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 802.046875,
+   "bottom": 29,
+   "width": 514.890625,
+   "height": 15
+  },
+  "clip": {
+   "left": 287.15625,
+   "top": 14,
+   "right": 669,
+   "bottom": 30
+  },
+  "cut": {
+   "x": 133.046875,
+   "y": 0
+  },
+  "scrollWidth": 515,
+  "clientWidth": 382,
+  "coverer": null,
+  "original": [
+   {
+    "kind": "clipped-text",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "515x16 in 382x16",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "overflow": {
+     "x": 133,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   },
+   {
+    "kind": "text-outside-clip",
+    "selector": "span.save-reason.svelte-18zr8c6[element-index=29]",
+    "detail": "clipped by span.save-reason.svelte-18zr8c6[element-index=29]",
+    "text": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "tooltip": "Không thể ghi tệp kịch bản. Kiểm tra dung lượng đĩa trống và quyền ghi thư mục, rồi thử lại.",
+    "textBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 802.046875,
+     "bottom": 29
+    },
+    "clipBox": {
+     "left": 287.15625,
+     "top": 14,
+     "right": 669,
+     "bottom": 30
+    },
+    "overflow": {
+     "x": 133.046875,
+     "y": 0
+    },
+    "scanTarget": "initial"
+   }
+  ],
+  "coverDiagnosis": null,
+  "kind": "clipped/truncated",
+  "artifact": false,
+  "screenshot": "visible-shots/94c6d353fb2ffddc.png"
+ }
+]
