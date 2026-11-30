@@ -166,12 +166,12 @@
                 onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} /></div>
           {:else}
             <div class="field"><span class="lbl">Start / Stop Hotkeys (click &amp; press keys)</span>
-              <div class="inline"><span>Start:</span>
+              <div class="hotkey-pair"><div class="inline"><span>Start:</span>
                 <HotkeyInput label="Start hotkey" hotkey={hk('start')} capturing={ed.capturing === 'start'}
                   onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} /></div>
-              <div class="inline" style:margin-top="8px"><span>Stop:</span>
+              <div class="inline"><span>Stop:</span>
                 <HotkeyInput label="Stop hotkey" hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
-                  onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div>
+                  onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div></div>
           {/if}
           <div class="muted small">Click the hotkey field, then press your shortcut.</div>
         </div>

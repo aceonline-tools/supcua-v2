@@ -19,6 +19,6 @@ export function decideMeasure(state: MeasureState, p: { token: number; cssW: num
   if (!inRange(p.token) || !inRange(p.cssW) || !inRange(p.cssH)) return { kind: 'fallback' };
   if (p.token !== state.token) return { kind: 'stale', token: state.token, cssW: p.cssW };
   const b = bounds?.();
-  if (b && b.widthClamped && !b.fromMemory && state.retries < MAX_REMEASURES) return { kind: 'remeasure', token: state.token + 1, cssW: b.remeasureCssW };
+  if (b && b.widthClamped && state.retries < MAX_REMEASURES) return { kind: 'remeasure', token: state.token + 1, cssW: b.remeasureCssW };
   return { kind: 'show' };
 }

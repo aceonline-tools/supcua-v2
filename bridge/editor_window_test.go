@@ -85,7 +85,6 @@ type fakeEdHost struct {
 	createErr   error
 	metrics     EditorMetrics
 	bounds      Rect
-	maximized   bool
 	destroyed   map[uint64]bool
 	mainEnabled bool
 	snap        func() bool // EditDialogOpen at the time of the call
@@ -134,19 +133,18 @@ func (h *fakeEdHost) PrepareEditor(uint64, model.EditorWindow) (EditorMetrics, e
 	h.rec("prepare")
 	return h.metrics, nil
 }
-func (h *fakeEdHost) PlaceEditor(_ uint64, r Rect, max bool) {
+func (h *fakeEdHost) PlaceEditor(_ uint64, r Rect) {
 	h.rec("place")
 	h.mu.Lock()
-	h.maximized = max
 	h.bounds = r
 	h.mu.Unlock()
 }
 func (h *fakeEdHost) ShowEditor(uint64) bool   { h.rec("show"); return !h.showFails }
 func (h *fakeEdHost) EditorStaged(uint64) bool { return h.staged }
-func (h *fakeEdHost) EditorBounds(uint64) (Rect, bool, bool) {
+func (h *fakeEdHost) EditorBounds(uint64) (Rect, bool) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	return h.bounds, h.maximized, h.bounds.W() > 0
+	return h.bounds, h.bounds.W() > 0
 }
 func (h *fakeEdHost) DestroyEditor(g uint64) {
 	h.mu.Lock()
@@ -1307,8 +1305,8 @@ func TestOldMaximizedAndSizeIgnoredWhileStagedUntilPainted(t *testing.T) {
 	e.mustCall(t, "editor.openWindow", `{"id":"a"}`)
 	e.mustCall(t, "editor.windowReady", ``)
 	e.mustCall(t, "editor.measured", `{"token":1,"cssW":1000,"cssH":700,"dpr":1}`)
-	if e.h.maximized || e.h.countLog("show") != 0 || e.h.bounds.W() != 1016 || e.h.bounds.H() != 739 {
-		t.Fatalf("old maximized state ignored, nothing activates before painted: max=%v %v", e.h.maximized, e.h.log)
+	if e.h.countLog("show") != 0 || e.h.bounds.W() != 1016 || e.h.bounds.H() != 739 {
+		t.Fatalf("old size/maximized state ignored, nothing activates before painted: %v", e.h.log)
 	}
 	e.mustCall(t, "editor.painted", ``)
 	if e.h.countLog("show") != 1 {

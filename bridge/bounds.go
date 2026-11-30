@@ -9,8 +9,8 @@ func (r Rect) W() int { return r.R - r.L }
 func (r Rect) H() int { return r.B - r.T }
 
 const (
-	// MinCssW × MinCssH is the compact-density floor (and the minimum window size) in CSS px.
-	MinCssW, MinCssH = 720, 480
+	// Width retains the compact floor; height is positive measured content without a 480px floor.
+	MinCssW, MinCssH = 720, 1
 	// FallbackCssW × FallbackCssH is the failure-only size when measurement does not complete.
 	FallbackCssW, FallbackCssH = 960, 720
 	maxCss                     = 8192
@@ -49,10 +49,14 @@ func clampInt(v, lo, hi int) int {
 	return v
 }
 
-// rememberedPosition accepts a stored on-screen origin; old dimensions only indicate that a
-// position was saved. Their magnitudes and the layout version never affect the measured size.
-func rememberedPosition(m model.EditorWindow, work Rect) bool {
-	return m.W > 0 && m.H > 0 && m.X >= work.L && m.X < work.R && m.Y >= work.T && m.Y < work.B
+// rememberedPosition keeps the original minimum-size and 120x60 work-area overlap rule.
+// Passing this check preserves only position; measured dimensions always win.
+func rememberedPosition(m model.EditorWindow, dpi int, work Rect) bool {
+	if dpi <= 0 {
+		dpi = 96
+	}
+	return m.W >= scalePx(720, dpi) && m.H >= scalePx(480, dpi) &&
+		min(m.X+m.W, work.R)-max(m.X, work.L) >= 120 && min(m.Y+m.H, work.B)-max(m.Y, work.T) >= 60
 }
 
 // computeEditorBounds converts the page's natural CSS size into the editor's outer rectangle:
@@ -68,7 +72,7 @@ func computeEditorBounds(in BoundsIn) BoundsOut {
 	minH := min(scalePx(MinCssH, dpi)+in.FrameH, workH)
 
 	// Remember only a reachable position. Size and maximized state always come from content.
-	keepPos := rememberedPosition(in.Remembered, in.Work)
+	keepPos := rememberedPosition(in.Remembered, dpi, in.Work)
 
 	cssW := clampInt(in.CssW, MinCssW, maxCss)
 	cssH := clampInt(in.CssH, MinCssH, maxCss)

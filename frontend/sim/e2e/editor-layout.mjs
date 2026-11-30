@@ -50,14 +50,19 @@ try {
         return { viewport: [innerWidth, innerHeight], bottoms: [cols[0].firstElementChild, ...cols.slice(1)].map(e => rect(e).bottom),
           doc: [d.scrollWidth, d.clientWidth, d.scrollHeight, d.clientHeight], root: [root.scrollWidth, root.clientWidth, root.scrollHeight, root.clientHeight],
           list: { client: list.clientHeight, scroll: list.scrollHeight, top: list.scrollTop }, buttons: buttons.map(rect),
+          content: [cols[0].firstElementChild,cols[1]].map(c=>{
+            const r=c.getBoundingClientRect(),last=c.lastElementChild.getBoundingClientRect();
+            return {card:r.height,content:last.bottom-r.top,leftover:r.bottom-last.bottom};
+          }),
           formScroll: cols.slice(0, 2).map(e => ({ client: e.clientHeight, scroll: e.scrollHeight, overflow: getComputedStyle(e).overflowY })) };
       });
     }
     function check(m, many) {
       assert.ok(Math.max(...m.bottoms) - Math.min(...m.bottoms) <= 1, JSON.stringify(m));
+      assert.ok(m.content.every(x=>x.leftover>=0 && x.leftover<=12), 'content gap '+JSON.stringify(m.content));
       assert.ok(m.doc[0] <= m.doc[1] && m.doc[2] <= m.doc[3], 'document scroll');
       assert.ok(m.root[0] <= m.root[1] && m.root[2] <= m.root[3], 'root scroll');
-      assert.ok(m.formScroll.every(x => x.scroll <= x.client + 1 && x.overflow === 'hidden'), 'form scroll '+JSON.stringify(m));
+      assert.ok(m.formScroll.every(x => x.scroll <= x.client + 1 && x.overflow === 'auto'), 'form scroll '+JSON.stringify(m));
       assert.ok(Math.max(...m.buttons.map(x => x.top)) - Math.min(...m.buttons.map(x => x.top)) <= 1, 'tools wrap');
       assert.ok(m.buttons.every(x => x.bottom <= Math.max(...m.bottoms)), 'tools outside card');
       if (many) assert.ok(m.list.scroll > m.list.client && m.list.top > 0, 'many actions must scroll inside list');
@@ -132,7 +137,11 @@ try {
     // Separate mode must preserve size and bottom alignment.
     await ed.getByLabel('Separate', { exact: true }).check();
     await ed.locator('.action-list .list').evaluate(e=>{e.scrollTop=e.scrollHeight;});
-    check(await metrics(), true);
+    const separate = await metrics();
+    check(separate, true);
+    assert.deepEqual(separate.viewport,few.viewport,'mode radio changed window size');
+    assert.ok(Math.abs(separate.content[0].content-few.content[0].content)<=2,'mode natural content heights differ');
+    await page.screenshot({path:path.join(out,`editor-${scaling}-separate.png`)});
     await close();
     await main.getByRole('button', { name: 'Settings', exact: true }).click();
     const settings = main.locator('.hk-rec-value');
@@ -145,9 +154,33 @@ try {
     assert.deepEqual(await settings.evaluateAll(es => es.map(e => e.getBoundingClientRect().height)), settingHeights);
     await main.locator('.hk-rec').last().screenshot({ path: path.join(out, `settings-${scaling}-several.png`) });
     assert.deepEqual(errors, []);
-    evidence.push({ scaling, outer, few, many, heights, settingHeights, errors });
+    evidence.push({ scaling, outer, few, many, separate, heights, settingHeights, errors });
     await page.close();
   }
+  // Force both width and height clamping. Each form control must be revealable inside its own scrollport.
+  const smallPage=await browser.newPage({viewport:{width:1920,height:1200}});
+  await smallPage.goto(`${base}/?s=125&workw=1366&workh=400`);
+  const sm=smallPage.frameLocator('iframe[data-role=main]');
+  await sm.getByRole('button',{name:'New',exact:true}).click();
+  await smallPage.locator('.win[data-role=editor][data-state=open]').waitFor();
+  const sf=smallPage.frames().find(f=>f.url().includes('window=editor'));
+  const reach=await sf.evaluate(()=>{
+   const ports=[document.querySelector('.script-col'),document.querySelector('.add-col')];
+   return ports.map(port=>{
+    const controls=[...port.querySelectorAll('input,button')];
+    return {client:port.clientHeight,scroll:port.scrollHeight,controls:controls.map(control=>{
+     control.scrollIntoView({block:'nearest',inline:'nearest'});
+     const a=port.getBoundingClientRect(),b=control.getBoundingClientRect();
+     return {label:control.getAttribute('aria-label')||control.textContent||control.id,reachable:b.top>=a.top-1 && b.bottom<=a.bottom+1};
+    })};
+   });
+  });
+  assert.ok(reach.every(p=>p.scroll>p.client && p.controls.every(c=>c.reachable)),JSON.stringify(reach));
+  const smallDoc=await sf.evaluate(()=>[document.documentElement.scrollHeight,document.documentElement.clientHeight,document.documentElement.scrollWidth,document.documentElement.clientWidth]);
+  assert.ok(smallDoc[0]<=smallDoc[1] && smallDoc[2]<=smallDoc[3]);
+  await smallPage.screenshot({path:path.join(out,'editor-clamped-125.png')});
+  evidence.push({clamped:true,work:[1366,400],outer:await smallPage.locator('.win[data-role=editor]').getAttribute('data-outer'),reach,doc:smallDoc});
+  await smallPage.close();
 } finally {
   fs.writeFileSync(path.join(out, 'layout-results.json'), JSON.stringify(evidence, null, 2));
   await browser.close();

@@ -490,6 +490,37 @@ func (s *SelfTest) stagingEdgeCases(scriptName string, step func(string, bool, s
 			}
 		})
 		<-done
+		h := win.HWND(ed.HWND())
+		var before, after win.RECT
+		win.GetWindowRect(h, &before)
+		for _, g := range []struct {
+			name string
+			key  uint16
+		}{{"Win+Up", win.VK_UP}, {"Win+Left", win.VK_LEFT}, {"Win+Right", win.VK_RIGHT}, {"title-bar double-click", 0}} {
+			if !activate(h) {
+				step("fixed editor: "+g.name+" leaves rectangle unchanged", false, "editor did not become foreground; input not sent")
+				continue
+			}
+			var err error
+			if g.key == 0 {
+				_, err = clickAt(int(before.Left)+120, int(before.Top)+15, 2)
+			} else {
+				err = SendKey(win.VK_LWIN, false)
+				for _, flags := range []uint32{keyEventExtended, keyEventExtended | keyEventKeyUp} {
+					input := kbInput{typ: inputKeyboard, vk: g.key, flags: flags}
+					n, _, e := procSendInput.Call(1, uintptr(unsafe.Pointer(&input)), unsafe.Sizeof(input))
+					if n != 1 && err == nil {
+						err = e
+					}
+				}
+				if e := SendKey(win.VK_LWIN, true); err == nil {
+					err = e
+				}
+			}
+			time.Sleep(600 * time.Millisecond) // let the shell finish any snap/maximize animation
+			got := win.GetWindowRect(h, &after)
+			step("fixed editor: "+g.name+" leaves rectangle unchanged", err == nil && got && before == after, fmt.Sprintf("err=%v before=%v after=%v", err, before, after))
+		}
 	}
 	s.closeEditorAndWait()
 	time.Sleep(1500 * time.Millisecond)

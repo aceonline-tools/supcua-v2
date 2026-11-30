@@ -1,5 +1,5 @@
 import {
-  EDITOR_FALLBACK_CSS, RULES, SCALINGS, SCREEN, VERSIONS, clientPhysical, cssViewport, dpiOf, editorBounds, editorMinSize, frameMetrics,
+  EDITOR_FALLBACK_CSS, RULES, SCALINGS, SCREEN, VERSIONS, clientPhysical, cssViewport, dpiOf, editorBounds, editorMinSize, editorFrame, frameMetrics,
   hasEditorWindow, physicalDelta, resizeRect, taskbarHeight, workArea,
   type Edge, type Placement, type Scaling, type VersionId,
 } from '../src/sizing';
@@ -19,6 +19,11 @@ const taskbar = $('taskbar');
 const readout = $('readout');
 
 const q = new URLSearchParams(location.search);
+// Editor-only work-area overrides for deterministic clamp/reachability tests.
+const editorWork = () => {
+ const w=workArea(scaling);
+ return {...w,R:Math.min(w.R,Number(q.get('workw'))||w.R),B:Math.min(w.B,Number(q.get('workh'))||w.B)};
+};
 const simKnobs = ['updcheck', 'upddelay', 'procs', 'procdelay'].flatMap((k) => (q.has(k) ? [`${k}=${q.get(k)}`] : [])).join('&');
 let version: VersionId = (VERSIONS as readonly string[]).includes(q.get('v') ?? '') && __SIM_PORTS__[q.get('v') as string] ? (q.get('v') as VersionId) : 'current';
 let scaling: Scaling = (SCALINGS as readonly number[]).includes(Number(q.get('s'))) ? (Number(q.get('s')) as Scaling) : 100;
@@ -156,9 +161,10 @@ class SimWindow {
 
   render() {
     const d = dpi();
-    const { border, caption } = frameMetrics(d);
-    const c = clientPhysical(this.place.w, this.place.h, d);
-    const css = cssViewport(this.place.w, this.place.h, d);
+    const ef=editorFrame(d);
+    const { border, caption } = this.role==='editor' ? {border:ef.w/2,caption:ef.h-ef.w/2} : frameMetrics(d);
+    const c = this.role==='editor' ? {w:this.place.w-ef.w,h:this.place.h-ef.h} : clientPhysical(this.place.w, this.place.h, d);
+    const css = this.role==='editor' ? {w:Math.round(c.w*96/d),h:Math.round(c.h*96/d)} : cssViewport(this.place.w, this.place.h, d);
     Object.assign(this.el.style, { left: px(this.place.x), top: px(this.place.y), width: px(this.place.w), height: px(this.place.h) });
     Object.assign(this.titleEl.style, { height: px(caption), paddingLeft: px(border + 4 * (d / 96)), fontSize: px(12 * (d / 96)) });
     const ico = this.titleEl.querySelector<HTMLElement>('.ico')!;
@@ -263,7 +269,7 @@ function rememberEditor() {
 }
 
 function showEditor(win: SimWindow, cssW: number, cssH: number, prior: Placement | null) {
-  const b = editorBounds(cssW, cssH, dpi(), workArea(scaling), mainCenter(), prior);
+  const b = editorBounds(cssW, cssH, dpi(), editorWork(), mainCenter(), prior);
   win.place = b.place;
   win.render();
   win.show();
@@ -276,11 +282,11 @@ function createEditorWindow(gen: number, id: string | null) {
   editor?.destroy();
   measure = { token: 1, retries: 0, cssW: 0, cssH: 0, timer: 0 };
   const caption = () => `${id ? 'Edit Script' : 'New Script'} — supcua-v2 ${label()}`;
-  const win = new SimWindow('editor', caption, simUrl(`window=editor&gen=${gen}`), () => editorMinSize(dpi(), workArea(scaling)), rememberEditor);
+  const win = new SimWindow('editor', caption, simUrl(`window=editor&gen=${gen}`), () => editorMinSize(dpi(), editorWork()), rememberEditor);
   editor = win;
   win.hide();
   const own = remembered.get(scaling) ?? null;
-  win.place = editorBounds(EDITOR_FALLBACK_CSS.w, EDITOR_FALLBACK_CSS.h, dpi(), workArea(scaling), mainCenter(), own).place;
+  win.place = editorBounds(EDITOR_FALLBACK_CSS.w, EDITOR_FALLBACK_CSS.h, dpi(), editorWork(), mainCenter(), own).place;
   win.render();
   main.setBlocked(true);
   win.closeButton.addEventListener('click', () => hub?.hostCloseRequest());
@@ -307,7 +313,7 @@ function destroyEditorWindow() {
 /** The host's answer to editor.measured (contract §5): convert with the sim's DPI, clamp, resize, then show. */
 function onMeasured(win: SimWindow, p: { token: number; cssW: number; cssH: number }): unknown {
   const own = remembered.get(scaling) ?? null;
-  const bounds = () => editorBounds(p.cssW, p.cssH, dpi(), workArea(scaling), mainCenter(), own);
+  const bounds = () => editorBounds(p.cssW, p.cssH, dpi(), editorWork(), mainCenter(), own);
   const d = decideMeasure(measure, p, bounds);
   switch (d.kind) {
     case 'stale': return { next: 'remeasure', token: d.token, cssW: d.cssW };
@@ -386,7 +392,7 @@ function rescale() {
   // WM_DPICHANGED: the main window is re-placed as a fresh launch; an open editor keeps its measured CSS size.
   main.place = RULES[version].initial(dpi(), workArea(scaling));
   if (editor) {
-    const b = editorBounds(measure.cssW || EDITOR_FALLBACK_CSS.w, measure.cssH || EDITOR_FALLBACK_CSS.h, dpi(), workArea(scaling), mainCenter(), null);
+    const b = editorBounds(measure.cssW || EDITOR_FALLBACK_CSS.w, measure.cssH || EDITOR_FALLBACK_CSS.h, dpi(), editorWork(), mainCenter(), null);
     editor.place = b.place;
   }
   renderAll();
