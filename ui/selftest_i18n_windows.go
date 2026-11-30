@@ -12,6 +12,7 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/lxn/walk"
 	"github.com/lxn/win"
 	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/model"
@@ -99,71 +100,110 @@ for(var i=0;i<60;i++){var c=await __st.call('settings.get');if(c.language===%q&&
 	step(name("restore initial language"), switchTo(string(original)), "")
 }
 
-// Open the actual walk tray menu through its native notification callback. Keyboard input
-// exercises walk's retained action and callback, not a duplicated test callback.
+// Select real native menu items by their measured screen rectangles. Count the retained
+// actions' Triggered events as well as their effects: a closed menu alone proves no dispatch.
 func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool) {
 	name := func(n string) string { return "native i18n: " + n }
 	owner := s.UI.MainWindow().Handle()
+	ids := []string{"tray.toggleActive", "tray.autoActive", "tray.autoActiveProcess", "tray.showWindow", "tray.toggleOverlay", "tray.dragOff"}
+	counts := map[string]int{}
+	detach := []func(){}
+	s.onUI(func() {
+		for _, id := range ids {
+			id := id
+			action := s.Tray.dragAction
+			if id != "tray.dragOff" {
+				action = s.Tray.actions[id].(*walk.Action)
+			}
+			token := action.Triggered().Attach(func() { counts[id]++ })
+			detach = append(detach, func() { action.Triggered().Detach(token) })
+		}
+	})
+	defer s.onUI(func() {
+		for _, f := range detach {
+			f()
+		}
+	})
 	menuWindow := func() win.HWND {
 		class := syscall.StringToUTF16Ptr("#32768")
 		h := win.FindWindow(class, nil)
-		if h != 0 && win.IsWindowVisible(h) {
+		var pid uint32
+		win.GetWindowThreadProcessId(h, &pid)
+		if h != 0 && win.IsWindowVisible(h) && pid == windows.GetCurrentProcessId() {
 			return h
 		}
 		return 0
 	}
 	open := func() bool {
-		s.onUI(func() { win.SetCursorPos(300, 300); win.PostMessage(owner, win.WM_APP, 0, win.WM_CONTEXTMENU) })
-		return waitFor(3*time.Second, func() bool { return menuWindow() != 0 })
+		return s.onUI(func() { win.SetCursorPos(300, 300); win.PostMessage(owner, win.WM_APP, 0, win.WM_CONTEXTMENU) }) &&
+			waitFor(3*time.Second, func() bool { return menuWindow() != 0 })
 	}
-	if open() {
-		class := syscall.StringToUTF16Ptr("#32768")
-		menu := win.FindWindow(class, nil)
-		s.shot("native-i18n-tray-vi", uintptr(menu))
-		_ = SendHotkey(model.Hotkey{Key: "escape"})
-		waitFor(3*time.Second, func() bool { return menuWindow() == 0 })
-	} else {
+	if !open() {
 		step(name("native tray menu opens for screenshot"), false, "")
 		return
 	}
+	s.shot("native-i18n-tray-vi", uintptr(menuWindow()))
+	_ = SendHotkey(model.Hotkey{Key: "escape"})
+	if !waitFor(3*time.Second, func() bool { return menuWindow() == 0 }) {
+		step(name("screenshot menu closes"), false, "")
+		return
+	}
+	detail := ""
 	choose := func(index int) bool {
+		id := ids[index]
+		var before int
+		s.onUI(func() { before = counts[id] })
 		if !open() {
+			detail = "menu did not open"
 			return false
 		}
-		key := func(v uint16) error {
-			if err := SendKey(v, false); err != nil {
-				return err
-			}
-			return SendKey(v, true)
+		popup := menuWindow()
+		// MN_GETHMENU returns the menu currently displayed by this popup window.
+		menu := win.HMENU(win.SendMessage(popup, 0x01E1, 0, 0))
+		buf := make([]uint16, 256)
+		n, _, _ := user32DLL.NewProc("GetMenuStringW").Call(uintptr(menu), uintptr(index), uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), win.MF_BYPOSITION)
+		shown := syscall.UTF16ToString(buf[:n])
+		want := locale.T(id)
+		if id == "tray.dragOff" {
+			s.onUI(func() { want = s.Tray.dragAction.Text() })
 		}
-		if key(win.VK_HOME) != nil {
+		var rect win.RECT
+		got, _, rectErr := user32DLL.NewProc("GetMenuItemRect").Call(0, uintptr(menu), uintptr(index), uintptr(unsafe.Pointer(&rect)))
+		if got == 0 || shown != want {
+			detail = fmt.Sprintf("item=%d text=%q want=%q rect=%v err=%v", index, shown, want, rect, rectErr)
+			_ = SendHotkey(model.Hotkey{Key: "escape"})
 			return false
 		}
-		for i := 0; i < index; i++ {
-			if key(win.VK_DOWN) != nil {
-				return false
-			}
-		}
-		return SendHotkey(model.Hotkey{Key: "enter"}) == nil && waitFor(3*time.Second, func() bool { return menuWindow() == 0 })
+		_, err := clickAt(int((rect.Left+rect.Right)/2), int((rect.Top+rect.Bottom)/2), 1)
+		fired := waitFor(3*time.Second, func() bool { var n int; s.onUI(func() { n = counts[id] }); return n == before+1 })
+		closed := waitFor(3*time.Second, func() bool { return menuWindow() == 0 })
+		var after int
+		s.onUI(func() { after = counts[id] })
+		detail = fmt.Sprintf("item=%d text=%q rect=%v click=%v Triggered=%d→%d closed=%v", index, shown, rect, err, before, after, closed)
+		return err == nil && fired && closed
+	}
+	// The preceding process-picker suite leaves auto-active watching powershell.exe. Disable it
+	// via the real tray action first so it cannot immediately undo a manual global toggle.
+	var auto bool
+	s.onUI(func() { auto = s.Tray.autoAction.Checked() })
+	ok := choose(1) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() != auto }); return v })
+	step(name("Auto Active callback and checked state work after live switch"), ok, detail)
+	autoChanged := ok
+	if !auto && autoChanged { // original state was disabled: restore it before testing manual activation
+		step(name("Auto Active restored disabled before manual toggle"), choose(1), detail)
+		autoChanged = false
 	}
 	var before bool
 	s.onUI(func() { before = s.Tray.appController.IsGlobalActive() })
-	ok := choose(0) && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() != before })
-	step(name("Toggle Active callback works after live switch"), ok, "")
+	ok = choose(0) && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() != before })
+	step(name("Toggle Active callback works after live switch"), ok, detail)
 	if ok {
-		choose(0)
-		waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() == before })
-	}
-	var auto bool
-	s.onUI(func() { auto = s.Tray.autoAction.Checked() })
-	ok = choose(1) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() != auto }); return v })
-	step(name("Auto Active callback and checked state work after live switch"), ok, "")
-	if ok {
-		choose(1)
+		restored := choose(0) && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() == before })
+		step(name("Toggle Active restored"), restored, detail)
 	}
 	s.onUI(func() { s.UI.Hide() })
 	ok = choose(3) && waitFor(3*time.Second, func() bool { var visible bool; s.onUI(func() { visible = s.UI.Visible() }); return visible })
-	step(name("Show Window callback works after live switch"), ok, "")
+	step(name("Show Window callback works after live switch"), ok, detail)
 	var overlayVisible bool
 	s.onUI(func() { overlayVisible = s.Overlay.Window() != nil && s.Overlay.Window().IsVisible() })
 	ok = choose(4) && waitFor(3*time.Second, func() bool {
@@ -171,9 +211,14 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		s.onUI(func() { changed = s.Overlay.Window() != nil && s.Overlay.Window().IsVisible() != overlayVisible })
 		return changed
 	})
-	step(name("Toggle Overlay callback works after live switch"), ok, "")
+	step(name("Toggle Overlay callback works after live switch"), ok, detail)
 	if ok {
-		choose(4)
+		restored := choose(4) && waitFor(3*time.Second, func() bool {
+			var v bool
+			s.onUI(func() { v = s.Overlay.Window().IsVisible() == overlayVisible })
+			return v
+		})
+		step(name("Toggle Overlay restored"), restored, detail)
 	}
 	var draggable bool
 	s.onUI(func() { draggable = s.Tray.overlay.IsDraggable() })
@@ -182,12 +227,17 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		s.onUI(func() { changed = s.Tray.overlay.IsDraggable() != draggable })
 		return changed
 	})
-	step(name("Overlay Drag callback works after live switch"), ok, "")
+	step(name("Overlay Drag callback works after live switch"), ok, detail)
 	if ok {
-		choose(5)
+		restored := choose(5) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.overlay.IsDraggable() == draggable }); return v })
+		step(name("Overlay Drag restored"), restored, detail)
 	}
 	ok = choose(2)
-	step(name("Auto Active Process callback opens Settings after live switch"), ok, "")
+	step(name("Auto Active Process callback opens Settings after live switch"), ok, detail)
+	if autoChanged {
+		restored := choose(1) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() == auto }); return v })
+		step(name("Auto Active restored"), restored, detail)
+	}
 }
 
 func (s *SelfTest) installerLanguageBoxes(step func(string, bool, string) bool) {
@@ -273,11 +323,19 @@ func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) b
 		go func() { done <- cmd.Wait() }()
 		title := locale.TL(lang, "native.alreadyRunningTitle")
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool { box = findWindowByTitle(title); return box != 0 })
+		shown := waitFor(5*time.Second, func() bool {
+			box = findWindowByTitle(title)
+			var pid uint32
+			win.GetWindowThreadProcessId(box, &pid)
+			return box != 0 && pid == uint32(cmd.Process.Pid)
+		})
 		step("native i18n: Already Running text and title "+string(lang), shown && dialogContains(box, locale.TL(lang, "native.alreadyRunning")), title)
 		if box != 0 {
 			s.shot("native-i18n-already-running-"+string(lang), uintptr(box))
-			win.PostMessage(box, win.WM_COMMAND, 1, 0)
+			// Use the real button HWND and screen input. A synthetic WM_COMMAND with a
+			// hard-coded id and no control HWND did not dismiss these cross-process boxes.
+			clickErr := clickNativeButton(box, 1)
+			step("native i18n: click second-instance OK "+string(lang), clickErr == nil, fmt.Sprint(clickErr))
 		}
 		select {
 		case err := <-done:
@@ -315,4 +373,20 @@ func windowTitle(hwnd uintptr) string {
 	buf := make([]uint16, 1024)
 	n, _, _ := procGetWindowTextW.Call(hwnd, uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)))
 	return syscall.UTF16ToString(buf[:n])
+}
+
+func clickNativeButton(dialog win.HWND, id int32) error {
+	button := win.GetDlgItem(dialog, id)
+	if button == 0 {
+		return fmt.Errorf("dialog %#x has no button %d", dialog, id)
+	}
+	var r win.RECT
+	if !win.GetWindowRect(button, &r) || !win.IsWindowVisible(button) {
+		return fmt.Errorf("button %#x is not visible", button)
+	}
+	if !activate(dialog) {
+		return fmt.Errorf("dialog %#x did not become foreground", dialog)
+	}
+	_, err := clickAt(int((r.Left+r.Right)/2), int((r.Top+r.Bottom)/2), 1)
+	return err
 }

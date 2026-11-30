@@ -335,6 +335,7 @@ jobs:
           if ($distinct -lt 4) { Write-Host "::error::no-flags window client area is blank (white surface): $paint"; $fail = 1 }
           exit $fail
       - name: Startup loader evidence (production start, garble; themed loader frames, then hand-off)
+        id: loader-evidence
         shell: pwsh
         run: |
           $dir = Join-Path $PWD "out/garble"
@@ -424,7 +425,8 @@ jobs:
           if ($exited) { Write-Host "::error::app exited early (code $($p.ExitCode))"; $fail = 1 }
           exit $fail
       - uses: actions/upload-artifact@v7
-        if: always()
+        # A preceding failure skips the producer. Missing output is still an error if it ran.
+        if: always() && steps.loader-evidence.outcome != 'skipped'
         with:
           name: loader-shots
           path: out/loader-shots/
