@@ -1,0 +1,1 @@
+[{"scaling":100,"outer":"1090x483","heights":[24,24,24]},{"scaling":125,"outer":"1363x604","heights":[24,24,24]},{"scaling":150,"outer":"1635x725","heights":[24,24,24]},{"scaling":125,"outer":"1363x400"},{"scaling":125,"outer":"1363x604"},{"scaling":125,"outer":"1280x604"},{"scaling":100,"outer":"1024x483"}]
