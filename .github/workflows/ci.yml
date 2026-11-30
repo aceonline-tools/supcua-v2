@@ -260,6 +260,22 @@ jobs:
             } else { Write-Host "::error::$v wrote no supcua-v2.log"; $fail = 1 }
           }
           exit $fail
+      - name: Vietnamese production self-test (native live switch, dialogs, fonts, retained callbacks)
+        shell: pwsh
+        run: |
+          $dir = Join-Path $PWD "out/plain"
+          $fixture = Join-Path $PWD "testdata/prod-fixture"
+          $env:SUPCUA_EDITOR_SHOTS = Join-Path $PWD "out/editor-window-shots/plain-vi"
+          $env:SUPCUA_OVERLAY_SHOTS = Join-Path $PWD "out/overlay-shots/plain-vi"
+          $env:SUPCUA_PICKER_SHOTS = Join-Path $PWD "out/picker-shots/plain-vi"
+          $p = Start-Process -FilePath (Join-Path $dir "supcua-v2.exe") -ArgumentList "-selftest-production","-lang","vi","-fixture",$fixture,"-label","plain-vi" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill($true); throw "Vietnamese production selftest timed out" }
+          Copy-Item "$dir/supcua-v2.exe.selftest-production.json" "out/results/plain-prod-vi.json"
+          Copy-Item "$dir/supcua-v2.log" "out/results/plain-prod-vi.log"
+          $r = Get-Content "out/results/plain-prod-vi.json" -Raw | ConvertFrom-Json
+          $steps = @($r.steps | Where-Object { $_.name -like "native i18n:*" })
+          $steps | Format-Table name,ok,detail -Wrap
+          if ($p.ExitCode -ne 0 -or -not $r.pass -or $steps.Count -lt 15) { throw "Vietnamese native evidence failed or incomplete" }
       - name: Production start without flags (garble; unlicensed runner must render the licence screen)
         shell: pwsh
         run: |
@@ -334,6 +350,7 @@ jobs:
             return $true
           }
           $dark = 0x101318; $light = 0xF3F6FB
+          Set-Content -LiteralPath (Join-Path $dir "config.json") -Value '{"language":"vi"}' -Encoding utf8
           $p = Start-Process -FilePath (Join-Path $dir "supcua-v2.exe") -PassThru
           $sw = [Diagnostics.Stopwatch]::StartNew()
           $rows = @(); $n = 0; $tShown = $null; $tDone = $null; $topped = $false; $final = $false

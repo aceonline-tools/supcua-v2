@@ -36,6 +36,13 @@ func TestSettingsLanguageDefaultsFromWindowsAndIsNotPersisted(t *testing.T) {
 func TestSettingsLanguageUpdatePersistsEmitsAndSetsCurrent(t *testing.T) {
 	withDetector(t, fixedUI(0x0409))
 	r := newRig(t)
+	calls := 0
+	r.b.d.OnLanguageChanged = func() {
+		calls++
+		if r.cfg.Get().Language != "vi" || locale.Current() != locale.VI {
+			t.Error("hook preceded persistence/locale")
+		}
+	}
 	res := r.mustCall(t, "settings.update", `{"patch":{"language":" VI-vn "}}`)
 	applied := toStrings(res["applied"])
 	sort.Strings(applied)
@@ -59,6 +66,9 @@ func TestSettingsLanguageUpdatePersistsEmitsAndSetsCurrent(t *testing.T) {
 		t.Errorf("settings.get language = %v", got)
 	}
 	res = r.mustCall(t, "settings.update", `{"patch":{"language":"vi"}}`)
+	if calls != 1 {
+		t.Errorf("hook called %d times", calls)
+	}
 	if len(toStrings(res["applied"])) != 0 {
 		t.Errorf("re-selecting the same language must be a no-op: %v", res)
 	}
@@ -87,5 +97,19 @@ func TestSettingsLanguageRejectsUnsupportedAndKeepsCorruptValues(t *testing.T) {
 	}
 	if _, err := r.call(t, "settings.update", `{"patch":{"language":5}}`); err == nil {
 		t.Error("a non-string language must be rejected")
+	}
+}
+
+func TestSettingsLanguageHookNotCalledWhenSaveFails(t *testing.T) {
+	withDetector(t, fixedUI(0x0409))
+	locale.Set(locale.EN)
+	r := newRig(t)
+	calls := 0
+	r.b.d.OnLanguageChanged = func() { calls++ }
+	r.per.fail = true
+	_, err := r.call(t, "settings.update", `{"patch":{"language":"vi"}}`)
+	wantCode(t, err, CodeSaveFailed)
+	if calls != 0 || locale.Current() != locale.EN || r.cfg.Get().Language != "" {
+		t.Fatalf("failed save changed native language: calls=%d current=%s config=%s", calls, locale.Current(), r.cfg.Get().Language)
 	}
 }

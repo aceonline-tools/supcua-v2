@@ -2,8 +2,13 @@ package ui
 
 import (
 	"sync"
+	"syscall"
+	"unsafe"
+
+	"github.com/lxn/win"
 
 	"github.com/yanmad27/supcua-v2/bridge"
+	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/model"
 	"github.com/yanmad27/supcua-v2/ui/webview"
 )
@@ -50,7 +55,7 @@ func (h *EditorHost) RevealMain() { h.rec("revealMain"); h.U.Window.Show() }
 func (h *EditorHost) CreateEditor() (uint64, error) {
 	ev := h.Events()
 	o := webview.EditorOptions{
-		Title:   "Script editor",
+		Title:   locale.T("native.editorTitle"),
 		OnReady: func(w *webview.Window) { ev.WindowReady(w.Gen()) },
 		OnFailed: func(w *webview.Window, err error) {
 			ev.WindowFailed(w.Gen(), "embed", "the editor window could not be created")
@@ -116,3 +121,11 @@ func (h *EditorHost) EmitEditor(gen uint64, event string, payload any) {
 }
 
 var _ bridge.EditorHost = (*EditorHost)(nil)
+
+// ApplyLanguage updates an existing editor title. UI thread only; no new open-path RPC.
+func (h *EditorHost) ApplyLanguage() {
+	if w := h.U.Editor(); w != nil && w.HWND() != 0 {
+		title := syscall.StringToUTF16Ptr(locale.T("native.editorTitle"))
+		win.SendMessage(win.HWND(w.HWND()), win.WM_SETTEXT, 0, uintptr(unsafe.Pointer(title)))
+	}
+}

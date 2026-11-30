@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"github.com/yanmad27/supcua-v2/locale"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -132,6 +133,12 @@ func (s *SelfTest) processPickerSuite(h ProductionHooks, step func(string, bool,
 		return out
 	}
 	gotoPage := func(label string) string {
+		if label == "Settings" {
+			label = locale.T("main.navSettings")
+		}
+		if label == "Scripts" {
+			label = locale.T("main.title")
+		}
 		return str("pp-nav", `(function(){var b=document.querySelector('button.nav[aria-label="`+label+`"]');if(!b)return "nonav";b.click();return "ok"})()`, 5*time.Second)
 	}
 	savedName := func() string {

@@ -1,0 +1,47 @@
+# C2 native Vietnamese candidate evidence
+
+Base: `da688f52089ee3fcfdab66fe4bac31235bf621e0` (`feat/i18n-core`).
+Implementation branch: `feat/i18n-native`. Candidate identity is the commit containing this file.
+
+## Locally verified (macOS arm64, Go 1.26.5, cross-target Windows amd64)
+
+- `go test -json -count=1 ./...`: 644 passing test cases (including subtests), one skipped Windows-only rename test; no failures. Raw local output: `/tmp/c2-go-tests.json`.
+- `GOOS=windows GOARCH=amd64 go build ./...`: pass.
+- `GOOS=windows GOARCH=amd64 go vet ./...`: pass.
+- Windows test binaries for `./ui` and `./ui/webview`: compile successfully; not executed on macOS.
+- `npm test -- --run`: 37 files, 368 tests pass. Local output: `/tmp/c2-frontend-tests.log`.
+- `npm run check`: zero errors/warnings. `npm run build`: pass. Vite's existing warnings for the three classic startup scripts remain (they are copied as public assets).
+- English catalogue baseline unchanged. Native AST guard allows only six reviewed OS identifier/brand/shell-verb literals, requires every allowance to be used, and rejects literal text in SetText/SetToolTip/MessageBox/UTF16 conversion calls.
+
+## Focused unit evidence
+
+- `TestStartupLanguageEarlyCallSites`: temporary vi/en/missing/corrupt configs, Vietnamese detector, selftest English policy and explicit overrides.
+- `TestTrayLanguageRetainsActions`: fake retained action recorder, both languages and return switch; checked state and callbacks survive.
+- `TestTrayTooltipUTF16`: 60-character and overlong Vietnamese/astral script names; <=127 UTF-16 units, preserved status and no split surrogate pair.
+- `TestSettingsLanguageUpdatePersistsEmitsAndSetsCurrent`: hook follows persistence/locale assignment and is not repeated for a no-op.
+- `TestSettingsLanguageHookNotCalledWhenSaveFails`: no native update or locale mutation after failed persistence.
+- Windows `TestCloseOurLoadBoxesUsesShownVietnameseTitle`: exact vi title retained after switching to en; closes only windows of this process.
+- Windows `TestNativeTextAndBootstrapVietnamese`: translated runtime text and synchronous `__lang`/boot catalogue injection.
+
+## Windows evidence wired, pending execution
+
+`app-selftest` retains the English plain/garble runs and adds plain `-selftest-production -lang vi`. The native suite runs last, uses Settings' actual language select, and records:
+
+- all seven retained tray labels and unchanged checked state;
+- native menu screenshot and real menu Toggle Active, Auto Active, Show Window, Toggle Overlay, Drag and Process callbacks;
+- persisted `config.json` plus `Early` reopening it as vi (a reader/reopen proof, not a whole-app restart);
+- WebView2 `document.fonts.check('12px "Segoe UI"', 'ệ ữ ặ Ữ Ộ')`;
+- real missing-runtime/startup-failure boxes in vi, without opening the installer link;
+- second copied executable against an owned mutex, with the real Already Running title/body in both vi and en;
+- real vi load-timeout dialog auto-dismissed after `locale.Current` changes to en;
+- an existing editor title switches vi → en → vi while the same window remains open.
+
+Artifacts: `app-selftest-results/plain-prod-vi.{json,log}`, native screenshot names under `editor-window-shots/plain-vi/` (and English production directories). Existing `loader-shots/` frame capture now starts the ordinary garbled app with an explicit vi config; inspect its frames alongside the bootstrap unit test. Screenshots/logs become available from the CI run listed in the PR/handoff. No Windows pass or screenshot quality claim is made here before that run finishes.
+
+## Locale-agnostic suite boundaries and remaining limits
+
+Production fixture DOM rendering, pixel paint, registered hotkeys, SendInput global/script toggles, overlay visual/status tests, RCtrl latency and editor staging/gate use structural selectors, user script names or native handles. Editor open-latency resolves its Edit toolbar text through the locale catalogue. The process-picker navigation now resolves translated main navigation labels; its Settings/picker fields are still English on this base, matching C4's pending scope. It is not yet fully locale-agnostic against C4's later translations. Headless `-selftest` Settings hotkey/update checks retain English aria-label selectors and run in forced English; no claim is made for those suites under `-lang vi`.
+
+Pending manual/Windows review: actual no-tofu/no-clipping tray/menu rendering, box rendering at 125/150%, first-frame absence of English during delayed/error loaders, whole-app restart persistence, the real Exit callback after a switch, and the collected editor title screenshots. Unit invariants and screenshot generation do not substitute for these checks. Overlay RUN/IDLE/DISABLED, hotkey behavior and editor layout are untouched.
+
+`-lang` is an explicit choice: normal licensed startup persists it; selftests persist it only in their disposable fixture directory. Detection alone never persists a language. There is no new open-path RPC.
