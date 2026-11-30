@@ -84,7 +84,8 @@ describe('MockHub events per window', () => {
     hub.backend.push('state', { x: 1 });
     hub.backend.push('update.available', { tag: 'v9' });
     expect(edEv.map((e) => e[0])).toEqual(['editor.measureRequest', 'state']);
-    expect(mainEv.map((e) => e[0])).toEqual(['state', 'update.available']);
+    expect(mainEv.map((e) => e[0])).toEqual(['main.enabled', 'state', 'update.available']);
+    expect(mainEv[0]).toEqual(['main.enabled', { enabled: false }]);
   });
 
   it('closes with editor.windowClosed to main only, and a late editor event is dropped', async () => {

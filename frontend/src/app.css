@@ -266,3 +266,7 @@ button.switch:has(>.icon){display:block}
 .add-column>.action-section:last-child>section:last-child{margin-bottom:0}
 .mouse-column .button-grid>button{padding:1px 3px}
 .mouse-column .button-grid>button:has(>.icon){padding-left:3px;gap:2px}
+
+/* Main page only; paint changes preserve boxes and scrollbar geometry. */
+.main-content{display:contents}
+.main-content.editor-blocked>*{filter:blur(3px) brightness(.72);pointer-events:none}

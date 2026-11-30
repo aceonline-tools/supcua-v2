@@ -137,6 +137,9 @@ func New(cfg Config) (*UI, error) {
 		u.disp.Authorize(func(c rpc.Caller, method string) bool { return cfg.Roles.Allow(c.Role, method) })
 	}
 	u.disp.Validate(u.callerCurrent)
+	if ready := cfg.Methods["app.ready"]; ready != nil {
+		u.disp.HandleCtx("app.ready", mainEnabledReady(ready, u.publishMainEnabled))
+	}
 	u.dataPath = cfg.DataDir
 	if u.dataPath == "" {
 		u.dataPath = filepath.Join(os.Getenv("LOCALAPPDATA"), "supcua-v2", "webview2")

@@ -27,7 +27,7 @@ const ALLOWED: Record<HubRole, Set<string>> = {
 
 // Contract §2.4 event routing table.
 const EVENT_TARGET: Record<string, Target> = {
-  state: 'both', 'scripts.changed': 'both', 'settings.changed': 'both', 'save.failed': 'both', 'app.closing': 'both',
+  'main.enabled': 'main', state: 'both', 'scripts.changed': 'both', 'settings.changed': 'both', 'save.failed': 'both', 'app.closing': 'both',
   'editor.windowFailed': 'main', 'editor.windowClosed': 'main', 'update.available': 'main', 'update.progress': 'main', 'update.failed': 'main', 'nav.goto': 'main',
   'settings.capture.hotkey': 'main', 'settings.capture.ended': 'main',
 };
@@ -93,6 +93,7 @@ export class MockHub {
   private endWindow(gen: number): void {
     if (this.liveGen !== gen) return;
     this.liveGen = 0;
+    this.route('main.enabled', { enabled: true });
     this.detach(gen);
     this.host.destroyEditorWindow(gen);
   }
@@ -124,12 +125,14 @@ export class MockHub {
     if (method === 'editor.openWindow' && (result as { status: string }).status === 'opening') {
       const gen = (result as { gen: number }).gen;
       this.liveGen = gen;
+      this.route('main.enabled', { enabled: false });
       this.host.createEditorWindow(gen, typeof p.id === 'string' ? p.id : null);
     } else if (method === 'editor.closeDecision' && ch.role === 'editor' && p.decision !== 'cancel') {
       const gen = this.liveGen;
       this.endWindow(gen);
       this.route('editor.windowClosed', { gen, saved: p.decision === 'saved', forced: false });
     }
+    if (method === 'app.ready' && ch.role === 'main') this.route('main.enabled', { enabled: this.liveGen === 0 });
     return result;
   }
 }

@@ -294,6 +294,7 @@ export interface Events {
   'editor.measureRequest': { token: number };
   'editor.measureAbort': { reason: 'fallback' | 'dpi' | 'timeout' };
   'editor.windowFailed': { gen: number; stage: string; message: string; recoveredPath?: string };
+  'main.enabled': { enabled: boolean };
   'editor.windowClosed': { gen: number; saved: boolean; forced: boolean; recoveredPath?: string; reason?: string };
   'update.available': { tag: string };
   'update.progress': { pct: number };

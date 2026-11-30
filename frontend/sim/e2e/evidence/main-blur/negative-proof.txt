@@ -1,0 +1,74 @@
+Mutation: replace `this.mainEnabled = e.enabled` with `if (!e.enabled) this.mainEnabled = false` in AppStore.
+Command: npm test -- --run src/lib/mainBlur.test.ts
+Result: exit 1, eight failures. Source restored immediately afterward.
+
+
+> supcua-frontend@0.0.0 test
+> vitest run --run src/lib/mainBlur.test.ts
+
+
+ RUN  v5.1.0 /private/tmp/main-blur/frontend
+
+ ❯ src/lib/mainBlur.test.ts (9 tests | 8 failed) 87ms
+   ❯ main content blur follows native modality (9)
+     × opens blurred and clears on save 41ms
+     × opens blurred and clears on discard 7ms
+     × opens blurred and clears on close 6ms
+     × opens blurred and clears on error-recovery 9ms
+     × opens blurred and clears on session-closed 5ms
+     × opens blurred and clears on reset 5ms
+     × opens blurred and clears on shutdown 6ms
+     × restores disabled state when main attaches/reloads during an editor session 4ms
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 1 passed (9)
+   Start at  17:06:14
+   Duration  659ms (environment 53%, transform 23%, tests 15%, import 9%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on save
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on discard
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on close
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on error-recovery
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on session-closed
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on reset
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on shutdown
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/mainBlur.test.ts:36:37
+     34|         }
+     35|         await tick();
+     36|         expect(s.store.mainEnabled).toBe(true);
+       |                                     ^
+     37|         expect(s.target.querySelector('.editor-blocked')).toBeNull();
+     38|       } finally { s.store.dispose(); await unmount(s.app); s.target.re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > restores disabled state when main attaches/reloads during an editor session
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/mainBlur.test.ts:48:36
+     46|       expect(reloaded.mainEnabled).toBe(false);
+     47|       s.hub.failWindow('renderer', 'recovery');
+     48|       expect(reloaded.mainEnabled).toBe(true);
+       |                                    ^
+     49|       reloaded.dispose();
+     50|     } finally { s.store.dispose(); await unmount(s.app); s.target.remo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+

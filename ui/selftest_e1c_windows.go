@@ -361,6 +361,7 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	g := windowGeom(h)
 	s.estep("main enabled before / disabled while open", before && !enabledWhile, fmt.Sprintf("before=%v while=%v", before, enabledWhile))
+	s.assertMainBlur("editor open", true)
 	in, ierr := s.edIntrinsic()
 	cw0, ch0, _ := clientCSS(h)
 	shownAs := "the measured natural size"
@@ -436,6 +437,7 @@ func (s *SelfTest) realEditorSuite() {
 	waitFor(5*time.Second, func() bool { id = s.scriptIDByName("E1c Created"); return id != "" })
 	s.estep("WM_CLOSE with a dirty session → guard → saved → closed", gone && id != "", fmt.Sprintf("closed in %s, saved id=%q", time.Since(t0).Round(time.Millisecond), id))
 	s.estep("main enabled after close", waitFor(3*time.Second, s.UI.MainEnabled), "")
+	s.assertMainBlur("normal save close", false)
 	if id == "" {
 		return
 	}
@@ -520,6 +522,7 @@ func (s *SelfTest) realEditorSuite() {
 	s.estep("recovery file written and the toast event reached main", rec && toast.Forced && toast.RecoveredPath != "",
 		fmt.Sprintf("files=%d windowClosed{forced:%v recoveredPath:%q}", len(s.draftsNamed("E1c Hung Draft")), toast.Forced, toast.RecoveredPath))
 	s.estep("main enabled after the forced close", s.UI.MainEnabled(), "")
+	s.assertMainBlur("error recovery close", false)
 	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
 
 	// 4. Reopen after the forced close.

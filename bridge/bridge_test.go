@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
+	"github.com/yanmad27/supcua-v2/ui/webview"
 )
 
 func readFrontend(t *testing.T, rel string) []byte {
@@ -93,7 +94,7 @@ func TestEveryContractMethodHasHandler(t *testing.T) {
 }
 
 func TestEveryContractEventHasEmitterName(t *testing.T) {
-	have := map[string]bool{}
+	have := map[string]bool{webview.EvMainEnabled: true} // native host event, not emitted by bridge
 	for _, n := range []string{EvState, EvScriptsChanged, EvSettingsChanged, EvSaveFailed, EvCaptureHotkey, EvCaptureKey,
 		EvCaptureMouse, EvCaptureEnded, EvEditorReset, EvUpdateAvailable, EvUpdateProgress, EvUpdateFailed, EvNavGoto, EvAppClosing, EvSettingsCaptureHotkey, EvSettingsCaptureEnded,
 		evEditorCloseRequested, evEditorMeasureRequest, evEditorMeasureAbort, evEditorWindowFailed, evEditorWindowClosed} {
