@@ -17,6 +17,7 @@ const frontend = path.resolve(here, '../..');
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const outDir = path.resolve(opt('--out') ?? path.join(frontend, '../docs/i18n/evidence/c3'));
+const settingsOnly = args.includes('--settings');
 const simUrl = opt('--sim');
 const shotsDir = opt('--shots') ? path.resolve(opt('--shots')) : path.join(outDir, 'shots');
 fs.mkdirSync(outDir, { recursive: true });
@@ -46,7 +47,7 @@ async function exposeStore(ctx) {
 }
 
 // Each surface: how to reach it from a clean scripts page (runs in the page; `s` is the AppStore).
-const SURFACES = [
+let SURFACES = [
   { id: 'scripts', setup: '' },
   { id: 'scripts-selected', setup: "s.select(s.scripts.find((x) => x.name === 'Auto attack')?.id ?? s.scripts[0].id)" },
   { id: 'scripts-group-collapsed', setup: "s.toggleCollapsed(s.rows.find((r) => r.kind === 'group').group.name)" },
@@ -63,7 +64,38 @@ const SURFACES = [
   { id: 'settings', setup: "s.go({ name: 'settings' })", info: 'Settings body is C4 (still English); only the sidebar chrome is C3' },
   { id: 'settings-sidebar-collapsed', setup: "s.go({ name: 'settings' }); s.setSidebarCollapsed(true)", info: 'Settings body is C4' },
 ];
-const RESET = "(s) => { s.boot = { ...s.boot, mode: 'main' }; s.go({ name: 'scripts' }); s.error = null; for (const k of Object.keys(s.unsaved)) delete s.unsaved[k]; s.update = null; if (s.pendingDelete) s.cancelDelete(); s.setSidebarCollapsed(false); for (const g of s.rows.filter((r) => r.kind === 'group' && r.collapsed)) s.toggleCollapsed(g.group.name); }";
+const settingsSurfaces = [
+  { id: 'settings', setup: "s.go({ name: 'settings' })" },
+  { id: 'settings-sidebar-collapsed', setup: "s.go({ name: 'settings' }); s.setSidebarCollapsed(true)" },
+  ...[
+    ['checking', { phase: 'checking' }], ['up-to-date', { phase: 'up_to_date', current: 'v1.9.0' }],
+    ['available', { phase: 'available', tag: '1.9.1' }], ['applying', { phase: 'applying', tag: '1.9.1', pct: 42 }],
+    ...['offline', 'rate_limited', 'other', 'stale'].map(kind => [kind, { phase: 'error', kind }]),
+  ].map(([id, state]) => ({ id: `settings-update-${id}`, setup: `s.go({ name: 'settings' }); s.updateCheck = ${JSON.stringify(state)}` })),
+  ...[
+    ['open', { rows: [{ exe: 'ACEonline.exe', title: 'ACE Online' }], truncated: false }],
+    ['empty', { rows: [], truncated: false }], ['error', 'error'],
+    ['incomplete', { rows: [], truncated: true }],
+    ['partial', { rows: [{ exe: 'ACEonline.exe', title: 'ACE Online' }], truncated: true }],
+    ['no-matches', { rows: [{ exe: 'ACEonline.exe', title: 'ACE Online' }], truncated: false }],
+    ['loading', 'loading'], ['save-error', { rows: [{ exe: 'ACEonline.exe', title: 'ACE Online' }], truncated: false }],
+  ].map(([id, response]) => ({ id: `settings-picker-${id}`, picker: true, setup: `
+    s.go({ name: 'settings' });
+    if (!s.api.__c4Call) s.api.__c4Call = s.api.call.bind(s.api);
+    s.api.call = async (method, ...args) => {
+      if (method === 'processes.list') {
+        const response = ${JSON.stringify(response)};
+        if (response === 'error') throw new Error('fixture');
+        if (response === 'loading') return new Promise(() => {});
+        return response;
+      }
+      if (method === 'autoactive.set' && ${JSON.stringify(id)} === 'save-error') throw new Error('fixture');
+      return s.api.__c4Call(method, ...args);
+    };
+  `, filter: id === 'no-matches', saveError: id === 'save-error' })),
+];
+SURFACES = settingsOnly ? settingsSurfaces : [...SURFACES.filter(s => !s.id.startsWith('settings')), ...settingsSurfaces];
+const RESET = "(s) => { if (s.api.__c4Call) s.api.call = s.api.__c4Call; document.querySelector('[data-testid=pick-process][aria-expanded=true]')?.click(); s.updateCheck = { phase: 'idle' }; s.boot = { ...s.boot, mode: 'main' }; s.go({ name: 'scripts' }); s.error = null; for (const k of Object.keys(s.unsaved)) delete s.unsaved[k]; s.update = null; if (s.pendingDelete) s.cancelDelete(); s.setSidebarCollapsed(false); for (const g of s.rows.filter((r) => r.kind === 'group' && r.collapsed)) s.toggleCollapsed(g.group.name); }";
 
 const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
 
@@ -84,7 +116,7 @@ const metricsOf = (page) => page.evaluate(() => {
     const cs = getComputedStyle(e);
     const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
     const h = e.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth);
-    return [`${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}#${i}`, Math.max(1, Math.round(h / lh))];
+    return [`${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}#${i}`, Math.max(1, Math.round(h / lh)), e.textContent];
   });
   const root = document.scrollingElement;
   const mainEl = document.querySelector('main');
@@ -103,8 +135,10 @@ function compareMetrics(en, vi) {
     if (sized) out.push({ kind: 'layout-jump', selector: k, detail: `en ${a[0]}x${a[1]} -> vi ${b[0]}x${b[1]}` });
     if (!!a !== !!b) out.push({ kind: 'layout-jump', selector: k, detail: 'present in one language only' });
   }
-  if (en.lines.length === vi.lines.length) {
-    en.lines.forEach(([key, n], i) => { if (vi.lines[i][1] > n) out.push({ kind: 'wrap', selector: key, detail: `en ${n} line(s) -> vi ${vi.lines[i][1]}` }); });
+  if (en.lines.length !== vi.lines.length) {
+    out.push({ kind: 'lines-length-mismatch', selector: 'text-blocks', detail: `en ${en.lines.length} blocks -> vi ${vi.lines.length}` });
+  } else {
+    en.lines.forEach(([key, n], i) => { if (vi.lines[i][1] > n) out.push({ kind: 'wrap', selector: key, detail: `en ${n} line(s) -> vi ${vi.lines[i][1]} (${vi.lines[i][2]})` }); });
   }
   for (const k of ['page', 'main']) if (!en.scrolls[k] && vi.scrolls[k]) out.push({ kind: 'scroll', selector: k, detail: 'scrolls in vi only' });
   return out;
@@ -115,17 +149,51 @@ async function runSurface(page, surface, lang) {
   await settle(page);
   if (surface.setup) await page.evaluate(`(() => { const s = window.__store; ${surface.setup}; })()`);
   await settle(page);
+  if (surface.picker) { await page.locator('[data-testid=pick-process]').click(); await settle(page); if (surface.filter) await page.locator('[data-testid=filter-processes]').fill('unmatched'); if (surface.saveError) await page.locator('.picker-row').evaluate(e => e.click()); await settle(page); }
   await page.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) { if (e && (e.scrollTop || e.scrollLeft)) { e.scrollTop = 0; e.scrollLeft = 0; } } });
   // a modal covers the page behind it by design: scan the page as the app treats it (inert), not as "covered"
   await page.evaluate(() => { for (const e of document.querySelectorAll('.shell, .notices')) { if (document.querySelector('.modal-back')) e.setAttribute('inert', ''); else e.removeAttribute('inert'); } });
   if (surface.copied) { await page.locator('.copy-btn').click(); await settle(page); }
+  if (surface.id.startsWith('settings-update-')) await page.locator('.upd-ctl').scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(outDir, `${page.viewportSize().width}x${page.viewportSize().height}-${surface.id}-${lang}.png`) });
-  const violations = await page.evaluate(async () => (await import('/src/lib/layoutScan.ts')).scanLayout(window));
   const metrics = await metricsOf(page);
+  const violations = await page.evaluate(async (settings) => {
+    const { scanLayout } = await import('/src/lib/layoutScan.ts');
+    const initial = scanLayout(window).map(v => ({ ...v, scanTarget: 'initial' }));
+    if (!settings) return initial;
+    // Scan every row in its own scroll position. Filter to the row's descendants so
+    // unrelated offscreen rows do not mask genuine inner-container clipping.
+    const rows = [...document.querySelectorAll('.setting-row')];
+    for (const [index, row] of rows.entries()) {
+      row.scrollIntoView({ block: 'center', inline: 'nearest' });
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const all = [...document.querySelectorAll('*')];
+      const indices = new Set(all.flatMap((el, i) => row.contains(el) ? [i] : []));
+      const findings = scanLayout(window).filter(v => {
+        const match = v.selector.match(/element-index=(\d+)/);
+        return match && indices.has(Number(match[1]));
+      });
+      initial.push(...findings.map(v => ({ ...v, scanTarget: `setting-row-${index}` })));
+    }
+    return initial;
+  }, surface.id.startsWith('settings'));
   return { violations, metrics };
 }
 
-const report = { generated: new Date().toISOString(), rules: 'sim/src/sizing.ts RULES.current', combos: [], regressions: 0, viTotal: 0, enTotal: 0 };
+async function languageSwitchProof() {
+  const ctx = await browser.newContext(); await exposeStore(ctx);
+  const page = await openApp(ctx, `${base}/`, { width: 984, height: 921 });
+  await page.evaluate(() => window.__store.go({ name: 'settings' }));
+  await page.locator('select').selectOption('vi');
+  await page.getByRole('heading', { name: 'Cài đặt', exact: true }).waitFor();
+  const persisted = await page.evaluate(async () => (await window.__store.api.call('settings.get')).language);
+  if (persisted !== 'vi') throw new Error('Language did not persist in mock');
+  await page.evaluate(async () => { await window.__store.loadSettings(); });
+  if (await page.locator('select').inputValue() !== 'vi') throw new Error('Language lost after settings reload');
+  await ctx.close(); return { immediateText: true, persisted, settingsReload: true };
+}
+const switchProof = await languageSwitchProof();
+const report = { generated: new Date().toISOString(), switchProof, rules: 'sim/src/sizing.ts RULES.current', combos: [], regressions: 0, viTotal: 0, enTotal: 0 };
 const shotsFor = [];
 // Negative proof: the scan must see an over-long Vietnamese string (otherwise "0 regressions" means nothing).
 {
@@ -133,7 +201,7 @@ const shotsFor = [];
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h } });
   await exposeStore(ctx);
   const page = await openApp(ctx, `${base}/`, { width: vp.w, height: vp.h });
-  const surface = SURFACES[0];
+  const surface = { id: 'scripts', setup: '' };
   const en = await runSurface(page, surface, 'en');
   await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản script này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ script trên toàn cục'; });
   const vi = await runSurface(page, surface, 'vi');
@@ -158,11 +226,12 @@ for (const scaling of [100, 125, 150]) {
     for (const surface of SURFACES) {
       const en = await runSurface(page, surface, 'en');
       const vi = await runSurface(page, surface, 'vi');
-      const key = (v) => `${v.kind}|${v.selector.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]')}`;
+      const normal = value => value.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]');
+      const key = v => `${v.scanTarget ?? 'initial'}|${v.kind}|${normal(v.selector)}|${v.kind === 'text-outside-clip' ? normal(v.detail) : ''}`;
       const seen = new Set(en.violations.map(key));
       for (const v of vi.violations) {
         v.classification = seen.has(key(v)) ? 'pre-existing en layout issue' : 'real vi regression';
-        v.classificationReason = seen.has(key(v)) ? 'Same kind and element-index in English at this viewport and surface.' : 'Absent from English at this viewport and element-index.';
+        v.classificationReason = seen.has(key(v)) ? 'Same scan target, kind, element-index and clipping ancestor in English at this viewport and surface.' : 'Absent from English for this scan target, viewport, element-index and clipping ancestor.';
       }
       const regress = [...vi.violations.filter((v) => !seen.has(key(v))), ...compareMetrics(en.metrics, vi.metrics).map((v) => ({ ...v, classification: 'real vi regression' }))];
       report.enTotal += en.violations.length;
@@ -215,6 +284,7 @@ for (const scaling of [100, 125, 150]) {
     combo.loader = loaderResults;
     await ctx.close();
     report.combos.push(combo);
+    fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(report, null, 1) + '\n');
     console.log(`${scaling}% ${kind} ${vp.w}x${vp.h}: ${combo.surfaces.reduce((n, s) => n + s.regressions.length, 0)} vi regressions, ${combo.surfaces.reduce((n, s) => n + s.viViolations.length, 0)} vi / ${combo.surfaces.reduce((n, s) => n + s.enViolations.length, 0)} en violations, loader ${loaderResults.map((l) => `${l.state}=${l.texts.st}/${l.texts.go}`).join(' ')}`);
   }
 }
@@ -235,11 +305,20 @@ if (simUrl) {
     for (const surface of SURFACES.filter((s) => !s.info)) {
       await fr.evaluate(`(async () => { const { i18n } = await import('/src/i18n/index.ts'); i18n.set('vi'); const s = window.__store; (${RESET})(s); await s.loadScripts(); })()`);
       if (surface.setup) await fr.evaluate(`(() => { const s = window.__store; ${surface.setup}; })()`);
+      if (surface.picker) { await frame.locator('[data-testid=pick-process]').click(); if (surface.filter) await frame.locator('[data-testid=filter-processes]').fill('unmatched'); if (surface.saveError) await frame.locator('.picker-row').evaluate(e => e.click()); }
       if (surface.copied) await frame.locator('.copy-btn').click();
       await page.waitForTimeout(250);
+      if (surface.id.startsWith('settings-update-')) await frame.locator('.upd-ctl').scrollIntoViewIfNeeded();
       const file = path.join(shotsDir, `vi-${scaling}-${surface.id}.png`);
       await page.screenshot({ path: file });
       shotsFor.push(path.relative(outDir, file));
+      if (surface.id === 'settings') {
+        for (const [section, selector] of [['style', '[data-testid=overlay-style]'], ['configuration', '[data-testid=capture-global_hotkey]'], ['license', '.upd-ctl']]) {
+          await frame.locator(selector).scrollIntoViewIfNeeded();
+          const sectionFile = path.join(shotsDir, `vi-${scaling}-settings-${section}.png`);
+          await page.screenshot({ path: sectionFile }); shotsFor.push(path.relative(outDir, sectionFile));
+        }
+      }
     }
     await ctx.addInitScript(() => { window.__lang = 'vi'; });
     const appUrl = fr.url();
@@ -260,7 +339,7 @@ if (server) await server.close();
 
 fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(report, null, 1) + '\n');
 const lines = [
-  '# C3 overflow report (contract 7.3)', '',
+  '# i18n overflow report (contract 7.3)', '',
   `Generated ${report.generated}. Viewports: sim RULES.current default and minimum window at 100/125/150% (cssViewport), deviceScaleFactor = scaling/100. Baseline = the same surface in en; a vi violation counts only if en lacks it.`, '',
   `en violations: ${report.enTotal}, vi violations: ${report.viTotal}, **vi regressions: ${report.regressions}**. Negative proof: an over-long vi string is detected as ${report.sensitivityProof} new violation(s).`, '',
   '| scaling | window | outer | css viewport | surfaces | en viol. | vi viol. | vi regressions | live switch keeps node |', '|---|---|---|---|---|---|---|---|---|',
@@ -268,9 +347,9 @@ const lines = [
   '', `Surfaces: ${SURFACES.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
   'Regression = a layoutScan violation absent in en, or (compared with en on the same surface) a changed size of sidebar/page-head/status/toolbar/table-foot/notices/dialog, any text block with more lines, or a page/main that scrolls only in vi.',
 ];
-const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id} ${v.scanTarget ?? 'initial'}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
 const loaderList = report.combos.flatMap((c) => c.loader.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} loader-${s.state}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
-lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression.');
+lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression. Settings rows are re-scanned after individually scrolling into view; matching includes the scroll target and clipping ancestor.');
 fs.writeFileSync(path.join(outDir, 'overflow-report.md'), lines.join('\n') + '\n');
 console.log(`vi regressions: ${report.regressions} (report: ${path.join(outDir, 'overflow-report.md')})`);
 process.exit(report.regressions ? 1 : 0);

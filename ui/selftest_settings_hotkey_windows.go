@@ -28,7 +28,7 @@ func (s *SelfTest) settingsHotkeySuite() {
 			fmt.Sprintf("UNVERIFIED: Windows did not grant the main window the foreground (foreground=%#x); SendInput was not sent", win.GetForegroundWindow()))
 		return
 	}
-	if _, err := s.drive("hk-nav", `(function(){var b=document.querySelector('button.nav[aria-label="Settings"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
+	if _, err := s.drive("hk-nav", `(function(){var b=document.querySelector('button[data-testid="nav-settings"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
 		s.hkstep("open Settings", false, err.Error())
 		return
 	}
@@ -40,17 +40,18 @@ func (s *SelfTest) settingsHotkeySuite() {
 		}
 		return out
 	}
+	fieldID := map[string]string{"Global hotkey": "global_hotkey", "Capture hotkey": "capture_hotkey", "Overlay hotkey": "overlay_hotkey"}
 	field := func(label string) string {
-		return strings.TrimSpace(str("hk-field", `(function(){var b=document.querySelector('button[aria-label="Capture `+label+`"]');if(!b)return "";return b.closest('.hk-rec').querySelector('.hk-rec-value').textContent})()`))
+		return strings.TrimSpace(str("hk-field", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');if(!b)return "";return b.closest('.hk-rec').querySelector('.hk-rec-value').textContent})()`))
 	}
 	saved := func(key string) string {
 		return str("hk-saved", `(async function(){return (await __st.call('settings.get')).`+key+`})()`)
 	}
 	recording := func(label string) bool {
-		return str("hk-rec", `(function(){var b=document.querySelector('button[aria-label="Capture `+label+`"]');return b&&b.getAttribute('aria-pressed')==='true'?'yes':'no'})()`) == "yes"
+		return str("hk-rec", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');return b&&b.getAttribute('aria-pressed')==='true'?'yes':'no'})()`) == "yes"
 	}
 	begin := func(label string) bool {
-		if _, err := s.drive("hk-click", `(function(){var b=document.querySelector('button[aria-label="Capture `+label+`"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
+		if _, err := s.drive("hk-click", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
 			return false
 		}
 		if !waitFor(4*time.Second, func() bool { return recording(label) }) {

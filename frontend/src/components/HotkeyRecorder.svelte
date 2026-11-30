@@ -22,7 +22,7 @@
       {:else if rec.error}<span class="err hk-rec-err">{t(rec.error.short)}</span>
       {:else}<kbd>{value}</kbd>{/if}
     </span>
-    <button type="button" class="hk-rec-btn" aria-label={t('settings.captureLabel', { label })} aria-pressed={rec.recording}
+    <button type="button" class="hk-rec-btn" data-testid={`capture-${field}`} aria-label={t('settings.captureLabel', { label })} aria-pressed={rec.recording}
       onclick={() => (rec.recording ? rec.cancel() : rec.start())} onblur={() => rec.recording && rec.cancel()}>
       <Icon name="keyboard" size={14} />{t('common.capture')}
     </button>
