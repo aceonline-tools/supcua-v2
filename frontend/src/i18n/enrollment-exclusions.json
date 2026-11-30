@@ -1,0 +1,54 @@
+[
+  {
+    "file": "src/api/bootstrap.ts",
+    "reason": "Transport selection only; no rendered UI strings."
+  },
+  {
+    "file": "src/api/dev.ts",
+    "reason": "Development backend/transport selection only; no rendered UI."
+  },
+  {
+    "file": "src/api/mock.ts",
+    "reason": "Development fixtures and English host-description stand-ins; not product UI translations. Description parity gaps are documented in T5a evidence."
+  },
+  {
+    "file": "src/api/mockHub.ts",
+    "reason": "Simulator transport/backend hub; errors are developer diagnostics, not product UI copy."
+  },
+  {
+    "file": "src/api/simTransport.ts",
+    "reason": "Simulator message transport; protocol/debug errors only."
+  },
+  {
+    "file": "src/api/strictMock.ts",
+    "reason": "Not-licensed test backend; developer fixture/protocol errors only."
+  },
+  {
+    "file": "src/api/types.ts",
+    "reason": "Type declarations and wire unions; no runtime presentation."
+  },
+  {
+    "file": "src/api/validate.ts",
+    "reason": "Wire-shape validation and developer diagnostics; no product UI presentation."
+  },
+  {
+    "file": "src/i18n/index.ts",
+    "reason": "Re-exports only; no UI prose."
+  },
+  {
+    "file": "src/i18n/lint.ts",
+    "reason": "Test-only catalog/literal scanner, including intentional prose fixtures/patterns; never imported by product UI."
+  },
+  {
+    "file": "src/i18n/ids.gen.ts",
+    "reason": "Generated compile-time id/parameter types; freshness and catalog-reference tests cover it."
+  },
+  {
+    "file": "src/lib/icon-scan.ts",
+    "reason": "Test-only markup scanner; never used for product UI."
+  },
+  {
+    "file": "src/lib/test-editor.ts",
+    "reason": "Test-only editor-store fixture; no product UI prose."
+  }
+]

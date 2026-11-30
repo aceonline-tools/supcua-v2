@@ -1,24 +1,24 @@
-ok  	github.com/yanmad27/supcua-v2	(cached)
-ok  	github.com/yanmad27/supcua-v2/app	(cached)
-ok  	github.com/yanmad27/supcua-v2/app/status	(cached)
-ok  	github.com/yanmad27/supcua-v2/autoactive	(cached)
-ok  	github.com/yanmad27/supcua-v2/bridge	3.526s
+ok  	github.com/yanmad27/supcua-v2	0.795s
+ok  	github.com/yanmad27/supcua-v2/app	2.005s
+ok  	github.com/yanmad27/supcua-v2/app/status	1.489s
+ok  	github.com/yanmad27/supcua-v2/autoactive	1.928s
+ok  	github.com/yanmad27/supcua-v2/bridge	5.200s
 ?   	github.com/yanmad27/supcua-v2/capture	[no test files]
-ok  	github.com/yanmad27/supcua-v2/executor	(cached)
-ok  	github.com/yanmad27/supcua-v2/hotkey	(cached)
-ok  	github.com/yanmad27/supcua-v2/image	(cached)
+ok  	github.com/yanmad27/supcua-v2/executor	3.602s
+ok  	github.com/yanmad27/supcua-v2/hotkey	3.311s
+ok  	github.com/yanmad27/supcua-v2/image	3.400s
 ?   	github.com/yanmad27/supcua-v2/latency	[no test files]
 ?   	github.com/yanmad27/supcua-v2/license	[no test files]
-ok  	github.com/yanmad27/supcua-v2/locale	1.830s
-ok  	github.com/yanmad27/supcua-v2/model	(cached)
+ok  	github.com/yanmad27/supcua-v2/locale	3.395s
+ok  	github.com/yanmad27/supcua-v2/model	2.678s
 ?   	github.com/yanmad27/supcua-v2/otrace	[no test files]
-ok  	github.com/yanmad27/supcua-v2/storage	(cached)
-ok  	github.com/yanmad27/supcua-v2/ui	3.906s
-ok  	github.com/yanmad27/supcua-v2/ui/webview	(cached)
-ok  	github.com/yanmad27/supcua-v2/ui/webview/assets	(cached)
+ok  	github.com/yanmad27/supcua-v2/storage	2.717s
+ok  	github.com/yanmad27/supcua-v2/ui	6.005s
+ok  	github.com/yanmad27/supcua-v2/ui/webview	2.730s
+ok  	github.com/yanmad27/supcua-v2/ui/webview/assets	3.549s
 ?   	github.com/yanmad27/supcua-v2/ui/webview/cmd/hostprobe	[no test files]
-ok  	github.com/yanmad27/supcua-v2/ui/webview/rpc	(cached)
-ok  	github.com/yanmad27/supcua-v2/ui/webview/serve	(cached)
-ok  	github.com/yanmad27/supcua-v2/updater	(cached)
+ok  	github.com/yanmad27/supcua-v2/ui/webview/rpc	5.496s
+ok  	github.com/yanmad27/supcua-v2/ui/webview/serve	5.102s
+ok  	github.com/yanmad27/supcua-v2/updater	6.432s
 ?   	github.com/yanmad27/supcua-v2/version	[no test files]
-ok  	github.com/yanmad27/supcua-v2/winlist	(cached)
+ok  	github.com/yanmad27/supcua-v2/winlist	5.916s

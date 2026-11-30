@@ -8,6 +8,7 @@ import { generate } from '../../../scripts/i18n-gen.mjs';
 import idsGen from './ids.gen.ts?raw';
 import migratedFiles from './migrated.json';
 import allowlist from '../../i18n-allow.json';
+import enrollmentExclusions from './enrollment-exclusions.json';
 import { applyAllowlist, scanSource, validateCatalog, type AllowEntry } from './lint';
 
 const raw = import.meta.glob(['../**/*.ts', '../**/*.svelte'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -167,11 +168,25 @@ describe('literal scan (contract 7.2)', () => {
     expect(scan('a.svelte', '<script lang="ts">\n  import x from "./y";\n  type K = "Hello World";\n  const cls = "active";\n  console.warn("Something went wrong here");\n  if (k === "Escape") {}\n</script>\n<p class="x y">{t(\'a.b\')}</p>')).toEqual([]);
   });
 
-  it('enrolls every component and library with UI text', () => {
-    const enrolled = new Set<string>(migratedFiles);
-    const omitted = Object.entries(sources).filter(([f]) => /^(components|lib)\//.test(f) && !/\.test\.ts$|^lib\/test-|^lib\/icon-scan\.ts$/.test(f))
-      .flatMap(([f, src]) => enrolled.has(`src/${f}`) ? [] : scanSource(`src/${f}`, src));
-    expect(omitted).toEqual([]);
+  const unenrolled = (files: Record<string,string>, enrolled = new Set<string>(migratedFiles)) => {
+    const exclusions=new Set(enrollmentExclusions.map(x=>x.file));
+    return Object.entries(files).filter(([f])=>!/\.test\.ts$/.test(f)).flatMap(([f,src])=>{
+      const file=`src/${f}`;
+      if(enrolled.has(file)||exclusions.has(file))return [];
+      const hits=scanSource(file,src);
+      return hits.length?hits:[{file,line:1,text:'Source requires enrollment or an explicit exclusion reason'}];
+    });
+  };
+  it('enrolls or explicitly justifies every frontend source, including api', () => {
+    expect(unenrolled(sources)).toEqual([]);
+    for(const x of enrollmentExclusions){expect(source(x.file),x.file).toBeTypeOf('string');expect(x.reason.trim().length).toBeGreaterThan(20);}
+  });
+  it('rejects unenrolled component and API prose (enrollment negative proof)', () => {
+    expect(unenrolled({'components/New.svelte':'<p>Untranslated prose</p>'})).toEqual([expect.objectContaining({text:'Untranslated prose'})]);
+    expect(unenrolled({'api/new.ts':"export const message = 'Untranslated prose';"})).toEqual([expect.objectContaining({text:'Untranslated prose'})]);
+    const files={'components/Toggle.svelte':source('src/components/Toggle.svelte')};
+    const enrolled=new Set<string>(migratedFiles);enrolled.delete('src/components/Toggle.svelte');
+    expect(unenrolled(files,enrolled)).not.toEqual([]);
   });
 
   it('keeps the migrated files clean against the reviewed allowlist, and the allowlist honest', () => {

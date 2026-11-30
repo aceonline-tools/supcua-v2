@@ -167,6 +167,10 @@ var (
 )
 
 func collectRefs(t *testing.T) (refs, uses map[string]string) {
+	return collectRefsRoots(t, "..", "../frontend/src")
+}
+
+func collectRefsRoots(t *testing.T, goRoot, frontendRoot string) (refs, uses map[string]string) {
 	refs, uses = map[string]string{}, map[string]string{}
 	walk := func(root string, re *regexp.Regexp, exts ...string) {
 		_ = filepath.Walk(root, func(p string, fi os.FileInfo, err error) error {
@@ -200,9 +204,43 @@ func collectRefs(t *testing.T) (refs, uses map[string]string) {
 			return nil
 		})
 	}
-	walk("..", goRef, ".go")
-	walk("../frontend/src", tsRef, ".ts", ".svelte")
+	walk(goRoot, goRef, ".go")
+	walk(frontendRoot, tsRef, ".ts", ".svelte")
 	return refs, uses
+}
+
+func TestCollectRefsWalkAndExtensionFilters(t *testing.T) {
+	root := t.TempDir()
+	files := map[string]string{
+		"nested/ui.go":                        `locale.T("proof.go")`,
+		"nested/explicit.go":                  `locale.TL(lang,"proof.explicit")`,
+		"nested/ignored_test.go":              `locale.T("proof.test")`,
+		"nested/wrong.txt":                    `locale.T("proof.txt")`,
+		"third_party/lib.go":                  `locale.T("proof.vendor")`,
+		"frontend/src/components/View.svelte": `{t('proof.svelte')}`,
+		"frontend/src/helper.ts":              `t('proof.ts')`,
+		"frontend/src/helper.test.ts":         `t('proof.tsTest')`,
+		"frontend/src/ids.gen.ts":             `'proof.generated'`,
+		"frontend/src/wrong.js":               `t('proof.js')`,
+	}
+	for file, body := range files {
+		path := filepath.Join(root, filepath.FromSlash(file))
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	refs, _ := collectRefsRoots(t, root, filepath.Join(root, "frontend", "src"))
+	if len(refs) != 4 {
+		t.Fatalf("unexpected refs: %v", refs)
+	}
+	for _, id := range []string{"proof.go", "proof.explicit", "proof.svelte", "proof.ts"} {
+		if _, ok := refs[id]; !ok {
+			t.Errorf("walk missed %s", id)
+		}
+	}
 }
 
 func missingReferenceIDs(c Catalog, refs map[string]string) []string {

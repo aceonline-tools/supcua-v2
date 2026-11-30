@@ -1,13 +1,13 @@
 editor matrix 100% default: 23 action types
-100% default 984x921: 0 vi regressions, 466 vi / 547 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+100% default 984x921: 12 vi regressions, 816 vi / 870 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
 editor matrix 100% minimum: 23 action types
-100% minimum 624x381: 0 vi regressions, 1987 vi / 2037 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+100% minimum 624x381: 159 vi regressions, 2465 vi / 2527 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
 editor matrix 125% default: 23 action types
-125% default 984x777: 0 vi regressions, 602 vi / 683 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% default 984x777: 12 vi regressions, 952 vi / 1006 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
 editor matrix 125% minimum: 23 action types
-125% minimum 624x381: 0 vi regressions, 1987 vi / 2037 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% minimum 624x381: 159 vi regressions, 2465 vi / 2527 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
 editor matrix 150% default: 23 action types
-150% default 984x633: 0 vi regressions, 892 vi / 967 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+150% default 984x633: 12 vi regressions, 1119 vi / 1173 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
 editor matrix 150% minimum: 23 action types
-150% minimum 624x381: 0 vi regressions, 1987 vi / 2037 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
-vi regressions: 0 (report: /tmp/t5a-accepted-matrix/overflow-report.md)
+150% minimum 624x381: 159 vi regressions, 2465 vi / 2527 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+vi regressions: 513 (report: /tmp/t5a-repair-matrix/overflow-report.md)

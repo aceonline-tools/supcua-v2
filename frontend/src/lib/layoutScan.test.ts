@@ -42,6 +42,15 @@ describe('layoutScan geometry', () => {
     document.querySelector('span')!.getBoundingClientRect = () => new DOMRect(0, 0, 50, 10);
     expect(scanLayout(window)).toEqual([]);
   });
+  it('detects increased same-key overflow, including save reasons and update errors', () => {
+    const finding=(selector:string,scroll:number,client:number)=>({kind:'clipped-text' as const,selector,detail:'',overflow:{x:scroll-client,y:0}});
+    const en=[finding('span.save-reason',524,479),finding('span.upd-status.upd-err',230,200)];
+    const vi=[finding('span.save-reason',552,485),finding('span.upd-status.upd-err',255,200)];
+    expect(newInVietnamese(en,vi)).toEqual(vi);
+    expect(newInVietnamese(en,[finding('span.save-reason',525,479)])).toEqual([]);
+    expect(newInVietnamese(en,[finding('span.save-reason',526,479)])).toHaveLength(1);
+    expect(newInVietnamese([{...en[0],overflow:{x:0,y:3}}],[{...en[0],overflow:{x:0,y:5}}])).toHaveLength(1);
+  });
   it('runs on a document without throwing', () => {
     document.body.innerHTML = '<button aria-label="Go">Go</button><p>text</p>';
     expect(Array.isArray(scanLayout(window))).toBe(true);

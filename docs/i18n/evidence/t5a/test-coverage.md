@@ -44,7 +44,7 @@ node sim/e2e/i18n-layout.mjs --base http://127.0.0.1:5864 \
   --out ../docs/i18n/evidence/t5a/run
 ```
 
-Editor states are driven in the production editor preview on the same simulator-served working tree. Action descriptions use the unchanged catalog English already matched to Go by C5's literal proof, and the production Vietnamese formatter. The harness replaces only its English fixture labels: the mock omits `wait_for_image`/`if_image`, ignores `mouse_move.source='found'`, and differs for loop wording. Product MockBackend and Go are untouched; their incomplete simulator parity remains a residual outside this task. This is Chromium/macOS evidence only: Windows WebView2/Segoe UI metrics, native surfaces, cross-window live switch, and persisted restart remain separate Windows acceptance work.
+Editor states are driven in the production editor preview on the same simulator-served working tree. Action descriptions use the unchanged catalog English already matched to Go by C5's literal proof, and the production Vietnamese formatter. The harness replaces only its English fixture labels: the mock omits `wait_for_image`/`if_image`, ignores `mouse_move.source='found'`, and differs for loop wording. Product MockBackend and Go are untouched; their incomplete simulator parity remains a residual outside this task. This is Chromium/macOS evidence only: Windows WebView2/Segoe UI metrics, native surfaces, cross-window live switch, and persisted restart were not manually exercised; T5b was dropped for this release.
 
 ActionDialog coverage follows the accepted clarification: every catalog action appears in EditorScreen; only types with `params.length > 0` open an ActionDialog. Parameterless types return without a dialog in `frontend/src/lib/editor.svelte.ts:187–191`; each is recorded as “no dialog by design” in `actionCoverage` in the machine-readable results.
 
@@ -53,3 +53,22 @@ Below-fold scans reset scroll positions before each language. Each action row, a
 During a parallel Chrome/test run, `go test ./...` failed once in the pre-existing `bridge.TestCaptureLateTimerAndSerializedBackend`: the test gives capture a 40ms inactivity deadline and relies on 20ms sleeps. Earlier full runs passed. The failure log is retained in the evidence; the final full Go run is performed after browser work to avoid conflating this timing-sensitive check with i18n changes.
 
 The accepted keyboard pair is “Khóa phím / Mở khóa phím” in action rows, builder buttons, and type titles. The former unlock row measured 118.67px from x867.41 to x986.08 against viewport right984px; English ended at x977.30px. The contract glossary records the abbreviation. Final `rowMeasurements` record both languages at every scale and window size.
+
+## Repair of the first candidate
+
+Same-key clipping is now compared by x/y pixel amount; a growth greater than 1px is a regression. Unit proofs cover save-reason 524/479 → 552/485, update-error 230/200 → 255/200, the 1px tolerance, and vertical growth. Editor tests use actual `editor.measured` data through `editorBounds`/`editorFrame` for default, and `EDITOR_MIN_CSS` 720×240 for minimum. Main minimum 624×381 and editor minimum 720×240 are each one CSS layout repeated at three raster scales, not three independent width tests.
+
+Enrollment is checked across every frontend source, including API files. `frontend/src/i18n/enrollment-exclusions.json` gives an explicit per-file reason for API infrastructure/fixtures, generated types, re-exports and test scanners. Negative proofs introduce unenrolled component/API prose and remove an existing file from enrollment. The Go `collectRefsRoots` temporary-tree test exercises nested .go/.ts/.svelte files and excludes test files, wrong extensions, generated ids and third_party.
+
+Every raw covered finding records its hit-test coverer. The visibility audit scrolls only user-scrollable auto/scroll ancestors, waits for paint, rechecks hit tests and captures each deduplicated visible case. `i18n-covered-proof.mjs` establishes that closing ProcessPicker restores all five affected Settings targets in both languages.
+
+Release decision, 2026-11-30: visible clipping ships as known limits; T5b manual Windows/FHD/native evidence and final A/B timing are dropped. Native vi coverage rests on Windows CI self-tests (`-lang vi`); no manual native evidence is claimed. `visible-clipping.md` is the known-limits source.
+
+To reproduce the open/closed picker hit-test proof:
+
+```sh
+PLAYWRIGHT_DIR=/path/to/playwright-installation \
+node frontend/sim/e2e/i18n-covered-proof.mjs http://127.0.0.1:5864 /tmp/covered-dismiss-proof.json
+```
+
+The full browser matrix now exits 1 because magnitude-aware regressions are reported as known limits, rather than suppressed. This is distinct from the passing Go/frontend/type/catalog/simulator suites. The measured editor default is 1074×444 CSS and the minimum is 720×240 CSS; earlier editor evidence at main-window client sizes is removed.

@@ -1,28 +1,26 @@
-# T5a Chromium/macOS overflow matrix
+# T5a repaired evidence
 
-Base `a2bf8aa15b55a7ab35e6f1f16956000bc6a407cf`. 158.0.8127.37; macOS 26.6, Node v26.5.0, go version go1.26.5 darwin/arm64.
+This supersedes rejected candidate `a9c3ea4`. The six local suites pass; the full browser matrix deliberately exits **1**, reporting **513 raw new/worsened Vietnamese findings** rather than incorrectly claiming zero. User-visible results are the **13 paired known-limit cases** in [visible-clipping.md](visible-clipping.md).
 
-47 surfaces/states × 2 languages × 3 DPI scales × 2 window sizes = **564 surface scans**. Each scan also checks reachability and rescans below-fold targets. All 23 action types appear in each editor mode, with 8 editable action dialogs; 15 parameterless types are recorded as no dialog by design.
+48 states × 2 languages × 3 scales × 2 window sizes = **576 surface scans**. English baseline occurrences: **10630**; Vietnamese: **10282**. All 23 editor action types appear; all 8 editable dialogs run, and 15 parameterless types are documented as no dialog by design.
 
-**Zero Vietnamese-only regressions**. English findings: 8308; Vietnamese findings: 7921. These are occurrence counts across scan positions, not unique problems. All baseline findings are preserved in the [JSON report](overflow-report.json); [every Vietnamese finding](overflow-report.md) is listed. The deliberately overlong Vietnamese mutation produced 2 new findings.
-
-| Scale | Window | Outer | Client viewport | States per language | en findings | vi findings | vi-only |
+| Scale | Window | Main CSS | Actual editor CSS | States/language | en findings | vi findings | Raw vi regressions |
 |---|---|---|---|---|---|---|---|
-| 100% | default | 1000x960 | 984x921 | 47 | 547 | 466 | 0 |
-| 100% | minimum | 640x420 | 624x381 | 47 | 2037 | 1987 | 0 |
-| 125% | default | 1250x1020 | 984x777 | 47 | 683 | 602 | 0 |
-| 125% | minimum | 800x525 | 624x381 | 47 | 2037 | 1987 | 0 |
-| 150% | default | 1500x1008 | 984x633 | 47 | 967 | 892 | 0 |
-| 150% | minimum | 960x630 | 624x381 | 47 | 2037 | 1987 | 0 |
+| 100% | default | 984x921 | 1074x444 | 48 | 870 | 816 | 12 |
+| 100% | minimum | 624x381 | 720x240 | 48 | 2527 | 2465 | 159 |
+| 125% | default | 984x777 | 1074x444 | 48 | 1006 | 952 | 12 |
+| 125% | minimum | 624x381 | 720x240 | 48 | 2527 | 2465 | 159 |
+| 150% | default | 984x633 | 1074x444 | 48 | 1173 | 1119 | 12 |
+| 150% | minimum | 624x381 | 720x240 | 48 | 2527 | 2465 | 159 |
 
-Main/Settings states include scripts and selections, expanded/collapsed sidebar, every Settings row, all update-check phases, process picker states, license and copy state, delete/update dialogs, and starting/failed loaders. Editor states include Toggle/Separate, all action rows including long below-fold rows, every editable action dialog, RawEditorDialog, ConflictDialog, DiscardDialog and save toast. Exact state ids, parameterless-type decisions and keyboard row measurements appear in the JSON.
+Editor default uses the actual `editor.measured` reply (1074×444 CSS), converted with `editorBounds` and `editorFrame`; minimum uses `EDITOR_MIN_CSS` 720×240. Earlier editor runs at main-window dimensions are removed. Main minimum 624×381 and editor minimum 720×240 are each one CSS layout repeated at three device scale factors; editor default also repeats 1074×444 CSS. These are raster-scale checks, not independent width cells.
 
-The unlock row now measures **90.84px** and ends at **x958.25** within the 984px viewport, versus the former 118.67px / x986.08. Both keyboard actions use the shortened glossary wording in all row/button/type contexts. All 395 English values and all component markup/CSS files are unchanged; see [invariants](invariants.json).
+Magnitude-aware pairing flags a same-key finding if x/y overflow grows by more than 1px. Unit proofs cover the supplied save-reason and update-error cases, tolerance and vertical growth. The enrollment rule has component/API negative proofs and explicit per-file exclusions; a temporary-tree Go proof exercises the reference walker and extension filters. See [test coverage](test-coverage.md) and [invariants](invariants.json).
 
-Scanner repairs report every clipping ancestor, ignore inert/hidden background text and align scroll positions between languages. Per-target rescans retain the target’s own findings, in addition to the initial document scan. English baselines were regenerated with the same scanner. Unit tests cover nested clipping and inert backgrounds.
+Every raw covered finding records its `elementFromPoint` coverer. [covered-controls.json](covered-controls.json) includes all 444 control-cell rechecks for 876 raw covered findings. [Picker dismissal proof](checks/covered-dismiss-proof.json) establishes that the open popup intentionally covers the Overlay switches, capture and reset controls, and closing it restores them. Retry has two real hit-target overlaps with transparent F1/F2 hotkey spans. Visible clipping, full texts, px cuts, tooltip availability, source locations and screenshots are all in the concise known-limits source.
 
-All six requested local suites passed; frontend: **413 tests**, simulator: **55 tests**, Svelte: **zero errors/warnings**. The final Go run passed serially after browser work. One earlier timing-test failure remains documented as a residual flake. [Check metadata](checks.json), [logs](checks/), [test coverage and reproduction](test-coverage.md).
+The raw scan retains artifacts rather than suppressing findings. [visibility-audit.json](visibility-audit.json) separates 12380 raw-finding artifacts from 7406 fitting/near-edge checks and 534 visible observations. [visible-clipping.json](visible-clipping.json) preserves per-cell evidence. The ordinary Vietnamese image row fits 179.25/182px; the 12/123-count variant clips at 205.66/182px.
 
-Representative Vietnamese screenshots are in [screenshots/](screenshots/). They include the tight Separate mode, Key Down dialog, minimum-window save notice, collapsed Settings and update row.
+Verification: `npm ci`, `npm test` (**415**), `npm run check` (**0 errors/warnings**), `npm run i18n:check`, `npm run sim:test` (**55**), and final serial `go test ./...` pass. [Metadata](checks.json), [logs](checks/), [full changed paths](changed-paths.txt). One pre-existing capture-timer failure from earlier concurrent work remains documented; no out-of-scope fix was made. All 395 English values, English baseline, generated ids, and component markup/CSS remain unchanged.
 
-Limits: this is Chromium/macOS evidence at contract client viewports, including a standalone editor preview. It does not establish native measured editor bounds, Windows WebView2/Segoe UI metrics, native tray/dialog/title behavior, full Windows live switching or persisted restart. Product mock description gaps remain; this harness uses the unchanged catalog English already matched to Go by C5. Baseline English layout problems at narrow sizes remain visible in both the results and screenshots.
+Release decision (2026-11-30): visible clipping ships as Known limits, fixed later; [visible-clipping.md](visible-clipping.md) is the canonical source. T5b manual Windows/FHD/native evidence and final A/B timing are dropped. Native vi surfaces rest on Windows CI self-tests (`-lang vi`); no manual native run or Windows metrics are claimed. CI is not watched by this task. Product MockBackend formatting gaps remain unchanged and documented.

@@ -1,5 +1,6 @@
 {
   "base": "a2bf8aa15b55a7ab35e6f1f16956000bc6a407cf",
+  "rejectedCandidate": "a9c3ea4a9e767ab581a3f408478d3bd18931e14e",
   "environment": {
     "browser": "158.0.8127.37",
     "node": "v26.5.0",
@@ -9,86 +10,98 @@
     "go": "go version go1.26.5 darwin/arm64"
   },
   "checks": {
-    "npm ci": "pass, 91 packages, zero vulnerabilities",
-    "npm test": "pass, 40 files / 413 tests",
-    "npm run check": "pass, zero errors / warnings",
-    "npm run i18n:check": "pass",
-    "npm run sim:test": "pass, 2 files / 55 tests",
-    "go test ./...": "pass, final serial run after browser matrix",
-    "browser matrix": "pass, 564 surface/language/scale/window scans, zero vi-only regressions"
+    "npm ci": "PASS, 91 packages, zero vulnerabilities",
+    "npm test": "PASS, 40 files / 415 tests",
+    "npm run check": "PASS, zero errors / warnings",
+    "npm run i18n:check": "PASS",
+    "npm run sim:test": "PASS, 2 files / 55 tests",
+    "go test ./...": "PASS; also rerun fresh with go test -count=1 ./..., serial after browser work",
+    "full browser matrix": "COMPLETED, exit 1; 576 surface scans; 513 raw new/worsened vi findings retained as known limits",
+    "picker dismissal proof": "PASS, both languages; all five covered targets clear after closing picker"
   },
   "matrix": [
     {
-      "scale": 100,
+      "scaling": 100,
       "window": "default",
-      "outer": "1000x960",
-      "viewport": "984x921",
-      "surfaces": 47,
-      "en": 547,
-      "vi": 466,
-      "viOnly": 0
+      "mainOuter": "1000x960",
+      "mainClient": "984x921",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 870,
+      "vi": 816,
+      "rawRegressions": 12
     },
     {
-      "scale": 100,
+      "scaling": 100,
       "window": "minimum",
-      "outer": "640x420",
-      "viewport": "624x381",
-      "surfaces": 47,
-      "en": 2037,
-      "vi": 1987,
-      "viOnly": 0
+      "mainOuter": "640x420",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
     },
     {
-      "scale": 125,
+      "scaling": 125,
       "window": "default",
-      "outer": "1250x1020",
-      "viewport": "984x777",
-      "surfaces": 47,
-      "en": 683,
-      "vi": 602,
-      "viOnly": 0
+      "mainOuter": "1250x1020",
+      "mainClient": "984x777",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 1006,
+      "vi": 952,
+      "rawRegressions": 12
     },
     {
-      "scale": 125,
+      "scaling": 125,
       "window": "minimum",
-      "outer": "800x525",
-      "viewport": "624x381",
-      "surfaces": 47,
-      "en": 2037,
-      "vi": 1987,
-      "viOnly": 0
+      "mainOuter": "800x525",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
     },
     {
-      "scale": 150,
+      "scaling": 150,
       "window": "default",
-      "outer": "1500x1008",
-      "viewport": "984x633",
-      "surfaces": 47,
-      "en": 967,
-      "vi": 892,
-      "viOnly": 0
+      "mainOuter": "1500x1008",
+      "mainClient": "984x633",
+      "editorClient": "1074x444",
+      "states": 48,
+      "en": 1173,
+      "vi": 1119,
+      "rawRegressions": 12
     },
     {
-      "scale": 150,
+      "scaling": 150,
       "window": "minimum",
-      "outer": "960x630",
-      "viewport": "624x381",
-      "surfaces": 47,
-      "en": 2037,
-      "vi": 1987,
-      "viOnly": 0
+      "mainOuter": "960x630",
+      "mainClient": "624x381",
+      "editorClient": "720x240",
+      "states": 48,
+      "en": 2527,
+      "vi": 2465,
+      "rawRegressions": 159
     }
   ],
   "totals": {
-    "en": 8308,
-    "vi": 7921,
-    "viOnly": 0
+    "en": 10630,
+    "vi": 10282,
+    "rawRegressions": 513
   },
-  "sensitivityProof": 2,
+  "minimumIndependence": "Main 624x381 CSS and editor 720x240 CSS are each repeated at DPR 1/1.25/1.5, not three different minimum layouts. Editor default 1074x444 also repeats its CSS dimensions.",
+  "releaseDecision": {
+    "date": "2026-11-30",
+    "visibleClipping": "Ships as Known limits; fixed later; canonical source visible-clipping.md",
+    "T5b": "NOT RUN: manual Windows FHD/native screenshot evidence dropped; native vi rests on Windows CI self-tests (-lang vi), not verified by this macOS task",
+    "finalABTiming": "NOT RUN: dropped by release decision"
+  },
   "residuals": [
-    "Windows WebView2/Segoe UI, native surfaces, full cross-window live switch and persisted restart remain unverified.",
-    "One pre-existing TestCaptureLateTimerAndSerializedBackend failure occurred during concurrent browser/test work; see checks/go-test-contention-failure.log.",
-    "Product MockBackend descriptions omit image actions, ignore found-position source and differ for loops; harness uses unchanged catalog English matched to Go by prior C5 proof.",
-    "Nonzero English/Vietnamese baseline findings are retained; counts are scan occurrences, not unique issues."
+    "One pre-existing Go capture-timer failure occurred during earlier concurrent load; retained log; final serial run passed.",
+    "Product MockBackend image/found-position/loop descriptions remain incomplete; harness uses catalog English matched to Go by prior C5 proof.",
+    "Windows CI results are not read or watched here."
   ]
 }
