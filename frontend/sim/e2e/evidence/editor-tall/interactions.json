@@ -1,0 +1,626 @@
+[
+  {
+    "lang": "en",
+    "clamped": false,
+    "buttons": [
+      {
+        "label": "Move",
+        "action": {
+          "type": "mouse_move",
+          "x": 123,
+          "y": 456
+        }
+      },
+      {
+        "label": "Left Click",
+        "action": {
+          "type": "mouse_left_click"
+        }
+      },
+      {
+        "label": "Right Click",
+        "action": {
+          "type": "mouse_right_click"
+        }
+      },
+      {
+        "label": "Left Double",
+        "action": {
+          "type": "mouse_left_double"
+        }
+      },
+      {
+        "label": "Right Double",
+        "action": {
+          "type": "mouse_right_double"
+        }
+      },
+      {
+        "label": "Left Down",
+        "action": {
+          "type": "mouse_left_down"
+        }
+      },
+      {
+        "label": "Right Down",
+        "action": {
+          "type": "mouse_right_down"
+        }
+      },
+      {
+        "label": "Left Up",
+        "action": {
+          "type": "mouse_left_up"
+        }
+      },
+      {
+        "label": "Right Up",
+        "action": {
+          "type": "mouse_right_up"
+        }
+      },
+      {
+        "label": "Store Pos",
+        "action": {
+          "type": "mouse_store_pos"
+        }
+      },
+      {
+        "label": "Move Stored",
+        "action": {
+          "type": "mouse_move_stored"
+        }
+      },
+      {
+        "label": "Press",
+        "action": {
+          "type": "key_press",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Down",
+        "action": {
+          "type": "key_down",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Up",
+        "action": {
+          "type": "key_up",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Wait",
+        "action": {
+          "type": "delay",
+          "ms": 321
+        }
+      },
+      {
+        "label": "Start Loop",
+        "action": {
+          "type": "loop",
+          "count": 3
+        }
+      },
+      {
+        "label": "End Loop",
+        "action": {
+          "type": "loop_end"
+        }
+      },
+      {
+        "label": "Lock Mouse",
+        "action": {
+          "type": "lock_mouse"
+        }
+      },
+      {
+        "label": "Unlock Mouse",
+        "action": {
+          "type": "unlock_mouse"
+        }
+      },
+      {
+        "label": "Lock Keyboard",
+        "action": {
+          "type": "lock_keyboard"
+        }
+      },
+      {
+        "label": "Unlock Keyboard",
+        "action": {
+          "type": "unlock_keyboard"
+        }
+      }
+    ],
+    "dragOrder": true,
+    "insertionCaret": true,
+    "checkpoint": true,
+    "closeReopen": true,
+    "enabledSpacePersisted": true,
+    "capture": [
+      24,
+      24,
+      24
+    ],
+    "sequenceHeights": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "clamped": true,
+    "buttons": [
+      {
+        "label": "Move",
+        "action": {
+          "type": "mouse_move",
+          "x": 123,
+          "y": 456
+        }
+      },
+      {
+        "label": "Left Click",
+        "action": {
+          "type": "mouse_left_click"
+        }
+      },
+      {
+        "label": "Right Click",
+        "action": {
+          "type": "mouse_right_click"
+        }
+      },
+      {
+        "label": "Left Double",
+        "action": {
+          "type": "mouse_left_double"
+        }
+      },
+      {
+        "label": "Right Double",
+        "action": {
+          "type": "mouse_right_double"
+        }
+      },
+      {
+        "label": "Left Down",
+        "action": {
+          "type": "mouse_left_down"
+        }
+      },
+      {
+        "label": "Right Down",
+        "action": {
+          "type": "mouse_right_down"
+        }
+      },
+      {
+        "label": "Left Up",
+        "action": {
+          "type": "mouse_left_up"
+        }
+      },
+      {
+        "label": "Right Up",
+        "action": {
+          "type": "mouse_right_up"
+        }
+      },
+      {
+        "label": "Store Pos",
+        "action": {
+          "type": "mouse_store_pos"
+        }
+      },
+      {
+        "label": "Move Stored",
+        "action": {
+          "type": "mouse_move_stored"
+        }
+      },
+      {
+        "label": "Press",
+        "action": {
+          "type": "key_press",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Down",
+        "action": {
+          "type": "key_down",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Up",
+        "action": {
+          "type": "key_up",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Wait",
+        "action": {
+          "type": "delay",
+          "ms": 321
+        }
+      },
+      {
+        "label": "Start Loop",
+        "action": {
+          "type": "loop",
+          "count": 3
+        }
+      },
+      {
+        "label": "End Loop",
+        "action": {
+          "type": "loop_end"
+        }
+      },
+      {
+        "label": "Lock Mouse",
+        "action": {
+          "type": "lock_mouse"
+        }
+      },
+      {
+        "label": "Unlock Mouse",
+        "action": {
+          "type": "unlock_mouse"
+        }
+      },
+      {
+        "label": "Lock Keyboard",
+        "action": {
+          "type": "lock_keyboard"
+        }
+      },
+      {
+        "label": "Unlock Keyboard",
+        "action": {
+          "type": "unlock_keyboard"
+        }
+      }
+    ],
+    "dragOrder": true,
+    "insertionCaret": true,
+    "checkpoint": true,
+    "closeReopen": true,
+    "enabledSpacePersisted": true,
+    "capture": [
+      24,
+      24,
+      24
+    ],
+    "sequenceHeights": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "clamped": false,
+    "buttons": [
+      {
+        "label": "Move",
+        "action": {
+          "type": "mouse_move",
+          "x": 123,
+          "y": 456
+        }
+      },
+      {
+        "label": "Left Click",
+        "action": {
+          "type": "mouse_left_click"
+        }
+      },
+      {
+        "label": "Right Click",
+        "action": {
+          "type": "mouse_right_click"
+        }
+      },
+      {
+        "label": "Left Double",
+        "action": {
+          "type": "mouse_left_double"
+        }
+      },
+      {
+        "label": "Right Double",
+        "action": {
+          "type": "mouse_right_double"
+        }
+      },
+      {
+        "label": "Left Down",
+        "action": {
+          "type": "mouse_left_down"
+        }
+      },
+      {
+        "label": "Right Down",
+        "action": {
+          "type": "mouse_right_down"
+        }
+      },
+      {
+        "label": "Left Up",
+        "action": {
+          "type": "mouse_left_up"
+        }
+      },
+      {
+        "label": "Right Up",
+        "action": {
+          "type": "mouse_right_up"
+        }
+      },
+      {
+        "label": "Store Pos",
+        "action": {
+          "type": "mouse_store_pos"
+        }
+      },
+      {
+        "label": "Move Stored",
+        "action": {
+          "type": "mouse_move_stored"
+        }
+      },
+      {
+        "label": "Press",
+        "action": {
+          "type": "key_press",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Down",
+        "action": {
+          "type": "key_down",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Up",
+        "action": {
+          "type": "key_up",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Wait",
+        "action": {
+          "type": "delay",
+          "ms": 321
+        }
+      },
+      {
+        "label": "Start Loop",
+        "action": {
+          "type": "loop",
+          "count": 3
+        }
+      },
+      {
+        "label": "End Loop",
+        "action": {
+          "type": "loop_end"
+        }
+      },
+      {
+        "label": "Lock Mouse",
+        "action": {
+          "type": "lock_mouse"
+        }
+      },
+      {
+        "label": "Unlock Mouse",
+        "action": {
+          "type": "unlock_mouse"
+        }
+      },
+      {
+        "label": "Lock Keyboard",
+        "action": {
+          "type": "lock_keyboard"
+        }
+      },
+      {
+        "label": "Unlock Keyboard",
+        "action": {
+          "type": "unlock_keyboard"
+        }
+      }
+    ],
+    "dragOrder": true,
+    "insertionCaret": true,
+    "checkpoint": true,
+    "closeReopen": true,
+    "enabledSpacePersisted": true,
+    "capture": [
+      24,
+      24,
+      24
+    ],
+    "sequenceHeights": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "clamped": true,
+    "buttons": [
+      {
+        "label": "Move",
+        "action": {
+          "type": "mouse_move",
+          "x": 123,
+          "y": 456
+        }
+      },
+      {
+        "label": "Left Click",
+        "action": {
+          "type": "mouse_left_click"
+        }
+      },
+      {
+        "label": "Right Click",
+        "action": {
+          "type": "mouse_right_click"
+        }
+      },
+      {
+        "label": "Left Double",
+        "action": {
+          "type": "mouse_left_double"
+        }
+      },
+      {
+        "label": "Right Double",
+        "action": {
+          "type": "mouse_right_double"
+        }
+      },
+      {
+        "label": "Left Down",
+        "action": {
+          "type": "mouse_left_down"
+        }
+      },
+      {
+        "label": "Right Down",
+        "action": {
+          "type": "mouse_right_down"
+        }
+      },
+      {
+        "label": "Left Up",
+        "action": {
+          "type": "mouse_left_up"
+        }
+      },
+      {
+        "label": "Right Up",
+        "action": {
+          "type": "mouse_right_up"
+        }
+      },
+      {
+        "label": "Store Pos",
+        "action": {
+          "type": "mouse_store_pos"
+        }
+      },
+      {
+        "label": "Move Stored",
+        "action": {
+          "type": "mouse_move_stored"
+        }
+      },
+      {
+        "label": "Press",
+        "action": {
+          "type": "key_press",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Down",
+        "action": {
+          "type": "key_down",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Key Up",
+        "action": {
+          "type": "key_up",
+          "key": "a"
+        }
+      },
+      {
+        "label": "Wait",
+        "action": {
+          "type": "delay",
+          "ms": 321
+        }
+      },
+      {
+        "label": "Start Loop",
+        "action": {
+          "type": "loop",
+          "count": 3
+        }
+      },
+      {
+        "label": "End Loop",
+        "action": {
+          "type": "loop_end"
+        }
+      },
+      {
+        "label": "Lock Mouse",
+        "action": {
+          "type": "lock_mouse"
+        }
+      },
+      {
+        "label": "Unlock Mouse",
+        "action": {
+          "type": "unlock_mouse"
+        }
+      },
+      {
+        "label": "Lock Keyboard",
+        "action": {
+          "type": "lock_keyboard"
+        }
+      },
+      {
+        "label": "Unlock Keyboard",
+        "action": {
+          "type": "unlock_keyboard"
+        }
+      }
+    ],
+    "dragOrder": true,
+    "insertionCaret": true,
+    "checkpoint": true,
+    "closeReopen": true,
+    "enabledSpacePersisted": true,
+    "capture": [
+      24,
+      24,
+      24
+    ],
+    "sequenceHeights": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  }
+]

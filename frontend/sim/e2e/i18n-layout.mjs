@@ -37,7 +37,7 @@ if (!base) {
   base = 'http://127.0.0.1:5790';
 }
 
-const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : { channel: 'chrome' }) });
 
 // Expose the store in the page by editing the served entry module (browser-side only).
 async function exposeStore(ctx) {

@@ -267,10 +267,10 @@ describe('measure handshake', () => {
 });
 
 describe('fixed editor tracks', () => {
-  it('keeps 320/460/250px tracks independent of native scrollbars', () => {
-    expect(cssSrc).toMatch(/\.editor-grid\{[^}]*grid-template-columns:320px 460px 250px/);
+  it('keeps two bounded tracks and one shared left scrollport', () => {
+    expect(cssSrc).toMatch(/\.editor-grid\{[^}]*grid-template-columns:minmax\(580px,600px\) minmax\(250px,260px\)/);
     expect(cssSrc).not.toContain('--sbw');
-    const columns = cssSrc.match(/\.editor-col\{[^}]*\}/)?.[0];
+    const columns = cssSrc.match(/\.editor-left\{[^}]*\}/)?.[0];
     expect(columns).toContain('overflow-y:auto');
     expect(columns).not.toContain('scrollbar-gutter:stable');
   });

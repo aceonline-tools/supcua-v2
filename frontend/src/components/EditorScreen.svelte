@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '../i18n';
   import Icon from './Icon.svelte';
+  import Toggle from './Toggle.svelte';
   import type { IconName } from '../lib/icons';
   import type { AppStore } from '../lib/store.svelte';
   import type { HotkeyField } from '../api/types';
@@ -129,7 +130,7 @@
   <main class="editor-main" id="editor-root">
     <div class="page-head">
       <div class="head-text">
-        <h1>{ed.isNew ? t('editor.newScript') : t('editor.editScript')}</h1>
+        <h1><Icon name="braces" size={14} /><span>{ed.isNew ? t('editor.newScript') : t('editor.editScript')}</span></h1>
         <p class="ellip">{sc.name}{#if sc.group}<span class="muted">&nbsp;/ {sc.group}</span>{/if}</p>
       </div>
       <span class="indicator" class:ok={ed.indicator.saved} role="status">{ed.indicator.saved ? '✓' : '●'} {ed.indicator.text}</span>
@@ -142,15 +143,17 @@
     </div>
 
     <div class="editor-grid">
-      <div class="editor-col script-col">
-        <div class="card editor-card">
-          <h3>{t('editor.script')}</h3>
+      <div class="editor-left">
+      <div class="script-col">
+        <div class="card editor-card script-card">
+          <h3><Icon name="braces" size={14} /><span>{t('editor.script')}</span></h3>
+          <div class="script-fields">
           <div class="field"><label for="ed-name">{t('editor.name')}</label>
             <input id="ed-name" class="input full" bind:value={sc.name} oninput={() => ed.markDirty()} /></div>
           <div class="field"><label for="ed-group">{t('editor.group')}</label>
             <GroupCombobox id="ed-group" bind:value={sc.group} options={groupNames} onchange={() => ed.markDirty()} /></div>
-          <div class="field"><label for="ed-enabled">{t('editor.enabled')}</label>
-            <label class="hit"><input id="ed-enabled" class="cb" type="checkbox" bind:checked={sc.enabled} onchange={() => ed.markDirty()} /></label></div>
+          <div class="field enabled-field"><span class="lbl">{t('editor.enabled')}</span>
+            <Toggle checked={sc.enabled} label={t('editor.enabled')} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} /></div>
           <div class="field"><span class="lbl" id="rm">{t('editor.runMode')}</span>
             <div class="radio-line" role="radiogroup" aria-labelledby="rm">
               <label><input type="radio" value="once" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runOnce')}</label>
@@ -174,32 +177,27 @@
                 <HotkeyInput label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
                   onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div></div>
           {/if}
+          </div>
           <div class="muted small">{t('editor.hotkeyHint')}</div>
         </div>
       </div>
-      <div class="editor-col add-col card editor-card builder">
-        <h3>{t('editor.addAction')}</h3>
+      <div class="add-col card editor-card builder">
+        <h3><Icon name="plus" size={14} /><span>{t('editor.addAction')}</span></h3>
         <div class="add-column mouse-column">
         <div class="action-section">
         <section>
-          <h3>{t('editor.mouse')}</h3>
+          <h3><Icon name="mouse" size={14} /><span>{t('editor.mouse')}</span></h3>
           <div class="inline" style:margin-bottom="8px"><span>{t('editor.paramx')} {ed.mouse.x}</span><span>{t('editor.paramy')} {ed.mouse.y}</span><span class="spacer"></span>
             <button onclick={() => ed.addMouseMove()}><Icon name="move" size={12} />{t('editor.move')}</button></div>
           <div class="button-grid">{#each mouseButtons as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
           <div class="muted small tight">{t('editor.capturePosition', { key: store.settings?.capture_hotkey ?? 'P' })}</div>
         </section>
         </div>
-        <div class="action-section">
-        <section>
-          <h3>{t('editor.lock')}</h3>
-          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
-        </section>
-        </div>
         </div>
         <div class="add-column key-column">
         <div class="action-section keyboard-section">
         <section>
-          <h3>{t('editor.keyboard')}</h3>
+          <h3><Icon name="keyboard" size={14} /><span>{t('editor.keyboard')}</span></h3>
           <div class="inline" style:margin-bottom="6px">
             <button type="button" class="input hk-field" class:capturing={ed.capturing === 'key'} aria-label={t('editor.key')}
               onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />{#if ed.capturing === 'key'}<span class="accent">{t('editor.pressKey')}</span>{:else if ed.builder.key}<span class="capture-text">{ed.builder.key}</span>{:else}<span class="muted">{t('editor.clickKey')}</span>{/if}</button>
@@ -209,7 +207,7 @@
         </section>
         </div>
         <div class="action-section wait-section">
-          <h3>{t('editor.waitLoop')}</h3>
+          <h3><Icon name="repeat" size={14} /><span>{t('editor.waitLoop')}</span></h3>
           <section class="inline"><span class="side">{t('editor.wait')}</span>
             <input class="input" type="number" min="1" aria-label={t('editor.waitMs')} bind:value={ed.builder.delay} /><span class="muted">{t('editor.ms')}</span>
             <button onclick={() => ed.addDelay()}><Icon name="timer" size={12} />{t('editor.wait')}</button></section>
@@ -218,14 +216,22 @@
             <button onclick={() => ed.addLoop()}><Icon name="repeat" size={12} />{t('editor.startLoop')}</button><button onclick={() => ed.addSimple('loop_end')}><Icon name="circle-stop" size={12} />{t('editor.endLoop')}</button></section>
           </div>
 
+        <div class="action-section">
+        <section>
+          <h3><Icon name="key" size={14} /><span>{t('editor.lock')}</span></h3>
+          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
+        </section>
+        </div>
+
         </div>
       </div>
+      </div>
       <div class="card action-list">
-        <h3>{t('editor.actions')}</h3>
+        <h3><Icon name="list" size={14} /><span>{t('editor.actions')}</span></h3>
         <div class="list" class:dragging={drag !== null} class:empty={sc.actions.length === 0} role="listbox" aria-label={t('editor.actions')} bind:this={listEl}>
           {#each sc.actions as a, i (i)}
             <div class="action-row" class:selected={ed.selected === i} role="option" aria-selected={ed.selected === i} tabindex="0"
-              onclick={() => ed.selectAction(i)} ondblclick={() => ed.editSelected()}
+              onclick={(e) => { if (!(e.target as Element).closest('.grip')) ed.selectAction(i); }} ondblclick={() => ed.editSelected()}
               onkeydown={(e) => { if (e.key === 'Enter') ed.editSelected(); else if (e.key === ' ') { e.preventDefault(); ed.selectAction(i); } }}>
               <span class="grip" role="button" tabindex="-1" aria-label={t('editor.dragReorder')} title={t('editor.dragReorder')}
                 onpointerdown={(e) => startDrag(e, i)} ondblclick={(e) => e.stopPropagation()}><Icon name="grip-vertical" size={14} /></span>

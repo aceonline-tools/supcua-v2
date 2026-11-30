@@ -1,0 +1,3762 @@
+[
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 100,
+    "work": [
+      1920,
+      1032
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 125,
+    "work": [
+      1920,
+      1020
+    ],
+    "outer": "1140x767",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 150,
+    "work": [
+      1920,
+      1008
+    ],
+    "outer": "1368x920",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 100,
+    "work": [
+      1366,
+      720
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 125,
+    "work": [
+      1366,
+      708
+    ],
+    "outer": "1140x708",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 355,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 150,
+    "work": [
+      1366,
+      696
+    ],
+    "outer": "1365x696",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 253,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "Enabled:",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "errors": []
+  }
+]

@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const [base, shots, lang = 'en'] = process.argv.slice(2);
 const { text: L, expose, initialize } = languageHarness(lang);
 fs.mkdirSync(shots, { recursive: true });
-const browser = await chromium.launch({ headless: false, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : { channel: 'chrome' }) });
 const results = [];
 try {
   for (const scaling of [100, 150]) {
