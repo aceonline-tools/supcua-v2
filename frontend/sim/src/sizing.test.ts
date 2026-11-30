@@ -168,8 +168,8 @@ describe('editor window bounds (bridge/bounds.go computeEditorBounds)', () => {
     expect(b.remeasureCssW).toBe(Math.floor(((1920 - f.w) * 96) / 144));
     const small = editorBounds(10, 10, 96, workArea(100), owner, null);
     const [mw, mh] = editorMinSize(96, workArea(100));
-    expect([small.place.w, small.place.h]).toEqual([mw, 10 + 39]);
-    expect(mh).toBe(1 + 39);
+    expect([small.place.w, small.place.h]).toEqual([mw, mh]);
+    expect(mh).toBe(240 + 39);
     expect(mw).toBe(EDITOR_MIN_CSS.w + 16);
   });
   it('uses measured size and only remembers the position (clamped into the work area)', () => {

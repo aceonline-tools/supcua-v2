@@ -178,6 +178,7 @@
       </div>
       <div class="editor-col add-col card editor-card builder">
         <h3>Add action</h3>
+        <div class="add-column mouse-column">
         <div class="action-section">
         <section>
           <h3>Mouse</h3>
@@ -189,6 +190,14 @@
         </div>
         <div class="action-section">
         <section>
+          <h3>Lock</h3>
+          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
+        </section>
+        </div>
+        </div>
+        <div class="add-column key-column">
+        <div class="action-section keyboard-section">
+        <section>
           <h3>Keyboard</h3>
           <div class="inline" style:margin-bottom="6px">
             <button type="button" class="input hk-field" class:capturing={ed.capturing === 'key'} aria-label="Key"
@@ -198,21 +207,16 @@
           <div class="button-grid"><button title="Key Down" onclick={() => ed.addKey('key_down')}><Icon name="arrow-down-to-line" size={12} /><span class="btn-label">Key Down</span></button><button title="Key Up" onclick={() => ed.addKey('key_up')}><Icon name="arrow-up-from-line" size={12} /><span class="btn-label">Key Up</span></button></div>
         </section>
         </div>
-        <div class="action-section">
+        <div class="action-section wait-section">
           <h3>Wait &amp; Loop</h3>
           <section class="inline"><span class="side">Wait</span>
             <input class="input" type="number" min="1" aria-label="Wait ms" bind:value={ed.builder.delay} /><span class="muted">ms</span>
             <button onclick={() => ed.addDelay()}><Icon name="timer" size={12} />Wait</button></section>
-          <section class="inline"><span class="side">Loop</span>
+          <section class="inline loop-row"><span class="side">Loop</span>
             <input class="input" type="number" min="0" title="0 = infinite" aria-label="Loop count" bind:value={ed.builder.loop} />
             <button onclick={() => ed.addLoop()}><Icon name="repeat" size={12} />Start Loop</button><button onclick={() => ed.addSimple('loop_end')}><Icon name="circle-stop" size={12} />End Loop</button></section>
           </div>
 
-        <div class="action-section">
-        <section>
-          <h3>Lock</h3>
-          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
-        </section>
         </div>
       </div>
       <div class="card action-list">

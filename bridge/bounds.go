@@ -9,8 +9,8 @@ func (r Rect) W() int { return r.R - r.L }
 func (r Rect) H() int { return r.B - r.T }
 
 const (
-	// Width retains the compact floor; height is positive measured content without a 480px floor.
-	MinCssW, MinCssH = 720, 1
+	// Width retains the compact floor; height follows measured content above a compact 240px safety floor.
+	MinCssW, MinCssH = 720, 240
 	// FallbackCssW × FallbackCssH is the failure-only size when measurement does not complete.
 	FallbackCssW, FallbackCssH = 960, 720
 	maxCss                     = 8192

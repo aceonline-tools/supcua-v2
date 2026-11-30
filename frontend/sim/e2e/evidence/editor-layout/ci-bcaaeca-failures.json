@@ -1,0 +1,21 @@
+{
+  "run": 46354266193,
+  "candidate": "bcaaeca55b71fda43018a56b4fef6dd2202e784c",
+  "test": {
+    "name": "TestUIPackageCallbackSites",
+    "evidence": "callbacks_guard_test.go:99: ui callback sites changed: map[overlay.go:NewOverlayWindow:1 selftest_process_picker_windows.go:runPickerWindow:1]",
+    "cause": "The exact callback-site whitelist still described the overlay-only UI package.",
+    "fix": "Helper callback is now explicitly sync.Once guarded and the exact two-site whitelist is asserted."
+  },
+  "app_selftest": {
+    "failed_condition": "fits its content at the opened size (no scroll, <=24px blank per column)",
+    "evidence": "viewport=1008x472 content=1008x472 blankPerColumn=[39 9] root[sw,cw,sh,ch]=[1008 1008 472 472] doc=[1008 1008 472 472]",
+    "cause": "Width-clamped fractional tracks wrapped the middle controls into a taller card, stretching Script with 39px unused space. Timing and paint conditions passed.",
+    "fix": "Natural tracks remain fixed; a horizontally clamped grid scrolls internally rather than reflowing. Browser 1024x720 and 125% 1280x728 cases assert all control edges reachable and gaps <=12px. No timing or blank-space bound was relaxed."
+  },
+  "prior_native_helper_window_creation_ms": [
+    213,
+    237
+  ],
+  "latest_native_helper_timings": "pending Windows CI; helper now dispatches only through explicit production-selftest entry point"
+}

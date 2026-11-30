@@ -41,7 +41,7 @@ try {
     const frame = () => page.frames().find(f => f.url().includes('window=editor'));
     async function metrics() {
       return frame().evaluate(() => {
-        const rect = e => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+        const rect = e => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, width: r.width, height: r.height, left:r.left, right:r.right }; };
         const d = document.documentElement;
         const root = document.querySelector('#editor-root');
         const cols = [...document.querySelector('.editor-grid').children];
@@ -49,6 +49,13 @@ try {
         const buttons = [...document.querySelectorAll('.action-tools button')];
         return { viewport: [innerWidth, innerHeight], bottoms: [cols[0].firstElementChild, ...cols.slice(1)].map(e => rect(e).bottom),
           doc: [d.scrollWidth, d.clientWidth, d.scrollHeight, d.clientHeight], root: [root.scrollWidth, root.clientWidth, root.scrollHeight, root.clientHeight],
+          subColumns: [...document.querySelectorAll('.add-column')].map(c=>{
+            const card=c.closest('.add-col').getBoundingClientRect();
+            const bottom=Math.max(...[...c.querySelectorAll('button,input,.tight')].map(e=>e.getBoundingClientRect().bottom));
+            return {content:bottom-card.top,card:card.height,leftover:card.bottom-bottom};
+          }),
+          buttonOverflow: [...root.querySelectorAll('button')].filter(e=>e.scrollWidth>e.clientWidth || [...e.querySelectorAll('.btn-label,:scope.hk-field>.muted')].some(x=>x.scrollWidth>x.clientWidth)).map(e=>e.textContent.trim()),
+          tools: rect(document.querySelector('.action-tools')),actionsCard: rect(document.querySelector('.action-list')),
           list: { client: list.clientHeight, scroll: list.scrollHeight, top: list.scrollTop }, buttons: buttons.map(rect),
           content: [cols[0].firstElementChild,cols[1]].map(c=>{
             const r=c.getBoundingClientRect(),last=c.lastElementChild.getBoundingClientRect();
@@ -59,6 +66,9 @@ try {
     }
     function check(m, many) {
       assert.ok(Math.max(...m.bottoms) - Math.min(...m.bottoms) <= 1, JSON.stringify(m));
+      assert.deepEqual(m.buttonOverflow, [], 'truncated button label');
+      assert.ok(m.subColumns.every(x=>x.leftover>=0 && x.leftover<=12), 'sub-column gap '+JSON.stringify(m.subColumns));
+      assert.ok(m.tools.left>=m.actionsCard.left && m.tools.right<=m.actionsCard.right && m.buttons.every(b=>b.left>=m.actionsCard.left+1 && b.right<=m.actionsCard.right-1), 'tools outside Actions width');
       assert.ok(m.content.every(x=>x.leftover>=0 && x.leftover<=12), 'content gap '+JSON.stringify(m.content));
       assert.ok(m.doc[0] <= m.doc[1] && m.doc[2] <= m.doc[3], 'document scroll');
       assert.ok(m.root[0] <= m.root[1] && m.root[2] <= m.root[3], 'root scroll');
@@ -137,6 +147,19 @@ try {
     // Separate mode must preserve size and bottom alignment.
     await ed.getByLabel('Separate', { exact: true }).check();
     await ed.locator('.action-list .list').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+    await ed.getByRole('button',{name:'Raw JSON',exact:true}).click();
+    const pairInput=ed.getByLabel('Script JSON');
+    const pairScript=JSON.parse(await pairInput.inputValue());
+    pairScript.start_hotkey={modifiers:[],key:'a'};
+    pairScript.stop_hotkey={modifiers:['ctrl','shift'],key:'b'};
+    await pairInput.fill(JSON.stringify(pairScript));
+    await ed.getByRole('button',{name:'Apply',exact:true}).click();
+    await ed.getByRole('dialog').waitFor({state:'detached'});
+    for(const label of ['Clear Start hotkey','Clear Stop hotkey']){
+      const clear=ed.getByRole('button',{name:label});
+      assert.ok(await clear.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>0 && e.textContent.includes('Clear')),'Clear hidden');
+    }
+    await ed.locator('.action-list .list').evaluate(e=>{e.scrollTop=e.scrollHeight;});
     const separate = await metrics();
     check(separate, true);
     assert.deepEqual(separate.viewport,few.viewport,'mode radio changed window size');
@@ -158,8 +181,9 @@ try {
     await page.close();
   }
   // Force both width and height clamping. Each form control must be revealable inside its own scrollport.
+  for(const [scale,ww,wh] of [[125,1366,400],[125,1366,728],[125,1280,728],[100,1024,720]]) {
   const smallPage=await browser.newPage({viewport:{width:1920,height:1200}});
-  await smallPage.goto(`${base}/?s=125&workw=1366&workh=400`);
+  await smallPage.goto(`${base}/?s=${scale}&workw=${ww}&workh=${wh}`);
   const sm=smallPage.frameLocator('iframe[data-role=main]');
   await sm.getByRole('button',{name:'New',exact:true}).click();
   await smallPage.locator('.win[data-role=editor][data-state=open]').waitFor();
@@ -171,16 +195,27 @@ try {
     return {client:port.clientHeight,scroll:port.scrollHeight,controls:controls.map(control=>{
      control.scrollIntoView({block:'nearest',inline:'nearest'});
      const a=port.getBoundingClientRect(),b=control.getBoundingClientRect();
-     return {label:control.getAttribute('aria-label')||control.textContent||control.id,reachable:b.top>=a.top-1 && b.bottom<=a.bottom+1};
+     return {label:control.getAttribute('aria-label')||control.textContent||control.id,reachable:b.top>=a.top-1 && b.bottom<=a.bottom+1 && b.left>=-1 && b.right<=innerWidth+1};
     })};
    });
   });
-  assert.ok(reach.every(p=>p.scroll>p.client && p.controls.every(c=>c.reachable)),JSON.stringify(reach));
+  assert.ok(reach.every(p=>(wh!==400 || p.scroll>p.client) && p.controls.every(c=>c.reachable)),JSON.stringify(reach));
   const smallDoc=await sf.evaluate(()=>[document.documentElement.scrollHeight,document.documentElement.clientHeight,document.documentElement.scrollWidth,document.documentElement.clientWidth]);
   assert.ok(smallDoc[0]<=smallDoc[1] && smallDoc[2]<=smallDoc[3]);
-  await smallPage.screenshot({path:path.join(out,'editor-clamped-125.png')});
-  evidence.push({clamped:true,work:[1366,400],outer:await smallPage.locator('.win[data-role=editor]').getAttribute('data-outer'),reach,doc:smallDoc});
+  await smallPage.screenshot({path:path.join(out,`editor-clamped-${scale}-${ww}-${wh}.png`)});
+  const clampMetrics=await sf.evaluate(()=>{
+    const grid=document.querySelector('.editor-grid');
+    const card=document.querySelector('.add-col').getBoundingClientRect();
+    const sub=[...document.querySelectorAll('.add-column')].map(c=>card.bottom-Math.max(...[...c.querySelectorAll('button,input,.tight')].map(e=>e.getBoundingClientRect().bottom)));
+    const sc=document.querySelector('.script-col>.card'), sr=sc.getBoundingClientRect();
+    return {horizontal:[grid.scrollWidth,grid.clientWidth],gaps:[sr.bottom-sc.lastElementChild.getBoundingClientRect().bottom,...sub],buttonOverflow:[...document.querySelectorAll('#editor-root button')].filter(e=>e.scrollWidth>e.clientWidth||[...e.querySelectorAll('.btn-label,:scope.hk-field>.muted')].some(x=>x.scrollWidth>x.clientWidth)).map(e=>e.textContent)};
+  });
+  assert.ok(ww===1280 || ww===1024 ? clampMetrics.horizontal[0]>clampMetrics.horizontal[1] : clampMetrics.horizontal[0]<=clampMetrics.horizontal[1]);
+  assert.deepEqual(clampMetrics.buttonOverflow,[]);
+  if(wh!==400) assert.ok(clampMetrics.gaps.every(g=>g>=0 && g<=12),JSON.stringify(clampMetrics));
+  evidence.push({clamped:true,scaling:scale,work:[ww,wh],clampMetrics,outer:await smallPage.locator('.win[data-role=editor]').getAttribute('data-outer'),reach,doc:smallDoc});
   await smallPage.close();
+  }
 } finally {
   fs.writeFileSync(path.join(out, 'layout-results.json'), JSON.stringify(evidence, null, 2));
   await browser.close();

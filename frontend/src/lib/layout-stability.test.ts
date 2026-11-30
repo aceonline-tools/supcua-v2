@@ -37,7 +37,7 @@ describe('layout stability rules', () => {
     expect(css).not.toMatch(/html\[data-measure\] \.editor-col\{overflow:visible\}/); // form columns remain non-scrolling during measurement
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
-    expect(css).toContain('grid-template-columns:calc(360px + var(--sbw,0px)) calc(500px + var(--sbw,0px)) 260px');
+    expect(css).toContain('grid-template-columns:calc(320px + var(--sbw,0px)) calc(460px + var(--sbw,0px)) 250px');
   });
   it('never changes box metrics on selection', () => {
     expect(css).not.toMatch(/\.(nav\.active|chosen|selected)\{[^}]*(font-weight|border-width|padding|margin)/);

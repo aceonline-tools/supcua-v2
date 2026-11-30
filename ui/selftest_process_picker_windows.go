@@ -26,13 +26,18 @@ const pickerShotsEnv = "SUPCUA_PICKER_SHOTS"
 const helperExe = "supcua-picker-helper.exe"
 const pickerHelperFlag = "-selftest-picker-helper"
 
-// The renamed fixture process handles this private mode before normal app startup: it never
-// initializes licensing, WebView2, global hotkeys, or the application's single-instance mutex.
-func init() {
-	if len(os.Args) == 3 && os.Args[1] == pickerHelperFlag && strings.EqualFold(filepath.Base(os.Args[0]), helperExe) {
-		os.Exit(runPickerWindow(os.Args[2]))
+// RunProcessPickerHelper is dispatched only by main's explicit production-selftest entry point.
+// The renamed fixture never initializes licensing, WebView2, hotkeys or the single-instance mutex.
+func RunProcessPickerHelper(title string) int {
+	if title == "" || !strings.EqualFold(filepath.Base(os.Args[0]), helperExe) {
+		fmt.Fprintln(os.Stderr, "picker helper requires the renamed fixture executable and a unique title")
+		return 1
 	}
+	return runPickerWindow(title)
 }
+
+var pickerWindowCallbackOnce sync.Once
+var pickerWindowCallback uintptr
 
 func runPickerWindow(title string) int {
 	runtime.LockOSThread()
@@ -45,14 +50,16 @@ func runPickerWindow(title string) int {
 		return 1
 	}
 	instance := win.GetModuleHandle(nil)
-	callback := syscall.NewCallback(func(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
-		if msg == win.WM_DESTROY {
-			win.PostQuitMessage(0)
-			return 0
-		}
-		return win.DefWindowProc(hwnd, msg, wp, lp)
+	pickerWindowCallbackOnce.Do(func() {
+		pickerWindowCallback = syscall.NewCallback(func(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
+			if msg == win.WM_DESTROY {
+				win.PostQuitMessage(0)
+				return 0
+			}
+			return win.DefWindowProc(hwnd, msg, wp, lp)
+		})
 	})
-	wc := win.WNDCLASSEX{CbSize: uint32(unsafe.Sizeof(win.WNDCLASSEX{})), LpfnWndProc: callback, HInstance: instance, LpszClassName: class, HbrBackground: win.HBRUSH(win.COLOR_WINDOW + 1)}
+	wc := win.WNDCLASSEX{CbSize: uint32(unsafe.Sizeof(win.WNDCLASSEX{})), LpfnWndProc: pickerWindowCallback, HInstance: instance, LpszClassName: class, HbrBackground: win.HBRUSH(win.COLOR_WINDOW + 1)}
 	if win.RegisterClassEx(&wc) == 0 {
 		fmt.Fprintln(os.Stderr, "RegisterClassEx failed")
 		return 1
@@ -146,7 +153,7 @@ func startWindowHelper(title string) (*windowHelper, error) {
 		os.RemoveAll(h.dir)
 		return nil, err
 	}
-	h.cmd = exec.Command(target, pickerHelperFlag, title)
+	h.cmd = exec.Command(target, "-selftest-production", pickerHelperFlag, title)
 	h.cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
 	h.cmd.Stdout, h.cmd.Stderr = &h.stdout, &h.stderr
 	if err := h.cmd.Start(); err != nil {
