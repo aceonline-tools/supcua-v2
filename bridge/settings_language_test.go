@@ -18,18 +18,18 @@ func fixedUI(id uint16) locale.Detector {
 	return locale.Detector{UILanguage: func() (uint16, bool) { return id, true }}
 }
 
-func TestSettingsLanguageDefaultsFromWindowsAndIsNotPersisted(t *testing.T) {
+func TestSettingsLanguageDefaultsToVietnameseAndIsNotPersisted(t *testing.T) {
 	withDetector(t, fixedUI(0x042A))
 	r := newRig(t)
 	if got := r.mustCall(t, "settings.get", "")["language"]; got != "vi" {
 		t.Errorf("effective language on Vietnamese Windows = %v, want vi", got)
 	}
 	if r.cfg.Get().Language != "" {
-		t.Errorf("detection must not be persisted, got %q", r.cfg.Get().Language)
+		t.Errorf("default must not be persisted, got %q", r.cfg.Get().Language)
 	}
 	withDetector(t, fixedUI(0x0409))
-	if got := r.mustCall(t, "settings.get", "")["language"]; got != "en" {
-		t.Errorf("effective language on English Windows = %v, want en", got)
+	if got := r.mustCall(t, "settings.get", "")["language"]; got != "vi" {
+		t.Errorf("effective language on English Windows = %v, want vi", got)
 	}
 }
 
@@ -74,12 +74,12 @@ func TestSettingsLanguageUpdatePersistsEmitsAndSetsCurrent(t *testing.T) {
 	}
 }
 
-func TestSettingsLanguageExplicitChoiceEqualToDetectedIsPersisted(t *testing.T) {
+func TestSettingsLanguageExplicitChoiceEqualToDefaultIsPersisted(t *testing.T) {
 	withDetector(t, fixedUI(0x042A))
 	r := newRig(t)
 	r.mustCall(t, "settings.update", `{"patch":{"language":"vi"}}`)
 	if r.cfg.Get().Language != "vi" {
-		t.Errorf("an explicit choice must be persisted even when it equals the detected language")
+		t.Errorf("an explicit choice must be persisted even when it equals the default language")
 	}
 }
 
@@ -111,5 +111,18 @@ func TestSettingsLanguageHookNotCalledWhenSaveFails(t *testing.T) {
 	wantCode(t, err, CodeSaveFailed)
 	if calls != 0 || locale.Current() != locale.EN || r.cfg.Get().Language != "" {
 		t.Fatalf("failed save changed native language: calls=%d current=%s config=%s", calls, locale.Current(), r.cfg.Get().Language)
+	}
+}
+
+func TestSettingsSavedLanguageWinsOnEveryWindowsLocale(t *testing.T) {
+	for _, windowsLanguage := range []uint16{0x0409, 0x042A} {
+		for _, saved := range []string{"en", "vi"} {
+			withDetector(t, fixedUI(windowsLanguage))
+			r := newRig(t)
+			r.mustCall(t, "settings.update", `{"patch":{"language":"`+saved+`"}}`)
+			if got := r.mustCall(t, "settings.get", "")["language"]; got != saved {
+				t.Errorf("Windows=%x saved=%s effective=%v", windowsLanguage, saved, got)
+			}
+		}
 	}
 }

@@ -1,5 +1,5 @@
 // Package locale is the single i18n implementation for the Go side: locale values, resolution
-// (persisted, then Windows UI language, then English), the embedded message catalogue and the
+// (persisted, otherwise Vietnamese), the embedded message catalogue and the
 // process-wide current language used by native UI (tray, MessageBox, window titles).
 package locale
 
@@ -32,15 +32,16 @@ func Parse(s string) (Locale, bool) {
 	return EN, false
 }
 
-// Resolve applies the resolution order: a valid persisted value, then the detector, then EN.
-func Resolve(persisted string, d Detector) Locale {
+// Resolve uses a supported saved choice, otherwise Vietnamese. The detector is retained
+// for compatibility with startup callers; Windows display language never affects this policy.
+func Resolve(persisted string, _ Detector) Locale {
 	if l, ok := Parse(persisted); ok {
 		return l
 	}
-	return d.Detect()
+	return VI
 }
 
-// Effective resolves a persisted value with the production detector (DefaultDetector).
+// Effective returns the saved choice or the Vietnamese default without persisting it.
 func Effective(persisted string) Locale { return Resolve(persisted, DefaultDetector) }
 
 var current atomic.Value

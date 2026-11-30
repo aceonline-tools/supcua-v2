@@ -281,6 +281,19 @@ jobs:
           $steps = @($r.steps | Where-Object { $_.name -like "native i18n:*" })
           $steps | Format-Table name,ok,detail -Wrap
           if ($p.ExitCode -ne 0 -or -not $r.pass) { throw "Vietnamese native evidence failed or incomplete" }
+      - name: Fresh-profile default language (no -lang; main, loader, tray and config)
+        shell: pwsh
+        run: |
+          $dir = Join-Path $PWD "out/plain"
+          $p = Start-Process -FilePath (Join-Path $dir "supcua-v2.exe") -ArgumentList "-selftest-default-language","-label","plain-default-vi" -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill($true); throw "Fresh-profile language selftest timed out" }
+          $j = Join-Path $dir "supcua-v2.exe.selftest-default-language.json"
+          Copy-Item -LiteralPath $j "out/results/plain-default-vi.json"
+          Copy-Item "$dir/supcua-v2.log" "out/results/plain-default-vi.log"
+          $r = Get-Content -LiteralPath $j -Raw | ConvertFrom-Json
+          $steps = @($r.steps | Where-Object { $_.name -like "fresh profile:*" })
+          $steps | Format-Table name,ok,detail -Wrap
+          if ($p.ExitCode -ne 0 -or -not $r.pass -or $steps.Count -ne 5 -or @($steps | Where-Object { -not $_.ok }).Count -gt 0) { throw "Fresh-profile Vietnamese default failed or incomplete" }
       - name: Production start without flags (garble; unlicensed runner must render the licence screen)
         shell: pwsh
         run: |

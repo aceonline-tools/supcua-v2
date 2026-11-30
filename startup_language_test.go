@@ -12,7 +12,7 @@ import (
 func TestStartupLanguageEarlyCallSites(t *testing.T) {
 	old := locale.Current()
 	t.Cleanup(func() { locale.Set(old) })
-	d := locale.Detector{UILanguage: func() (uint16, bool) { return 0x042A, true }}
+	d := locale.Detector{UILanguage: func() (uint16, bool) { return 0x0409, true }}
 	for _, tc := range []struct {
 		name, config string
 		want         locale.Locale
@@ -86,6 +86,27 @@ func TestSelftestLanguageOverridePersistsOnlyFixture(t *testing.T) {
 		}
 		if c.writes != 1 || c.cfg.Language != string(tc.want) || locale.Current() != tc.want {
 			t.Fatalf("override=%s config=%+v current=%s", tc.override, c, locale.Current())
+		}
+	}
+}
+
+func TestProductionStartupDoesNotPersistLanguage(t *testing.T) {
+	old := locale.Current()
+	t.Cleanup(func() { locale.Set(old) })
+	for _, windowsLanguage := range []uint16{0x0409, 0x042A} {
+		for _, saved := range []string{"", "unknown", "en", "vi"} {
+			c := &startupLanguageConfigFake{cfg: model.AppConfig{Language: saved}, err: errors.New("read-only config")}
+			d := locale.Detector{UILanguage: func() (uint16, bool) { return windowsLanguage, true }}
+			if err := configureStartupLanguage(c, false, "", d); err != nil {
+				t.Fatal(err)
+			}
+			want := locale.VI
+			if saved == "en" {
+				want = locale.EN
+			}
+			if c.writes != 0 || c.cfg.Language != saved || locale.Current() != want {
+				t.Fatalf("Windows=%x saved=%q writes=%d persisted=%q current=%s want=%s", windowsLanguage, saved, c.writes, c.cfg.Language, locale.Current(), want)
+			}
 		}
 	}
 }
