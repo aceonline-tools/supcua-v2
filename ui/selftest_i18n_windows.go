@@ -151,7 +151,18 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 	detail := ""
 	choose := func(id string) bool {
 		var before int
-		s.onUI(func() { before = counts[id] })
+		want := locale.T(id)
+		// A native modal menu does not drain the host's posted UI work. Snapshot the
+		// dynamic label before opening it, or onUI times out with a stale fallback.
+		if !s.onUI(func() {
+			before = counts[id]
+			if id == "tray.dragOff" {
+				want = s.Tray.dragAction.Text()
+			}
+		}) {
+			detail = "UI snapshot timed out before menu opened"
+			return false
+		}
 		if !open() {
 			detail = "menu did not open"
 			return false
@@ -159,10 +170,6 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		popup := menuWindow()
 		// MN_GETHMENU returns the menu currently displayed by this popup window.
 		menu := win.HMENU(win.SendMessage(popup, 0x01E1, 0, 0))
-		want := locale.T(id)
-		if id == "tray.dragOff" {
-			s.onUI(func() { want = s.Tray.dragAction.Text() })
-		}
 		index, shown := -1, ""
 		for i := 0; i < int(win.GetMenuItemCount(menu)); i++ {
 			buf := make([]uint16, 256)
@@ -271,12 +278,18 @@ func (s *SelfTest) installerLanguageBoxes(step func(string, bool, string) bool) 
 		{"native.runtimeMissingTitle", webview.ShowRuntimeMissing, webview.RuntimeMissingText},
 		{"native.startupFailedTitle", webview.ShowStartupFailure, webview.StartupFailureText},
 	} {
+		title, want, lang := locale.T(tc.id), tc.text(), locale.Current()
 		done := make(chan struct{})
 		go func() { defer close(done); tc.show() }()
-		title := locale.T(tc.id)
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool { box = findWindowByTitle(title); return box != 0 })
-		step("native i18n: "+tc.id+" in vi", shown && dialogContains(box, tc.text()), title)
+		shown := waitFor(5*time.Second, func() bool {
+			box = findWindowByTitle(title)
+			return box != 0 && win.IsWindowVisible(box) && dialogContains(box, want)
+		})
+		step("native i18n: "+tc.id+" in vi", shown, fmt.Sprintf("title=%q language=%s→%s visible=%v bodyMatch=%v", title, lang, locale.Current(), box != 0 && win.IsWindowVisible(box), dialogContains(box, want)))
+		if shown {
+			step("native i18n: "+tc.id+" foreground for screenshot", activate(box), title)
+		}
 		if box != 0 {
 			s.shot(tc.id+"-vi", uintptr(box))
 			win.PostMessage(box, win.WM_COMMAND, 7, 0)
@@ -351,15 +364,15 @@ func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) b
 			box = findWindowByTitle(title)
 			var pid uint32
 			win.GetWindowThreadProcessId(box, &pid)
-			return box != 0 && pid == uint32(cmd.Process.Pid)
+			return box != 0 && pid == uint32(cmd.Process.Pid) && win.IsWindowVisible(box) && dialogContains(box, locale.TL(lang, "native.alreadyRunning"))
 		})
 		step("native i18n: Already Running text and title "+string(lang), shown && dialogContains(box, locale.TL(lang, "native.alreadyRunning")), title)
 		if box != 0 {
 			s.shot("native-i18n-already-running-"+string(lang), uintptr(box))
 			// Use the real button HWND and screen input. A synthetic WM_COMMAND with a
 			// hard-coded id and no control HWND did not dismiss these cross-process boxes.
-			clickErr := clickNativeButton(box, 1)
-			step("native i18n: click second-instance OK "+string(lang), clickErr == nil, fmt.Sprint(clickErr))
+			buttonDetail, clickErr := clickDefaultNativeButton(box)
+			step("native i18n: click second-instance OK "+string(lang), clickErr == nil, fmt.Sprintf("%s error=%v", buttonDetail, clickErr))
 		}
 		select {
 		case err := <-done:
@@ -399,18 +412,58 @@ func windowTitle(hwnd uintptr) string {
 	return syscall.UTF16ToString(buf[:n])
 }
 
-func clickNativeButton(dialog win.HWND, id int32) error {
-	button := win.GetDlgItem(dialog, id)
-	if button == 0 {
-		return fmt.Errorf("dialog %#x has no button %d", dialog, id)
+// Enumerate actual controls (including nested containers), without assuming IDOK or IDYES.
+// DM_GETDEFID and BS_DEFPUSHBUTTON identify the dialog's default; a sole visible button
+// is also unambiguous for the MB_OK Already Running box.
+func nativeDefaultButton(dialog win.HWND) (win.HWND, string) {
+	defaultResult := win.SendMessage(dialog, 0x0400, 0, 0) // DM_GETDEFID
+	defaultID := -1
+	if defaultResult>>16 == 0x534b {
+		defaultID = int(defaultResult & 0xffff)
+	}
+	var buttons []win.HWND
+	var defaultButton win.HWND
+	detail := fmt.Sprintf("dialog=%#x DM_GETDEFID=%#x", dialog, defaultResult)
+	var visit func(win.HWND)
+	visit = func(parent win.HWND) {
+		for child := win.GetWindow(parent, win.GW_CHILD); child != 0; child = win.GetWindow(child, win.GW_HWNDNEXT) {
+			class := make([]uint16, 128)
+			n, _ := win.GetClassName(child, &class[0], len(class))
+			if syscall.UTF16ToString(class[:n]) == "Button" && win.IsWindowVisible(child) {
+				id, _, _ := user32DLL.NewProc("GetDlgCtrlID").Call(uintptr(child))
+				style := win.GetWindowLong(child, win.GWL_STYLE)
+				detail += fmt.Sprintf(" button{hwnd=%#x id=%d text=%q style=%#x}", child, int32(id), windowTitle(uintptr(child)), style)
+				buttons = append(buttons, child)
+				if int(id) == defaultID || style&0xf == win.BS_DEFPUSHBUTTON {
+					defaultButton = child
+				}
+			}
+			visit(child)
+		}
+	}
+	visit(dialog)
+	if defaultButton != 0 {
+		return defaultButton, detail
+	}
+	if len(buttons) == 1 {
+		return buttons[0], detail
+	}
+	return 0, detail
+}
+
+func clickDefaultNativeButton(dialog win.HWND) (string, error) {
+	var button win.HWND
+	var detail string
+	if !waitFor(3*time.Second, func() bool { button, detail = nativeDefaultButton(dialog); return button != 0 }) {
+		return detail, fmt.Errorf("no unambiguous default button")
 	}
 	var r win.RECT
-	if !win.GetWindowRect(button, &r) || !win.IsWindowVisible(button) {
-		return fmt.Errorf("button %#x is not visible", button)
+	if !win.GetWindowRect(button, &r) {
+		return detail, fmt.Errorf("button has no screen rectangle")
 	}
 	if !activate(dialog) {
-		return fmt.Errorf("dialog %#x did not become foreground", dialog)
+		return detail, fmt.Errorf("dialog did not become foreground")
 	}
 	_, err := clickAt(int((r.Left+r.Right)/2), int((r.Top+r.Bottom)/2), 1)
-	return err
+	return detail, err
 }
