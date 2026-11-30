@@ -29,7 +29,7 @@ it('handles settings.changed without replacing draft, focus or selection', async
   const writes = mock.calls.filter(c => c.method === 'editor.save').length;
   await mock.call('settings.update', { patch: { language: 'vi' } });
   mock.push('settings.changed', { fields: ['language'], language: 'vi' }); flushSync();
-  expect(host.querySelector('h1')?.textContent).toBe('Sửa script');
+  expect(host.querySelector('h1')?.textContent).toBe('Sửa kịch bản');
   expect(host.querySelector('#ed-name')).toBe(input);
   expect(document.activeElement).toBe(input);
   expect([input.selectionStart, input.selectionEnd]).toEqual([6, 11]);

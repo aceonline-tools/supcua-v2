@@ -52,9 +52,9 @@ describe('retained errors re-render on a language switch without a server call',
 
     i18n.set('vi');
     flushSync();
-    expect(banners()).toEqual(['1 thay đổi chưa lưu vào đĩa.', 'Đã có script trùng tên']);
+    expect(banners()).toEqual(['1 thay đổi chưa lưu vào đĩa.', 'Đã có kịch bản trùng tên']);
     expect(host.querySelector('.dialog .err')?.textContent).toBe('Đã có bản cập nhật mới hơn. Hãy kiểm tra lại.');
-    expect(host.querySelector('.badge-unsaved')?.getAttribute('title')).toBe('Không ghi được file script');
+    expect(host.querySelector('.badge-unsaved')?.getAttribute('title')).toBe('Không ghi được file kịch bản');
     expect(host.querySelector('.badge-unsaved')?.textContent).toBe('chưa\u00a0lưu');
     expect(mock.calls.length).toBe(calls);
 
@@ -104,7 +104,7 @@ describe('retained errors re-render on a language switch without a server call',
     expect(title()).toBe('could not write script file');
     i18n.set('vi');
     flushSync();
-    expect(title()).toBe('Không ghi được file script');
+    expect(title()).toBe('Không ghi được file kịch bản');
   });
 });
 
@@ -165,7 +165,7 @@ it('ignores an older settings response arriving after the latest response', asyn
   flushSync();
   expect(i18n.lang).toBe('vi');
   expect(store.settings?.language).toBe('vi');
-  expect(host.querySelector('h1')?.textContent).toBe('Script');
+  expect(host.querySelector('h1')?.textContent).toBe('Kịch bản');
 });
 
 it.each(['before', 'after'])('keeps an older successful settings response when a newer request fails %s it applies', async (when) => {
@@ -192,7 +192,7 @@ it.each(['before', 'after'])('keeps an older successful settings response when a
   }
   flushSync();
   expect(i18n.lang).toBe('vi');
-  expect(host.querySelector('h1')?.textContent).toBe('Script');
+  expect(host.querySelector('h1')?.textContent).toBe('Kịch bản');
 });
 
 describe('client error codes', () => {
@@ -227,8 +227,8 @@ describe('the saved language applies at app start', () => {
     expect(store.route.name).toBe('scripts');
     expect(i18n.lang).toBe('vi');
     expect(document.documentElement.lang).toBe('vi');
-    expect(host.querySelector('h1')?.textContent).toBe('Script');
-    expect(host.textContent).toContain('Thư viện script');
+    expect(host.querySelector('h1')?.textContent).toBe('Kịch bản');
+    expect(host.textContent).toContain('Thư viện kịch bản');
 
     await store.api.call('settings.update', { patch: { language: 'en' } });
     mock.push('settings.changed', { fields: ['language'], language: 'en' });

@@ -73,7 +73,7 @@ it.each(['en', 'vi'] as const)('keeps toast and close-dialog save reasons identi
     await new Promise(resolve => setTimeout(resolve, 0));
     expect(app.editor.saveError).toBe(saveErrorMessage(new ApiError({ code: 'SAVE_FAILED', message: 'ignored' }), app.editor.script!));
     expect(app.editor.discardPrompt).toBe(app.editor.saveError);
-    expect(app.editor.saveError).toContain(lang === 'vi' ? 'Không thể ghi tệp script' : 'Script file could not be written');
+    expect(app.editor.saveError).toContain(lang === 'vi' ? 'Không thể ghi tệp kịch bản' : 'Script file could not be written');
     app.editor.keepEditing();
     await closing;
   } finally {
@@ -87,22 +87,22 @@ it('translates matched fields and every shared save-reason branch without backen
     const cases = [
       ['HOTKEY_INVALID', 'Hotkey bắt đầu UP không dùng được'],
       ['HOTKEY_CONFLICT', 'Hotkey bắt đầu đã được sử dụng'],
-      ['NAME_EMPTY', 'Script phải có tên'],
-      ['NAME_TAKEN', 'Tên script đã được sử dụng'],
-      ['SAVE_FAILED', 'Không thể ghi tệp script'],
-      ['BAD_REQUEST', 'Cài đặt script chứa giá trị không được hỗ trợ'],
-      ['SESSION_CLOSING', 'Phiên soạn thảo script đã đóng'],
-      ['EDITOR_CLOSED', 'Phiên soạn thảo script đã đóng'],
-      ['STALE_GEN', 'Phiên soạn thảo script đã đóng'],
-      ['SHUTTING_DOWN', 'Không thể lưu script khi ứng dụng đang đóng'],
-      ['INTERNAL', 'Không thể lưu script vì ứng dụng gặp lỗi'],
+      ['NAME_EMPTY', 'Kịch bản phải có tên'],
+      ['NAME_TAKEN', 'Tên kịch bản đã được sử dụng'],
+      ['SAVE_FAILED', 'Không thể ghi tệp kịch bản'],
+      ['BAD_REQUEST', 'Cài đặt kịch bản chứa giá trị không được hỗ trợ'],
+      ['SESSION_CLOSING', 'Phiên soạn thảo kịch bản đã đóng'],
+      ['EDITOR_CLOSED', 'Phiên soạn thảo kịch bản đã đóng'],
+      ['STALE_GEN', 'Phiên soạn thảo kịch bản đã đóng'],
+      ['SHUTTING_DOWN', 'Không thể lưu kịch bản khi ứng dụng đang đóng'],
+      ['INTERNAL', 'Không thể lưu kịch bản vì ứng dụng gặp lỗi'],
     ] as const;
     for (const [code, expected] of cases) {
       expect(saveErrorMessage(new ApiError({ code, field: 'start_hotkey', message: 'unrelated server text' }), script)).toContain(expected);
     }
     const conflict = new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'ignored', conflicts: [{ scriptId: 'x', name: 'Defense {name}', field: 'start_hotkey', hotkey: script.stop_hotkey! }] });
-    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được script “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
-    expect(saveErrorMessage(new Error(), script)).toBe('Không thể lưu script: ứng dụng không phản hồi. Hãy thử lại.');
+    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được kịch bản “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
+    expect(saveErrorMessage(new Error(), script)).toBe('Không thể lưu kịch bản: ứng dụng không phản hồi. Hãy thử lại.');
   } finally {
     i18n.set('en');
   }
