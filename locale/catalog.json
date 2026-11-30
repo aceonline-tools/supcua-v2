@@ -15,7 +15,7 @@
  },
  "common.capture": {
   "en": "Capture",
-  "vi": "Lấy"
+  "vi": "Gán phím"
  },
  "common.clear": {
   "en": "Clear",
@@ -32,7 +32,7 @@
  },
  "common.copied": {
   "en": "Copied",
-  "vi": "Đã chép"
+  "vi": "Đã sao chép"
  },
  "common.copy": {
   "en": "Copy",
@@ -159,7 +159,7 @@
  },
  "error.internal.draft_saved": {
   "en": "Your draft was saved to {path}",
-  "vi": "Bản nháp của bạn đã lưu tại {path}"
+  "vi": "Bản nháp của bạn đã được lưu tại {path}"
  },
  "error.internal.editor_create": {
   "en": "The editor stopped: could not open the editor window",
@@ -175,11 +175,19 @@
  },
  "error.internal.editor_recovered": {
   "en": "The editor stopped; your draft was saved to {path}",
-  "vi": "Trình soạn thảo đã dừng; bản nháp đã lưu tại {path}"
+  "vi": "Trình soạn thảo đã dừng; bản nháp đã được lưu tại {path}"
  },
  "error.internal.editor_renderer": {
   "en": "The editor stopped: the editor stopped responding",
-  "vi": "Trình soạn thảo đã dừng: trình soạn thảo ngừng phản hồi"
+  "vi": "Trình soạn thảo đã dừng: không còn phản hồi"
+ },
+ "error.internal.editor_reveal": {
+  "en": "the editor window could not be shown",
+  "vi": "Không hiện được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_stopped": {
+  "en": "The editor stopped",
+  "vi": "Trình soạn thảo đã dừng"
  },
  "error.internal.editor_timeout": {
   "en": "The editor stopped: the editor window did not start in time",
@@ -371,7 +379,7 @@
  },
  "main.hotkeySeparate": {
   "en": "Separate",
-  "vi": "Tách đôi"
+  "vi": "Tách riêng"
  },
  "main.hotkeyToggle": {
   "en": "Toggle",
@@ -384,7 +392,7 @@
  },
  "main.keyboardUnlocked": {
   "en": "Keyboard: unlocked",
-  "vi": "Bàn phím: mở",
+  "vi": "Bàn phím: mở khóa",
   "tight": true
  },
  "main.libraryTitle": {
@@ -398,7 +406,7 @@
  },
  "main.mouseUnlocked": {
   "en": "Mouse: unlocked",
-  "vi": "Chuột: mở",
+  "vi": "Chuột: mở khóa",
   "tight": true
  },
  "main.navSettings": {
@@ -419,7 +427,7 @@
  },
  "main.runInfinite": {
   "en": "Infinite",
-  "vi": "Lặp mãi"
+  "vi": "Lặp vô hạn"
  },
  "main.runOnce": {
   "en": "Once",
@@ -563,7 +571,7 @@
  },
  "settings.captureLabel": {
   "en": "Capture {label}",
-  "vi": "Lấy {label}"
+  "vi": "Gán phím cho {label}"
  },
  "settings.hotkeyBusy": {
   "en": "Cannot record now",
@@ -576,16 +584,16 @@
  },
  "settings.hotkeyInUse": {
   "en": "In use by another app",
-  "vi": "App khác đang dùng",
+  "vi": "Ứng dụng khác đang dùng",
   "tight": true
  },
  "settings.hotkeyInUseFull": {
   "en": "Could not register that hotkey; another app may be using it. The previous hotkey is kept.",
-  "vi": "Không đăng ký được hotkey này; có thể app khác đang dùng. Hotkey cũ được giữ nguyên."
+  "vi": "Không đăng ký được hotkey này; có thể ứng dụng khác đang dùng. Hotkey cũ được giữ nguyên."
  },
  "settings.hotkeyInvalid": {
   "en": "Invalid or already used",
-  "vi": "Không hợp lệ hoặc đã dùng",
+  "vi": "Không hợp lệ hoặc đã bị dùng",
   "tight": true
  },
  "settings.hotkeyInvalidFull": {

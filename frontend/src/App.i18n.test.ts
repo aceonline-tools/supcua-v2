@@ -5,6 +5,8 @@ import { MockBackend, defaultSeed } from './api/mock';
 import { AppStore } from './lib/store.svelte';
 import { errorMessage, i18n, toErrorRef } from './i18n';
 import App from './App.svelte';
+import editorWindowGo from '../../bridge/editor_window.go?raw';
+import editorWindowApiGo from '../../bridge/editor_window_api.go?raw';
 
 let host: HTMLElement;
 let cmp: ReturnType<typeof mount> | undefined;
@@ -106,19 +108,64 @@ describe('retained errors re-render on a language switch without a server call',
   });
 });
 
-it('maps editor failure stages and recovery paths without rendering server text', async () => {
+it('maps every emitted Go editor failure stage and recovery paths without rendering server text', async () => {
   const { store, mock } = await boot();
-  i18n.set('vi');
-  for (const stage of ['create', 'timeout', 'measure', 'renderer', 'embed']) {
+  const stages = new Map([...editorWindowGo.matchAll(/failEditor\(gen,\s*"([^"]+)",\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const create = /Stage:\s*"create", Message:\s*"([^"]+)"/.exec(editorWindowGo)!;
+  stages.set('create', create[1]);
+  // embed originates from the native host. shutdown is deliberately suppressed before emission.
+  stages.set('embed', 'the editor window could not be created');
+  expect(editorWindowApiGo).toMatch(/if stage == "shutdown"[\s\S]*?return/);
+  expect(stages.has('reveal')).toBe(true);
+  for (const [stage, message] of stages) {
     mock.push('editor.windowFailed', { gen: 1, stage, message: 'server-only english' });
+    expect(store.error?.field).toBe(`editor_${stage}`);
+    i18n.set('en');
+    expect(errorMessage(store.error!)).toContain(message);
+    if (stage === 'reveal') expect(errorMessage(store.error!)).toBe(message);
+    i18n.set('vi');
     flushSync();
-    expect(host.querySelector('.banner')?.textContent).toContain('Trình soạn thảo đã dừng');
-    expect(host.textContent).not.toContain('server-only english');
+    expect(errorMessage(store.error!)).not.toMatch(/server-only english|Lỗi nội bộ/);
   }
   mock.push('editor.windowFailed', { gen: 1, stage: 'future', message: 'server-only english' });
-  expect(errorMessage(store.error!)).toBe('Lỗi nội bộ');
+  expect(errorMessage(store.error!)).toBe('Trình soạn thảo đã dừng');
+  i18n.set('en');
+  expect(errorMessage(store.error!)).toBe('The editor stopped');
   mock.push('editor.windowFailed', { gen: 1, stage: 'renderer', message: 'server-only english', recoveredPath: 'C:\\draft.json' });
   expect(errorMessage(store.error!)).toContain('C:\\draft.json');
+});
+
+it('renders a thrown TypeError as Something went wrong in both languages', async () => {
+  const { store } = await boot();
+  store.api.call = vi.fn().mockRejectedValue(new TypeError('private diagnostic'));
+  await store.setGlobalActive(false);
+  flushSync();
+  expect(host.querySelector('.banner')?.textContent).toContain('Something went wrong');
+  i18n.set('vi');
+  flushSync();
+  expect(host.querySelector('.banner')?.textContent).toContain('Đã xảy ra lỗi');
+  expect(host.textContent).not.toContain('private diagnostic');
+});
+
+it('ignores an older settings response arriving after the latest response', async () => {
+  const { store } = await boot();
+  const original = { ...store.settings };
+  let older!: (v: unknown) => void;
+  let latest!: (v: unknown) => void;
+  store.api.call = vi.fn()
+    .mockImplementationOnce(() => new Promise((r) => { older = r; }))
+    .mockImplementationOnce(() => new Promise((r) => { latest = r; }));
+  const a = store.loadSettings();
+  const b = store.loadSettings();
+  latest({ ...original, language: 'vi' });
+  await b;
+  expect(i18n.lang).toBe('vi');
+  older({ ...original, language: 'en' });
+  await a;
+  flushSync();
+  expect(i18n.lang).toBe('vi');
+  expect(store.settings?.language).toBe('vi');
+  expect(host.querySelector('h1')?.textContent).toBe('Script');
 });
 
 describe('client error codes', () => {

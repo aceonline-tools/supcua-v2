@@ -160,7 +160,11 @@ for (const scaling of [100, 125, 150]) {
       const vi = await runSurface(page, surface, 'vi');
       const key = (v) => `${v.kind}|${v.selector.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]')}`;
       const seen = new Set(en.violations.map(key));
-      const regress = [...vi.violations.filter((v) => !seen.has(key(v))), ...compareMetrics(en.metrics, vi.metrics)];
+      for (const v of vi.violations) {
+        v.classification = seen.has(key(v)) ? 'pre-existing en layout issue' : 'real vi regression';
+        v.classificationReason = seen.has(key(v)) ? 'Same kind and element-index in English at this viewport and surface.' : 'Absent from English at this viewport and element-index.';
+      }
+      const regress = [...vi.violations.filter((v) => !seen.has(key(v))), ...compareMetrics(en.metrics, vi.metrics).map((v) => ({ ...v, classification: 'real vi regression' }))];
       report.enTotal += en.violations.length;
       report.viTotal += vi.violations.length;
       report.regressions += regress.length;
@@ -198,8 +202,12 @@ for (const scaling of [100, 125, 150]) {
       const en = await loaderScan(name, query, 'en');
       const vi = await loaderScan(name, query, 'vi');
       const seen = new Set(en.violations.map((v) => `${v.kind}|${v.selector}`));
+      for (const v of vi.violations) {
+        v.classification = seen.has(`${v.kind}|${v.selector}`) ? 'pre-existing en layout issue' : 'real vi regression';
+        v.classificationReason = 'Compared by kind and element-index with English in the same loader state and viewport.';
+      }
       const regressions = vi.violations.filter((v) => !seen.has(`${v.kind}|${v.selector}`));
-      loaderResults.push({ state: name, texts: vi.texts, enTexts: en.texts, enViolations: en.violations.length, viViolations: vi.violations.length, regressions });
+      loaderResults.push({ state: name, texts: vi.texts, enTexts: en.texts, enViolations: en.violations, viViolations: vi.violations, regressions });
       report.enTotal += en.violations.length;
       report.viTotal += vi.violations.length;
       report.regressions += regressions.length;
@@ -260,8 +268,9 @@ const lines = [
   '', `Surfaces: ${SURFACES.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
   'Regression = a layoutScan violation absent in en, or (compared with en on the same surface) a changed size of sidebar/page-head/status/toolbar/table-foot/notices/dialog, any text block with more lines, or a page/main that scrolls only in vi.',
 ];
-const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id}: ${v.kind} ${v.selector} (${v.detail})${s.regressions.includes(v) ? ' **REGRESSION**' : ' (also in en)'}`)));
-lines.push('', '## All vi violations', '', ...(viList.length ? viList : ['none']));
+const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+const loaderList = report.combos.flatMap((c) => c.loader.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} loader-${s.state}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression.');
 fs.writeFileSync(path.join(outDir, 'overflow-report.md'), lines.join('\n') + '\n');
 console.log(`vi regressions: ${report.regressions} (report: ${path.join(outDir, 'overflow-report.md')})`);
 process.exit(report.regressions ? 1 : 0);

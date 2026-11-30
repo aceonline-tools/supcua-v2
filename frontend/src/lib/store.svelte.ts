@@ -38,12 +38,12 @@ export interface SettingResult {
   code?: string;
 }
 
-const EDITOR_STAGES = ['create', 'timeout', 'measure', 'renderer', 'embed'];
+const EDITOR_STAGES = ['create', 'timeout', 'measure', 'renderer', 'embed', 'reveal'];
 
 function editorStopped(stage: string, recoveredPath?: string): ErrorRef {
   if (recoveredPath) return { code: 'INTERNAL', field: 'editor_recovered', params: { path: recoveredPath } };
   if (EDITOR_STAGES.includes(stage)) return { code: 'INTERNAL', field: `editor_${stage}` };
-  return { code: 'INTERNAL' };
+  return { code: 'INTERNAL', field: 'editor_stopped' };
 }
 
 export class AppStore {
@@ -212,10 +212,14 @@ export class AppStore {
     if (this.selectedId && !list.scripts.some((s) => s.id === this.selectedId)) this.selectedId = null;
   }
 
+  private settingsSeq = 0;
+
   async loadSettings(): Promise<void> {
+    const request = ++this.settingsSeq;
     const seq = this.sidebarSeq;
     const confirms = this.ovConfirms;
     const next = await this.api.call('settings.get');
+    if (request !== this.settingsSeq) return;
     if (this.sidebarSeq !== seq || this.sidebarPending > 0) next.sidebar_collapsed = this.settings?.sidebar_collapsed ?? next.sidebar_collapsed;
     const stale = this.ovServer !== null && confirms !== this.ovConfirms;
     if (!stale) this.ovServer = { ...next.overlay_style };

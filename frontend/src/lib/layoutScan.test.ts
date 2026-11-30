@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { intersects, isClipped, newInVietnamese, outside, scanLayout } from './layoutScan';
+import { describe as describeElement, intersects, isClipped, newInVietnamese, outside, scanLayout } from './layoutScan';
 
 const m = (o: Partial<Parameters<typeof isClipped>[0]>) => ({ scrollWidth: 100, clientWidth: 100, scrollHeight: 20, clientHeight: 20, overflowX: 'hidden', overflowY: 'hidden', ...o });
 
@@ -21,6 +21,12 @@ describe('layoutScan geometry', () => {
   it('counts only violations new in Vietnamese', () => {
     const a = { kind: 'clipped-text', selector: 'p.a', detail: '' } as const;
     const b = { kind: 'clipped-text', selector: 'p.b', detail: '' } as const;
+    expect(newInVietnamese([a], [a, b])).toEqual([b]);
+  });
+  it('distinguishes generic elements so an English clip cannot hide a new Vietnamese one', () => {
+    document.body.innerHTML = '<section><p>first</p></section><section><p>second</p></section>';
+    const [a, b] = [...document.querySelectorAll('p')].map((el) => ({ kind: 'clipped-text' as const, selector: describeElement(el), detail: '' }));
+    expect(a.selector).not.toBe(b.selector);
     expect(newInVietnamese([a], [a, b])).toEqual([b]);
   });
   it('runs on a document without throwing', () => {

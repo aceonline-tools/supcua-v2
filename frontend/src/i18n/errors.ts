@@ -14,10 +14,11 @@ export interface ErrorRef {
 
 export function toErrorRef(e: unknown): ErrorRef {
   if (e instanceof ApiError) return { code: e.code, field: e.body.field, fallback: e.message };
-  return { code: 'INTERNAL' };
+  return { code: 'INTERNAL', field: 'something_wrong' };
 }
 
 export function errorId(ref: ErrorRef): string {
+  if (ref.code === 'INTERNAL' && ref.field === 'something_wrong') return 'error.something_wrong';
   const base = `error.${ref.code.toLowerCase()}`;
   const withField = ref.field ? `${base}.${ref.field}` : '';
   if (withField && withField in catalog) return withField;

@@ -44,6 +44,8 @@ export interface MsgParams {
   'error.internal.editor_measure': {};
   'error.internal.editor_recovered': { path: string | number };
   'error.internal.editor_renderer': {};
+  'error.internal.editor_reveal': {};
+  'error.internal.editor_stopped': {};
   'error.internal.editor_timeout': {};
   'error.invalid_setting': {};
   'error.name_empty': {};

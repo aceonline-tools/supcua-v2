@@ -100,7 +100,7 @@ describe('retained errors re-render on a language switch', () => {
     expect(errorMessage(ref)).toBe('a script with this name already exists');
     i18n.set('vi');
     expect(errorMessage(ref)).toBe('Đã có script trùng tên');
-    expect(errorMessage(toErrorRef(new Error('boom')))).toBe('Lỗi nội bộ');
+    expect(errorMessage(toErrorRef(new Error('boom')))).toBe('Đã xảy ra lỗi');
     const unknown = { code: 'FUTURE_CODE' as never, fallback: 'server text' };
     expect(errorId(unknown)).toBe('');
     expect(errorMessage(unknown)).toBe('server text');
