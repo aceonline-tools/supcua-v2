@@ -66,3 +66,11 @@ Minimum 624×381px cost, identical across DPRs:
 Thus the known grouped-name/content spill worsens by 6px. The Retry button moves 6px farther into the Hotkey cell while its overlap width stays unchanged; its clearance to Mode decreases by 6px. These known limits remain intentionally unfixed. The status bar still has 0px overflow, main remains without horizontal scroll, and lock toggles cause 0px movement.
 
 Latest validation: Go passes; frontend 415/415 passes with `npm test -- --maxWorkers=2 --testTimeout=30000`; svelte-check 0 errors/0 warnings; i18n check passes; simulator 55/55 passes. An initial frontend run hit the catalogue negative-proof test's default 5s timeout; the failed log is retained as `npm-test-default-timeout.log`. No test source timeout was changed. Headless status-bar cases 24/24 and list cases 24 geometry + 12 behavior pass, with 0px row movement. Main i18n-layout passes with 0 Vietnamese regressions and no status findings; 55 known minimum-size findings per language remain. All browser/server processes started for this work were stopped.
+
+## F3/F4 test and evidence repair
+
+The headless list harness now presses Space a second time on the group switch and asserts both the original group state and every original script enabled value are restored. It clears focus and moves the pointer to (0,0) before each language's screenshots, asserting no switch has a focus-visible ring. The refreshed Vietnamese screenshots therefore use the same initial enabled states as English. Behavior records include `groupRestored: true`.
+
+The partial-group unit test now compares the entire accessible label against the existing translated `main.enableAllIn` plus `main.summary` messages, including group name, group size, and enabled count. The focused Scripts unit suite passes 4/4. Production `Scripts.svelte` is unchanged from `90ea0a7` (empty `git diff --stat 90ea0a7 -- frontend/src/components/Scripts.svelte`).
+
+F3 headless rerun result: all 36 cases pass; all 12 interaction records confirm group restoration and 0px row movement. The four Vietnamese screenshots were regenerated and visually checked at minimum size: Buffs is on and no focus ring appears. No production code or layout measurements changed in this repair.

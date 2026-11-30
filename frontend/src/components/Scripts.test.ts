@@ -4,6 +4,7 @@ import { createClient } from '../api/client';
 import { MockBackend } from '../api/mock';
 import { AppStore } from '../lib/store.svelte';
 import Scripts from './Scripts.svelte';
+import { t } from '../i18n';
 
 let mock: MockBackend;
 let store: AppStore;
@@ -48,6 +49,8 @@ describe('script-list switches', () => {
     flushSync();
     const group = host.querySelector('[data-testid=group-enable].mixed');
     expect(group).not.toBeNull();
-    expect(group!.querySelector('[role=switch]')!.getAttribute('aria-label')).toContain('1');
+    expect(group!.querySelector('[role=switch]')!.getAttribute('aria-label')).toBe(
+      t('main.enableAllIn', { name: grouped[0].group! }) + ' (' + t('main.summary', { n: grouped.length, enabled: 1 }) + ')',
+    );
   });
 });
