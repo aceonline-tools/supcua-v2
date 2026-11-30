@@ -52,20 +52,22 @@ describe('not-licensed boot', () => {
     expect(host.querySelector('button')!.textContent).toBe('Copied');
 
     const methods = backend.calls.map((c) => c.method);
-    expect(methods[0]).toBe('app.getBootState');
+    expect(methods[0]).toBe('main.syncEnabled');
+    expect(methods.indexOf('app.getBootState')).toBeGreaterThan(0);
     expect(methods).toContain('app.ready');
     expect(methods.filter((m) => !NOT_LICENSED_ALLOWED.includes(m))).toEqual([]);
   });
 });
 
 describe('licensed boot', () => {
-  it('keeps the startup order: boot, state, scripts/settings, ready', async () => {
+  it('syncs modality then keeps the startup order: boot, state, scripts/settings, ready', async () => {
     vi.useRealTimers();
     const backend = new MockBackend();
     const store = new AppStore(createClient(backend));
     await store.init();
     const methods = backend.calls.map((c) => c.method);
-    expect(methods[0]).toBe('app.getBootState');
+    expect(methods[0]).toBe('main.syncEnabled');
+    expect(methods.indexOf('app.getBootState')).toBeGreaterThan(0);
     expect(methods.indexOf('state.get')).toBeGreaterThan(-1);
     expect(methods.indexOf('scripts.list')).toBeGreaterThan(methods.indexOf('state.get'));
     expect(methods.at(-1)).toBe('app.ready');

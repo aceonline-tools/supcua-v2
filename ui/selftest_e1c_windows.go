@@ -361,6 +361,7 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	g := windowGeom(h)
 	s.estep("main enabled before / disabled while open", before && !enabledWhile, fmt.Sprintf("before=%v while=%v", before, enabledWhile))
+	s.assertMainBlur("editor open", true)
 	in, ierr := s.edIntrinsic()
 	cw0, ch0, _ := clientCSS(h)
 	shownAs := "the measured natural size"
@@ -436,6 +437,7 @@ func (s *SelfTest) realEditorSuite() {
 	waitFor(5*time.Second, func() bool { id = s.scriptIDByName("E1c Created"); return id != "" })
 	s.estep("WM_CLOSE with a dirty session → guard → saved → closed", gone && id != "", fmt.Sprintf("closed in %s, saved id=%q", time.Since(t0).Round(time.Millisecond), id))
 	s.estep("main enabled after close", waitFor(3*time.Second, s.UI.MainEnabled), "")
+	s.assertMainBlur("normal save close", false)
 	if id == "" {
 		return
 	}
@@ -444,6 +446,9 @@ func (s *SelfTest) realEditorSuite() {
 	// 2. Existing script: natural size, larger, the floor, capture targeting, in-page Close.
 	h, enabledWhile, m, err = s.openRealEditor(id)
 	if !s.estep("existing script opens the real editor page", err == nil && !enabledWhile, fmt.Sprintf("err=%v mainEnabledWhileOpen=%v %s", err, enabledWhile, m)) {
+		return
+	}
+	if !s.reloadMainForBlur() {
 		return
 	}
 	s.shot("2-existing-natural-editor", h)
@@ -520,6 +525,7 @@ func (s *SelfTest) realEditorSuite() {
 	s.estep("recovery file written and the toast event reached main", rec && toast.Forced && toast.RecoveredPath != "",
 		fmt.Sprintf("files=%d windowClosed{forced:%v recoveredPath:%q}", len(s.draftsNamed("E1c Hung Draft")), toast.Forced, toast.RecoveredPath))
 	s.estep("main enabled after the forced close", s.UI.MainEnabled(), "")
+	s.assertMainBlur("error recovery close", false)
 	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
 
 	// 4. Reopen after the forced close.
@@ -529,7 +535,23 @@ func (s *SelfTest) realEditorSuite() {
 		win.PostMessage(win.HWND(h), win.WM_CLOSE, 0, 0)
 		_, gone = s.waitEditorGone(h, 15*time.Second)
 		s.estep("and closed again", gone && waitFor(3*time.Second, s.UI.MainEnabled), "")
+		s.assertMainBlur("clean close without edits", false)
 	}
+	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
+	// Distinct dirty discard path: an empty name cannot be saved, so the real
+	// guard shows DiscardDialog and its discard button reports closeDecision.
+	h, _, _, err = s.openRealEditor(id)
+	if !s.estep("open real editor for dirty discard", err == nil, fmt.Sprint(err)) {
+		return
+	}
+	if err = s.setEditorName(""); err != nil {
+		s.estep("dirty discard name", false, err.Error())
+		return
+	}
+	_, err = s.driveEd(`(async function(){var close=document.querySelector('.editor-foot .primary');if(!close)throw new Error('missing Close');close.click();var selector='[aria-labelledby="dc-title"] .dialog-footer button:not(.primary)';var button=document.querySelector(selector);if(!button){button=await new Promise(function(resolve,reject){var timer=setTimeout(function(){observer.disconnect();reject(new Error('discard dialog missing'))},5000);var observer=new MutationObserver(function(){var b=document.querySelector(selector);if(b){clearTimeout(timer);observer.disconnect();resolve(b)}});observer.observe(document.body,{childList:true,subtree:true})})}setTimeout(function(){button.click()},0);return true})()`, 8*time.Second)
+	_, gone = s.waitEditorGone(h, 15*time.Second)
+	s.estep("dirty real editor closes through DiscardDialog", err == nil && gone, fmt.Sprint(err))
+	s.assertMainBlur("dirty discard close", false)
 	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
 	s.e1cScriptID = id
 }
@@ -582,6 +604,7 @@ func (s *SelfTest) shutdownWithRealEditor() bool {
 	if !s.estep("shutdown with the editor open: open, dirty, unresponsive", err == nil, fmt.Sprint(err)) {
 		return false
 	}
+	s.assertMainBlur("shutdown prepared with editor open", true)
 	s.shutdownHWND, s.shutdownName = h, "E1c Shutdown Draft"
 	s.shutdownBefore = len(s.draftsNamed(s.shutdownName))
 	s.shutdownStart = time.Now()

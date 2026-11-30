@@ -1,0 +1,92 @@
+Final fire-and-forget source. Mutation: suppress mainEnabled=true handling.
+Command: npm test -- --run src/lib/mainBlur.test.ts
+Result: exit 1; eight clear assertions fail. Source restored immediately afterward.
+
+
+> supcua-frontend@0.0.0 test
+> vitest run --run src/lib/mainBlur.test.ts
+
+
+ RUN  v5.1.0 /private/tmp/main-blur/frontend
+
+ ❯ src/lib/mainBlur.test.ts (11 tests | 8 failed) 1175ms
+   ❯ main content blur follows native modality (11)
+     × opens blurred and clears on save 328ms
+     × opens blurred and clears on discard 28ms
+     × opens blurred and clears on error-recovery 204ms
+     × restores disabled state when main attaches/reloads during an editor session 127ms
+     × resyncs native modality after reload when app.getBootState fails 321ms
+     × resyncs native modality after reload when state.get fails 54ms
+     × resyncs native modality after reload when scripts.list fails 26ms
+     × resyncs native modality after reload when settings.get fails 14ms
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 3 passed (11)
+   Start at  17:31:01
+   Duration  5.86s (transform 35%, environment 34%, tests 24%, import 7%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on save
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on discard
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > opens blurred and clears on error-recovery
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/mainBlur.test.ts:35:37
+     33|         }
+     34|         await tick();
+     35|         expect(s.store.mainEnabled).toBe(true);
+       |                                     ^
+     36|         expect(s.target.querySelector('.editor-blocked')).toBeNull();
+     37|       } finally { s.store.dispose(); await unmount(s.app); s.target.re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > restores disabled state when main attaches/reloads during an editor session
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/mainBlur.test.ts:47:36
+     45|       expect(reloaded.mainEnabled).toBe(false);
+     46|       s.hub.failWindow('renderer', 'recovery');
+     47|       expect(reloaded.mainEnabled).toBe(true);
+       |                                    ^
+     48|       reloaded.dispose();
+     49|     } finally { s.store.dispose(); await unmount(s.app); s.target.remo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when app.getBootState fails
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when state.get fails
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when scripts.list fails
+ FAIL  src/lib/mainBlur.test.ts > main content blur follows native modality > resyncs native modality after reload when settings.get fails
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/mainBlur.test.ts:136:38
+    134|         expect(reloaded.mainEnabled).toBe(false);
+    135|         s.hub.failWindow('renderer', 'recovery');
+    136|         expect(reloaded.mainEnabled).toBe(true);
+       |                                      ^
+    137|       } finally { reloaded?.dispose(); s.store.dispose(); await unmoun…
+    138|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+

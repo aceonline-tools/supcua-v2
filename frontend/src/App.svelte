@@ -34,6 +34,7 @@
   });
 </script>
 
+<div class="main-content" class:editor-blocked={!store.mainEnabled}>
 {#if store.boot?.mode === 'notLicensed'}
   <LicenseScreen {store} {copy} />
 {:else}
@@ -64,3 +65,5 @@
   <UpdateDialog {store} />
 </div>
 {/if}
+
+</div>

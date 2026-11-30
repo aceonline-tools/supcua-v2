@@ -287,7 +287,15 @@ func (u *UI) Show() {
 }
 
 // SetMainEnabled enables or disables the main window (editor modality). UI thread only.
-func (u *UI) SetMainEnabled(enabled bool) { win.EnableWindow(u.hwnd, enabled) }
+func (u *UI) SetMainEnabled(enabled bool) {
+	win.EnableWindow(u.hwnd, enabled)
+	u.publishMainEnabled()
+}
+
+// Queue the read too: close/reopen must publish current native state, never an old value.
+func (u *UI) publishMainEnabled() {
+	publishMainEnabled(u.Post, u.MainEnabled, u.Emit)
+}
 
 // MainEnabled reports whether the main window accepts input. Safe from any goroutine.
 func (u *UI) MainEnabled() bool { return win.IsWindowEnabled(u.hwnd) }

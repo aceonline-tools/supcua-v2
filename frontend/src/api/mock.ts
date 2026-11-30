@@ -306,6 +306,7 @@ export class MockBackend implements Transport {
     const st = this.seed;
     switch (method) {
       case 'app.getBootState': return st.boot;
+      case 'main.syncEnabled': this.emit('main.enabled', { enabled: !st.state.editor_open }); return {};
       case 'app.ready':
         if (st.updateTag) { const tag = st.updateTag; setTimeout(() => this.emit('update.available', { tag }), 0); }
         return {};

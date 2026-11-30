@@ -74,6 +74,7 @@ export class AppStore {
   unsaved = $state<Record<string, ErrorRef>>({});
   pendingDelete = $state<ScriptSummary | null>(null);
   restartPending = $state<string[]>([]);
+  mainEnabled = $state(true);
   loaded = $state(false);
   error = $state<ErrorRef | null>(null);
   systemDark = $state(true);
@@ -157,6 +158,11 @@ export class AppStore {
         void this.loadSettings();
       }),
     );
+    // Modality is independent of the renderer-health app.ready handshake.
+    if (this.role === 'main') {
+      this.disposers.push(this.api.on('main.enabled', (e) => { this.mainEnabled = e.enabled; }));
+      void this.api.call('main.syncEnabled').catch(() => {});
+    }
     if (this.role === 'main') this.disposers.push(
       this.api.on('scripts.changed', () => void this.loadScripts()),
       this.api.on('update.available', (e) => { this.update = { tag: e.tag, applying: false, pct: 0, failed: null }; }),

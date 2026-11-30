@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"reflect"
 	"runtime"
+	"sync/atomic"
 	"time"
 
 	"github.com/lxn/win"
@@ -87,13 +88,27 @@ type SelfTest struct {
 	shotsWant      int
 	shotErrs       []string
 
-	reports chan selfReport
+	reports     chan selfReport
+	reloadReady atomic.Pointer[chan struct{}]
 }
 
 // Install registers the driver channel on methods.
 func (s *SelfTest) Install(methods map[string]func(json.RawMessage) (any, error)) {
 	s.Methods = methods
 	s.reports = make(chan selfReport, 16)
+	ready := methods["app.ready"]
+	methods["app.ready"] = func(p json.RawMessage) (any, error) {
+		out, err := ready(p)
+		if err == nil {
+			if ch := s.reloadReady.Load(); ch != nil {
+				select {
+				case *ch <- struct{}{}:
+				default:
+				}
+			}
+		}
+		return out, err
+	}
 	methods[SelfTestMethod] = func(p json.RawMessage) (any, error) {
 		var r selfReport
 		if err := json.Unmarshal(p, &r); err != nil {
