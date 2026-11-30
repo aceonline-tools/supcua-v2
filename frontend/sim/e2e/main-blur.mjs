@@ -8,7 +8,7 @@ const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.jso
 const { chromium, expect } = require('playwright/test');
 const [base = 'http://127.0.0.1:5920', out = 'sim/e2e/evidence/main-blur'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: false });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const results = [];
 try {
  for (const lang of ['en', 'vi']) for (const scale of [100, 125, 150]) {

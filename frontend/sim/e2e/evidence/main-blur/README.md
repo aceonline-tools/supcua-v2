@@ -1,7 +1,7 @@
 # Main-window blur evidence
 
 Base: 1ee3284a619efb1dcd6107ea1da876426aff1451 (main, v1.10.0 plus startup instrumentation).
-Environment: macOS arm64, Go toolchain from go.mod, Node 26.5.0, npm lockfile install, installed Chrome via Playwright. Browser simulation is not WebView2.
+Environment: macOS arm64, Go toolchain from go.mod, Node 26.5.0, npm lockfile install, installed Chrome via Playwright. The reusable check now always launches headless; no local window activation or input injection is permitted. Browser simulation is not WebView2.
 
 Run from frontend:
 
