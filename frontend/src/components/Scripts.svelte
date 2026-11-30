@@ -23,9 +23,12 @@
   <div class="st-text"><strong>{t('main.globalActive')}</strong><div class="muted hint ellip" title={sub}>{sub}</div></div>
   <Toggle checked={active} label={t('main.globalActive')} onchange={(v) => store.setGlobalActive(v)} />
   <span class="spacer"></span>
-  <span class="muted lk-m">{store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')}</span>
-  <span class="muted lk-k">{store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')}</span>
-  <kbd>{store.settings?.global_hotkey ?? ''}</kbd>
+  <span class="muted lk-m" role="img" title={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')} aria-label={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')}>
+    <Icon name="mouse" /><span class="lock-state">{store.state?.mouse_locked ? t('main.locked') : t('main.unlocked')}</span>
+  </span>
+  <span class="muted lk-k" role="img" title={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')} aria-label={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')}>
+    <Icon name="keyboard" /><span class="lock-state">{store.state?.keyboard_locked ? t('main.locked') : t('main.unlocked')}</span>
+  </span>
 </div>
 
 <div class="toolbar">
@@ -45,7 +48,7 @@
   </div>
 {:else}
   <div class="card table" role="table" aria-label={t('main.libraryTitle')}>
-    <div class="tr th" role="row"><span></span><span>{t('main.colName')}</span><span>{t('main.colHotkey')}</span><span>{t('main.colMode')}</span></div>
+    <div class="tr th" role="row"><span class="enabled-heading">{t('main.colEnabled')}</span><span>{t('main.colName')}</span><span>{t('main.colHotkey')}</span><span>{t('main.colMode')}</span></div>
     {#each store.rows as row (row.kind === 'group' ? 'g:' + row.group.name : row.script.id)}
       {#if row.kind === 'group'}
         <div class="tr group" role="row">
@@ -88,3 +91,8 @@
     <span>{t('main.dblclickEdit')}</span>
   </div>
 {/if}
+
+<style>
+  /* Match the checkbox hit target (22px wide, -3px inset) within its 32px column. */
+  .enabled-heading { width: 22px; margin-left: -3px; text-align: center; white-space: nowrap; }
+</style>

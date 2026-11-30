@@ -246,6 +246,7 @@ export interface MsgParams {
   'loader.stillLoading': {};
   'main.changesNotSaved': { n: number };
   'main.cloneScript': {};
+  'main.colEnabled': {};
   'main.colHotkey': {};
   'main.colMode': {};
   'main.colName': {};
@@ -265,6 +266,7 @@ export interface MsgParams {
   'main.keyboardLocked': {};
   'main.keyboardUnlocked': {};
   'main.libraryTitle': {};
+  'main.locked': {};
   'main.mouseLocked': {};
   'main.mouseUnlocked': {};
   'main.navSettings': {};
@@ -282,6 +284,7 @@ export interface MsgParams {
   'main.summary': { enabled: string | number; n: number };
   'main.tagline': {};
   'main.title': {};
+  'main.unlocked': {};
   'main.unsaved': {};
   'settings.afterRestart': {};
   'settings.appearance': {};
