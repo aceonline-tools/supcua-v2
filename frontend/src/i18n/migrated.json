@@ -34,5 +34,14 @@
   "src/components/KeySequenceInput.svelte",
   "src/lib/editor.svelte.ts",
   "src/lib/editorWindow.ts",
-  "src/lib/keySequence.ts"
+  "src/lib/keySequence.ts",
+  "src/lib/diag.ts",
+  "src/lib/icons.ts",
+  "src/lib/layoutScan.ts",
+  "src/components/Icon.svelte",
+  "src/lib/checkpoint.ts",
+  "src/lib/group.ts",
+  "src/lib/measure.ts",
+  "src/lib/reorder.ts",
+  "src/lib/role.ts"
 ]

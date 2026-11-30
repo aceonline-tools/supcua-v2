@@ -44,6 +44,7 @@ func TestParityDetectsBreakage(t *testing.T) {
 		"new save reason vi deleted": func(c Catalog) { e := c["editor.saveFileFailed"]; e.VI = Text{}; c["editor.saveFileFailed"] = e },
 		"vi value deleted":           func(c Catalog) { e := c["tray.exit"]; e.VI = Text{}; c["tray.exit"] = e },
 		"vi equals en":               func(c Catalog) { e := c["tray.exit"]; e.VI = e.EN; c["tray.exit"] = e },
+		"same without why":           func(c Catalog) { e := c["tray.exit"]; e.VI = e.EN; e.Same = true; e.Why = ""; c["tray.exit"] = e },
 		"param dropped in vi": func(c Catalog) {
 			e := c["tray.tooltipRunning"]
 			e.VI = Text{Plain: "supcua-v2 - Đang bật"}
@@ -56,6 +57,55 @@ func TestParityDetectsBreakage(t *testing.T) {
 	} {
 		if len(mutate(f)) == 0 {
 			t.Errorf("%s: Validate did not fail", name)
+		}
+	}
+}
+
+// Exercise every id, including newly added entries, rather than one representative key.
+func TestEveryTranslationRequired(t *testing.T) {
+	for id := range Embedded() {
+		c, err := Load(RawCatalog())
+		if err != nil {
+			t.Fatal(err)
+		}
+		e := c[id]
+		e.VI = Text{}
+		c[id] = e
+		problems, _ := Validate(c)
+		found := false
+		for _, p := range problems {
+			if strings.Contains(p, id+": missing vi") {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("missing vi was not detected for %s", id)
+		}
+	}
+}
+
+func TestReferenceScannerNegativeProofs(t *testing.T) {
+	for name, sample := range map[string]string{
+		"Go":                 `locale.T("t5a.absent")`,
+		"Go explicit locale": `locale.TL(lang, "t5a.absent")`,
+		"frontend":           `t('t5a.absent')`,
+	} {
+		re := goRef
+		if name == "frontend" {
+			re = tsRef
+		}
+		matches := re.FindStringSubmatch(sample)
+		if len(matches) == 0 {
+			t.Fatalf("%s reference not scanned", name)
+		}
+		refs := map[string]string{}
+		for _, id := range matches[1:] {
+			if id != "" {
+				refs[id] = name
+			}
+		}
+		if len(missingReferenceIDs(Embedded(), refs)) != 1 {
+			t.Errorf("%s unknown id not rejected", name)
 		}
 	}
 }
@@ -155,14 +205,23 @@ func collectRefs(t *testing.T) (refs, uses map[string]string) {
 	return refs, uses
 }
 
+func missingReferenceIDs(c Catalog, refs map[string]string) []string {
+	var missing []string
+	for id, file := range refs {
+		if _, ok := c[id]; !ok {
+			missing = append(missing, file+" references unknown id "+id)
+		}
+	}
+	return missing
+}
+
 func TestReferencedIDsExistAndNoDeadIDs(t *testing.T) {
 	c := Embedded()
 	refs, uses := collectRefs(t)
-	for id, f := range refs {
-		if _, ok := c[id]; !ok {
-			t.Errorf("%s references unknown id %s", f, id)
-		}
+	for _, problem := range missingReferenceIDs(c, refs) {
+		t.Error(problem)
 	}
+
 	var dead []string
 	for id, e := range c {
 		_, used := refs[id]

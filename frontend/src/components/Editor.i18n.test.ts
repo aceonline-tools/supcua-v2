@@ -63,6 +63,16 @@ it('covers every action, loop end, found-position, sequences and validation bran
   i18n.set('vi');
   expect(describeEditorAction({ type: 'mouse_move', source: 'found' })).toContain('tìm được');
   expect(describeEditorAction({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }, { key: 'b' }] })).toBe('Nhấn phím: ctrl+a → b');
+  expect(describeEditorAction({ type: 'key_down', key: 'a' })).toBe('Giữ phím: a');
+  expect(describeEditorAction({ type: 'key_up', key: 'a' })).toBe('Nhả phím: a');
+  expect(catalog['editor.keyDown'].vi).toBe('Giữ phím');
+  expect(catalog['editor.typeKeyDown'].vi).toBe('Giữ phím');
+  expect(catalog['editor.keyUp'].vi).toBe('Nhả phím');
+  expect(catalog['editor.typeKeyUp'].vi).toBe('Nhả phím');
+  for (const prefix of ['action', 'button', 'type']) {
+    expect(catalog[`editor.${prefix}LockKeyboard`].vi).toBe('Khóa phím');
+    expect(catalog[`editor.${prefix}UnlockKeyboard`].vi).toBe('Mở khóa phím');
+  }
   expect(validateSequence([], NaN)).toEqual({ keys: 'Thêm ít nhất một phím.', delay: 'Thời gian chờ phải là số nguyên từ 0 đến 5000 ms.' });
   expect(validateSequence(Array.from({ length: 33 }, () => ({ key: 'a' })), 0).keys).toBe('Tối đa 32 phím.');
   expect(validateSequence([{ key: 'unknown-key' }], 0).keys).toBe('Tên phím không hợp lệ.');
@@ -104,7 +114,7 @@ it('keeps action titles type-only as parameters change', () => {
   ed.script!.actions = [{ type: 'key_down', key: 'a' }]; ed.selectAction(0); ed.editSelected(); flushSync();
   expect(host.querySelector('#ad-title')?.textContent).toBe('Edit: key_down');
   i18n.set('vi'); flushSync(); const title = host.querySelector('#ad-title')?.textContent;
-  expect(title).toBe('Sửa: Nhấn giữ phím');
+  expect(title).toBe('Sửa: Giữ phím');
   ed.actionDialog!.action.key = 'b'; flushSync();
   expect(host.querySelector('#ad-title')?.textContent).toBe(title);
 });

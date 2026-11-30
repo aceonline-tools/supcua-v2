@@ -61,7 +61,7 @@
  },
  "common.none": {
   "en": "(none)",
-  "vi": "(không có)"
+  "vi": "(trống)"
  },
  "common.ok": {
   "en": "OK",
@@ -110,7 +110,7 @@
  },
  "editor.actionKeyDown": {
   "en": "Key Down: {key}",
-  "vi": "Nhấn phím: {key}",
+  "vi": "Giữ phím: {key}",
   "scope": [
    "web"
   ]
@@ -131,7 +131,7 @@
  },
  "editor.actionLockKeyboard": {
   "en": "Lock Keyboard",
-  "vi": "Khóa bàn phím",
+  "vi": "Khóa phím",
   "scope": [
    "web"
   ]
@@ -222,7 +222,7 @@
  },
  "editor.actionUnlockKeyboard": {
   "en": "Unlock Keyboard",
-  "vi": "Mở khóa bàn phím",
+  "vi": "Mở khóa phím",
   "scope": [
    "web"
   ]
@@ -306,7 +306,7 @@
  },
  "editor.buttonLockKeyboard": {
   "en": "Lock Keyboard",
-  "vi": "Khóa bàn phím",
+  "vi": "Khóa phím",
   "scope": [
    "web"
   ]
@@ -572,7 +572,7 @@
  },
  "editor.keyDown": {
   "en": "Key Down",
-  "vi": "Nhấn phím",
+  "vi": "Giữ phím",
   "scope": [
    "web"
   ]
@@ -1036,7 +1036,7 @@
  },
  "editor.typeKeyDown": {
   "en": "key_down",
-  "vi": "Nhấn giữ phím",
+  "vi": "Giữ phím",
   "scope": [
    "web"
   ],
@@ -1060,7 +1060,7 @@
  },
  "editor.typeLockKeyboard": {
   "en": "lock_keyboard",
-  "vi": "Khóa bàn phím",
+  "vi": "Khóa phím",
   "scope": [
    "web"
   ],
@@ -1180,7 +1180,7 @@
  },
  "editor.typeUnlockKeyboard": {
   "en": "unlock_keyboard",
-  "vi": "Mở khóa bàn phím",
+  "vi": "Mở khóa phím",
   "scope": [
    "web"
   ],

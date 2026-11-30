@@ -37,11 +37,11 @@ export function intersects(a: Box, b: Box): boolean {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
-export function describe(el: Element): string {
+export function describe(el: Element, indices?: Map<Element, number>): string {
   const id = el.id ? `#${el.id}` : '';
   const cls = typeof el.className === 'string' && el.className ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : '';
   const label = el.getAttribute('aria-label');
-  const index = Array.from(el.ownerDocument.querySelectorAll('*')).indexOf(el);
+  const index = indices?.get(el) ?? Array.from(el.ownerDocument.querySelectorAll('*')).indexOf(el);
   return `${el.tagName.toLowerCase()}${id}${cls}${label ? `[aria-label="${label}"]` : ''}[element-index=${index}]`;
 }
 
@@ -68,16 +68,18 @@ function reachable(el: Element, win: Window): { ok: boolean; why: string } {
 export function scanLayout(win: Window = window): Violation[] {
   const doc = win.document;
   const out: Violation[] = [];
+  const indices = new Map<Element, number>(Array.from(doc.querySelectorAll('*')).map((el, index) => [el, index]));
+  const label = (el: Element) => describe(el, indices);
   const root = doc.scrollingElement;
   if (root && root.scrollWidth > win.innerWidth + 1) out.push({ kind: 'page-scroll-x', selector: 'document', detail: `${root.scrollWidth} > ${win.innerWidth}` });
 
   for (const el of Array.from(doc.body.querySelectorAll<HTMLElement>('*'))) {
-    if (el.hasAttribute('data-ellipsis') || !el.childNodes.length) continue;
+    if (el.closest('[inert],[hidden]') || el.hasAttribute('data-ellipsis') || !el.childNodes.length) continue;
     const hasText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && /\S/.test(n.textContent ?? ''));
     if (!hasText) continue;
     const cs = win.getComputedStyle(el);
     const m: Metrics = { scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, overflowX: cs.overflowX, overflowY: cs.overflowY };
-    if (isClipped(m)) out.push({ kind: 'clipped-text', selector: describe(el), detail: `${m.scrollWidth}x${m.scrollHeight} in ${m.clientWidth}x${m.clientHeight}` });
+    if (isClipped(m)) out.push({ kind: 'clipped-text', selector: label(el), detail: `${m.scrollWidth}x${m.scrollHeight} in ${m.clientWidth}x${m.clientHeight}` });
     const range = doc.createRange();
     range.selectNodeContents(el);
     const tr = range.getBoundingClientRect?.() ?? el.getBoundingClientRect();
@@ -85,22 +87,23 @@ export function scanLayout(win: Window = window): Violation[] {
       const pcs = win.getComputedStyle(p);
       if (!CLIPPING.has(pcs.overflowX) && !CLIPPING.has(pcs.overflowY)) continue;
       if (tr.width > 0 && outside(box(tr), box(p.getBoundingClientRect()), 1.5)) {
-        out.push({ kind: 'text-outside-clip', selector: describe(el), detail: `clipped by ${describe(p)}` });
-        break;
+        out.push({ kind: 'text-outside-clip', selector: label(el), detail: `clipped by ${label(p)}` });
+        // Report every clipping ancestor: first-ancestor changes between languages
+        // must not conceal the same outer clip in the English baseline.
       }
     }
     if (CLIPPING.has(cs.overflowY) || CLIPPING.has(cs.overflow)) {
       const lh = parseFloat(cs.lineHeight);
       const fs = parseFloat(cs.fontSize);
       if (Number.isFinite(lh) && Number.isFinite(fs) && lh < fs * 1.3 && /[À-ỹ]/.test(el.textContent ?? '')) {
-        out.push({ kind: 'diacritic-clip', selector: describe(el), detail: `line-height ${lh}px < 1.3 x ${fs}px with overflow clipping` });
+        out.push({ kind: 'diacritic-clip', selector: label(el), detail: `line-height ${lh}px < 1.3 x ${fs}px with overflow clipping` });
       }
     }
   }
   for (const el of Array.from(doc.body.querySelectorAll<HTMLElement>(CONTROLS))) {
     if ((el as HTMLButtonElement).disabled || el.closest('[inert],[hidden]')) continue;
     const r = reachable(el, win);
-    if (!r.ok) out.push({ kind: r.why as Violation['kind'], selector: describe(el), detail: r.why });
+    if (!r.ok) out.push({ kind: r.why as Violation['kind'], selector: label(el), detail: r.why });
   }
   return out;
 }

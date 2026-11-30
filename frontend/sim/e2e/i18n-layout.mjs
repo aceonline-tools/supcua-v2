@@ -1,4 +1,4 @@
-// i18n overflow/clipping harness (contract 7.3) for the main window.
+// i18n overflow/clipping matrix (contract 7.3): main, Settings, and editor.
 //   PLAYWRIGHT_DIR=<dir with node_modules/playwright> node sim/e2e/i18n-layout.mjs [--out <dir>] [--base <url>] [--sim <shellUrl> --shots <dir>]
 // Without --base it starts its own Vite dev server on the working tree (MockBackend, no host). The page's
 // window.__store is exposed by rewriting the served main.ts in the browser only; nothing in src/ changes.
@@ -180,6 +180,87 @@ async function runSurface(page, surface, lang) {
   return { violations, metrics };
 }
 
+// Editor preview uses the same production EditorApp and MockBackend as the simulator.
+// Native sizing remains the Windows evidence task; this deliberately tests the contract's
+// default and minimum client viewports too, exposing any baseline constraints.
+async function editorMatrix(ctx, vp, scaling, kind) {
+  const page = await openApp(ctx, `${base}/?window=editor`, {width:vp.w,height:vp.h});
+  await page.locator('#editor-root').waitFor();
+  await page.waitForFunction(() => !window.__editorMetrics?.().measuring);
+  const catalog = await page.evaluate(() => window.__store.editor.catalog.map(({type,params})=>({type,editable:params.length>0})));
+  const types = catalog.map(s=>s.type);
+  console.log(`editor matrix ${scaling}% ${kind}: ${types.length} action types`);
+  const surfaces = [
+    {id:'editor-toggle'}, {id:'editor-separate', separate:true},
+    ...catalog.filter(s=>s.editable).map(({type})=>({id:`action-dialog-${type}`,type})),
+    {id:'raw-editor',raw:true}, {id:'conflict-dialog',conflict:true},
+    {id:'discard-dialog',discard:true}, {id:'save-toast',toast:true},
+  ];
+  const result=[];
+  for(const surface of surfaces) {
+    const langs={};
+    for(const lang of ['en','vi']) {
+      await page.evaluate(async ({lang,surface})=>{
+        const {i18n}=await import('/src/i18n/index.ts');i18n.set(lang);
+        const e=window.__store.editor;
+        document.querySelector('#editor-root')?.removeAttribute('inert');
+        e.actionDialog=null;e.raw=null;e.conflicts=null;e.discardPrompt=null;e.saveError=null;e.selected=0;
+        e.script.hotkey_mode=surface.separate?'separate':'toggle';
+        e.script.actions=[...e.catalog.map(s=>({type:s.type,x:640,y:360,key:'a',ms:100,count:2,timeout_ms:500,use_found_position:true,then:[],else:[]})),{type:'loop_end'},{type:'loop',count:0},{type:'mouse_move',source:'found'}];
+        // Production Go English, already matched by C5's literal proof; the mock omits
+        // image descriptions and found-position source, and has a different loop label.
+        const {describeEditorAction}=await import('/src/lib/format.ts');
+        i18n.set('en');e.englishLabels=e.script.actions.map(describeEditorAction);i18n.set(lang);
+        if(surface.type){const i=e.script.actions.findIndex(a=>a.type===surface.type);e.selectAction(i);e.editSelected();}
+        if(surface.raw) await e.openRaw();
+        if(surface.conflict)e.conflicts=[{scriptId:'s2',field:'start',name:'Shield refresh',hotkey:{modifiers:['ctrl'],key:'a'}}];
+        if(surface.discard){e.discardOpen=true;e.discardFailure=null;}
+        if(surface.toast){const {ApiError}=await import('/src/api/client.ts');e.saveFailure={error:new ApiError({code:'SAVE_FAILED',message:'fixture'}),script:e.script};}
+      },{lang,surface});
+      await settle(page);
+      await page.evaluate(()=>{for(const e of [document.scrollingElement,...document.querySelectorAll('*')]){e.scrollTop=0;e.scrollLeft=0;}if(document.querySelector('.modal-back'))document.querySelector('#editor-root').setAttribute('inert','');});
+      const active=await page.evaluate(()=>document.querySelector('[role=dialog],[role=alertdialog]')?.getAttribute('aria-labelledby'));
+      if((surface.type && surface.type!=='loop_end')||surface.raw||surface.conflict||surface.discard) {
+        if(!active) throw new Error(`Missing driven dialog: ${surface.id}`);
+      }
+      const actionRows=await page.evaluate(()=>[...document.querySelectorAll('.action-row .ellip')].map((el,i)=>{
+        const r=document.createRange();r.selectNodeContents(el);const text=r.getBoundingClientRect();
+        return {type:window.__store.editor.script.actions[i].type,text:el.textContent,textLeft:text.left,textRight:text.right,textWidth:text.width,viewportWidth:innerWidth};
+      }));
+      if(actionRows.length!==types.length+3)throw new Error(`Missing action rows: ${surface.id}`);
+      const violations=await page.evaluate(async()=>{
+        const {scanLayout}=await import('/src/lib/layoutScan.ts');
+        const targets=document.querySelector('.modal-back')?['.dialog-body','.dialog-footer']:['.action-row','.action-tools button','.add-col button','.form-col label','.editor-foot'];
+        const out=[];
+        const scan=(target,root)=>{
+          const all=[...document.querySelectorAll('*')];
+          const indices=root?new Set(all.flatMap((el,i)=>root.contains(el)?[i]:[])):null;
+          const findings=scanLayout(window).filter(v=>{
+            if(!indices)return true;
+            const m=v.selector.match(/element-index=(\d+)/);return m&&indices.has(Number(m[1]));
+          });
+          out.push(...findings.map(v=>({...v,scanTarget:target})));
+        };
+        scan('initial');
+        for(const selector of targets)for(const [i,e]of [...document.querySelectorAll(selector)].entries()) {
+          e.scrollIntoView({block:'center'});await new Promise(requestAnimationFrame);scan(`${selector}:${i}`,e);
+        }
+        return out;
+      });
+      langs[lang]={violations,metrics:await metricsOf(page),actionRows};
+      if(lang==='vi' && ['editor-separate','action-dialog-key_down','save-toast'].includes(surface.id)) {
+        await page.screenshot({path:path.join(outDir,`${scaling}-${kind}-${surface.id}-vi.png`)});
+      }
+    }
+    const normal=v=>`${v.scanTarget}|${v.kind}|${v.selector.replace(/\[aria-label="[^"]*"\]/g,'[aria-label]')}|${v.kind==='text-outside-clip'?v.detail.replace(/\[aria-label="[^"]*"\]/g,'[aria-label]'):''}`;
+    const seen=new Set(langs.en.violations.map(normal));
+    for(const v of langs.vi.violations)v.classification=seen.has(normal(v))?'pre-existing en layout issue':'real vi regression';
+    const regressions=[...langs.vi.violations.filter(v=>!seen.has(normal(v))),...compareMetrics(langs.en.metrics,langs.vi.metrics)];
+    result.push({id:surface.id, rowMeasurements:surface.id.startsWith('editor-')?{en:langs.en.actionRows,vi:langs.vi.actionRows}:undefined, actionCoverage:surface.id.startsWith('editor-')?catalog.map(s=>({...s,dialog:s.editable?'covered in action-dialog-'+s.type:'no dialog by design (frontend/src/lib/editor.svelte.ts:187-191)'})):undefined,enViolations:langs.en.violations,viViolations:langs.vi.violations,regressions});
+  }
+  await page.close();return result;
+}
+
 async function languageSwitchProof() {
   const ctx = await browser.newContext(); await exposeStore(ctx);
   const page = await openApp(ctx, `${base}/`, { width: 984, height: 921 });
@@ -193,7 +274,7 @@ async function languageSwitchProof() {
   await ctx.close(); return { immediateText: true, persisted, settingsReload: true };
 }
 const switchProof = await languageSwitchProof();
-const report = { generated: new Date().toISOString(), switchProof, rules: 'sim/src/sizing.ts RULES.current', combos: [], regressions: 0, viTotal: 0, enTotal: 0 };
+const report = { generated: new Date().toISOString(), environment: { browser: browser.version(), node: process.version, platform: process.platform, arch: process.arch }, switchProof, rules: 'sim/src/sizing.ts RULES.current', combos: [], regressions: 0, viTotal: 0, enTotal: 0 };
 const shotsFor = [];
 // Negative proof: the scan must see an over-long Vietnamese string (otherwise "0 regressions" means nothing).
 {
@@ -238,6 +319,13 @@ for (const scaling of [100, 125, 150]) {
       report.viTotal += vi.violations.length;
       report.regressions += regress.length;
       combo.surfaces.push({ id: surface.id, info: surface.info, enViolations: en.violations, viViolations: vi.violations, regressions: regress, });
+    }
+    const editors = await editorMatrix(ctx, vp, scaling, kind);
+    for (const entry of editors) {
+      report.enTotal += entry.enViolations.length;
+      report.viTotal += entry.viViolations.length;
+      report.regressions += entry.regressions.length;
+      combo.surfaces.push(entry);
     }
     // live switch must not remount: the focused sidebar toggle keeps focus and the DOM node
     const kept = await page.evaluate(async () => {
@@ -344,7 +432,7 @@ const lines = [
   `en violations: ${report.enTotal}, vi violations: ${report.viTotal}, **vi regressions: ${report.regressions}**. Negative proof: an over-long vi string is detected as ${report.sensitivityProof} new violation(s).`, '',
   '| scaling | window | outer | css viewport | surfaces | en viol. | vi viol. | vi regressions | live switch keeps node |', '|---|---|---|---|---|---|---|---|---|',
   ...report.combos.map((c) => `| ${c.scaling}% | ${c.window} | ${c.outer} | ${c.viewport} | ${c.surfaces.length} | ${c.surfaces.reduce((n, s) => n + s.enViolations.length, 0)} | ${c.surfaces.reduce((n, s) => n + s.viViolations.length, 0)} | ${c.surfaces.reduce((n, s) => n + s.regressions.length, 0)} | ${c.liveSwitchKeepsFocusedNode} |`),
-  '', `Surfaces: ${SURFACES.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
+  '', `Surfaces: ${report.combos[0]?.surfaces.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
   'Regression = a layoutScan violation absent in en, or (compared with en on the same surface) a changed size of sidebar/page-head/status/toolbar/table-foot/notices/dialog, any text block with more lines, or a page/main that scrolls only in vi.',
 ];
 const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id} ${v.scanTarget ?? 'initial'}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));

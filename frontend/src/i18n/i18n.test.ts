@@ -33,18 +33,42 @@ describe('catalogue parity (contract 7.1)', () => {
     expect(mut((c) => { c['x.n'] = { en: { one: '{n} a', other: '{n} as' }, vi: { one: '{n} b' } }; }).length).toBeGreaterThan(0);
   });
 
+  it('requires Vietnamese for every catalog id (negative proofs)', () => {
+    for (const id of Object.keys(catalog)) {
+      const c = structuredClone(catalog);
+      delete (c[id] as Partial<typeof c[string]>).vi;
+      expect(validateCatalog(c).problems, id).toContain(`${id}: missing vi`);
+    }
+    const c = structuredClone(catalog);
+    c['tray.exit'].vi = c['tray.exit'].en;
+    c['tray.exit'].same = true;
+    delete c['tray.exit'].why;
+    expect(validateCatalog(c).problems).toContain('tray.exit: same needs why');
+  });
+
   it('keeps ids.gen.ts fresh', () => {
     expect(idsGen).toBe(generate(catalog));
   });
 
-  it('references only existing ids', () => {
+  const missingRefs = (files: Record<string, string>, c = catalog) => {
     const missing: string[] = [];
-    for (const [f, src] of Object.entries(sources)) {
-      if (/\.test\.ts$|ids\.gen\.ts$|lint\.ts$/.test(f)) continue;
-      for (const m of src.matchAll(/(?:^|[^\w.$])t\(\s*['"`]([A-Za-z][\w.]*)['"`]/g)) if (!(m[1] in catalog)) missing.push(`${f}: ${m[1]}`);
+    for (const [f, src] of Object.entries(files)) {
+      if (/\.test\.ts$|lint\.ts$/.test(f)) continue;
+      const re = f.endsWith('ids.gen.ts') ? /['"`]([A-Za-z][\w.]*)['"`]\s*:/g : /(?:^|[^\w.$])t\(\s*['"`]([A-Za-z][\w.]*)['"`]/g;
+      for (const m of src.matchAll(re)) if (!(m[1] in c)) missing.push(`${f}: ${m[1]}`);
     }
-    expect(missing).toEqual([]);
+    return missing;
+  };
+  it('references only existing ids, including generated ids', () => {
+    expect(missingRefs(sources)).toEqual([]);
   });
+  it('rejects unknown frontend and generated references (negative proofs)', () => {
+    expect(missingRefs({ 'a.svelte': "{t('t5a.absent')}" })).toEqual(['a.svelte: t5a.absent']);
+    expect(missingRefs({ 'ids.gen.ts': "'t5a.absent': {};" })).toEqual(['ids.gen.ts: t5a.absent']);
+    const c = structuredClone(catalog); delete c['tray.exit'];
+    expect(missingRefs({ 'a.ts': "t('tray.exit')" }, c)).toHaveLength(1);
+  });
+
 });
 
 describe('runtime', () => {
@@ -141,6 +165,13 @@ describe('literal scan (contract 7.2)', () => {
 
   it('ignores ids, css, calls to t(), types, comparisons, logs and imports', () => {
     expect(scan('a.svelte', '<script lang="ts">\n  import x from "./y";\n  type K = "Hello World";\n  const cls = "active";\n  console.warn("Something went wrong here");\n  if (k === "Escape") {}\n</script>\n<p class="x y">{t(\'a.b\')}</p>')).toEqual([]);
+  });
+
+  it('enrolls every component and library with UI text', () => {
+    const enrolled = new Set<string>(migratedFiles);
+    const omitted = Object.entries(sources).filter(([f]) => /^(components|lib)\//.test(f) && !/\.test\.ts$|^lib\/test-|^lib\/icon-scan\.ts$/.test(f))
+      .flatMap(([f, src]) => enrolled.has(`src/${f}`) ? [] : scanSource(`src/${f}`, src));
+    expect(omitted).toEqual([]);
   });
 
   it('keeps the migrated files clean against the reviewed allowlist, and the allowlist honest', () => {

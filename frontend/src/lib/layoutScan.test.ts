@@ -29,6 +29,19 @@ describe('layoutScan geometry', () => {
     expect(a.selector).not.toBe(b.selector);
     expect(newInVietnamese([a], [a, b])).toEqual([b]);
   });
+  it('reports every clipping ancestor so a shorter translation cannot appear to add an outer clip', () => {
+    document.body.innerHTML = '<div id="outer" style="overflow-x:hidden"><div id="inner" style="overflow-x:hidden"><span>text</span></div></div>';
+    for (const id of ['outer', 'inner']) document.getElementById(id)!.getBoundingClientRect = () => new DOMRect(0, 0, 10, 10);
+    document.querySelector('span')!.getBoundingClientRect = () => new DOMRect(0, 0, 50, 10);
+    const clips = scanLayout(window).filter(v => v.kind === 'text-outside-clip');
+    expect(clips.some(v => v.detail.includes('#outer'))).toBe(true);
+    expect(clips.some(v => v.detail.includes('#inner'))).toBe(true);
+  });
+  it('ignores intentionally inert modal background text', () => {
+    document.body.innerHTML = '<div inert style="overflow-x:hidden"><span>background text</span></div>';
+    document.querySelector('span')!.getBoundingClientRect = () => new DOMRect(0, 0, 50, 10);
+    expect(scanLayout(window)).toEqual([]);
+  });
   it('runs on a document without throwing', () => {
     document.body.innerHTML = '<button aria-label="Go">Go</button><p>text</p>';
     expect(Array.isArray(scanLayout(window))).toBe(true);
