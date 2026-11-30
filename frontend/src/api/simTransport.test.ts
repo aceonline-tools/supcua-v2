@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createSimTransport, resolveShellOrigin } from './simTransport';
 
 describe('resolveShellOrigin', () => {
-  const own = 'https://supcua-v2.vercel.app';
+  const own = 'https://simulator.example.test';
   it('accepts the page origin and loopback dev ports only', () => {
     expect(resolveShellOrigin(own, own)).toBe(own);
     expect(resolveShellOrigin('http://127.0.0.1:5700', 'http://127.0.0.1:5805')).toBe('http://127.0.0.1:5700');

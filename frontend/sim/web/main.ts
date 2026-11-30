@@ -9,7 +9,6 @@ import { seedFromQuery } from '../../src/api/mock';
 import type { Transport } from '../../src/api/client';
 
 declare const __SIM_PORTS__: Record<string, number>;
-declare const __SIM_STATIC__: boolean;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const verSel = $<HTMLSelectElement>('ver');
@@ -21,19 +20,17 @@ const readout = $('readout');
 
 const q = new URLSearchParams(location.search);
 const simKnobs = ['updcheck', 'upddelay', 'procs', 'procdelay'].flatMap((k) => (q.has(k) ? [`${k}=${q.get(k)}`] : [])).join('&');
-const STATIC_VERSION: VersionId = 'current';
-let version: VersionId = __SIM_STATIC__ ? STATIC_VERSION : (VERSIONS as readonly string[]).includes(q.get('v') ?? '') && __SIM_PORTS__[q.get('v') as string] ? (q.get('v') as VersionId) : 'current';
+let version: VersionId = (VERSIONS as readonly string[]).includes(q.get('v') ?? '') && __SIM_PORTS__[q.get('v') as string] ? (q.get('v') as VersionId) : 'current';
 let scaling: Scaling = (SCALINGS as readonly number[]).includes(Number(q.get('s'))) ? (Number(q.get('s')) as Scaling) : 100;
 let k = 1;
 
 for (const v of VERSIONS) {
-  if (__SIM_STATIC__ ? v !== STATIC_VERSION : !__SIM_PORTS__[v]) continue;
+  if (!__SIM_PORTS__[v]) continue;
   verSel.add(new Option(v === 'current' ? 'current (editor window)' : v, v));
 }
 for (const s of SCALINGS) sclSel.add(new Option(`${s}%`, String(s)));
 verSel.value = version;
-if (__SIM_STATIC__) verSel.closest('label')!.style.display = 'none';
-const label = () => (__SIM_STATIC__ ? 'main' : version);
+const label = () => version;
 sclSel.value = String(scaling);
 
 const px = (n: number) => `${n}px`;
@@ -228,7 +225,7 @@ const channels = new Map<Window, Transport>();
 const remembered = new Map<Scaling, Placement>(); // the editor's bounds, kept for the sim session
 let measure = { token: 1, retries: 0, cssW: 0, cssH: 0, timer: 0 };
 
-const appUrl = (extra: string) => (__SIM_STATIC__ ? `./app/index.html?${extra}` : `http://127.0.0.1:${__SIM_PORTS__[version]}/?${extra}`);
+const appUrl = (extra: string) => `http://127.0.0.1:${__SIM_PORTS__[version]}/?${extra}`;
 const simUrl = (extra: string) => appUrl(`${extra}&sim=1&shell=${encodeURIComponent(location.origin)}`);
 const mainCenter = () => ({ cx: main.place.x + Math.trunc(main.place.w / 2), cy: main.place.y + Math.trunc(main.place.h / 2) });
 
@@ -380,7 +377,7 @@ function fresh() {
 }
 
 function sync() {
-  const u = new URLSearchParams(__SIM_STATIC__ ? { s: String(scaling) } : { v: version, s: String(scaling) });
+  const u = new URLSearchParams({ v: version, s: String(scaling) });
   history.replaceState(null, '', `?${u}`);
 }
 
