@@ -1,0 +1,7 @@
+21 compact rows/status measured across 24 viewport/sidebar/language combinations; 0 vi regressions
+tight-rows exit 0
+100% default 984x921: 4 vi regressions, 392 vi / 392 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+100% minimum 624x381: 4 vi regressions, 898 vi / 898 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% default 984x777: 4 vi regressions, 528 vi / 528 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+125% minimum 624x381: 4 vi regressions, 898 vi / 898 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục
+150% default 984x633: 4 vi regressions, 636 vi / 636 en violations, loader starting=Đang tải script…/Tiếp tục failed=Không tải được script: settings.get failed (simulated)/Tiếp tục

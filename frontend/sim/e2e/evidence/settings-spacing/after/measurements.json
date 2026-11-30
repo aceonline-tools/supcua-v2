@@ -1,0 +1,2265 @@
+{
+  "environment": {
+    "node": "v26.5.0",
+    "browser": "158.0.8127.37",
+    "platform": "darwin"
+  },
+  "measurements": [
+    {
+      "scale": 100,
+      "collapsed": false,
+      "lang": "en",
+      "viewport": [
+        984,
+        921
+      ],
+      "mainClientHeight": 921,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 100,
+      "collapsed": false,
+      "lang": "vi",
+      "viewport": [
+        984,
+        921
+      ],
+      "mainClientHeight": 921,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 100,
+      "collapsed": true,
+      "lang": "en",
+      "viewport": [
+        984,
+        921
+      ],
+      "mainClientHeight": 921,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 100,
+      "collapsed": true,
+      "lang": "vi",
+      "viewport": [
+        984,
+        921
+      ],
+      "mainClientHeight": 921,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 125,
+      "collapsed": false,
+      "lang": "en",
+      "viewport": [
+        984,
+        777
+      ],
+      "mainClientHeight": 777,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 125,
+      "collapsed": false,
+      "lang": "vi",
+      "viewport": [
+        984,
+        777
+      ],
+      "mainClientHeight": 777,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 125,
+      "collapsed": true,
+      "lang": "en",
+      "viewport": [
+        984,
+        777
+      ],
+      "mainClientHeight": 777,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 125,
+      "collapsed": true,
+      "lang": "vi",
+      "viewport": [
+        984,
+        777
+      ],
+      "mainClientHeight": 777,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 150,
+      "collapsed": false,
+      "lang": "en",
+      "viewport": [
+        984,
+        633
+      ],
+      "mainClientHeight": 633,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 150,
+      "collapsed": false,
+      "lang": "vi",
+      "viewport": [
+        984,
+        633
+      ],
+      "mainClientHeight": 633,
+      "mainScrollHeight": 1322,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        584,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 65,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 150,
+      "collapsed": true,
+      "lang": "en",
+      "viewport": [
+        984,
+        633
+      ],
+      "mainClientHeight": 633,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Appearance",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Game focus",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Configuration",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "License",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    },
+    {
+      "scale": 150,
+      "collapsed": true,
+      "lang": "vi",
+      "viewport": [
+        984,
+        633
+      ],
+      "mainClientHeight": 633,
+      "mainScrollHeight": 1306,
+      "scrolls": true,
+      "pageScrolls": false,
+      "gaps": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "cardHeights": [
+        130,
+        130,
+        568,
+        192,
+        130
+      ],
+      "titles": [
+        {
+          "text": "Giao diện",
+          "height": 20,
+          "icon": "sun",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Focus game",
+          "height": 20,
+          "icon": "locate-fixed",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Overlay",
+          "height": 20,
+          "icon": "monitor",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Cấu hình",
+          "height": 20,
+          "icon": "settings",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        },
+        {
+          "text": "Giấy phép",
+          "height": 20,
+          "icon": "key",
+          "iconSize": [
+            14,
+            14
+          ],
+          "centreOffset": 0,
+          "textCentreOffset": 0,
+          "measuredTextGap": 6,
+          "ariaHidden": "true",
+          "gap": "6px"
+        }
+      ],
+      "rows": [
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 35,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 36,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 37,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 48,
+          "padding": "6px 12px"
+        },
+        {
+          "height": 49,
+          "padding": "6px 12px"
+        }
+      ]
+    }
+  ]
+}

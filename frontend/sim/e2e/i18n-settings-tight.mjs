@@ -13,7 +13,7 @@ const base = opt('--base') ?? 'http://127.0.0.1:5804/';
 const output = opt('--out') ?? path.join(root, 'docs/i18n/evidence/c4/tight-rows.json');
 const ids = Object.entries(catalog).filter(([id,e]) => id.startsWith('settings.') && e.tight && /Settings|Version row/.test(e.ctx || ''));
 ids.push(['settings.upToDate', catalog['settings.upToDate']]);
-const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 const results = [];
 let regressions = 0;
 for (const scale of [100, 125, 150]) {
