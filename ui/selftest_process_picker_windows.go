@@ -3,17 +3,17 @@
 package ui
 
 import (
-	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"syscall"
 	"time"
-	"unicode/utf16"
 	"unsafe"
 
 	"github.com/lxn/win"
@@ -23,7 +23,62 @@ import (
 
 const pickerShotsEnv = "SUPCUA_PICKER_SHOTS"
 
-const helperExe = "powershell.exe"
+const helperExe = "supcua-picker-helper.exe"
+const pickerHelperFlag = "-selftest-picker-helper"
+
+// The renamed fixture process handles this private mode before normal app startup: it never
+// initializes licensing, WebView2, global hotkeys, or the application's single-instance mutex.
+func init() {
+	if len(os.Args) == 3 && os.Args[1] == pickerHelperFlag && strings.EqualFold(filepath.Base(os.Args[0]), helperExe) {
+		os.Exit(runPickerWindow(os.Args[2]))
+	}
+}
+
+func runPickerWindow(title string) int {
+	runtime.LockOSThread()
+	started := time.Now()
+	fmt.Fprintln(os.Stdout, "Win32 helper started")
+	class, _ := syscall.UTF16PtrFromString("supcua_picker_fixture")
+	text, err := syscall.UTF16PtrFromString(title)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		return 1
+	}
+	instance := win.GetModuleHandle(nil)
+	callback := syscall.NewCallback(func(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
+		if msg == win.WM_DESTROY {
+			win.PostQuitMessage(0)
+			return 0
+		}
+		return win.DefWindowProc(hwnd, msg, wp, lp)
+	})
+	wc := win.WNDCLASSEX{CbSize: uint32(unsafe.Sizeof(win.WNDCLASSEX{})), LpfnWndProc: callback, HInstance: instance, LpszClassName: class, HbrBackground: win.HBRUSH(win.COLOR_WINDOW + 1)}
+	if win.RegisterClassEx(&wc) == 0 {
+		fmt.Fprintln(os.Stderr, "RegisterClassEx failed")
+		return 1
+	}
+	hwnd := win.CreateWindowEx(0, class, text, win.WS_OVERLAPPEDWINDOW, win.CW_USEDEFAULT, win.CW_USEDEFAULT, 420, 160, 0, 0, instance, nil)
+	if hwnd == 0 {
+		fmt.Fprintln(os.Stderr, "CreateWindowEx failed")
+		return 1
+	}
+	win.ShowWindow(hwnd, win.SW_SHOW)
+	win.UpdateWindow(hwnd)
+	fmt.Fprintf(os.Stdout, "Win32 window shown at %dms\n", time.Since(started).Milliseconds())
+	var message win.MSG
+	for {
+		n := win.GetMessage(&message, 0, 0, 0)
+		if n == 0 {
+			return 0
+		}
+		if n < 0 {
+			fmt.Fprintln(os.Stderr, "GetMessage failed")
+			return 1
+		}
+		win.TranslateMessage(&message)
+		win.DispatchMessage(&message)
+	}
+}
 
 var procGetWindowTextW = syscall.NewLazyDLL("user32.dll").NewProc("GetWindowTextW")
 
@@ -55,6 +110,7 @@ type windowHelper struct {
 	done           chan struct{}
 	waitErr        error // read only after done is closed
 	started        time.Time
+	dir            string
 }
 
 func (h *windowHelper) exited() bool {
@@ -74,31 +130,49 @@ func (h *windowHelper) diagnostics() string {
 }
 
 func startWindowHelper(title string) (*windowHelper, error) {
-	// Fail immediately on script errors and retain milestones around the potentially cold WinForms
-	// assembly load. Do not change the fixture readiness deadline without evidence of the cause.
-	script := "$ErrorActionPreference='Stop';$sw=[Diagnostics.Stopwatch]::StartNew();try {" +
-		"[Console]::Out.WriteLine('helper script started');Add-Type -AssemblyName System.Windows.Forms;" +
-		"[Console]::Out.WriteLine('WinForms loaded at '+$sw.ElapsedMilliseconds+'ms');" +
-		"$f=New-Object System.Windows.Forms.Form;$f.Text='" + title +
-		"';$f.StartPosition='CenterScreen';$f.Width=420;$f.Height=160;" +
-		"[Console]::Out.WriteLine('form created at '+$sw.ElapsedMilliseconds+'ms');" +
-		"$f.Add_Shown({[Console]::Out.WriteLine('form shown at '+$sw.ElapsedMilliseconds+'ms')});" +
-		"[System.Windows.Forms.Application]::Run($f)" +
-		"} catch {[Console]::Error.WriteLine($_.Exception.ToString());exit 1}"
-	u := utf16.Encode([]rune(script))
-	b := make([]byte, 0, len(u)*2)
-	for _, c := range u {
-		b = append(b, byte(c), byte(c>>8))
-	}
+	// A renamed copy is a separate process with a distinct executable basename, so the picker's
+	// self-exclusion cannot hide it. Plain Win32 avoids PowerShell and cold WinForms assembly load.
 	h := &windowHelper{done: make(chan struct{}), started: time.Now()}
-	h.cmd = exec.Command(helperExe, "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", base64.StdEncoding.EncodeToString(b))
+	source, err := os.Executable()
+	if err != nil {
+		return nil, err
+	}
+	h.dir, err = os.MkdirTemp("", "supcua-picker-helper-")
+	if err != nil {
+		return nil, err
+	}
+	target := filepath.Join(h.dir, helperExe)
+	if err = copyPickerExecutable(source, target); err != nil {
+		os.RemoveAll(h.dir)
+		return nil, err
+	}
+	h.cmd = exec.Command(target, pickerHelperFlag, title)
 	h.cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
 	h.cmd.Stdout, h.cmd.Stderr = &h.stdout, &h.stderr
 	if err := h.cmd.Start(); err != nil {
+		os.RemoveAll(h.dir)
 		return nil, err
 	}
 	go func() { h.waitErr = h.cmd.Wait(); close(h.done) }()
 	return h, nil
+}
+
+func copyPickerExecutable(source, target string) error {
+	in, err := os.Open(source)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.OpenFile(target, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0700)
+	if err != nil {
+		return err
+	}
+	_, copyErr := io.Copy(out, in)
+	closeErr := out.Close()
+	if copyErr != nil {
+		return copyErr
+	}
+	return closeErr
 }
 
 func findWindowByTitle(title string) win.HWND {
@@ -157,6 +231,7 @@ func (s *SelfTest) processPickerSuite(h ProductionHooks, step func(string, bool,
 			killed = helper.cmd.Process.Kill() == nil
 		}
 		<-helper.done
+		defer os.RemoveAll(helper.dir)
 		step(name("helper startup diagnostics"), true, fmt.Sprintf("window_creation_ms=%d terminated_by_test=%v before_cleanup={%s} final={%s}", windowMS, killed, beforeCleanup, helper.diagnostics()))
 	}()
 	var helperWnd win.HWND
