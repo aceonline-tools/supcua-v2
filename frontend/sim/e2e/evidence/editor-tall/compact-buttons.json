@@ -1,0 +1,281 @@
+{
+  "comparisonCandidate": "9d801464c957436856b9380ed45cb211d1a0aa59",
+  "cases": [
+    {
+      "language": "en",
+      "screen": "fhd",
+      "scale": 100,
+      "window": "912x613",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "en",
+      "screen": "fhd",
+      "scale": 125,
+      "window": "1140x767",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "en",
+      "screen": "fhd",
+      "scale": 150,
+      "window": "1368x920",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "en",
+      "screen": "hd",
+      "scale": 100,
+      "window": "912x613",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "en",
+      "screen": "hd",
+      "scale": 125,
+      "window": "1140x708",
+      "visibleRows": 14,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "en",
+      "screen": "hd",
+      "scale": 150,
+      "window": "1365x696",
+      "visibleRows": 10,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "fhd",
+      "scale": 100,
+      "window": "912x613",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "fhd",
+      "scale": 125,
+      "window": "1140x767",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "fhd",
+      "scale": 150,
+      "window": "1368x920",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "hd",
+      "scale": 100,
+      "window": "912x613",
+      "visibleRows": 16,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "hd",
+      "scale": 125,
+      "window": "1140x708",
+      "visibleRows": 14,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    },
+    {
+      "language": "vi",
+      "screen": "hd",
+      "scale": 150,
+      "window": "1365x696",
+      "visibleRows": 10,
+      "mouseButtonHeights": [
+        24
+      ],
+      "otherButtonHeights": [
+        24
+      ],
+      "subColumnGaps": [
+        9,
+        9
+      ],
+      "cardSlack": [
+        9,
+        9,
+        9
+      ],
+      "sameSizeAndRowsAs9d80146": true
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "beforeCandidate": "76de63adab504f8a2ecad6640d449d110ced4c73",
+  "ciRun": "46402996766",
+  "before": [
+    {
+      "lang": "en",
+      "oldBottoms": [
+        232,
+        534
+      ],
+      "columnBottoms": [
+        534,
+        534
+      ],
+      "subGaps": [
+        55,
+        9
+      ],
+      "viewport": [
+        896,
+        574
+      ]
+    },
+    {
+      "lang": "vi",
+      "oldBottoms": [
+        232,
+        534
+      ],
+      "columnBottoms": [
+        534,
+        534
+      ],
+      "subGaps": [
+        55,
+        9
+      ],
+      "viewport": [
+        896,
+        574
+      ]
+    }
+  ],
+  "after": [
+    {
+      "lang": "en",
+      "oldBottoms": [
+        232,
+        534
+      ],
+      "columnBottoms": [
+        534,
+        534
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "viewport": [
+        896,
+        574
+      ]
+    },
+    {
+      "lang": "vi",
+      "oldBottoms": [
+        232,
+        534
+      ],
+      "columnBottoms": [
+        534,
+        534
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "viewport": [
+        896,
+        574
+      ]
+    }
+  ],
+  "note": "Before reproduces both supplied CI numbers. After is a headless sim measurement, not a post-fix native CI result. Final per-size native JS probe results are in layout-results-{en,vi}.json."
+}

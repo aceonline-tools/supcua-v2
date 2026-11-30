@@ -1,0 +1,41 @@
+
+> supcua-frontend@0.0.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v5.1.0 /private/tmp/editor-tall/frontend
+
+
+ Test Files  40 passed (40)
+      Tests  415 passed (415)
+   Start at  18:15:29
+   Duration  19.25s (environment 46%, tests 33%, import 11%, transform 9%)
+
+Environment  jsdom was created 40 times · 15.78s total, 46% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> supcua-frontend@0.0.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /private/tmp/editor-tall/frontend
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+> supcua-frontend@0.0.0 i18n:check
+> node ../scripts/i18n-gen.mjs --check
+
+
+> supcua-frontend@0.0.0 sim:test
+> vitest run --config sim/vitest.config.ts
+
+
+ RUN  v5.1.0 /private/tmp/editor-tall/frontend/sim
+
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  18:15:54
+   Duration  147ms (import 37%, tests 29%, transform 24%, worker 9%, environment 1%)

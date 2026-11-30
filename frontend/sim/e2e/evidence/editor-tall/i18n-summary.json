@@ -1,0 +1,241 @@
+{
+  "command": "PLAYWRIGHT_DIR=<installation> node frontend/sim/e2e/i18n-layout.mjs --out <evidence> --no-visible",
+  "exitCode": 1,
+  "environment": {
+    "browser": "158.0.8127.37",
+    "node": "v26.5.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "rawViRegressions": 591,
+  "baseline": {
+    "file": "docs/i18n/evidence/t5a/overflow-report.json",
+    "rawViRegressions": 513
+  },
+  "reportSHA256": "06cd7e5312f6400cfed7389f5a7700c8b5146c3c9a08fc3e8deaf0ece1e982dc",
+  "cases": [
+    {
+      "scaling": 100,
+      "window": "default",
+      "regressions": 14,
+      "baselineRegressions": 12,
+      "surfaces": [
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 8
+        },
+        {
+          "id": "save-toast",
+          "regressions": 2
+        }
+      ]
+    },
+    {
+      "scaling": 100,
+      "window": "minimum",
+      "regressions": 183,
+      "baselineRegressions": 159,
+      "surfaces": [
+        {
+          "id": "scripts",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-selected",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-group-collapsed",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-banners",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-error-long",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-empty",
+          "regressions": 2
+        },
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-toggle",
+          "regressions": 39
+        },
+        {
+          "id": "editor-separate",
+          "regressions": 39
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 46
+        },
+        {
+          "id": "save-toast",
+          "regressions": 43
+        }
+      ]
+    },
+    {
+      "scaling": 125,
+      "window": "default",
+      "regressions": 14,
+      "baselineRegressions": 12,
+      "surfaces": [
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 8
+        },
+        {
+          "id": "save-toast",
+          "regressions": 2
+        }
+      ]
+    },
+    {
+      "scaling": 125,
+      "window": "minimum",
+      "regressions": 183,
+      "baselineRegressions": 159,
+      "surfaces": [
+        {
+          "id": "scripts",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-selected",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-group-collapsed",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-banners",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-error-long",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-empty",
+          "regressions": 2
+        },
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-toggle",
+          "regressions": 39
+        },
+        {
+          "id": "editor-separate",
+          "regressions": 39
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 46
+        },
+        {
+          "id": "save-toast",
+          "regressions": 43
+        }
+      ]
+    },
+    {
+      "scaling": 150,
+      "window": "default",
+      "regressions": 14,
+      "baselineRegressions": 12,
+      "surfaces": [
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 8
+        },
+        {
+          "id": "save-toast",
+          "regressions": 2
+        }
+      ]
+    },
+    {
+      "scaling": 150,
+      "window": "minimum",
+      "regressions": 183,
+      "baselineRegressions": 159,
+      "surfaces": [
+        {
+          "id": "scripts",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-selected",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-group-collapsed",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-banners",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-error-long",
+          "regressions": 2
+        },
+        {
+          "id": "scripts-empty",
+          "regressions": 2
+        },
+        {
+          "id": "settings-update-stale",
+          "regressions": 4
+        },
+        {
+          "id": "editor-toggle",
+          "regressions": 39
+        },
+        {
+          "id": "editor-separate",
+          "regressions": 39
+        },
+        {
+          "id": "editor-counts-2-3digits",
+          "regressions": 46
+        },
+        {
+          "id": "save-toast",
+          "regressions": 43
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "The raw scan remains non-green; no scanner exemptions were added.",
+    "Default: unchanged Settings stale-status (4) and conditional-action label ellipsis (8), plus deliberate toast-reason ellipsis (2). The full tooltip and control clearance pass the dedicated save-notice checks.",
+    "Minimum 720x240: 24 additional initial off-scroll text findings per scale (6 each in toggle/separate/counts/toast), compared with the old three-column layout. This fixture is outside the supported screen matrix; it must not be described as a passed raw check.",
+    "The supported matrix independently verifies zero button-label truncation, the exact permitted scrollports, bounds and scrolling/Tab reachability in en and vi.",
+    "The optional visibility-audit sweep was skipped (--no-visible); the focused headless editor and toast checks establish visibility at the requested sizes."
+  ]
+}

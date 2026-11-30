@@ -1,0 +1,6684 @@
+[
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 100,
+    "work": [
+      1920,
+      1032
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 125,
+    "work": [
+      1920,
+      1020
+    ],
+    "outer": "1140x767",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "fhd",
+    "scaling": 150,
+    "work": [
+      1920,
+      1008
+    ],
+    "outer": "1368x920",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 100,
+    "work": [
+      1366,
+      720
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 501,
+          "bottom": 525,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 501,
+          "bottom": 525,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 125,
+    "work": [
+      1366,
+      708
+    ],
+    "outer": "1140x708",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 355,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 682.71875,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 686.71875,
+          "right": 755.203125,
+          "top": 454,
+          "bottom": 478,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 759.203125,
+          "right": 807.25,
+          "top": 454,
+          "bottom": 478,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 811.25,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        487,
+        487
+      ],
+      "tops": [
+        454,
+        454,
+        454,
+        454
+      ],
+      "contentBottom": 534,
+      "portBottom": 487,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 527,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 527,
+        "clientH": 527,
+        "lastBlockBottom": 519,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 527,
+        "actionsListH": 355,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          487,
+          487
+        ],
+        "tops": [
+          454,
+          454,
+          454,
+          454
+        ],
+        "contentBottom": 534,
+        "portBottom": 487,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        527
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 429,
+          "scroll": 476
+        },
+        {
+          "client": 355,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "screen": "hd",
+    "scaling": 150,
+    "work": [
+      1366,
+      696
+    ],
+    "outer": "1365x696",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 253,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 680.71875,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "left": 684.71875,
+          "right": 753.203125,
+          "top": 352,
+          "bottom": 376,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "left": 757.203125,
+          "right": 805.25,
+          "top": 352,
+          "bottom": 376,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "left": 809.25,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Clear Toggle hotkey",
+        "reachable": true
+      },
+      {
+        "label": "Move",
+        "reachable": true
+      },
+      {
+        "label": "Left Click",
+        "reachable": true
+      },
+      {
+        "label": "Right Click",
+        "reachable": true
+      },
+      {
+        "label": "Left Double",
+        "reachable": true
+      },
+      {
+        "label": "Right Double",
+        "reachable": true
+      },
+      {
+        "label": "Left Down",
+        "reachable": true
+      },
+      {
+        "label": "Right Down",
+        "reachable": true
+      },
+      {
+        "label": "Left Up",
+        "reachable": true
+      },
+      {
+        "label": "Right Up",
+        "reachable": true
+      },
+      {
+        "label": "Store Pos",
+        "reachable": true
+      },
+      {
+        "label": "Move Stored",
+        "reachable": true
+      },
+      {
+        "label": "Key",
+        "reachable": true
+      },
+      {
+        "label": "Press",
+        "reachable": true
+      },
+      {
+        "label": "Key Down",
+        "reachable": true
+      },
+      {
+        "label": "Key Up",
+        "reachable": true
+      },
+      {
+        "label": "Wait ms",
+        "reachable": true
+      },
+      {
+        "label": "Wait",
+        "reachable": true
+      },
+      {
+        "label": "Loop count",
+        "reachable": true
+      },
+      {
+        "label": "Start Loop",
+        "reachable": true
+      },
+      {
+        "label": "End Loop",
+        "reachable": true
+      },
+      {
+        "label": "Lock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Mouse",
+        "reachable": true
+      },
+      {
+        "label": "Lock Keyboard",
+        "reachable": true
+      },
+      {
+        "label": "Unlock Keyboard",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Edit Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Add action",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Mouse",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Keyboard",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Wait & Loop",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Lock",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Actions",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        385,
+        385
+      ],
+      "tops": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "contentBottom": 534,
+      "portBottom": 385,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 894,
+        "cssH": 425,
+        "dpr": 1,
+        "scrollW": 894,
+        "clientW": 894,
+        "scrollH": 425,
+        "clientH": 425,
+        "lastBlockBottom": 417,
+        "measuring": false,
+        "viewportW": 894,
+        "viewportH": 425,
+        "actionsListH": 253,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          385,
+          385
+        ],
+        "tops": [
+          352,
+          352,
+          352,
+          352
+        ],
+        "contentBottom": 534,
+        "portBottom": 385,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        894,
+        425
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 327,
+          "scroll": 476
+        },
+        {
+          "client": 253,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        866,
+        866
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  }
+]

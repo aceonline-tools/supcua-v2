@@ -136,21 +136,23 @@ strong{font-weight:400}
 .editor-main .page-head{margin-bottom:8px}
 .indicator{white-space:nowrap;font-size:12px;line-height:16px;color:var(--danger)}
 .indicator.ok{color:var(--green)}
-.editor-grid{display:grid;grid-template-columns:320px 460px 250px;gap:8px;overflow-x:auto;overflow-y:hidden}
+.editor-grid{display:grid;grid-template-columns:minmax(580px,600px) minmax(250px,260px);gap:8px;overflow-x:auto;overflow-y:hidden}
 .editor-grid>*{min-width:0;min-height:0}
-.editor-col{display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.script-col>.card{flex:1 0 auto}
-.add-col{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto auto;align-content:start;gap:4px 8px}
+.editor-left{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto}
+.script-col,.add-col{flex:none;min-width:0}
+.script-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.script-fields>.field{min-width:0;margin:3px 0}
+.script-fields>.enabled-field{display:flex;align-items:center;gap:8px}
+.script-fields>.enabled-field>label{margin:0}
+.add-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:start;gap:4px 12px}
 .add-col>h3{grid-column:1/-1}
-.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start}
+.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:stretch}
 .action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
-.keyboard-section .inline{flex-direction:column;align-items:stretch;gap:0}
-.keyboard-section .inline .input{flex:none;width:100%}
-.keyboard-section .button-grid{grid-template-columns:1fr;gap:0}
-.wait-section .inline{row-gap:6px;column-gap:4px}
-.wait-section .side{flex-basis:100%;width:auto}
-.key-column .wait-section .loop-row .input{flex:0 0 100%;width:100%;min-width:0}
-.key-column .wait-section button{padding:1px 2px}
+.keyboard-section .inline{gap:4px}
+.keyboard-section .button-grid{gap:4px}
+.wait-section .inline{row-gap:4px;column-gap:4px}
+.wait-section .side{flex-basis:auto;width:auto}
+.key-column .wait-section .loop-row .input{flex:1;width:auto;min-width:36px}
 .add-col .button-grid>button:has(>.icon){padding-left:5px}
 .hotkey-pair{display:flex;gap:8px}
 .hotkey-pair>.inline{flex:1;min-width:0;gap:3px}
@@ -273,3 +275,21 @@ button.switch:has(>.icon){display:block}
 /* Main page only; paint changes preserve boxes and scrollbar geometry. */
 .main-content{display:contents}
 .main-content.editor-blocked>*{filter:blur(3px) brightness(.72);pointer-events:none}
+/* Compact the two-column editor without changing text or capture-field sizes. */
+.script-fields>.field{margin-top:1px;margin-bottom:1px}
+.script-fields>.run-mode-field,.script-fields>.hotkey-mode-field{display:flex;align-items:center;gap:6px}
+.script-fields>.run-mode-field>.lbl,.script-fields>.hotkey-mode-field>.lbl{margin-bottom:0}
+.script-card>.small{margin-top:4px}
+.add-column{gap:2px}
+.add-col .button-grid{gap:2px 4px}
+.add-col section{margin-bottom:4px}
+.add-col .action-section+.action-section{padding-top:3px}
+
+/* Shared title convention: decorative icons align with the title line box. */
+.editor-main h1,.editor-main h3{display:flex;align-items:center;gap:6px}
+.editor-main h1>.icon,.editor-main h3>.icon{flex:none}
+
+/* Balance real Mouse controls against the taller Keyboard/Wait/Lock stack. */
+.mouse-column>.action-section{display:flex;flex:1;min-height:0}
+.mouse-column>.action-section>section{display:flex;flex-direction:column;flex:1;min-height:0}
+.mouse-column section>.button-grid{flex:1;grid-auto-rows:var(--ctl-h);align-content:space-between}

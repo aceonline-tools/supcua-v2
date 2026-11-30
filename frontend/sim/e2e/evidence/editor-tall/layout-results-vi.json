@@ -1,0 +1,6684 @@
+[
+  {
+    "lang": "vi",
+    "screen": "fhd",
+    "scaling": 100,
+    "work": [
+      1920,
+      1032
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "screen": "fhd",
+    "scaling": 125,
+    "work": [
+      1920,
+      1020
+    ],
+    "outer": "1140x767",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "screen": "fhd",
+    "scaling": 150,
+    "work": [
+      1920,
+      1008
+    ],
+    "outer": "1368x920",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "screen": "hd",
+    "scaling": 100,
+    "work": [
+      1366,
+      720
+    ],
+    "outer": "912x613",
+    "clamped": false,
+    "few": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 402,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        574
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 534,
+        "width": 600,
+        "height": 476
+      },
+      "leftScroll": [
+        476,
+        476
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 534,
+        "width": 260,
+        "height": 476
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 501,
+          "bottom": 525,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 501,
+          "bottom": 525,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 501,
+          "bottom": 525,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 501,
+          "bottom": 525,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 402,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 16,
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "scrollports": [
+        "actions"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        534,
+        534
+      ],
+      "tops": [
+        501,
+        501,
+        501,
+        501
+      ],
+      "contentBottom": 534,
+      "portBottom": 534,
+      "clamped": false
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 574,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 574,
+        "clientH": 574,
+        "lastBlockBottom": 566,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 574,
+        "actionsListH": 402,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          534,
+          534
+        ],
+        "tops": [
+          501,
+          501,
+          501,
+          501
+        ],
+        "contentBottom": 534,
+        "portBottom": 534,
+        "clamped": false
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        574
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 476,
+          "scroll": 476
+        },
+        {
+          "client": 402,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "doc": [
+        896,
+        896,
+        574,
+        574
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "screen": "hd",
+    "scaling": 125,
+    "work": [
+      1366,
+      708
+    ],
+    "outer": "1140x708",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 454,
+          "bottom": 478,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 454,
+          "bottom": 478,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 355,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 454,
+          "bottom": 478,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 454,
+          "bottom": 478,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        896,
+        527
+      ],
+      "left": {
+        "left": 14,
+        "right": 614,
+        "top": 58,
+        "bottom": 487,
+        "width": 600,
+        "height": 429
+      },
+      "leftScroll": [
+        476,
+        429
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 58,
+            "bottom": 232,
+            "width": 600,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 614,
+            "top": 240,
+            "bottom": 534,
+            "width": 600,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 622,
+        "right": 882,
+        "top": 58,
+        "bottom": 487,
+        "width": 260,
+        "height": 429
+      },
+      "tools": [
+        {
+          "left": 629,
+          "right": 684,
+          "top": 454,
+          "bottom": 478,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 688,
+          "right": 743.046875,
+          "top": 454,
+          "bottom": 478,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 747.046875,
+          "right": 801.03125,
+          "top": 454,
+          "bottom": 478,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 805.03125,
+          "right": 875,
+          "top": 454,
+          "bottom": 478,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 355,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 14,
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        487,
+        487
+      ],
+      "tops": [
+        454,
+        454,
+        454,
+        454
+      ],
+      "contentBottom": 534,
+      "portBottom": 487,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 896,
+        "cssH": 527,
+        "dpr": 1,
+        "scrollW": 896,
+        "clientW": 896,
+        "scrollH": 527,
+        "clientH": 527,
+        "lastBlockBottom": 519,
+        "measuring": false,
+        "viewportW": 896,
+        "viewportH": 527,
+        "actionsListH": 355,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          487,
+          487
+        ],
+        "tops": [
+          454,
+          454,
+          454,
+          454
+        ],
+        "contentBottom": 534,
+        "portBottom": 487,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        896,
+        527
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 429,
+          "scroll": 476
+        },
+        {
+          "client": 355,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        868,
+        868
+      ],
+      "root": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "doc": [
+        896,
+        896,
+        527,
+        527
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "lang": "vi",
+    "screen": "hd",
+    "scaling": 150,
+    "work": [
+      1366,
+      696
+    ],
+    "outer": "1365x696",
+    "clamped": true,
+    "few": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 682,
+          "top": 352,
+          "bottom": 376,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 686,
+          "right": 741.046875,
+          "top": 352,
+          "bottom": 376,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 745.046875,
+          "right": 799.03125,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 803.03125,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 253,
+        "top": 0
+      },
+      "rows": 5,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "many": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 682,
+          "top": 352,
+          "bottom": 376,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 686,
+          "right": 741.046875,
+          "top": 352,
+          "bottom": 376,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 745.046875,
+          "right": 799.03125,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 803.03125,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24
+      ]
+    },
+    "separate": {
+      "viewport": [
+        894,
+        425
+      ],
+      "left": {
+        "left": 14,
+        "right": 612,
+        "top": 58,
+        "bottom": 385,
+        "width": 598,
+        "height": 327
+      },
+      "leftScroll": [
+        476,
+        327
+      ],
+      "subGaps": [
+        9,
+        9
+      ],
+      "cards": [
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 58,
+            "bottom": 232,
+            "width": 598,
+            "height": 174
+          },
+          "scroll": [
+            172,
+            172
+          ],
+          "slack": 9
+        },
+        {
+          "rect": {
+            "left": 14,
+            "right": 612,
+            "top": 240,
+            "bottom": 534,
+            "width": 598,
+            "height": 294
+          },
+          "scroll": [
+            292,
+            292
+          ],
+          "slack": 9
+        }
+      ],
+      "actions": {
+        "left": 620,
+        "right": 880,
+        "top": 58,
+        "bottom": 385,
+        "width": 260,
+        "height": 327
+      },
+      "tools": [
+        {
+          "left": 627,
+          "right": 682,
+          "top": 352,
+          "bottom": 376,
+          "width": 55,
+          "height": 24
+        },
+        {
+          "left": 686,
+          "right": 741.046875,
+          "top": 352,
+          "bottom": 376,
+          "width": 55.046875,
+          "height": 24
+        },
+        {
+          "left": 745.046875,
+          "right": 799.03125,
+          "top": 352,
+          "bottom": 376,
+          "width": 53.984375,
+          "height": 24
+        },
+        {
+          "left": 803.03125,
+          "right": 873,
+          "top": 352,
+          "bottom": 376,
+          "width": 69.96875,
+          "height": 24
+        }
+      ],
+      "list": {
+        "client": 253,
+        "scroll": 900,
+        "top": 0
+      },
+      "rows": 10,
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "scrollports": [
+        "actions",
+        "left"
+      ],
+      "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
+      "captureHeights": [
+        24,
+        24,
+        24
+      ]
+    },
+    "reach": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "tab": [
+      {
+        "label": "ed-name",
+        "reachable": true
+      },
+      {
+        "label": "ed-group",
+        "reachable": true
+      },
+      {
+        "label": "ed-enabled",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "",
+        "reachable": true
+      },
+      {
+        "label": "Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Xóa Hotkey bật/tắt",
+        "reachable": true
+      },
+      {
+        "label": "Di chuyển",
+        "reachable": true
+      },
+      {
+        "label": "Click trái",
+        "reachable": true
+      },
+      {
+        "label": "Click phải",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp trái",
+        "reachable": true
+      },
+      {
+        "label": "Click đúp phải",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Giữ chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột trái",
+        "reachable": true
+      },
+      {
+        "label": "Nhả chuột phải",
+        "reachable": true
+      },
+      {
+        "label": "Lưu tọa độ",
+        "reachable": true
+      },
+      {
+        "label": "Về tọa độ lưu",
+        "reachable": true
+      },
+      {
+        "label": "Phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhấn",
+        "reachable": true
+      },
+      {
+        "label": "Giữ phím",
+        "reachable": true
+      },
+      {
+        "label": "Nhả phím",
+        "reachable": true
+      },
+      {
+        "label": "Chờ ms",
+        "reachable": true
+      },
+      {
+        "label": "Chờ",
+        "reachable": true
+      },
+      {
+        "label": "Số lần lặp",
+        "reachable": true
+      },
+      {
+        "label": "Bắt đầu lặp",
+        "reachable": true
+      },
+      {
+        "label": "Kết thúc lặp",
+        "reachable": true
+      },
+      {
+        "label": "Khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa chuột",
+        "reachable": true
+      },
+      {
+        "label": "Khóa phím",
+        "reachable": true
+      },
+      {
+        "label": "Mở khóa phím",
+        "reachable": true
+      }
+    ],
+    "titles": [
+      {
+        "text": "Sửa script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Script",
+        "icon": "braces",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thêm thao tác",
+        "icon": "plus",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chuột",
+        "icon": "mouse",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Bàn phím",
+        "icon": "keyboard",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Chờ và lặp",
+        "icon": "repeat",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Khóa",
+        "icon": "key",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      },
+      {
+        "text": "Thao tác",
+        "icon": "list",
+        "size": [
+          14,
+          14
+        ],
+        "gap": 6,
+        "offset": 0,
+        "hidden": "true",
+        "colour": true
+      }
+    ],
+    "enabledBefore": "true",
+    "nativeLayout": {
+      "equal": true,
+      "singleRow": true,
+      "bottoms": [
+        385,
+        385
+      ],
+      "tops": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "contentBottom": 534,
+      "portBottom": 385,
+      "clamped": true
+    },
+    "nativeSlack": [
+      9,
+      9,
+      9
+    ],
+    "nativeIntrinsic": {
+      "w": 896,
+      "h": 574,
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "actionsListH": 402,
+      "actionCardH": 476,
+      "colH": [
+        174,
+        294,
+        476
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeMetrics": {
+      "m": {
+        "cssW": 894,
+        "cssH": 425,
+        "dpr": 1,
+        "scrollW": 894,
+        "clientW": 894,
+        "scrollH": 425,
+        "clientH": 425,
+        "lastBlockBottom": 417,
+        "measuring": false,
+        "viewportW": 894,
+        "viewportH": 425,
+        "actionsListH": 253,
+        "gapBottom": 8
+      },
+      "blank": [
+        9,
+        9,
+        9
+      ],
+      "layout": {
+        "equal": true,
+        "singleRow": true,
+        "bottoms": [
+          385,
+          385
+        ],
+        "tops": [
+          352,
+          352,
+          352,
+          352
+        ],
+        "contentBottom": 534,
+        "portBottom": 385,
+        "clamped": true
+      },
+      "addGaps": [
+        9,
+        9
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "font": "\"Segoe UI Variable\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "segoe": true
+    },
+    "nativeReach": {
+      "viewport": [
+        894,
+        425
+      ],
+      "checked": 111,
+      "unreachable": [],
+      "ports": [
+        {
+          "client": 327,
+          "scroll": 476
+        },
+        {
+          "client": 253,
+          "scroll": 900
+        }
+      ],
+      "horizontal": [
+        866,
+        866
+      ],
+      "root": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "doc": [
+        894,
+        894,
+        425,
+        425
+      ],
+      "rootScroll": [
+        0,
+        0
+      ],
+      "docScroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  }
+]
