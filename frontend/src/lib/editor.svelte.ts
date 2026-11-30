@@ -1,3 +1,5 @@
+import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
+import { describeEditorAction } from './format';
 import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
 import { recordEvent, sequenceOf, type KeyPressAction } from './keySequence';
@@ -7,7 +9,7 @@ import { dropIndex, insertIndex } from './reorder';
 import { pageGen } from './role';
 
 export interface EditorHost {
-  error: string;
+  error: ErrorRef | null;
   scripts: { id: string; name: string }[];
 }
 
@@ -23,25 +25,29 @@ export interface ActionDialogState {
   spec: ActionSpec;
 }
 
-export const FIELD_LABEL: Record<HotkeyConflict['field'], string> = { toggle_hotkey: 'Toggle', start_hotkey: 'Start', stop_hotkey: 'Stop' };
+export const FIELD_LABEL = { toggle_hotkey: 'editor.fieldToggle', start_hotkey: 'editor.fieldStart', stop_hotkey: 'editor.fieldStop' } as const;
 
 export class EditorStore {
   sessionId = $state<string | null>(null);
   script = $state<Script | null>(null);
   catalog = $state<ActionSpec[]>([]);
-  labels = $state<string[]>([]);
+  private englishLabels = $state<string[]>([]);
+  get labels(): string[] { return i18n.lang === 'en' ? this.englishLabels : (this.script?.actions.map(describeEditorAction) ?? []); }
   selected = $state(-1);
   dirty = $state(false);
   saveFailed = $state(false);
-  saveError = $state<string | null>(null);
+  private saveFailure = $state.raw<{ error: unknown; script: Script } | null>(null);
+  get saveError(): string | null { return this.saveFailure ? saveErrorMessage(this.saveFailure.error, this.saveFailure.script) : null; }
+  set saveError(value: null) { this.saveFailure = value; }
   mouse = $state({ x: 0, y: 0 });
   builder = $state({ key: '', delay: 100, loop: 1 });
   capturing = $state<Capturing>(null);
   recordMods = $state<string[]>([]);
-  recordNote = $state('');
+  private recordNoteRef = $state<{ id: MsgId; key?: string } | null>(null);
+  get recordNote(): string { const ref = this.recordNoteRef; return ref ? ref.id === 'editor.unsupportedKey' ? t('editor.unsupportedKey', { key: ref.key ?? '' }) : t('editor.maximumKeys') : ''; }
   conflicts = $state<HotkeyConflict[] | null>(null);
   actionDialog = $state<ActionDialogState | null>(null);
-  raw = $state<{ text: string; error: string } | null>(null);
+  raw = $state<{ text: string; error: MsgId | '' } | null>(null);
   isNew = $state(false);
   groups = $state<string[]>([]);
   private closing = false;
@@ -55,7 +61,9 @@ export class EditorStore {
   private pingTimer: ReturnType<typeof setInterval> | null = null;
   private pingBusy = false;
   private checkpoint = new CheckpointSender(() => this.sendCheckpoint());
-  discardPrompt = $state<string | null>(null);
+  private discardOpen = $state(false);
+  get discardPrompt(): string | null { return this.discardOpen ? this.saveError ?? t('editor.saveTooFast') : null; }
+  set discardPrompt(value: null) { this.discardOpen = false; }
   // Host-side capture is single-mode (bridge/capture.go). Every start returns a monotonic capture_id and
   // every capture event carries one; only events for the current capture are acted on. Transitions are
   // serialized on `chain`, and events that arrive while a start is in flight are buffered until its
@@ -87,13 +95,13 @@ export class EditorStore {
 
   get indicator(): { saved: boolean; text: string } {
     const sc = this.script;
-    if (!sc) return { saved: true, text: 'Saved' };
+    if (!sc) return { saved: true, text: t('editor.saved') };
     const name = sc.name.trim();
-    if (!name) return { saved: false, text: 'Not saved: name required' };
-    if (this.app.scripts.some((x) => x.id !== sc.id && x.name.toLowerCase() === name.toLowerCase())) return { saved: false, text: 'Not saved: name taken' };
-    if (this.nameError) return { saved: false, text: this.nameError === 'NAME_EMPTY' ? 'Not saved: name required' : 'Not saved: name taken' };
-    if (this.saveFailed) return { saved: false, text: 'Not saved: save failed' };
-    return this.dirty ? { saved: false, text: 'Not saved' } : { saved: true, text: 'Saved' };
+    if (!name) return { saved: false, text: t('editor.nameRequired') };
+    if (this.app.scripts.some((x) => x.id !== sc.id && x.name.toLowerCase() === name.toLowerCase())) return { saved: false, text: t('editor.nameTaken') };
+    if (this.nameError) return { saved: false, text: this.nameError === 'NAME_EMPTY' ? t('editor.nameRequired') : t('editor.nameTaken') };
+    if (this.saveFailed) return { saved: false, text: t('editor.saveFailed') };
+    return this.dirty ? { saved: false, text: t('editor.notSaved') } : { saved: true, text: t('editor.saved') };
   }
 
   // The editor window's session: the host decides which script (editor.openWindow) and the page only
@@ -113,7 +121,7 @@ export class EditorStore {
       this.rev = this.savedRev = this.baseRev = r.revision ?? 0;
       this.dirty = false;
     } catch (e) {
-      this.app.error = e instanceof ApiError ? e.message : 'Failed to open editor';
+      this.app.error = e instanceof ApiError ? toErrorRef(e) : { code: 'INTERNAL', field: 'editorOpen' };
       return false;
     }
     await this.refreshLabels();
@@ -146,9 +154,9 @@ export class EditorStore {
   private async refreshLabels(): Promise<void> {
     if (!this.script) return;
     try {
-      this.labels = await this.api.call('editor.describeActions', { actions: $state.snapshot(this.script.actions) });
+      this.englishLabels = await this.api.call('editor.describeActions', { actions: $state.snapshot(this.script.actions) });
     } catch {
-      this.labels = this.script.actions.map((a) => a.type);
+      this.englishLabels = this.script.actions.map((a) => a.type);
     }
   }
 
@@ -310,7 +318,7 @@ export class EditorStore {
   // until Esc / Stop, and global hotkeys stay suspended for the whole capture.
   startKeyRecording(): Promise<void> {
     this.recordMods = [];
-    this.recordNote = '';
+    this.recordNoteRef = null;
     return this.requestStart('key', 'keys', (sessionId) => this.api.call('capture.key.start', { sessionId }));
   }
 
@@ -373,7 +381,7 @@ export class EditorStore {
   private onReset(sessionId: string): void {
     if (!this.sessionId || sessionId !== this.sessionId) return;
     this.reset();
-    this.app.error = 'The editor session was reset; unsaved changes were lost.';
+    this.app.error = { code: 'INTERNAL', field: 'editorReset' };
   }
 
   clearHotkey(field: HotkeyField): void {
@@ -406,7 +414,7 @@ export class EditorStore {
     const a = this.actionDialog?.action as KeyPressAction | undefined;
     const r = recordEvent({ keys: a ? sequenceOf(a) : [], mods: this.recordMods }, key, mods);
     if (a) {
-      this.recordNote = r.ignored ? (r.stop ? 'Maximum keys reached.' : `Unsupported key ignored (${key}).`) : '';
+      this.recordNoteRef = r.ignored ? (r.stop ? { id: 'editor.maximumKeys' } : { id: 'editor.unsupportedKey', key }) : null;
       a.keys = r.keys;
       delete a.key;
       this.recordMods = r.mods;
@@ -457,7 +465,7 @@ export class EditorStore {
         this.conflicts = e.body.conflicts ?? [];
         return 'conflict';
       }
-      this.saveError = saveErrorMessage(e, this.script!);
+      this.saveFailure = { error: e, script: $state.snapshot(this.script!) };
       if (e instanceof ApiError) {
         if (e.code === 'NAME_EMPTY' || e.code === 'NAME_TAKEN') { this.nameError = e.code; return 'name'; }
       }
@@ -513,7 +521,7 @@ export class EditorStore {
     try {
       await this.api.call('editor.closeDecision', { sessionId: sid, decision });
     } catch (e) {
-      if (!(e instanceof ApiError) || e.code === 'BAD_REQUEST') { this.app.error = 'Could not close the editor.'; decision = 'cancel'; }
+      if (!(e instanceof ApiError) || e.code === 'BAD_REQUEST') { this.app.error = { code: 'INTERNAL', field: 'editorClose' }; decision = 'cancel'; }
     }
     if (decision === 'cancel' || !this.sessionId) {
       this.closing = false;
@@ -536,8 +544,7 @@ export class EditorStore {
         override = true;
         continue;
       }
-      const why = this.saveError ?? 'Script could not be saved: changes are arriving too quickly. Stop editing and try again.';
-      return (await this.waitDiscard(why)) ? 'discard' : 'cancel';
+      return (await this.waitDiscard()) ? 'discard' : 'cancel';
     }
   }
 
@@ -546,8 +553,8 @@ export class EditorStore {
     return new Promise((resolve) => { this.conflictWaiter = resolve; });
   }
 
-  private waitDiscard(text: string): Promise<boolean> {
-    this.discardPrompt = text;
+  private waitDiscard(): Promise<boolean> {
+    this.discardOpen = true;
     this.startPing();
     return new Promise((resolve) => { this.discardWaiter = resolve; });
   }
@@ -598,7 +605,7 @@ export class EditorStore {
     this.sessionId = null;
     this.script = null;
     this.catalog = [];
-    this.labels = [];
+    this.englishLabels = [];
     this.selected = -1;
     this.dirty = false;
     this.saveFailed = false;
@@ -631,7 +638,7 @@ export class EditorStore {
     try {
       const r = await this.api.call('editor.toJSON', { script: $state.snapshot(this.script) });
       this.raw = { text: r.text, error: '' };
-    } catch { this.app.error = 'Could not open the raw editor.'; }
+    } catch { this.app.error = { code: 'INTERNAL', field: 'editorRaw' }; }
   }
 
   async applyRaw(text: string): Promise<void> {
@@ -643,7 +650,7 @@ export class EditorStore {
       this.selected = -1;
       await this.changed();
     } catch {
-      if (this.raw) this.raw.error = 'Invalid JSON';
+      if (this.raw) this.raw.error = 'editor.invalidJSON';
     }
   }
 

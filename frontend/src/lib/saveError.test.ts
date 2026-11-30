@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest';
+import { it, expect, vi } from 'vitest';
 import { i18n } from '../i18n';
 import { ApiError } from '../api/client';
 import type { ApiErrorBody, Script } from '../api/types';
@@ -37,14 +37,21 @@ it('uses exactly the toast reason in the close dialog', async () => {
 });
 it('leaves conflicts to the dialog without a duplicate toast', async () => {
   class ConflictBackend extends MockBackend {
+    conflict = false;
     override async call(method: string, params: unknown): Promise<unknown> {
+      if (method === 'editor.save' && !this.conflict) throw new ApiError({ code: 'SAVE_FAILED', message: 'disk failed' });
       if (method === 'editor.save') throw new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'conflict', conflicts: [{ scriptId: 'other', name: 'Other', field: 'toggle_hotkey', hotkey: { modifiers: [], key: 'down' } }] });
       return super.call(method, params);
     }
   }
-  const app = await editorStore(new ConflictBackend(), 's3');
+  const mock = new ConflictBackend();
+  const app = await editorStore(mock, 's3');
   app.editor.markDirty();
-  app.editor.saveError = 'Previous save error';
+  const failed = app.editor.guard();
+  await vi.waitFor(() => expect(app.editor.saveError).not.toBeNull());
+  app.editor.keepEditing();
+  await failed;
+  mock.conflict = true;
   const closing = app.editor.guard();
   await new Promise(resolve => setTimeout(resolve, 0));
   expect(app.editor.conflicts).toHaveLength(1);

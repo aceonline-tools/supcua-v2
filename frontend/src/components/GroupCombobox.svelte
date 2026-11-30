@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../i18n';
   import { canCreate, filterGroups, resolveGroup } from '../lib/group';
   let { id, value = $bindable(), options, onchange }: { id: string; value?: string | undefined; options: string[]; onchange?: () => void } = $props();
 
@@ -12,7 +13,7 @@
 
   const hits = $derived(filterGroups(options, text));
   const create = $derived(canCreate(text, options));
-  const items = $derived(create ? [...hits, `Create "${text.trim()}"`] : hits);
+  const items = $derived(create ? [...hits, t('editor.createGroup', { name: text.trim() })] : hits);
   const listId = $derived(`${id}-list`);
 
   function commit(v: string) {
@@ -62,7 +63,7 @@
     aria-activedescendant={open && active >= 0 && active < items.length ? `${id}-opt-${active}` : undefined}
     bind:value={text} {oninput} oncompositionstart={() => { composing = true; }} oncompositionend={() => { composing = false; }} {onkeydown} {onblur} onfocus={() => { open = false; }} />
   {#if open && items.length}
-    <ul class="combo-list" id={listId} role="listbox" aria-label="Groups" bind:this={listEl} onmousedown={(e) => e.preventDefault()}>
+    <ul class="combo-list" id={listId} role="listbox" aria-label={t('editor.groups')} bind:this={listEl} onmousedown={(e) => e.preventDefault()}>
       {#each items as item, i (i)}
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <li id="{id}-opt-{i}" role="option" aria-selected={i === active} class:create={i >= hits.length} class:active={i === active}

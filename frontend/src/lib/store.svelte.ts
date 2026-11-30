@@ -1,11 +1,10 @@
 import { ApiError, type Client } from '../api/client';
 import { errorMessage, i18n, parseLocale, toErrorRef, type ErrorRef } from '../i18n';
-import { errorId } from '../i18n/errors';
 import { EditorStore, type EditorHost } from './editor.svelte';
 import { OVERLAY_DEFAULTS } from './overlayStyle';
 import type { PageRole } from './role';
 import type {
-  BootState, ErrorCode, GroupDTO, UpdateCheckError, OverlayStyleDTO, ScriptSummary, SettingsDTO, SettingsPatch, StateDTO, ThemeSetting,
+  BootState, GroupDTO, UpdateCheckError, OverlayStyleDTO, ScriptSummary, SettingsDTO, SettingsPatch, StateDTO, ThemeSetting,
 } from '../api/types';
 
 /** bridge.UpdateStaleMessage: the offer changed after the page showed it. */
@@ -89,12 +88,12 @@ export class AppStore {
     if (role === 'editor') this.editor = new EditorStore(api, this.editorHost());
   }
 
-  /** Bridge until the editor (C5) migrates its own messages: its English strings become opaque-text refs. */
+  /** The editor and main window retain structured errors and translate at render time. */
   private editorHost(): EditorHost {
     const app = this;
     return {
-      get error() { return app.error ? (app.error.fallback && !errorId(app.error) ? app.error.fallback : errorMessage(app.error)) : ''; },
-      set error(text: string) { app.error = text ? { code: 'EDITOR_TEXT' as ErrorCode, fallback: text } : null; },
+      get error() { return app.error; },
+      set error(ref: ErrorRef | null) { app.error = ref; },
       get scripts() { return app.scripts; },
     };
   }

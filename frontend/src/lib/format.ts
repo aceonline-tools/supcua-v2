@@ -1,4 +1,4 @@
-import type { Hotkey, HotkeyMode, RunMode } from '../api/types';
+import type { Action, Hotkey, HotkeyMode, RunMode } from '../api/types';
 import { t } from '../i18n';
 
 export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? t('main.runInfinite') : t('main.runOnce'));
@@ -6,7 +6,7 @@ export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t(
 
 // Parity with ui/hotkey_input.go FormatHotkey.
 export function formatHotkey(h: Hotkey | null | undefined): string {
-  if (!h) return '(none)';
+  if (!h) return t('common.none');
   const mods = h.modifiers.map((m) => m.charAt(0).toUpperCase() + m.slice(1));
   return [...mods, h.key.toUpperCase()].join(' + ');
 }
@@ -16,4 +16,34 @@ export function parseHotkey(text: string): Hotkey | null {
   if (parts.length === 0 || text === '(none)') return null;
   const key = parts[parts.length - 1].toLowerCase().replace(/^arrow(up|down|left|right)$/, '$1');
   return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key };
+}
+
+// Presentation only: the bridge's English diagnostics and wire types remain unchanged.
+export function describeEditorAction(a: Action): string {
+  switch (a.type) {
+    case 'mouse_left_click': return t('editor.actionMouseLeftClick');
+    case 'mouse_right_click': return t('editor.actionMouseRightClick');
+    case 'mouse_left_double': return t('editor.actionMouseLeftDouble');
+    case 'mouse_right_double': return t('editor.actionMouseRightDouble');
+    case 'mouse_left_down': return t('editor.actionMouseLeftDown');
+    case 'mouse_left_up': return t('editor.actionMouseLeftUp');
+    case 'mouse_right_down': return t('editor.actionMouseRightDown');
+    case 'mouse_right_up': return t('editor.actionMouseRightUp');
+    case 'mouse_store_pos': return t('editor.actionMouseStorePos');
+    case 'mouse_move_stored': return t('editor.actionMouseMoveStored');
+    case 'lock_mouse': return t('editor.actionLockMouse');
+    case 'unlock_mouse': return t('editor.actionUnlockMouse');
+    case 'lock_keyboard': return t('editor.actionLockKeyboard');
+    case 'unlock_keyboard': return t('editor.actionUnlockKeyboard');
+    case 'loop_end': return t('editor.actionLoopEnd');
+    case 'mouse_move': return a.source === 'found' ? t('editor.moveFound') : t('editor.moveXY', { x: a.x ?? 0, y: a.y ?? 0 });
+    case 'key_press': return t('editor.actionKeyPress', { keys: (a.keys?.length ? a.keys : a.key ? [{ key: a.key }] : []).map(k => [...(k.mods ?? []), k.key].join('+')).join(' → ') });
+    case 'key_down': return t('editor.actionKeyDown', { key: a.key ?? '' });
+    case 'key_up': return t('editor.actionKeyUp', { key: a.key ?? '' });
+    case 'delay': return t('editor.actionDelay', { ms: a.ms ?? 0 });
+    case 'wait_for_image': return t('editor.actionWaitImage', { ms: a.timeout_ms ?? 0 });
+    case 'if_image': return t('editor.actionIfImage', { yes: a.then?.length ?? 0, no: a.else?.length ?? 0 });
+    case 'loop': return (a.count ?? 0) === 0 ? t('editor.loopInfinite') : t('editor.loopTimes', { n: a.count ?? 0 });
+    default: return a.type;
+  }
 }

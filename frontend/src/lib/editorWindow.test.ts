@@ -4,7 +4,7 @@ import { createClient, type Client } from '../api/client';
 import { MockBackend } from '../api/mock';
 import { AppStore } from './store.svelte';
 import { errorMessage } from '../i18n';
-import { applyScrollbarMetrics, MeasureController, scrollbarWidth } from './measure';
+import { MeasureController } from './measure';
 
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { pageGen, pageRole } from './role';

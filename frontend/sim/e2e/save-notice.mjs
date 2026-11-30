@@ -1,3 +1,4 @@
+import { languageHarness } from './editor-i18n.mjs';
 // Usage: PLAYWRIGHT_DIR=<dir with node_modules/playwright> node save-notice.mjs <simUrl> <shotsDir>
 // Runs against the real editor in the simulator; exercises short name-validation and long disk-write failure reasons.
 import fs from 'node:fs';
@@ -6,7 +7,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.json'));
 const { chromium } = require('playwright');
-const [base, shots] = process.argv.slice(2);
+const [base, shots, lang = 'en'] = process.argv.slice(2);
+const { text: L, expose, initialize } = languageHarness(lang);
 fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ headless: false, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 const results = [];
@@ -25,21 +27,23 @@ try {
             assert.ok(source.includes(original), 'mock disk failure injection point exists');
             await route.fulfill({ response, body: source.replace(original, original + " this.backend.failSaveFor.add('b1');") });
           });
-          await page.goto(`${base}/?v=current&s=${scaling}${clamped ? '&workw=1366&workh=400' : ''}`);
-          const main = page.frameLocator('iframe[data-role="main"]');
+          await expose(page);
+    await page.goto(`${base}/?v=current&s=${scaling}${clamped ? '&workw=1366&workh=400' : ''}`);
+          await initialize(page);
+    const main = page.frameLocator('iframe[data-role="main"]');
           await main.getByText('Defense buff', { exact: true }).click();
-          await main.getByRole('button', { name: 'Edit', exact: true }).click();
+          await main.getByRole('button', { name: L('Edit'), exact: true }).click();
           const ed = page.frameLocator('iframe[data-role="editor"]');
-          await ed.getByLabel(mode, { exact: true }).check();
+          await ed.getByLabel(L(mode), { exact: true }).check();
           await ed.locator('#ed-name').fill(reason === 'short' ? '' : 'Defense buff edited');
           const editor = page.locator('.win[data-role="editor"]');
           await page.locator('.win[data-role="editor"][data-state="open"]').waitFor();
           const before = await editor.boundingBox();
           const footerBefore = await ed.locator('.editor-foot').boundingBox();
           const cardsBefore = await ed.locator('.editor-grid').evaluate(e => [...e.children].map(c => c.getBoundingClientRect().toJSON()));
-          const closeBefore = await ed.getByRole('button', { name: 'Close', exact: true }).boundingBox();
-          await ed.getByRole('button', { name: 'Close', exact: true }).click();
-          await ed.getByRole('alertdialog', { name: 'Unsaved Changes' }).waitFor();
+          const closeBefore = await ed.getByRole('button', { name: L('Close'), exact: true }).boundingBox();
+          await ed.getByRole('button', { name: L('Close'), exact: true }).click();
+          await ed.getByRole('alertdialog', { name: L('Unsaved Changes') }).waitFor();
           await ed.locator('.save-toast').waitFor();
           const frame = page.frames().find(frame => frame.url().includes('window=editor'));
           const geometry = async () => frame.evaluate(() => {
@@ -75,18 +79,18 @@ try {
           assert.equal(await ed.locator('.dialog-body p').first().textContent(), withDialog.text, 'dialog has same reason');
           assert.deepEqual(await editor.boundingBox(), before, 'editor bounds unchanged');
           assert.deepEqual(await ed.locator('.editor-foot').boundingBox(), footerBefore, 'footer bounds unchanged');
-          assert.deepEqual(await ed.getByRole('button', { name: 'Close', exact: true }).boundingBox(), closeBefore, 'Close does not move');
+          assert.deepEqual(await ed.getByRole('button', { name: L('Close'), exact: true }).boundingBox(), closeBefore, 'Close does not move');
           await page.screenshot({ path: path.join(shots, `save-toast-and-close-${mode}-${clamped ? "clamped" : "fhd"}-${reason}-${scaling}.png`) });
-          await ed.getByRole('button', { name: 'Keep editing', exact: true }).click();
+          await ed.getByRole('button', { name: L('Keep editing'), exact: true }).click();
           await ed.getByRole('alertdialog').waitFor({ state: 'hidden' });
           const alone = await geometry();
           assert.deepEqual(await ed.locator('.editor-grid').evaluate(e => [...e.children].map(c => c.getBoundingClientRect().toJSON())), cardsBefore, 'toast does not change card bounds');
           assert.deepEqual(alone.overlaps, [], 'toast alone must not intersect any underlying button, input or link');
           await page.screenshot({ path: path.join(shots, `save-toast-${mode}-${clamped ? "clamped" : "fhd"}-${reason}-${scaling}.png`) });
-          await ed.getByRole('button', { name: 'Dismiss save error' }).click();
+          await ed.getByRole('button', { name: L('Dismiss save error') }).click();
           await ed.locator('.save-toast').waitFor({ state: 'hidden' });
           assert.deepEqual(await ed.locator('.editor-foot').boundingBox(), footerBefore, 'dismiss does not move footer');
-          assert.deepEqual(await ed.getByRole('button', { name: 'Close', exact: true }).boundingBox(), closeBefore, 'dismiss does not move Close');
+          assert.deepEqual(await ed.getByRole('button', { name: L('Close'), exact: true }).boundingBox(), closeBefore, 'dismiss does not move Close');
           assert.deepEqual(errors, []);
           results.push({ scaling, mode, clamped, reason, cardsBefore, before, footerBefore, closeBefore, withDialog, alone });
           await page.close();

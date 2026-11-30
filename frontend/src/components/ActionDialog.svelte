@@ -1,13 +1,15 @@
 <script lang="ts">
+  import { t, i18n } from '../i18n';
+  import { describeEditorAction } from '../lib/format';
   import Icon from './Icon.svelte';
   import type { EditorStore } from '../lib/editor.svelte';
   import KeySequenceInput from './KeySequenceInput.svelte';
   import type { Action } from '../api/types';
   import { DEFAULT_DELAY_MS, sequenceOf, toKeyPressPayload, validateSequence, type KeyPressAction, type KeyStroke } from '../lib/keySequence';
   let { ed }: { ed: EditorStore } = $props();
-  const LABELS: Record<string, string> = {
-    x: 'X:', y: 'Y:', key: 'Key:', ms: 'Delay (ms):', count: 'Count (0=infinite):', timeout_ms: 'Timeout (ms):', use_found_position: 'Use found position:',
-  };
+  const LABELS = $derived<Record<string, string>>({
+    x: t('editor.paramx'), y: t('editor.paramy'), key: t('editor.paramkey'), ms: t('editor.paramms'), count: t('editor.paramcount'), timeout_ms: t('editor.paramtimeoutms'), use_found_position: t('editor.paramusefoundposition'),
+  });
   const d = $derived(ed.actionDialog);
   const isKeyPress = $derived(d?.action.type === 'key_press');
   const kp = $derived(d?.action as KeyPressAction | undefined);
@@ -42,7 +44,7 @@
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ad-title">
     <form
       onsubmit={(e) => { e.preventDefault(); if (!invalid) submit(); }}>
-      <div class="dialog-title" id="ad-title">Edit: {d.action.type}</div>
+      <div class="dialog-title" id="ad-title">{t('editor.editAction', { type: i18n.lang === 'en' ? d.action.type : describeEditorAction(d.action) })}</div>
       <div class="dialog-body">
         {#if isKeyPress && kp}
           <KeySequenceInput bind:first keys={sequenceOf(kp)} delay={delayText} errors={keyErrors} recording={ed.capturing === 'keys'} note={ed.recordNote}
@@ -56,7 +58,7 @@
             {:else if p.name === 'key'}
               <button type="button" id={'ap-' + p.name} class="input hk-field full" class:capturing={ed.capturing === 'key'}
                 bind:this={first} onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />
-                {#if ed.capturing === 'key'}<span class="accent">Press a key…</span>{:else}<span class="capture-text">{d.action.key ?? ''}</span>{/if}</button>
+                {#if ed.capturing === 'key'}<span class="accent">{t('editor.pressKey')}</span>{:else}<span class="capture-text">{d.action.key ?? ''}</span>{/if}</button>
             {:else}
               <input id={'ap-' + p.name} class="input full" type="number" min={p.min} max={p.max}
                 bind:this={first} value={Number(rec(d.action)[p.name] ?? 0)}
@@ -67,8 +69,8 @@
         {/if}
       </div>
       <div class="dialog-footer">
-        <button type="submit" class="primary" disabled={invalid}><Icon name="check" />OK</button>
-        <button type="button" onclick={() => ed.closeActionDialog()}><Icon name="x" />Cancel</button>
+        <button type="submit" class="primary" disabled={invalid}><Icon name="check" />{t('common.ok')}</button>
+        <button type="button" onclick={() => ed.closeActionDialog()}><Icon name="x" />{t('common.cancel')}</button>
       </div>
     </form>
     </div>

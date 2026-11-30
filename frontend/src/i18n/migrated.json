@@ -23,5 +23,16 @@
   "src/components/OverlayStyle.svelte",
   "src/components/ProcessPicker.svelte",
   "src/lib/overlayStyle.ts",
-  "src/lib/saveError.ts"
+  "src/lib/saveError.ts",
+  "src/components/EditorApp.svelte",
+  "src/components/EditorScreen.svelte",
+  "src/components/ActionDialog.svelte",
+  "src/components/ConflictDialog.svelte",
+  "src/components/DiscardDialog.svelte",
+  "src/components/RawEditorDialog.svelte",
+  "src/components/GroupCombobox.svelte",
+  "src/components/KeySequenceInput.svelte",
+  "src/lib/editor.svelte.ts",
+  "src/lib/editorWindow.ts",
+  "src/lib/keySequence.ts"
 ]

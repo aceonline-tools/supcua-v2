@@ -53,5 +53,10 @@
     "file": "src/components/OverlayStyle.svelte",
     "match": "px",
     "reason": "code"
+  },
+  {
+    "file": "src/lib/editorWindow.ts",
+    "match": ".action-list .list",
+    "reason": "css"
   }
 ]

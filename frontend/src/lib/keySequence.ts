@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 // Key-sequence helpers for key_press actions (contract: model/action.go, PR #24).
 import type { Action, KeyStroke } from '../api/types';
 
@@ -40,7 +41,7 @@ export const formatSequence = (keys: readonly KeyStroke[]) => keys.map(formatStr
 /** Same shape as bridge/format.go describeKeyPress. */
 export function describeKeyPress(a: KeyPressAction): string {
   const parts = sequenceOf(a).map((k) => [...canonMods(k.mods), k.key].join('+'));
-  return 'Key Press: ' + parts.join(' \u2192 ');
+  return t('editor.actionKeyPress', { keys: parts.join(' \u2192 ') });
 }
 
 /** Parses "Ctrl+Shift+A" (or "ctrl++") into a stroke; null when unusable. */
@@ -60,10 +61,10 @@ export interface KeyErrors { keys?: string; delay?: string }
 
 export function validateSequence(keys: readonly KeyStroke[], delay: number): KeyErrors {
   const e: KeyErrors = {};
-  if (keys.length === 0) e.keys = 'Add at least one key.';
-  else if (keys.length > MAX_KEYS) e.keys = `At most ${MAX_KEYS} keys.`;
-  else if (keys.some((k) => !isKnownKey(canonKey(k.key)))) e.keys = 'Unknown key name.';
-  if (!Number.isInteger(delay) || delay < 0 || delay > MAX_DELAY_MS) e.delay = `Delay must be a whole number from 0 to ${MAX_DELAY_MS} ms.`;
+  if (keys.length === 0) e.keys = t('editor.atLeastOneKey');
+  else if (keys.length > MAX_KEYS) e.keys = t('editor.maxKeys', { max: MAX_KEYS });
+  else if (keys.some((k) => !isKnownKey(canonKey(k.key)))) e.keys = t('editor.unknownKey');
+  if (!Number.isInteger(delay) || delay < 0 || delay > MAX_DELAY_MS) e.delay = t('editor.delayRange', { max: MAX_DELAY_MS });
   return e;
 }
 

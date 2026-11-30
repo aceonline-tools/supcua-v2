@@ -1,0 +1,955 @@
+{
+  "editor.actionDelay": {
+    "en": "Delay: {ms}ms",
+    "vi": "Chờ: {ms}ms",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionIfImage": {
+    "en": "If Image (then: {yes}, else: {no})",
+    "vi": "Nếu có ảnh (đúng: {yes}, sai: {no})",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionKeyDown": {
+    "en": "Key Down: {key}",
+    "vi": "Nhấn phím: {key}",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionKeyPress": {
+    "en": "Key Press: {keys}",
+    "vi": "Nhấn phím: {keys}",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionKeyUp": {
+    "en": "Key Up: {key}",
+    "vi": "Nhả phím: {key}",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionLockKeyboard": {
+    "en": "Lock Keyboard",
+    "vi": "Khóa bàn phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionLockMouse": {
+    "en": "Lock Mouse",
+    "vi": "Khóa chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionLoopEnd": {
+    "en": "End Loop",
+    "vi": "Kết thúc lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseLeftClick": {
+    "en": "Mouse Left Click",
+    "vi": "Click chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseLeftDouble": {
+    "en": "Mouse Left Double Click",
+    "vi": "Click đúp chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseLeftDown": {
+    "en": "Mouse Left Down",
+    "vi": "Giữ chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseLeftUp": {
+    "en": "Mouse Left Up",
+    "vi": "Nhả chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseMoveStored": {
+    "en": "Mouse Move to Stored",
+    "vi": "Về tọa độ đã lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseRightClick": {
+    "en": "Mouse Right Click",
+    "vi": "Click chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseRightDouble": {
+    "en": "Mouse Right Double Click",
+    "vi": "Click đúp chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseRightDown": {
+    "en": "Mouse Right Down",
+    "vi": "Giữ chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseRightUp": {
+    "en": "Mouse Right Up",
+    "vi": "Nhả chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionMouseStorePos": {
+    "en": "Mouse Store Position",
+    "vi": "Lưu tọa độ chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionUnlockKeyboard": {
+    "en": "Unlock Keyboard",
+    "vi": "Mở khóa bàn phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionUnlockMouse": {
+    "en": "Unlock Mouse",
+    "vi": "Mở khóa chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actionWaitImage": {
+    "en": "Wait For Image (timeout: {ms}ms)",
+    "vi": "Chờ ảnh (hết giờ: {ms}ms)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.actions": {
+    "en": "Actions",
+    "vi": "Thao tác",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.addAction": {
+    "en": "Add action",
+    "vi": "Thêm thao tác",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.addKey": {
+    "en": "Add key",
+    "vi": "Thêm phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.addTypedKey": {
+    "en": "Add typed key",
+    "vi": "Thêm phím đã nhập",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.atLeastOneKey": {
+    "en": "Add at least one key.",
+    "vi": "Thêm ít nhất một phím.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLeftClick": {
+    "en": "Left Click",
+    "vi": "Click trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLeftDouble": {
+    "en": "Left Double",
+    "vi": "Click đúp trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLeftDown": {
+    "en": "Left Down",
+    "vi": "Giữ chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLeftUp": {
+    "en": "Left Up",
+    "vi": "Nhả chuột trái",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLockKeyboard": {
+    "en": "Lock Keyboard",
+    "vi": "Khóa bàn phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonLockMouse": {
+    "en": "Lock Mouse",
+    "vi": "Khóa chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonMoveStored": {
+    "en": "Move Stored",
+    "vi": "Về tọa độ lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonRightClick": {
+    "en": "Right Click",
+    "vi": "Click phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonRightDouble": {
+    "en": "Right Double",
+    "vi": "Click đúp phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonRightDown": {
+    "en": "Right Down",
+    "vi": "Giữ chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonRightUp": {
+    "en": "Right Up",
+    "vi": "Nhả chuột phải",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonStorePos": {
+    "en": "Store Pos",
+    "vi": "Lưu tọa độ",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonUnlockKeyboard": {
+    "en": "Unlock Keyboard",
+    "vi": "Mở khóa phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.buttonUnlockMouse": {
+    "en": "Unlock Mouse",
+    "vi": "Mở khóa chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.capturePosition": {
+    "en": "Press {key} to capture cursor position",
+    "vi": "Bấm {key} để lấy tọa độ chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.clickKey": {
+    "en": "Click & press key",
+    "vi": "Click và bấm phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.conflictBody": {
+    "en": "Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”.",
+    "vi": "Hotkey “{hotkey}” trùng với hotkey {field} của script “{name}”.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.conflictOverride": {
+    "en": "Override and remove it from “{name}”?",
+    "vi": "Ghi đè và gỡ hotkey khỏi “{name}”?",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.createGroup": {
+    "en": "Create \"{name}\"",
+    "vi": "Tạo \"{name}\"",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.delayRange": {
+    "en": "Delay must be a whole number from 0 to {max} ms.",
+    "vi": "Thời gian chờ phải là số nguyên từ 0 đến {max} ms.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.discardChanges": {
+    "en": "Discard changes",
+    "vi": "Bỏ thay đổi",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.discardHint": {
+    "en": "Keep editing to fix it, or discard your changes and close.",
+    "vi": "Tiếp tục sửa để khắc phục, hoặc bỏ thay đổi và đóng.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.dismissSaveError": {
+    "en": "Dismiss save error",
+    "vi": "Đóng lỗi lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.down": {
+    "en": "Down",
+    "vi": "Xuống",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.dragReorder": {
+    "en": "Drag to reorder",
+    "vi": "Kéo để đổi thứ tự",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.editAction": {
+    "en": "Edit: {type}",
+    "vi": "Sửa: {type}",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.editScript": {
+    "en": "Edit Script",
+    "vi": "Sửa script",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.enabled": {
+    "en": "Enabled:",
+    "vi": "Bật:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.endLoop": {
+    "en": "End Loop",
+    "vi": "Kết thúc lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.fieldStart": {
+    "en": "Start",
+    "vi": "bật",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.fieldStop": {
+    "en": "Stop",
+    "vi": "tắt",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.fieldToggle": {
+    "en": "Toggle",
+    "vi": "bật/tắt",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.group": {
+    "en": "Group:",
+    "vi": "Nhóm:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.groups": {
+    "en": "Groups",
+    "vi": "Nhóm",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.hotkeyConflict": {
+    "en": "Hotkey Conflict",
+    "vi": "Trùng hotkey",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.hotkeyHint": {
+    "en": "Click the hotkey field, then press your shortcut.",
+    "vi": "Click ô hotkey rồi bấm tổ hợp phím.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.hotkeyMode": {
+    "en": "Hotkey Mode:",
+    "vi": "Kiểu hotkey:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.invalidJSON": {
+    "en": "Invalid JSON",
+    "vi": "JSON không hợp lệ",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keepEditing": {
+    "en": "Keep editing",
+    "vi": "Tiếp tục sửa",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.key": {
+    "en": "Key",
+    "vi": "Phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyCount": {
+    "en": "{n}/{max} keys. Modifiers held before a key are recorded with it.",
+    "vi": "{n}/{max} phím. Phím bổ trợ giữ trước sẽ được ghi kèm.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyDelay": {
+    "en": "Delay between keys (ms):",
+    "vi": "Chờ giữa các phím (ms):",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyDown": {
+    "en": "Key Down",
+    "vi": "Nhấn phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyExample": {
+    "en": "e.g. Ctrl+Shift+A",
+    "vi": "ví dụ Ctrl+Shift+A",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keySequence": {
+    "en": "Key sequence",
+    "vi": "Chuỗi phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyUp": {
+    "en": "Key Up",
+    "vi": "Nhả phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keyboard": {
+    "en": "Keyboard",
+    "vi": "Bàn phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.keys": {
+    "en": "Keys",
+    "vi": "Phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.loading": {
+    "en": "Loading…",
+    "vi": "Đang tải…",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.lock": {
+    "en": "Lock",
+    "vi": "Khóa",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.loop": {
+    "en": "Loop",
+    "vi": "Lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.loopCount": {
+    "en": "Loop count",
+    "vi": "Số lần lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.loopInfinite": {
+    "en": "Loop (infinite)",
+    "vi": "Lặp mãi",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.loopTimes": {
+    "en": "Loop ({n}x)",
+    "vi": "Lặp ({n} lần)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.maxKeys": {
+    "en": "At most {max} keys.",
+    "vi": "Tối đa {max} phím.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.maximumKeys": {
+    "en": "Maximum keys reached.",
+    "vi": "Đã đạt số phím tối đa.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.mouse": {
+    "en": "Mouse",
+    "vi": "Chuột",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.move": {
+    "en": "Move",
+    "vi": "Di chuyển",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.moveFound": {
+    "en": "Mouse Move -> found position",
+    "vi": "Di chuột → tọa độ tìm được",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.moveKeyDown": {
+    "en": "Move {key} down",
+    "vi": "Đưa {key} xuống",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.moveKeyUp": {
+    "en": "Move {key} up",
+    "vi": "Đưa {key} lên",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.moveXY": {
+    "en": "Mouse Move -> ({x}, {y})",
+    "vi": "Di chuột → ({x}, {y})",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.ms": {
+    "en": "ms",
+    "vi": "ms",
+    "scope": [
+      "web"
+    ],
+    "same": true,
+    "why": "Gamer terminology or coordinate/unit notation retained."
+  },
+  "editor.name": {
+    "en": "Name:",
+    "vi": "Tên:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.nameRequired": {
+    "en": "Not saved: name required",
+    "vi": "Chưa lưu: thiếu tên",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.nameTaken": {
+    "en": "Not saved: name taken",
+    "vi": "Chưa lưu: trùng tên",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.newScript": {
+    "en": "New Script",
+    "vi": "Script mới",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.noKeys": {
+    "en": "(no keys)",
+    "vi": "(chưa có phím)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.notSaved": {
+    "en": "Not saved",
+    "vi": "Chưa lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.notifications": {
+    "en": "Notifications",
+    "vi": "Thông báo",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramcount": {
+    "en": "Count (0=infinite):",
+    "vi": "Số lần (0=lặp mãi):",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramkey": {
+    "en": "Key:",
+    "vi": "Phím:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramms": {
+    "en": "Delay (ms):",
+    "vi": "Chờ (ms):",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramtimeoutms": {
+    "en": "Timeout (ms):",
+    "vi": "Hết giờ (ms):",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramusefoundposition": {
+    "en": "Use found position:",
+    "vi": "Dùng tọa độ tìm được:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.paramx": {
+    "en": "X:",
+    "vi": "X:",
+    "scope": [
+      "web"
+    ],
+    "same": true,
+    "why": "Gamer terminology or coordinate/unit notation retained."
+  },
+  "editor.paramy": {
+    "en": "Y:",
+    "vi": "Y:",
+    "scope": [
+      "web"
+    ],
+    "same": true,
+    "why": "Gamer terminology or coordinate/unit notation retained."
+  },
+  "editor.press": {
+    "en": "Press",
+    "vi": "Nhấn",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.pressKey": {
+    "en": "Press a key…",
+    "vi": "Bấm một phím…",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.rawJSON": {
+    "en": "Raw JSON",
+    "vi": "JSON gốc",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.recordKeys": {
+    "en": "Record keys",
+    "vi": "Ghi phím",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.recording": {
+    "en": "Recording… press keys (Esc to stop)",
+    "vi": "Đang ghi… bấm phím (Esc để dừng)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.removeKey": {
+    "en": "Remove {key}",
+    "vi": "Xóa {key}",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.runMode": {
+    "en": "Run Mode:",
+    "vi": "Chế độ chạy:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.saveFailed": {
+    "en": "Not saved: save failed",
+    "vi": "Chưa lưu: lỗi lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.saveTitle": {
+    "en": "Script not saved",
+    "vi": "Chưa lưu script",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.saveTooFast": {
+    "en": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
+    "vi": "Chưa lưu được script: thay đổi quá nhanh. Dừng sửa rồi thử lại.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.saved": {
+    "en": "Saved",
+    "vi": "Đã lưu",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.script": {
+    "en": "Script",
+    "vi": "Script",
+    "scope": [
+      "web"
+    ],
+    "same": true,
+    "why": "Gamer terminology or coordinate/unit notation retained."
+  },
+  "editor.scriptJSON": {
+    "en": "Script JSON",
+    "vi": "JSON của script",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.separateHint": {
+    "en": "Start / Stop Hotkeys (click & press keys)",
+    "vi": "Hotkey bật / tắt (click và bấm phím)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.start": {
+    "en": "Start:",
+    "vi": "Bật:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.startLoop": {
+    "en": "Start Loop",
+    "vi": "Bắt đầu lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.stop": {
+    "en": "Stop:",
+    "vi": "Tắt:",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.stopRecording": {
+    "en": "Stop recording",
+    "vi": "Dừng ghi",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.toggleHint": {
+    "en": "Toggle Hotkey (click & press keys)",
+    "vi": "Hotkey bật/tắt (click và bấm phím)",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.unknownKey": {
+    "en": "Unknown key name.",
+    "vi": "Tên phím không hợp lệ.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.unknownKeyHint": {
+    "en": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A.",
+    "vi": "Phím không hợp lệ. Dùng tên phím kèm Ctrl/Alt/Shift/Win, ví dụ Ctrl+A.",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.unsavedChanges": {
+    "en": "Unsaved Changes",
+    "vi": "Chưa lưu thay đổi",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.unsupportedKey": {
+    "en": "Unsupported key ignored ({key}).",
+    "vi": "Đã bỏ qua phím không hỗ trợ ({key}).",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.up": {
+    "en": "Up",
+    "vi": "Lên",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.wait": {
+    "en": "Wait",
+    "vi": "Chờ",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.waitLoop": {
+    "en": "Wait & Loop",
+    "vi": "Chờ và lặp",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.waitMs": {
+    "en": "Wait ms",
+    "vi": "Chờ ms",
+    "scope": [
+      "web"
+    ]
+  },
+  "editor.zeroInfinite": {
+    "en": "0 = infinite",
+    "vi": "0 = lặp mãi",
+    "scope": [
+      "web"
+    ]
+  },
+  "error.internal.editorClose": {
+    "en": "Could not close the editor.",
+    "vi": "Không đóng được trình sửa script.",
+    "scope": [
+      "web"
+    ]
+  },
+  "error.internal.editorOpen": {
+    "en": "Failed to open editor",
+    "vi": "Không mở được trình sửa script",
+    "scope": [
+      "web"
+    ]
+  },
+  "error.internal.editorRaw": {
+    "en": "Could not open the raw editor.",
+    "vi": "Không mở được trình sửa JSON.",
+    "scope": [
+      "web"
+    ]
+  },
+  "error.internal.editorReset": {
+    "en": "The editor session was reset; unsaved changes were lost.",
+    "vi": "Phiên sửa script đã đặt lại; các thay đổi chưa lưu đã mất.",
+    "scope": [
+      "web"
+    ]
+  }
+}
