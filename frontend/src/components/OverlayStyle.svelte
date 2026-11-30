@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../i18n';
   import type { AppStore, SettingResult } from '../lib/store.svelte';
   import type { OverlayStyleDTO } from '../api/types';
   import Icon from './Icon.svelte';
@@ -32,54 +33,54 @@
 
 {#if st}
   <div class="ov-style" data-testid="overlay-style">
-    <div class="setting-row sub"><div><strong>Style</strong><p>Changes apply to the running overlay immediately.</p></div>
-      <button onclick={() => store.resetOverlayStyle()}><Icon name="rotate-ccw" />Reset to defaults</button></div>
+    <div class="setting-row sub"><div><strong>{t('settings.style')}</strong><p>{t('settings.styleDesc')}</p></div>
+      <button onclick={() => store.resetOverlayStyle()}><Icon name="rotate-ccw" />{t('settings.resetStyle')}</button></div>
     <div class="setting-row">
-      <div><strong>Corner radius</strong><p>0 – {maxRadius(st.width, st.height)} px</p></div>
-      <span class="ov-num"><TextSetting label="Corner radius" numeric value={st.radius} commit={(v) => commitNumber('radius', v)} /></span>
+      <div><strong>{t('settings.radius')}</strong><p>0 – {maxRadius(st.width, st.height)} px</p></div>
+      <span class="ov-num"><TextSetting label={t('settings.radius')} numeric value={st.radius} commit={(v) => commitNumber('radius', v)} /></span>
     </div>
     <div class="setting-row">
-      <div><strong>Background colour</strong></div>
+      <div><strong>{t('settings.background')}</strong></div>
       <div class="ctl">
-        <input type="color" aria-label="Background colour" value={st.background.toLowerCase()}
+        <input type="color" aria-label={t('settings.background')} value={st.background.toLowerCase()}
           oninput={(e) => store.setOverlayStyle({ background: e.currentTarget.value.toUpperCase() })} />
-        <span class="ov-hex"><TextSetting label="Background hex" value={st.background} commit={(v) => commitHex('background', v)} /></span>
+        <span class="ov-hex"><TextSetting label={t('settings.backgroundHex')} value={st.background} commit={(v) => commitHex('background', v)} /></span>
       </div>
     </div>
     <div class="setting-row">
-      <div><strong>Text colour</strong><p>Empty = status colours (green / gray / red).</p></div>
+      <div><strong>{t('settings.textColour')}</strong><p>{t('settings.textColourDesc')}</p></div>
       <div class="ctl">
-        <input type="color" aria-label="Text colour" value={(st.text_color || STATUS_TEXT_FALLBACK).toLowerCase()}
+        <input type="color" aria-label={t('settings.textColour')} value={(st.text_color || STATUS_TEXT_FALLBACK).toLowerCase()}
           oninput={(e) => store.setOverlayStyle({ text_color: e.currentTarget.value.toUpperCase() })} />
-        <span class="ov-hex"><TextSetting label="Text hex" placeholder="auto" value={st.text_color} commit={(v) => commitHex('text_color', v)} /></span>
+        <span class="ov-hex"><TextSetting label={t('settings.textHex')} placeholder={t('settings.autoColour')} value={st.text_color} commit={(v) => commitHex('text_color', v)} /></span>
       </div>
     </div>
     <div class="setting-row">
-      <div><strong>Background opacity</strong><p>Only the background fades; text stays solid.</p></div>
+      <div><strong>{t('settings.backgroundOpacity')}</strong><p>{t('settings.backgroundOpacityDesc')}</p></div>
       <div class="ctl">
-        <input type="range" min="0" max="100" step="1" aria-label="Background opacity" value={pct(st.background_opacity)}
+        <input type="range" min="0" max="100" step="1" aria-label={t('settings.backgroundOpacity')} value={pct(st.background_opacity)}
           oninput={(e) => store.setOverlayStyle({ background_opacity: Number(e.currentTarget.value) / 100 })} />
         <span class="ov-pct" data-testid="bg-opacity-label">{pct(st.background_opacity)}%</span>
       </div>
     </div>
     <div class="setting-row">
-      <div><strong>Overall opacity</strong><p>Everything fades together (min {pct(OVERLAY_LIMITS.minOpacity)}%).</p></div>
+      <div><strong>{t('settings.overallOpacity')}</strong><p>{t('settings.overallOpacityDesc', { min: pct(OVERLAY_LIMITS.minOpacity) })}</p></div>
       <div class="ctl">
-        <input type="range" min={pct(OVERLAY_LIMITS.minOpacity)} max="100" step="1" aria-label="Overall opacity" value={pct(st.opacity)}
+        <input type="range" min={pct(OVERLAY_LIMITS.minOpacity)} max="100" step="1" aria-label={t('settings.overallOpacity')} value={pct(st.opacity)}
           oninput={(e) => store.setOverlayStyle({ opacity: Number(e.currentTarget.value) / 100 })} />
         <span class="ov-pct" data-testid="opacity-label">{pct(st.opacity)}%</span>
       </div>
     </div>
     <div class="setting-row">
-      <div><strong>Size (px)</strong><p>Width {OVERLAY_LIMITS.minWidth}–{OVERLAY_LIMITS.maxWidth} · height {OVERLAY_LIMITS.minHeight}–{OVERLAY_LIMITS.maxHeight}</p></div>
+      <div><strong>{t('settings.size')}</strong><p>{t('settings.sizeLimits', { minW: OVERLAY_LIMITS.minWidth, maxW: OVERLAY_LIMITS.maxWidth, minH: OVERLAY_LIMITS.minHeight, maxH: OVERLAY_LIMITS.maxHeight })}</p></div>
       <div class="ctl">
-        <span class="ov-num"><TextSetting label="Width" numeric value={st.width} commit={(v) => commitNumber('width', v)} /></span>
+        <span class="ov-num"><TextSetting label={t('settings.width')} numeric value={st.width} commit={(v) => commitNumber('width', v)} /></span>
         <span aria-hidden="true">×</span>
-        <span class="ov-num"><TextSetting label="Height" numeric value={st.height} commit={(v) => commitNumber('height', v)} /></span>
+        <span class="ov-num"><TextSetting label={t('settings.height')} numeric value={st.height} commit={(v) => commitNumber('height', v)} /></span>
       </div>
     </div>
     <div class="setting-row">
-      <div><strong>Position (px)</strong><p>Screen coordinates: 0,0 is the primary monitor's top-left (the virtual desktop can be negative). Dragging updates these.</p></div>
+      <div><strong>{t('settings.position')}</strong><p>{t('settings.positionDesc')}</p></div>
       <div class="ctl">
         <span class="ov-num"><TextSetting label="X" numeric value={st.x} commit={(v) => commitNumber('x', v)} /></span>
         <span class="ov-num"><TextSetting label="Y" numeric value={st.y} commit={(v) => commitNumber('y', v)} /></span>

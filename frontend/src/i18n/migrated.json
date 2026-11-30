@@ -18,5 +18,9 @@
   "src/lib/store.svelte.ts",
   "src/lib/loader.ts",
   "src/api/client.ts",
-  "src/main.ts"
+  "src/main.ts",
+  "src/components/Settings.svelte",
+  "src/components/OverlayStyle.svelte",
+  "src/components/ProcessPicker.svelte",
+  "src/lib/overlayStyle.ts"
 ]

@@ -560,9 +560,161 @@
    "native"
   ]
  },
+ "settings.afterRestart": {
+  "en": "takes effect after restart",
+  "vi": "áp dụng sau khởi động lại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.appearance": {
+  "en": "Appearance",
+  "vi": "Giao diện",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.autoActive": {
+  "en": "Auto-active when game focused",
+  "vi": "Tự kích hoạt khi focus game",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.autoActiveDesc": {
+  "en": "Automatically activate when the game has focus.",
+  "vi": "Tự kích hoạt khi game được focus.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.autoColour": {
+  "en": "auto",
+  "vi": "tự động",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.background": {
+  "en": "Background colour",
+  "vi": "Màu nền",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.backgroundHex": {
+  "en": "Background hex",
+  "vi": "Mã màu nền",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.backgroundOpacity": {
+  "en": "Background opacity",
+  "vi": "Độ mờ nền",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.backgroundOpacityDesc": {
+  "en": "Only the background fades; text stays solid.",
+  "vi": "Chỉ làm mờ nền; giữ rõ chữ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.captureDesc": {
+  "en": "Captures the cursor position.",
+  "vi": "Lấy tọa độ con trỏ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.captureHotkey": {
+  "en": "Capture hotkey",
+  "vi": "Hotkey lấy tọa độ",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
  "settings.captureLabel": {
   "en": "Capture {label}",
   "vi": "Gán phím cho {label}"
+ },
+ "settings.checkUpdates": {
+  "en": "Check for updates",
+  "vi": "Kiểm tra cập nhật",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.checking": {
+  "en": "Checking…",
+  "vi": "Đang kiểm tra…",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.configuration": {
+  "en": "Configuration",
+  "vi": "Cấu hình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.dark": {
+  "en": "Dark",
+  "vi": "Tối",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.filterPlaceholder": {
+  "en": "Filter by name or title",
+  "vi": "Lọc theo tên hoặc tiêu đề",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.filterProcesses": {
+  "en": "Filter processes",
+  "vi": "Lọc tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.gameFocus": {
+  "en": "Game focus",
+  "vi": "Focus game",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.globalHotkey": {
+  "en": "Global hotkey",
+  "vi": "Hotkey chung",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.height": {
+  "en": "Height",
+  "vi": "Cao",
+  "scope": [
+   "web"
+  ]
  },
  "settings.hotkeyBusy": {
   "en": "Cannot record now",
@@ -605,10 +757,54 @@
   "en": "Could not register the new hotkey and could not restore the previous one. Restart the app.",
   "vi": "Không đăng ký được hotkey mới và cũng không khôi phục được hotkey cũ. Hãy khởi động lại ứng dụng."
  },
+ "settings.install": {
+  "en": "Install",
+  "vi": "Cài ngay",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installUpdate": {
+  "en": "Install update",
+  "vi": "Cài bản cập nhật",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installing": {
+  "en": "Installing…",
+  "vi": "Đang cài…",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.installingUpdate": {
+  "en": "Installing update",
+  "vi": "Đang cài bản cập nhật",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.invalidValue": {
   "en": "Invalid value",
   "vi": "Giá trị không hợp lệ",
   "tight": true
+ },
+ "settings.keyDuration": {
+  "en": "Key press duration (ms)",
+  "vi": "Thời gian nhấn phím (ms)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.keyDurationLabel": {
+  "en": "Key press duration",
+  "vi": "Thời gian nhấn phím",
+  "scope": [
+   "web"
+  ]
  },
  "settings.language": {
   "en": "Language",
@@ -629,6 +825,384 @@
   "vi": "Tiếng Việt",
   "same": true,
   "why": "endonym, shown in its own language"
+ },
+ "settings.license": {
+  "en": "License",
+  "vi": "Giấy phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.licensed": {
+  "en": "Licensed",
+  "vi": "Đã cấp phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.light": {
+  "en": "Light",
+  "vi": "Sáng",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.machineInfo": {
+  "en": "Machine {mac} · {version} · WebView2 {runtime}",
+  "vi": "Máy {mac} · {version} · WebView2 {runtime}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.notLicensed": {
+  "en": "Not licensed",
+  "vi": "Chưa cấp phép",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.offline": {
+  "en": "Can't reach GitHub",
+  "vi": "Không kết nối được GitHub",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overallOpacity": {
+  "en": "Overall opacity",
+  "vi": "Độ mờ chung",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overallOpacityDesc": {
+  "en": "Everything fades together (min {min}%).",
+  "vi": "Làm mờ toàn bộ (tối thiểu {min}%).",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overlay": {
+  "en": "Overlay",
+  "vi": "Overlay",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Established overlay loanword"
+ },
+ "settings.overlayDesc": {
+  "en": "Show the on-screen status overlay feature.",
+  "vi": "Hiện trạng thái trên màn hình.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overlayDraggable": {
+  "en": "Overlay draggable",
+  "vi": "Cho phép kéo overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayEnabled": {
+  "en": "Overlay enabled",
+  "vi": "Bật overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayHotkey": {
+  "en": "Overlay hotkey",
+  "vi": "Hotkey overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.overlayVisible": {
+  "en": "Overlay visible",
+  "vi": "Hiện overlay",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.pickProcess": {
+  "en": "Pick from running processes",
+  "vi": "Chọn tiến trình đang chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.position": {
+  "en": "Position (px)",
+  "vi": "Vị trí (px)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.positionDesc": {
+  "en": "Screen coordinates: 0,0 is the primary monitor's top-left (the virtual desktop can be negative). Dragging updates these.",
+  "vi": "Tọa độ 0,0 là góc trên trái màn hình chính (tọa độ màn hình ảo có thể âm). Kéo overlay sẽ cập nhật các giá trị này.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processDesc": {
+  "en": "Executable that must be in the foreground.",
+  "vi": "Tệp .exe phải là cửa sổ đang được focus.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processEmpty": {
+  "en": "No windows found.",
+  "vi": "Không tìm thấy cửa sổ nào.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processIncomplete": {
+  "en": "List incomplete. Refresh or type a name.",
+  "vi": "Danh sách thiếu. Tải lại hoặc nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processName": {
+  "en": "Game process name",
+  "vi": "Tên tiến trình game",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.processNoMatches": {
+  "en": "No matches.",
+  "vi": "Không có kết quả.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processPartial": {
+  "en": "List is partial. Refresh or type a name.",
+  "vi": "Danh sách chưa đầy đủ. Tải lại hoặc nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processReadError": {
+  "en": "Couldn't read the process list. You can still type a name.",
+  "vi": "Không đọc được tiến trình. Bạn vẫn có thể nhập tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processSaveError": {
+  "en": "Couldn't save that name.",
+  "vi": "Không lưu được tên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.processes": {
+  "en": "Processes",
+  "vi": "Tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.radius": {
+  "en": "Corner radius",
+  "vi": "Bo góc",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.rateLimited": {
+  "en": "GitHub rate limit reached",
+  "vi": "Đã hết lượt gọi GitHub",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.refreshProcesses": {
+  "en": "Refresh process list",
+  "vi": "Tải lại tiến trình",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.resetStyle": {
+  "en": "Reset to defaults",
+  "vi": "Đặt lại mặc định",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.restartRequired": {
+  "en": "restart required",
+  "vi": "cần khởi động lại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.runningProcesses": {
+  "en": "Running processes",
+  "vi": "Tiến trình đang chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.scriptsDir": {
+  "en": "Scripts directory",
+  "vi": "Thư mục script",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.size": {
+  "en": "Size (px)",
+  "vi": "Kích thước (px)",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.sizeLimits": {
+  "en": "Width {minW}–{maxW} · height {minH}–{maxH}",
+  "vi": "Rộng {minW}–{maxW} · cao {minH}–{maxH}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.style": {
+  "en": "Style",
+  "vi": "Kiểu dáng",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.styleDesc": {
+  "en": "Changes apply to the running overlay immediately.",
+  "vi": "Áp dụng ngay cho overlay đang chạy.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.subtitle": {
+  "en": "Appearance and game focus behavior.",
+  "vi": "Giao diện và focus game.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.system": {
+  "en": "System",
+  "vi": "Theo hệ thống",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.textColour": {
+  "en": "Text colour",
+  "vi": "Màu chữ",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.textColourDesc": {
+  "en": "Empty = status colours (green / gray / red).",
+  "vi": "Trống = màu trạng thái (xanh lá / xám / đỏ).",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.textHex": {
+  "en": "Text hex",
+  "vi": "Mã màu chữ",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.theme": {
+  "en": "Theme",
+  "vi": "Chủ đề",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Compact Settings row or control; verified in C4 layout matrix"
+ },
+ "settings.themeDesc": {
+  "en": "Choose how supcua looks on your desktop.",
+  "vi": "Chọn giao diện supcua trên máy.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.upToDate": {
+  "en": "Up to date ({current})",
+  "vi": "Đã là bản mới nhất ({current})",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateAvailable": {
+  "en": "Update available v{tag}",
+  "vi": "Có bản mới v{tag}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateError": {
+  "en": "Update check failed",
+  "vi": "Kiểm tra cập nhật thất bại",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.updateInstalling": {
+  "en": "Installing v{tag}… {pct}%",
+  "vi": "Đang cài v{tag}… {pct}%",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.version": {
+  "en": "Version",
+  "vi": "Bản",
+  "scope": [
+   "web"
+  ],
+  "tight": true,
+  "ctx": "Version row next to compact update controls; minimum-width label"
+ },
+ "settings.width": {
+  "en": "Width",
+  "vi": "Rộng",
+  "scope": [
+   "web"
+  ]
  },
  "tray.autoActive": {
   "en": "Auto Active",
