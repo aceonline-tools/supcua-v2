@@ -1,0 +1,88 @@
+[
+  {
+    "mode": "Toggle",
+    "viewport": [
+      720,
+      240
+    ],
+    "checked": 38,
+    "unreachable": [],
+    "ports": [
+      {
+        "client": 142,
+        "scroll": 344
+      },
+      {
+        "client": 140,
+        "scroll": 344
+      }
+    ],
+    "horizontal": [
+      1046,
+      692
+    ],
+    "root": [
+      720,
+      720,
+      240,
+      240
+    ],
+    "doc": [
+      720,
+      720,
+      240,
+      240
+    ],
+    "rootScroll": [
+      0,
+      0
+    ],
+    "docScroll": [
+      0,
+      0
+    ]
+  },
+  {
+    "mode": "Separate",
+    "viewport": [
+      720,
+      240
+    ],
+    "checked": 39,
+    "unreachable": [],
+    "ports": [
+      {
+        "client": 142,
+        "scroll": 344
+      },
+      {
+        "client": 140,
+        "scroll": 344
+      }
+    ],
+    "horizontal": [
+      1046,
+      692
+    ],
+    "root": [
+      720,
+      720,
+      240,
+      240
+    ],
+    "doc": [
+      720,
+      720,
+      240,
+      240
+    ],
+    "rootScroll": [
+      0,
+      0
+    ],
+    "docScroll": [
+      0,
+      0
+    ]
+  }
+]
