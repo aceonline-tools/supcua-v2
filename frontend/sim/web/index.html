@@ -32,7 +32,8 @@
   .win .title .g:not(:last-child):hover { background: #ffffff22; }
   .win .client { position: absolute; background: #fff; overflow: hidden; }
   .win .client iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
-  .win .blocker { position: absolute; inset: 0; z-index: 4; background: transparent; display: none; cursor: not-allowed; }
+  .win .blocker { position: absolute; inset: 0; z-index: 4; background: #000a; display: none; cursor: not-allowed; }
+  .win[data-role="main"] .blocker { background: transparent; }
   .win[data-blocked="true"] .blocker { display: block; }
   .win[data-blocked="true"] iframe { pointer-events: none; }
   .h { position: absolute; touch-action: none; }

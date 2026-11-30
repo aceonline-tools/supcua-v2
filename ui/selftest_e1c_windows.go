@@ -448,6 +448,9 @@ func (s *SelfTest) realEditorSuite() {
 	if !s.estep("existing script opens the real editor page", err == nil && !enabledWhile, fmt.Sprintf("err=%v mainEnabledWhileOpen=%v %s", err, enabledWhile, m)) {
 		return
 	}
+	if !s.reloadMainForBlur() {
+		return
+	}
 	s.shot("2-existing-natural-editor", h)
 
 	win.SetWindowPos(win.HWND(h), 0, 0, 0, 200, 150, win.SWP_NOMOVE|win.SWP_NOZORDER|win.SWP_NOACTIVATE)
@@ -532,7 +535,23 @@ func (s *SelfTest) realEditorSuite() {
 		win.PostMessage(win.HWND(h), win.WM_CLOSE, 0, 0)
 		_, gone = s.waitEditorGone(h, 15*time.Second)
 		s.estep("and closed again", gone && waitFor(3*time.Second, s.UI.MainEnabled), "")
+		s.assertMainBlur("clean close without edits", false)
 	}
+	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
+	// Distinct dirty discard path: an empty name cannot be saved, so the real
+	// guard shows DiscardDialog and its discard button reports closeDecision.
+	h, _, _, err = s.openRealEditor(id)
+	if !s.estep("open real editor for dirty discard", err == nil, fmt.Sprint(err)) {
+		return
+	}
+	if err = s.setEditorName(""); err != nil {
+		s.estep("dirty discard name", false, err.Error())
+		return
+	}
+	_, err = s.driveEd(`(async function(){var close=document.querySelector('.editor-foot .primary');if(!close)throw new Error('missing Close');close.click();var selector='[aria-labelledby="dc-title"] .dialog-footer button:not(.primary)';var button=document.querySelector(selector);if(!button){button=await new Promise(function(resolve,reject){var timer=setTimeout(function(){observer.disconnect();reject(new Error('discard dialog missing'))},5000);var observer=new MutationObserver(function(){var b=document.querySelector(selector);if(b){clearTimeout(timer);observer.disconnect();resolve(b)}});observer.observe(document.body,{childList:true,subtree:true})})}setTimeout(function(){button.click()},0);return true})()`, 8*time.Second)
+	_, gone = s.waitEditorGone(h, 15*time.Second)
+	s.estep("dirty real editor closes through DiscardDialog", err == nil && gone, fmt.Sprint(err))
+	s.assertMainBlur("dirty discard close", false)
 	waitFor(5*time.Second, func() bool { return !s.EditOpen() })
 	s.e1cScriptID = id
 }
@@ -585,6 +604,7 @@ func (s *SelfTest) shutdownWithRealEditor() bool {
 	if !s.estep("shutdown with the editor open: open, dirty, unresponsive", err == nil, fmt.Sprint(err)) {
 		return false
 	}
+	s.assertMainBlur("shutdown prepared with editor open", true)
 	s.shutdownHWND, s.shutdownName = h, "E1c Shutdown Draft"
 	s.shutdownBefore = len(s.draftsNamed(s.shutdownName))
 	s.shutdownStart = time.Now()

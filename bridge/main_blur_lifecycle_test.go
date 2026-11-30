@@ -9,7 +9,7 @@ import (
 // UI.SetMainEnabled publishes the blur signal for every EnableMain operation.
 // Prove the production controller reaches that operation on all teardown paths.
 func TestMainBlurNativeSourceLifecycle(t *testing.T) {
-	for _, path := range []string{"save", "discard", "close", "error-recovery", "session-closed", "shutdown", "watchdog"} {
+	for _, path := range []string{"save", "discard", "error-recovery", "shutdown", "watchdog"} {
 		t.Run(path, func(t *testing.T) {
 			e := newEdRig(t, edScript("a"))
 			e.openAll(t, "a")

@@ -14,8 +14,8 @@ PLAYWRIGHT_DIR=/path/to/playwright-install node sim/e2e/main-blur.mjs http://127
 
 ## Lifecycle proof
 
-- `bridge/main_blur_lifecycle_test.go`: actual controller open + save, discard, host Close, renderer error recovery, session close, forced app shutdown, watchdog close, synchronous create rollback, and main renderer reset followed by editor recovery.
-- `frontend/src/lib/mainBlur.test.ts`: actual AppStore + App mount through shared MockHub: each close signal clears its blur class; disabled state restored for a newly attached main store; hotkey-gate changes and editor-ready never control main blur.
+- `bridge/main_blur_lifecycle_test.go`: actual controller open + save, discard, renderer error recovery, forced app shutdown, watchdog close, synchronous create rollback, and main renderer reset followed by editor recovery. Duplicate close/session-close aliases were removed; they had exercised the discard branch.
+- `frontend/src/lib/mainBlur.test.ts`: actual AppStore + App mount through shared MockHub: save, discard and renderer failure clear the blur class; disabled state restores for a newly attached main store even when boot, state, script-list or settings initialization fails; hotkey-gate changes and editor-ready never control main blur. Shutdown/reset aliases were removed because MockHub did not exercise distinct shutdown/reset behavior.
 - `ui/webview/main_modality_test.go`: no synchronous delivery on the open path; queued callback reads current native enablement after intervening recovery; main ready resends disabled state for first attach and reload, then enabled state after close; editor ready sends no main state.
 - `negative-proof.txt`: deliberately skipping the clear made eight tests fail (exit 1). Production source restored; full suite subsequently passed.
 
@@ -38,4 +38,4 @@ The added open-path work is one nonblocking queue post. The Win32 read, encoding
 - Windows amd64 cross-compile of ui, ui/webview and bridge test binaries: pass (`GOOS=windows GOARCH=amd64 go test ... -run '^$' -exec=true`); execution intentionally skipped on macOS.
 - Browser e2e: six combinations passed; no page errors, no box or scrollbar changes.
 
-Windows runtime assertions were added to the existing CI realEditorSuite: main DOM class plus computed filter and native enabled bit during editor open, after normal save close, and after watchdog recovery. These are compiled locally but have not run on macOS. CI is watched by Lead.
+Windows runtime assertions were added to the existing CI realEditorSuite: main root/content existence, DOM class, computed filter and native enabled bit during editor open, after normal save close, after a dirty DiscardDialog close, after clean close without edits, after watchdog recovery, and after a real main Reload followed by its app.ready while editor remains open. A channel observes the actual reload-ready call; no retry loop is added. The existing native shutdown-with-editor-open case now also asserts blur before shutdown. These are compiled locally but have not run on macOS. CI is watched by Lead. Shutdown limitation: after the ordered shutdown destroys the main WebView, no DOM remains to assert an off state; native post-shutdown DOM clearing is not claimed. The controller unit test verifies re-enablement during forced shutdown, and the existing native AfterRun checks destruction/recovery.

@@ -20,16 +20,15 @@ async function setup() {
 }
 
 describe('main content blur follows native modality', () => {
-  for (const path of ['save', 'discard', 'close', 'error-recovery', 'session-closed', 'editor-renderer-reset', 'shutdown'] as const) {
+  for (const path of ['save', 'discard', 'error-recovery'] as const) {
     it(`opens blurred and clears on ${path}`, async () => {
       const s = await setup();
       try {
         expect(s.store.mainEnabled).toBe(false);
         expect(s.target.querySelector('.main-content')?.classList.contains('editor-blocked')).toBe(true);
-        if (path === 'error-recovery' || path === 'editor-renderer-reset') s.hub.failWindow('renderer', 'test recovery');
+        if (path === 'error-recovery') s.hub.failWindow('renderer', 'test recovery');
         else {
           if (path === 'save') await s.ed.call('editor.save', { sessionId: s.session.sessionId, script: s.session.script });
-          if (path === 'close' || path === 'shutdown') s.hub.hostCloseRequest();
           await s.ed.call('editor.closeDecision', { sessionId: s.session.sessionId, decision: path === 'save' ? 'saved' : 'discard' });
         }
         await tick();
@@ -49,6 +48,31 @@ describe('main content blur follows native modality', () => {
       reloaded.dispose();
     } finally { s.store.dispose(); await unmount(s.app); s.target.remove(); }
   });
+  for (const failedMethod of ['app.getBootState', 'state.get', 'scripts.list', 'settings.get']) {
+    it(`resyncs native modality after reload when ${failedMethod} fails`, async () => {
+      const s = await setup();
+      let reloaded: AppStore | undefined;
+      try {
+        const transport = s.hub.transport('main');
+        const calls: string[] = [];
+        reloaded = new AppStore(createClient({
+          subscribe: transport.subscribe,
+          async call(method, params) {
+            calls.push(method);
+            if (method === failedMethod) throw new Error('test initialization failure');
+            return transport.call(method, params);
+          },
+        }));
+        await reloaded.init();
+        expect(reloaded.error).not.toBeNull();
+        expect(reloaded.loaded).toBe(true);
+        expect(calls.filter(m => m === 'app.ready')).toHaveLength(1);
+        expect(reloaded.mainEnabled).toBe(false);
+        s.hub.failWindow('renderer', 'recovery');
+        expect(reloaded.mainEnabled).toBe(true);
+      } finally { reloaded?.dispose(); s.store.dispose(); await unmount(s.app); s.target.remove(); }
+    });
+  }
   it('ignores hotkey-gate and editor-only signals in the editor window', async () => {
     const s = await setup();
     try {

@@ -187,16 +187,21 @@ export class AppStore {
     try {
       this.boot = await this.api.call('app.getBootState');
       if (this.boot.mode !== 'main') {
-        await this.api.call('app.ready');
+        if (this.role === 'editor') await this.api.call('app.ready');
         return;
       }
       this.state = await this.api.call('state.get');
       this.applyTheme();
       await Promise.all([this.role === 'main' ? this.loadScripts() : Promise.resolve(), this.loadSettings()]);
-      await this.api.call('app.ready');
+      if (this.role === 'editor') await this.api.call('app.ready');
     } catch (e) {
       this.error = toErrorRef(e);
     } finally {
+      // Native modality must resync after a main-page reload even if any load failed.
+      if (this.role === 'main') {
+        try { await this.api.call('app.ready'); }
+        catch (e) { this.error ??= toErrorRef(e); }
+      }
       this.loaded = true;
     }
   }
