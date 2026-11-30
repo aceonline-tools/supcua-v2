@@ -230,21 +230,23 @@
       </div>
     </div>
 
-    <div class="editor-foot"><button onclick={() => ed.openRaw()}><Icon name="braces" />Raw JSON</button><span class="spacer"></span>
+    <div class="editor-foot"><button onclick={() => ed.openRaw()}><Icon name="braces" />Raw JSON</button><div class="save-notice-slot">
+        {#if ed.saveError}
+          <span class="save-notice" role="alert" title={ed.saveError}>{ed.saveError}</span>
+          <button class="dismiss-save-error" aria-label="Dismiss save error" onclick={() => ed.saveError = null}><Icon name="x" /></button>
+        {/if}
+      </div>
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />Close</button></div>
   </main>
   <ActionDialog {ed} />
   <RawEditorDialog {ed} />
   <ConflictDialog {ed} />
   <DiscardDialog {ed} />
-  {#if ed.saveError}
-    <div class="save-toast" role="alert"><strong>Script not saved</strong><span>{ed.saveError}</span><button aria-label="Dismiss save error" onclick={() => ed.saveError = null}><Icon name="x" /></button></div>
-  {/if}
 {/if}
 
 <style>
-  .save-toast { position: fixed; bottom: 16px; right: 16px; z-index: 1001; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; max-width: 360px; padding: 12px 14px; border: 1px solid var(--danger, #b83b42); border-radius: 6px; background: var(--surface); color: var(--text, #eee); box-shadow: 0 4px 18px #0004; font-size: 12px; }
-  .save-toast strong { font-size: 12px; font-weight: var(--w-title); }
-  .save-toast span { grid-column: 1; }
-  .save-toast button { grid-column: 2; grid-row: 1 / 3; align-self: start; padding: 0 4px; }
+  .editor-foot { height: var(--ctl-h); }
+  .save-notice-slot { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; height: var(--ctl-h); margin: 0 12px; }
+  .save-notice { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--danger); font-size: 12px; }
+  .dismiss-save-error { flex: none; padding: 0 4px; }
 </style>
