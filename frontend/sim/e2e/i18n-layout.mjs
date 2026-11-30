@@ -135,7 +135,9 @@ function compareMetrics(en, vi) {
     if (sized) out.push({ kind: 'layout-jump', selector: k, detail: `en ${a[0]}x${a[1]} -> vi ${b[0]}x${b[1]}` });
     if (!!a !== !!b) out.push({ kind: 'layout-jump', selector: k, detail: 'present in one language only' });
   }
-  if (en.lines.length === vi.lines.length) {
+  if (en.lines.length !== vi.lines.length) {
+    out.push({ kind: 'lines-length-mismatch', selector: 'text-blocks', detail: `en ${en.lines.length} blocks -> vi ${vi.lines.length}` });
+  } else {
     en.lines.forEach(([key, n], i) => { if (vi.lines[i][1] > n) out.push({ kind: 'wrap', selector: key, detail: `en ${n} line(s) -> vi ${vi.lines[i][1]} (${vi.lines[i][2]})` }); });
   }
   for (const k of ['page', 'main']) if (!en.scrolls[k] && vi.scrolls[k]) out.push({ kind: 'scroll', selector: k, detail: 'scrolls in vi only' });
@@ -154,8 +156,27 @@ async function runSurface(page, surface, lang) {
   if (surface.copied) { await page.locator('.copy-btn').click(); await settle(page); }
   if (surface.id.startsWith('settings-update-')) await page.locator('.upd-ctl').scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(outDir, `${page.viewportSize().width}x${page.viewportSize().height}-${surface.id}-${lang}.png`) });
-  const violations = await page.evaluate(async () => (await import('/src/lib/layoutScan.ts')).scanLayout(window));
   const metrics = await metricsOf(page);
+  const violations = await page.evaluate(async (settings) => {
+    const { scanLayout } = await import('/src/lib/layoutScan.ts');
+    const initial = scanLayout(window).map(v => ({ ...v, scanTarget: 'initial' }));
+    if (!settings) return initial;
+    // Scan every row in its own scroll position. Filter to the row's descendants so
+    // unrelated offscreen rows do not mask genuine inner-container clipping.
+    const rows = [...document.querySelectorAll('.setting-row')];
+    for (const [index, row] of rows.entries()) {
+      row.scrollIntoView({ block: 'center', inline: 'nearest' });
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const all = [...document.querySelectorAll('*')];
+      const indices = new Set(all.flatMap((el, i) => row.contains(el) ? [i] : []));
+      const findings = scanLayout(window).filter(v => {
+        const match = v.selector.match(/element-index=(\d+)/);
+        return match && indices.has(Number(match[1]));
+      });
+      initial.push(...findings.map(v => ({ ...v, scanTarget: `setting-row-${index}` })));
+    }
+    return initial;
+  }, surface.id.startsWith('settings'));
   return { violations, metrics };
 }
 
@@ -205,11 +226,12 @@ for (const scaling of [100, 125, 150]) {
     for (const surface of SURFACES) {
       const en = await runSurface(page, surface, 'en');
       const vi = await runSurface(page, surface, 'vi');
-      const key = (v) => `${v.kind}|${v.selector.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]')}`;
+      const normal = value => value.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]');
+      const key = v => `${v.scanTarget ?? 'initial'}|${v.kind}|${normal(v.selector)}|${v.kind === 'text-outside-clip' ? normal(v.detail) : ''}`;
       const seen = new Set(en.violations.map(key));
       for (const v of vi.violations) {
         v.classification = seen.has(key(v)) ? 'pre-existing en layout issue' : 'real vi regression';
-        v.classificationReason = seen.has(key(v)) ? 'Same kind and element-index in English at this viewport and surface.' : 'Absent from English at this viewport and element-index.';
+        v.classificationReason = seen.has(key(v)) ? 'Same scan target, kind, element-index and clipping ancestor in English at this viewport and surface.' : 'Absent from English for this scan target, viewport, element-index and clipping ancestor.';
       }
       const regress = [...vi.violations.filter((v) => !seen.has(key(v))), ...compareMetrics(en.metrics, vi.metrics).map((v) => ({ ...v, classification: 'real vi regression' }))];
       report.enTotal += en.violations.length;
@@ -262,6 +284,7 @@ for (const scaling of [100, 125, 150]) {
     combo.loader = loaderResults;
     await ctx.close();
     report.combos.push(combo);
+    fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(report, null, 1) + '\n');
     console.log(`${scaling}% ${kind} ${vp.w}x${vp.h}: ${combo.surfaces.reduce((n, s) => n + s.regressions.length, 0)} vi regressions, ${combo.surfaces.reduce((n, s) => n + s.viViolations.length, 0)} vi / ${combo.surfaces.reduce((n, s) => n + s.enViolations.length, 0)} en violations, loader ${loaderResults.map((l) => `${l.state}=${l.texts.st}/${l.texts.go}`).join(' ')}`);
   }
 }
@@ -324,9 +347,9 @@ const lines = [
   '', `Surfaces: ${SURFACES.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
   'Regression = a layoutScan violation absent in en, or (compared with en on the same surface) a changed size of sidebar/page-head/status/toolbar/table-foot/notices/dialog, any text block with more lines, or a page/main that scrolls only in vi.',
 ];
-const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id} ${v.scanTarget ?? 'initial'}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
 const loaderList = report.combos.flatMap((c) => c.loader.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} loader-${s.state}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
-lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression.');
+lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression. Settings rows are re-scanned after individually scrolling into view; matching includes the scroll target and clipping ancestor.');
 fs.writeFileSync(path.join(outDir, 'overflow-report.md'), lines.join('\n') + '\n');
 console.log(`vi regressions: ${report.regressions} (report: ${path.join(outDir, 'overflow-report.md')})`);
 process.exit(report.regressions ? 1 : 0);

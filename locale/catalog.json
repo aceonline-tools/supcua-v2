@@ -585,7 +585,7 @@
  },
  "settings.autoActive": {
   "en": "Auto-active when game focused",
-  "vi": "Tự bật khi focus game",
+  "vi": "Tự kích hoạt khi focus game",
   "scope": [
    "web"
   ],
@@ -594,7 +594,7 @@
  },
  "settings.autoActiveDesc": {
   "en": "Automatically activate when the game has focus.",
-  "vi": "Tự bật khi game được focus.",
+  "vi": "Tự kích hoạt khi game được focus.",
   "scope": [
    "web"
   ]
@@ -647,7 +647,7 @@
  },
  "settings.captureHotkey": {
   "en": "Capture hotkey",
-  "vi": "Hotkey tọa độ",
+  "vi": "Hotkey lấy tọa độ",
   "scope": [
    "web"
   ],
@@ -911,7 +911,7 @@
  },
  "settings.overlayDraggable": {
   "en": "Overlay draggable",
-  "vi": "Kéo overlay",
+  "vi": "Cho phép kéo overlay",
   "scope": [
    "web"
   ],
@@ -963,21 +963,21 @@
  },
  "settings.positionDesc": {
   "en": "Screen coordinates: 0,0 is the primary monitor's top-left (the virtual desktop can be negative). Dragging updates these.",
-  "vi": "Tọa độ 0,0 là góc trên trái màn hình chính (có thể âm). Kéo để đổi vị trí.",
+  "vi": "Tọa độ 0,0 là góc trên trái màn hình chính (tọa độ màn hình ảo có thể âm). Kéo overlay sẽ cập nhật các giá trị này.",
   "scope": [
    "web"
   ]
  },
  "settings.processDesc": {
   "en": "Executable that must be in the foreground.",
-  "vi": "Tệp chạy cần ở cửa sổ trước.",
+  "vi": "Tệp .exe phải là cửa sổ đang được focus.",
   "scope": [
    "web"
   ]
  },
  "settings.processEmpty": {
   "en": "No windows found.",
-  "vi": "Không có cửa sổ.",
+  "vi": "Không tìm thấy cửa sổ nào.",
   "scope": [
    "web"
   ]
@@ -1007,7 +1007,7 @@
  },
  "settings.processPartial": {
   "en": "List is partial. Refresh or type a name.",
-  "vi": "Danh sách thiếu. Tải lại hoặc nhập tên.",
+  "vi": "Danh sách chưa đầy đủ. Tải lại hoặc nhập tên.",
   "scope": [
    "web"
   ]
@@ -1125,7 +1125,7 @@
  },
  "settings.system": {
   "en": "System",
-  "vi": "Hệ thống",
+  "vi": "Theo hệ thống",
   "scope": [
    "web"
   ]
@@ -1141,7 +1141,7 @@
  },
  "settings.textColourDesc": {
   "en": "Empty = status colours (green / gray / red).",
-  "vi": "Trống = màu trạng thái (lục / xám / đỏ).",
+  "vi": "Trống = màu trạng thái (xanh lá / xám / đỏ).",
   "scope": [
    "web"
   ]
@@ -1171,7 +1171,7 @@
  },
  "settings.upToDate": {
   "en": "Up to date ({current})",
-  "vi": "Bản mới nhất ({current})",
+  "vi": "Đã là bản mới nhất ({current})",
   "scope": [
    "web"
   ]
@@ -1185,7 +1185,7 @@
  },
  "settings.updateError": {
   "en": "Update check failed",
-  "vi": "Kiểm tra cập nhật lỗi",
+  "vi": "Kiểm tra cập nhật thất bại",
   "scope": [
    "web"
   ]

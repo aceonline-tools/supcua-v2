@@ -9,10 +9,10 @@ $ npm test (cwd /tmp/i18n-c4/frontend)
 
  Test Files  38 passed (38)
       Tests  381 passed (381)
-   Start at  11:30:12
-   Duration  5.40s (environment 54%, tests 23%, transform 12%, import 10%, worker 1%)
+   Start at  11:50:55
+   Duration  4.52s (environment 53%, tests 26%, transform 11%, import 10%)
 
-Environment  jsdom was created 38 times · 17.67s total, 54% of tracked time
+Environment  jsdom was created 38 times · 13.82s total, 53% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -44,9 +44,9 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   2.67 kB │ gzip:  1.20 kB
 dist/assets/index-B0xEkSCc.css   18.18 kB │ gzip:  4.64 kB
-dist/assets/index-P0RGihO7.js   185.14 kB │ gzip: 59.33 kB
+dist/assets/index-vr21Qwwf.js   185.28 kB │ gzip: 59.38 kB
 
-✓ built in 272ms
+✓ built in 263ms
 Exit: 0
 
 $ npm run sim:test (cwd /tmp/i18n-c4/frontend)
@@ -60,20 +60,20 @@ $ npm run sim:test (cwd /tmp/i18n-c4/frontend)
 
  Test Files  2 passed (2)
       Tests  53 passed (53)
-   Start at  11:30:20
-   Duration  81ms (import 40%, tests 25%, transform 23%, worker 11%)
+   Start at  11:51:02
+   Duration  81ms (import 40%, tests 26%, transform 22%, worker 12%)
 
 Exit: 0
 
 $ go test ./locale ./bridge ./model (cwd /tmp/i18n-c4)
-ok  	github.com/yanmad27/supcua-v2/locale	0.480s
-ok  	github.com/yanmad27/supcua-v2/bridge	3.337s
+ok  	github.com/yanmad27/supcua-v2/locale	0.426s
+ok  	github.com/yanmad27/supcua-v2/bridge	(cached)
 ok  	github.com/yanmad27/supcua-v2/model	(cached)
 Exit: 0
 
 
 $ GOOS=windows GOARCH=amd64 go build ./ui
-Exit: 0 (cross-build on macOS; no Windows runtime execution)
+Exit: 0 (cross-build only)
 
 $ git diff --check
 Exit: 0
