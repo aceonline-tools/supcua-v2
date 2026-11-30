@@ -52,11 +52,11 @@
     {#each store.rows as row (row.kind === 'group' ? 'g:' + row.group.name : row.script.id)}
       {#if row.kind === 'group'}
         <div class="tr group" role="row">
-          <div class="hit enable-cell" class:mixed={row.indeterminate} data-testid="group-enable">
-            <Toggle checked={row.checked}
-              label={t('main.enableAllIn', { name: row.group.name }) + (row.indeterminate ? ' (' + t('main.summary', { n: row.group.count, enabled: store.scripts.filter((s) => s.group === row.group.name && s.enabled).length }) + ')' : '')}
-              onchange={(v) => store.setGroupEnabled(row.group.name, v)} />
-          </div>
+          <label class="hit">
+            <input class="cb" type="checkbox" aria-label={t('main.enableAllIn', { name: row.group.name })}
+              checked={row.checked} indeterminate={row.indeterminate}
+              onchange={() => store.setGroupEnabled(row.group.name, !row.checked)} />
+          </label>
           <span>
             <button class="chev" aria-expanded={!row.collapsed} aria-label={t(row.collapsed ? 'main.expandGroup' : 'main.collapseGroup', { name: row.group.name })}
               title={t(row.collapsed ? 'main.expandGroup' : 'main.collapseGroup', { name: row.group.name })}
@@ -69,9 +69,8 @@
         <div class="tr row" class:selected={store.selectedId === sc.id} role="row" tabindex="0"
           onclick={(e) => { if (!(e.target as Element).closest('.hit')) store.select(sc.id); }} ondblclick={() => store.openEditor(sc.id)}
           onkeydown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter') store.openEditor(sc.id); else if (e.key === ' ') { e.preventDefault(); store.select(sc.id); } }}>
-          <div class="hit enable-cell" data-testid="script-enable">
-            <Toggle checked={sc.enabled} label={t('main.enableScript', { name: sc.name })} onchange={(v) => store.setEnabled(sc.id, v)} />
-          </div>
+          <label class="hit"><input class="cb" type="checkbox" aria-label={t('main.enableScript', { name: sc.name })} checked={sc.enabled}
+            onclick={(e) => e.stopPropagation()} onchange={(e) => store.setEnabled(sc.id, e.currentTarget.checked)} /></label>
           <span class="name" class:tree={row.grouped}>
             {sc.name}
             {#if store.unsaved[sc.id]}
@@ -94,9 +93,6 @@
 {/if}
 
 <style>
-  .enabled-heading { width: 38px; text-align: center; white-space: nowrap; }
-  .enable-cell { width: 38px; margin-left: 0; position: relative; }
-  /* Preserve the group's partial-state cue while reusing the standard switch. */
-  .enable-cell.mixed :global(.switch .icon) { visibility: hidden; }
-  .enable-cell.mixed::after { content: '−'; position: absolute; left: 6px; top: 6px; width: 10px; line-height: 10px; text-align: center; font-size: 12px; color: var(--bg); pointer-events: none; }
+  /* Match the checkbox hit target (22px wide, -3px inset) within its 32px column. */
+  .enabled-heading { width: 22px; margin-left: -3px; text-align: center; white-space: nowrap; }
 </style>

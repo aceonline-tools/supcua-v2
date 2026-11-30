@@ -39,30 +39,3 @@ Main-window i18n audit: `i18n-layout.mjs --main --no-visible --base http://127.0
 Compared with candidate `b36696e471feff3405c8ade4e3db5cdb542d0d88` (`pre-repair-measurements.json`), state slots remain 54px wide and text remains 51.30px en / 48.20px vi. Computed styles now confirm `overflow-x: hidden` and `text-overflow: ellipsis` in every case; full title/accessible labels remain identical. The status left padding is restored to `var(--pad-x)` (12px); right padding is reduced from 8px to 4px to preserve available width. At minimum the first content edge moves from x=199 to x=203px, aligning with the table row content. In both languages main scroll/client width stays 437/437px, status overflow stays 0px, and lock-toggle movement stays 0px. All 24 headless cases pass again. Geometry assertions now use absolute tolerance <0.5px. Catalogue context added to both lock-state IDs.
 
 All suites were rerun successfully: Go, 415 frontend tests, svelte-check, generated i18n check, 55 simulator tests, and headless status-bar matrix. The refreshed main i18n-layout audit passes with 0 Vietnamese regressions and no status findings; 55 unrelated minimum-size findings per language remain. Updated screenshots, JSON, and logs in this directory describe the repaired candidate. Browser scripts ran headless and terminated their own browser/server processes.
-
-## Standard script-list switches (latest scope addition)
-
-The enable column now uses the same unmodified `Toggle.svelte` component and 38×22px switch styling as Settings. The column is 38px (+6px), as authorized. The `On`/`Bật` header is centred over the switch (centre offset 0px); the header's baseline/height still matches the other cells. The switch uses the existing per-row `main.enableScript` label. Group controls also reuse Toggle and the existing store call; a partial group retains its minus cue and includes the existing translated enabled-count summary in its accessible name. No new strings or shared Toggle contract changes were required.
-
-The wrapper test contracts are `data-testid="script-enable"` and `data-testid="group-enable"`; select their `[role=switch]` descendants. Unit selectors and the status-bar harness were updated. Inspection of all `ui/*selftest*` and `ui/webview/*selftest*` files found no script-enable checkbox click selector requiring migration. Editor checkboxes are outside this scope and unchanged.
-
-Headless `list-switch.mjs` measures normal and unsaved/Retry rows in both languages, default/minimum, at 100/125/150%. It also verifies actual mouse and Space activation, exactly two row store calls for click+Space, preserved selection, name-click selection, group Space activation, and 0px row movement. Its immutable baseline is pre-switch commit `5b4ebf4`; before/after JSON and `before-switch-*` / `after-switch-*` screenshots are adjacent to this README.
-
-Minimum 624×381px cost, identical across DPRs:
-
-| Metric | Before | After |
-|---|---:|---:|
-| Enable column | 32px | 38px |
-| Name column | 63px | 57px |
-| Largest grouped-name spill past its cell, en and vi | 34.38px | 40.38px |
-| Largest name/Retry content spill, en | 156.92px | 162.92px |
-| Largest name/Retry content spill, vi | 165.45px | 171.45px |
-| Retry overlap with Hotkey **cell**, en | 50.84px | 50.84px |
-| Retry overlap with Hotkey **cell**, vi | 58.28px | 58.28px |
-| Retry overlap with actual hotkey chip, en and vi | 0px | 0px |
-| Retry-to-Mode gap for the widest-spilling row, en | 23.08px | 17.08px |
-| Retry-to-Mode gap for the widest-spilling row, vi | 14.55px | 8.55px |
-
-Thus the known grouped-name/content spill worsens by 6px. The Retry button moves 6px farther into the Hotkey cell while its overlap width stays unchanged; its clearance to Mode decreases by 6px. These known limits remain intentionally unfixed. The status bar still has 0px overflow, main remains without horizontal scroll, and lock toggles cause 0px movement.
-
-Latest validation: Go passes; frontend 415/415 passes with `npm test -- --maxWorkers=2 --testTimeout=30000`; svelte-check 0 errors/0 warnings; i18n check passes; simulator 55/55 passes. An initial frontend run hit the catalogue negative-proof test's default 5s timeout; the failed log is retained as `npm-test-default-timeout.log`. No test source timeout was changed. Headless status-bar cases 24/24 and list cases 24 geometry + 12 behavior pass, with 0px row movement. Main i18n-layout passes with 0 Vietnamese regressions and no status findings; 55 known minimum-size findings per language remain. All browser/server processes started for this work were stopped.
