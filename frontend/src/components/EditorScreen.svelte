@@ -132,6 +132,12 @@
         <p class="ellip">{sc.name}{#if sc.group}<span class="muted">&nbsp;/ {sc.group}</span>{/if}</p>
       </div>
       <span class="indicator" class:ok={ed.indicator.saved} role="status">{ed.indicator.saved ? '✓' : '●'} {ed.indicator.text}</span>
+      {#if ed.saveError}
+        <div class="save-toast" role="alert" title={ed.saveError}>
+          <strong>Script not saved</strong><span class="save-reason">{ed.saveError}</span>
+          <button aria-label="Dismiss save error" onclick={() => ed.saveError = null}><Icon name="x" /></button>
+        </div>
+      {/if}
     </div>
 
     <div class="editor-grid">
@@ -238,3 +244,11 @@
   <ConflictDialog {ed} />
   <DiscardDialog {ed} />
 {/if}
+
+<style>
+  .page-head { position: relative; }
+  .save-toast { position: absolute; top: 0; left: 150px; right: 180px; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; border: 1px solid var(--danger); border-radius: 5px; background: var(--surface); color: var(--text); box-shadow: 0 2px 8px #0003; font-size: 12px; line-height: 16px; z-index: 1001; }
+  .save-toast strong { flex: none; font-weight: var(--w-title); white-space: nowrap; }
+  .save-reason { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .save-toast button { flex: none; min-height: 18px; height: 18px; padding: 0 2px; }
+</style>

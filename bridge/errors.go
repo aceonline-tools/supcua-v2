@@ -15,6 +15,7 @@ const (
 	CodeNotFound           = "NOT_FOUND"
 	CodeNameEmpty          = "NAME_EMPTY"
 	CodeNameTaken          = "NAME_TAKEN"
+	CodeHotkeyInvalid      = "HOTKEY_INVALID"
 	CodeHotkeyConflict     = "HOTKEY_CONFLICT"
 	CodeHotkeyRegisterFail = "HOTKEY_REGISTER_FAILED"
 	CodeHotkeyRestoreFail  = "HOTKEY_RESTORE_FAILED"
@@ -37,6 +38,7 @@ var messages = map[string]string{
 	CodeNotFound:           "not found",
 	CodeNameEmpty:          "script name cannot be empty",
 	CodeNameTaken:          "a script with this name already exists",
+	CodeHotkeyInvalid:      "key cannot be used as a hotkey",
 	CodeHotkeyConflict:     "hotkey conflicts with another script",
 	CodeHotkeyRegisterFail: "could not register hotkey",
 	CodeHotkeyRestoreFail:  "could not restore the previous hotkey",

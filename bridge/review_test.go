@@ -275,7 +275,7 @@ func TestResetSessionEndsCaptureEditorAndIsIdempotent(t *testing.T) {
 
 // Finding 7 and minors.
 func TestHotkeyVocabularyNormalizationAndPunctuation(t *testing.T) {
-	for _, in := range []string{"Ctrl + ;", "Alt + `", "Ctrl + Shift + [", "Ctrl + \\", "LWin", "Ctrl + Space"} {
+	for _, in := range []string{"Ctrl + ;", "Alt + `", "Ctrl + Shift + [", "Ctrl + \\", "LWin", "Ctrl + Space", "Ctrl + Up"} {
 		hk, ok := ParseHotkey(in)
 		if !ok {
 			t.Errorf("%q should parse", in)
@@ -285,7 +285,7 @@ func TestHotkeyVocabularyNormalizationAndPunctuation(t *testing.T) {
 			t.Errorf("%q does not round-trip: %v", in, back)
 		}
 	}
-	for _, in := range []string{"Ctrl + Ctrl + A", "Ctrl + Up", "Ctrl + f13", "Ctrl + aa", "Shift +", "Foo + A"} {
+	for _, in := range []string{"Ctrl + Ctrl + A", "Ctrl + f13", "Ctrl + aa", "Shift +", "Foo + A"} {
 		if _, ok := ParseHotkey(in); ok {
 			t.Errorf("%q must be rejected", in)
 		}
@@ -303,9 +303,9 @@ func TestHotkeyVocabularyNormalizationAndPunctuation(t *testing.T) {
 	if mods := got["modifiers"].([]any); len(mods) != 2 || mods[0] != "ctrl" || mods[1] != "shift" || got["key"] != ";" {
 		t.Errorf("hotkey not normalised: %v", got)
 	}
-	edit["toggle_hotkey"] = map[string]any{"modifiers": []string{}, "key": "up"}
+	edit["toggle_hotkey"] = map[string]any{"modifiers": []string{}, "key": "unusable"}
 	_, err := r.call(t, "editor.save", mustJSON(map[string]any{"sessionId": sid, "script": edit}))
-	wantCode(t, err, CodeBadRequest)
+	wantCode(t, err, CodeHotkeyInvalid)
 }
 
 func TestStrictParamShapes(t *testing.T) {

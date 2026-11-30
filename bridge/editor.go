@@ -349,13 +349,16 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		return fail(newErr(CodeNameTaken))
 	}
 
-	var conflicts []HotkeyConflict
+	var conflicts []scriptHotkeyConflict
 	if !ignore { // close-time flush: keep duplicate hotkeys as is and touch no other script
 		conflicts = b.findConflicts(script, others)
 	}
 	if len(conflicts) > 0 && !override {
 		e := newErr(CodeHotkeyConflict)
-		e.Conflicts = conflicts
+		for _, conflict := range conflicts {
+			e.Conflicts = append(e.Conflicts, conflict.HotkeyConflict)
+		}
+		e.Field = conflicts[0].ownField
 		return fail(e)
 	}
 	changed := []model.Script{script}
@@ -401,7 +404,9 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	b.mu.Unlock()
 
 	if !b.queueFor(changed, sess) {
-		return fail(newErr(CodeSaveFailed))
+		e := newErr(CodeSaveFailed)
+		e.Field = "script_file"
+		return fail(e)
 	}
 	flushed := b.d.Store.FlushSaves(saveWait)
 	b.mu.Lock()
@@ -413,7 +418,9 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	}
 	b.mu.Unlock()
 	if failed || !flushed {
-		return fail(newErr(CodeSaveFailed))
+		e := newErr(CodeSaveFailed)
+		e.Field = "script_file"
+		return fail(e)
 	}
 	// Only now, with queue and flush done, is the revision saved: a failed disk write above keeps
 	// the draft (and the checkpoint) for recovery.
@@ -438,19 +445,37 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	return saveResult{Script: script, Rev: rev, SavedRev: o.rev}, nil
 }
 
-// findConflicts lists every hotkey of script that another script already uses.
-func (b *Bridge) findConflicts(script model.Script, others []model.Script) []HotkeyConflict {
-	var out []HotkeyConflict
-	for _, mine := range []*model.Hotkey{script.ToggleHotkey, script.StartHotkey, script.StopHotkey} {
-		if mine == nil {
+type scriptHotkeyConflict struct {
+	HotkeyConflict
+	ownField string
+}
+
+type scriptHotkeyField struct {
+	name   string
+	hotkey *model.Hotkey
+}
+
+func activeHotkeyFields(script model.Script) []scriptHotkeyField {
+	if script.HotkeyMode == model.HotkeyModeSeparate {
+		return []scriptHotkeyField{{"start_hotkey", script.StartHotkey}, {"stop_hotkey", script.StopHotkey}}
+	}
+	return []scriptHotkeyField{{"toggle_hotkey", script.ToggleHotkey}}
+}
+
+// findConflicts records the matched own field and checks only active fields on both scripts.
+func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scriptHotkeyConflict {
+	var out []scriptHotkeyConflict
+	for _, mine := range activeHotkeyFields(script) {
+		if mine.hotkey == nil {
 			continue
 		}
-		for _, o := range others {
-			for field, hk := range map[string]*model.Hotkey{
-				"toggle_hotkey": o.ToggleHotkey, "start_hotkey": o.StartHotkey, "stop_hotkey": o.StopHotkey,
-			} {
-				if hk != nil && b.checker.HotkeysEqual(*mine, *hk) {
-					out = append(out, HotkeyConflict{ScriptID: o.ID, Name: o.Name, Field: field, Hotkey: *hk})
+		for _, other := range others {
+			for _, theirs := range activeHotkeyFields(other) {
+				if theirs.hotkey != nil && b.checker.HotkeysEqual(*mine.hotkey, *theirs.hotkey) {
+					out = append(out, scriptHotkeyConflict{
+						HotkeyConflict: HotkeyConflict{ScriptID: other.ID, Name: other.Name, Field: theirs.name, Hotkey: *theirs.hotkey},
+						ownField:       mine.name,
+					})
 				}
 			}
 		}
@@ -459,7 +484,7 @@ func (b *Bridge) findConflicts(script model.Script, others []model.Script) []Hot
 	return out
 }
 
-func sortConflicts(c []HotkeyConflict) {
+func sortConflicts(c []scriptHotkeyConflict) {
 	for i := 1; i < len(c); i++ {
 		for j := i; j > 0 && (c[j].ScriptID < c[j-1].ScriptID ||
 			(c[j].ScriptID == c[j-1].ScriptID && c[j].Field < c[j-1].Field)); j-- {

@@ -392,7 +392,7 @@ func TestEditorSaveValidationAndConflicts(t *testing.T) {
 	_, err = save("Alpha", true)
 	wantCode(t, err, CodeNameTaken)
 	e := func() *Error { _, err := save("Beta", false); return wantCode(t, err, CodeHotkeyConflict) }()
-	if len(e.Conflicts) != 1 || e.Conflicts[0].ScriptID != "s1" || e.Conflicts[0].Field != "toggle_hotkey" {
+	if e.Field != "toggle_hotkey" || len(e.Conflicts) != 1 || e.Conflicts[0].ScriptID != "s1" || e.Conflicts[0].Field != "toggle_hotkey" {
 		t.Errorf("conflicts = %+v", e.Conflicts)
 	}
 	if len(r.store.calls()) != 0 {
@@ -425,7 +425,9 @@ func TestEditorSaveFailureReportsSaveFailedAndCloseReportsReason(t *testing.T) {
 	r.store.failIDs[edit["id"].(string)] = true
 	body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
 	_, err := r.call(t, "editor.save", string(body))
-	wantCode(t, err, CodeSaveFailed)
+	if e := wantCode(t, err, CodeSaveFailed); e.Field != "script_file" {
+		t.Fatalf("disk error field = %q", e.Field)
+	}
 
 	res := r.mustCall(t, "editor.close", `{"sessionId":"`+sid+`","autosave":true}`)
 	if res["saved"] != false || res["reason"] != "could not write script file" {
@@ -491,20 +493,23 @@ func TestInvalidParamsAreRejected(t *testing.T) {
 	wantCode(t, err, CodeNotFound)
 
 	sid, edit := openEditor(t, r, "s1")
-	for _, mutate := range []func(){
-		func() { edit["run_mode"] = "forever" },
-		func() { edit["run_mode"] = "once"; edit["hotkey_mode"] = "x" },
-		func() { edit["hotkey_mode"] = "toggle"; edit["actions"] = []any{map[string]any{"type": "format_disk"}} },
-		func() { edit["actions"] = []any{map[string]any{"type": "delay", "ms": -5}} },
-		func() {
+	for _, tc := range []struct {
+		mutate func()
+		code   string
+	}{
+		{func() { edit["run_mode"] = "forever" }, CodeBadRequest},
+		{func() { edit["run_mode"] = "once"; edit["hotkey_mode"] = "x" }, CodeBadRequest},
+		{func() { edit["hotkey_mode"] = "toggle"; edit["actions"] = []any{map[string]any{"type": "format_disk"}} }, CodeBadRequest},
+		{func() { edit["actions"] = []any{map[string]any{"type": "delay", "ms": -5}} }, CodeBadRequest},
+		{func() {
 			edit["actions"] = []any{}
 			edit["toggle_hotkey"] = map[string]any{"modifiers": []string{"super"}, "key": "a"}
-		},
+		}, CodeHotkeyInvalid},
 	} {
-		mutate()
+		tc.mutate()
 		body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
 		_, err := r.call(t, "editor.save", string(body))
-		wantCode(t, err, CodeBadRequest)
+		wantCode(t, err, tc.code)
 	}
 	_, err = r.call(t, "editor.save", `{"sessionId":"nope","script":{}}`)
 	wantCode(t, err, CodeEditorClosed)

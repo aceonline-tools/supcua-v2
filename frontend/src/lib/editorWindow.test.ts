@@ -373,7 +373,7 @@ describe('close guard', () => {
     store.editor.script!.name = 'Defense buff';
     store.editor.markDirty();
     const g = store.editor.guard();
-    await vi.waitFor(() => expect(store.editor.discardPrompt).toContain('name taken'));
+    await vi.waitFor(() => expect(store.editor.discardPrompt).toContain('Script name is already used'));
     expect(store.editor.indicator.text).toBe('Not saved: name taken');
     store.editor.keepEditing();
     await g;
