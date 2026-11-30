@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.10.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.9.0...v1.10.0) (2026-11-30)
+
+
+### Features
+
+* Vietnamese UI with live language switching ([#51](https://github.com/aceonline-tools/supcua-v2/issues/51)) ([0fceb59](https://github.com/aceonline-tools/supcua-v2/commit/0fceb596f4cde418a2c78ecbc82b65f98579d10b))
+
+
+### Bug Fixes
+
+* balance editor cards and preserve labels in a fixed window ([#55](https://github.com/aceonline-tools/supcua-v2/issues/55)) ([fb8282e](https://github.com/aceonline-tools/supcua-v2/commit/fb8282ed1bf97aef939e08adb936d8da7ee856c4))
+* save Separate-mode hotkeys with navigation keys and show why a save failed ([321586e](https://github.com/aceonline-tools/supcua-v2/commit/321586e490d6a00013fa3481f1e905318541bfe5))
+
 ## [1.9.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.8.1...v1.9.0) (2026-11-30)
 
 
