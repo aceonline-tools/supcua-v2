@@ -168,13 +168,21 @@ describe('editor window bounds (bridge/bounds.go computeEditorBounds)', () => {
     expect(b.remeasureCssW).toBe(Math.floor(((1920 - f.w) * 96) / 144));
     const small = editorBounds(10, 10, 96, workArea(100), owner, null);
     const [mw, mh] = editorMinSize(96, workArea(100));
-    expect([small.place.w, small.place.h]).toEqual([mw, mh]);
+    expect([small.place.w, small.place.h]).toEqual([mw, 10 + 39]);
+    expect(mh).toBe(1 + 39);
     expect(mw).toBe(EDITOR_MIN_CSS.w + 16);
   });
   it('uses measured size and only remembers the position (clamped into the work area)', () => {
-    const b = editorBounds(980, 760, 96, workArea(100), owner, { x: 1900, y: 1000, w: 800, h: 600 });
-    expect(b.fromMemory).toBe(false);
+    const b = editorBounds(980, 760, 96, workArea(100), owner, { x: 1800, y: 900, w: 800, h: 600 });
     expect(b.place).toEqual({ x: 924, y: 233, w: 996, h: 799 });
+  });
+  it('uses the native overlap rule for stored positions', () => {
+    const fresh=editorBounds(980,760,96,workArea(100),owner,null).place;
+    for(const rem of [{x:5000,y:5000,w:900,h:700},{x:100,y:100,w:300,h:200},{x:0,y:0,w:0,h:0}]) expect(editorBounds(980,760,96,workArea(100),owner,rem).place).toEqual(fresh);
+    expect(editorBounds(980,760,96,workArea(100),owner,{x:-700,y:-500,w:900,h:700}).place).toMatchObject({x:0,y:0});
+  });
+  it('matches native fixed editor frame metrics at all supported DPIs', () => {
+    expect([96,120,144].map(editorFrame)).toEqual([{w:16,h:39},{w:20,h:49},{w:24,h:59}]);
   });
   it('only the editor-window version gets the second window', () => {
     expect(['v1.2.1', 'v1.2.3', 'v1.3.0'].some((v) => hasEditorWindow(v as never))).toBe(false);

@@ -3,7 +3,7 @@ import type { Client } from '../api/client';
 const MAX_ROUNDS = 4;
 const clampPx = (v: number) => Math.min(8192, Math.max(1, Math.ceil(v)));
 
-// The action list reserves a scrollbar gutter. Form columns never scroll and need no compensation.
+// Reserve form gutters during natural measurement too, so clamping cannot change wrapping.
 export function scrollbarWidth(doc: Document = document): number {
   const probe = doc.createElement('div');
   probe.style.cssText = 'position:absolute;visibility:hidden;overflow:scroll;width:100px;height:100px;top:-200px';
@@ -17,8 +17,8 @@ export function applyScrollbarMetrics(doc: Document = document): number {
   const w = scrollbarWidth(doc);
   const st = doc.documentElement.style;
   st.setProperty('--sbw', `${w}px`);
-  st.setProperty('--f1', '300fr');
-  st.setProperty('--f2', '340fr');
+  st.setProperty('--f1', `${360 + w}fr`);
+  st.setProperty('--f2', `${500 + w}fr`);
   st.setProperty('--f3', '260fr');
   return w;
 }

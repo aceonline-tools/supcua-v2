@@ -29,15 +29,15 @@ describe('layout stability rules', () => {
         expect(css).toMatch(/\.msg-float\{position:absolute/);
     expect(css).toMatch(/\.msg-slot\{height/);
   });
-  it('the editor root and form columns never scroll; only the actions list scrolls', () => {
+  it('the editor root never scrolls; form overflow stays reachable when clamped', () => {
     expect(css).toMatch(/\.editor-main>\.editor-grid\{flex:1 1 0;min-height:0;grid-template-rows:minmax\(0,1fr\)\}/);
-    expect(css).toMatch(/\.editor-col\{display:flex;flex-direction:column;gap:8px;overflow:hidden\}/);
+    expect(css).toMatch(/\.editor-col\{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-gutter:stable\}/);
     expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
     expect(css).toMatch(/html\[data-measure\] \.editor-main>\.editor-grid\{flex:none/);
     expect(css).not.toMatch(/html\[data-measure\] \.editor-col\{overflow:visible\}/); // form columns remain non-scrolling during measurement
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
-    expect(css).toContain('grid-template-columns:300px 340px 260px');
+    expect(css).toContain('grid-template-columns:calc(360px + var(--sbw,0px)) calc(500px + var(--sbw,0px)) 260px');
   });
   it('never changes box metrics on selection', () => {
     expect(css).not.toMatch(/\.(nav\.active|chosen|selected)\{[^}]*(font-weight|border-width|padding|margin)/);

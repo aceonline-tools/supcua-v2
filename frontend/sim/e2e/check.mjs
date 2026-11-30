@@ -81,6 +81,11 @@ for (const scaling of [100, 150]) {
     const before = await box(win(page, 'editor'));
     ok(`${tag} editor has no resize handles`, await win(page, 'editor').locator('[data-edge]').count() === 0);
     ok(`${tag} main retains resize handles`, await win(page, 'main').locator('[data-edge]').count() === 8);
+    // Drag where the old lower-right resize grip used to be.
+    await page.mouse.move(before.x+before.width-2,before.y+before.height-2);
+    await page.mouse.down();
+    await page.mouse.move(before.x+before.width+70,before.y+before.height+50,{steps:5});
+    await page.mouse.up();
     const after = await box(win(page, 'editor'));
     ok(`${tag} editor fixed size`, after.width === before.width && after.height === before.height);
     const title = await box(win(page, 'editor').locator('.title'));

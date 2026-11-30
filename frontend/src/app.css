@@ -133,18 +133,26 @@ strong{font-weight:400}
 .editor-main .page-head{margin-bottom:8px}
 .indicator{white-space:nowrap;font-size:12px;line-height:16px;color:var(--danger)}
 .indicator.ok{color:var(--green)}
-.editor-grid{display:grid;grid-template-columns:minmax(216px,var(--f1,30fr)) minmax(250px,var(--f2,34fr)) minmax(160px,var(--f3,26fr));gap:8px}
+.editor-grid{display:grid;grid-template-columns:minmax(216px,var(--f1,360fr)) minmax(250px,var(--f2,500fr)) minmax(160px,var(--f3,260fr));gap:8px}
 .editor-grid>*{min-width:0;min-height:0}
-.editor-col{display:flex;flex-direction:column;gap:8px;overflow:hidden}
-.script-col>.card{flex:1}
-.add-col{gap:4px}
-.editor-grid .add-col section{margin-bottom:2px}
-.action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
+.editor-col{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-gutter:stable}
+.script-col>.card{flex:1 0 auto}
+.add-col{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto auto auto auto;align-content:start;gap:4px 8px}
+.add-col>h3{grid-column:1/-1}
+.action-section:nth-of-type(1){grid-column:1;grid-row:2/5}
+.action-section:nth-of-type(n+2){grid-column:2}
+.action-section:nth-of-type(2){grid-row:2}
+.action-section:nth-of-type(3){grid-row:3}
+.action-section:nth-of-type(4){grid-row:4}
+.action-section:nth-of-type(n+3){border-top:1px solid var(--line);padding-top:4px}
+.hotkey-pair{display:flex;gap:8px}
+.hotkey-pair>.inline{flex:1;min-width:0;gap:3px}
+.hotkey-pair .hk{min-width:0}
 /* intrinsic measurement (editor-window contract §5.2): no viewport units, natural column widths, bounded actions height */
 html[data-measure],html[data-measure] body,html[data-measure] #app{height:auto}
 html[data-measure] body{overflow:visible}
 html[data-measure] .editor-main{height:auto;width:max-content}
-html[data-measure]:not([data-measure-fit]) .editor-grid{grid-template-columns:300px 340px 260px}
+html[data-measure]:not([data-measure-fit]) .editor-grid{grid-template-columns:calc(360px + var(--sbw,0px)) calc(500px + var(--sbw,0px)) 260px}
 html[data-measure][data-measure-fit] .editor-main{width:var(--measure-w)}
 html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 /* Actions never contributes its list length to the intrinsic grid height. */
@@ -243,3 +251,10 @@ button.switch:has(>.icon){display:block}
 .hk-field>kbd,.hk-rec-value>kbd{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;line-height:16px;padding:0 4px}
 .hk-field>span,.hk-rec-value>span,.capture-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hk-field>.icon{flex:none}
+
+/* Block inputs avoid font-dependent inline baseline space in the Script card. */
+.script-col .field>.input,.script-col .combo>.input{display:block}
+
+/* Paired captures use the existing clear icon; its accessible name stays unchanged. */
+.hotkey-pair .hk-field{padding-right:26px}
+.hotkey-pair .link{font-size:0;gap:0}

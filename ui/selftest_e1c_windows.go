@@ -25,7 +25,7 @@ const edShotsEnv = "SUPCUA_EDITOR_SHOTS"
 // of every column (column box bottom minus its last child's bottom), the root and document scroll
 // extents, and the font actually used.
 const edMetricsJS = `(function(){var m=window.__editorMetrics?window.__editorMetrics():null;var root=document.getElementById('editor-root');
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
 var de=document.documentElement;
 return {m:m,blank:cols,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null}})()`
@@ -36,7 +36,7 @@ font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fo
 const edIntrinsicJS = `(async function(){var de=document.documentElement,had=('measure' in de.dataset);de.dataset.measure='';
 await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});
 var root=document.getElementById('editor-root'),rr=root.getBoundingClientRect();
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
 var list=document.querySelector('.action-list .list'),card=document.querySelector('.card.action-list');
 var out={w:Math.round(rr.width),h:Math.round(rr.height),blank:cols,actionsListH:list?list.clientHeight:0,actionCardH:card?Math.round(card.getBoundingClientRect().height):0,
 colH:[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
@@ -348,7 +348,7 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	s.estep("shown window: content, client/outer bounds, DPI, work area (evidence)", true,
 		fmt.Sprintf("shown as %s; outer=%v client=%v (css %.0fx%.0f) dpi=%d work=%v; shown layout: %s", shownAs, g.Outer, g.Client, cw0, ch0, g.DPI, g.Work, m))
-	s.estep("intrinsic natural size: no empty space (≤24px blank per column, measure mode)", ierr == nil && in.W > 0 && in.maxBlank() <= 24,
+	s.estep("intrinsic natural size: no empty space (≤12px content gap per card, measure mode)", ierr == nil && in.W > 0 && in.maxBlank() <= 12,
 		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerColumn=%v columnH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
 	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())

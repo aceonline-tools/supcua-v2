@@ -312,7 +312,7 @@ func (u *UI) PrepareEditorWindow(gen uint64, remembered *[4]int) (MonitorFacts, 
 }
 
 // PlaceEditorWindow sets the outer rectangle of the hidden editor. UI thread only.
-func (u *UI) PlaceEditorWindow(gen uint64, l, t, r, b int, _ bool) {
+func (u *UI) PlaceEditorWindow(gen uint64, l, t, r, b int) {
 	if w := u.editor; w != nil && w.gen == gen && w.hwnd != 0 {
 		win.SetWindowPos(w.hwnd, 0, int32(l), int32(t), int32(r-l), int32(b-t), win.SWP_NOZORDER|win.SWP_NOACTIVATE)
 	}
@@ -344,8 +344,8 @@ func (u *UI) ShowEditorWindow(gen uint64) bool {
 	return win.IsWindowVisible(w.hwnd)
 }
 
-// EditorWindowBounds is the restored (normal) rectangle and the maximised flag. UI thread only.
-func (u *UI) EditorWindowBounds(gen uint64) (l, t, r, b int, maximized, ok bool) {
+// EditorWindowBounds is the restored (normal) rectangle. UI thread only.
+func (u *UI) EditorWindowBounds(gen uint64) (l, t, r, b int, ok bool) {
 	w := u.editor
 	if w == nil || w.gen != gen || w.hwnd == 0 {
 		return
@@ -357,7 +357,7 @@ func (u *UI) EditorWindowBounds(gen uint64) (l, t, r, b int, maximized, ok bool)
 	}
 	n := wp.RcNormalPosition
 	dx, dy := workOffset(w.hwnd) // WINDOWPLACEMENT is in workspace coordinates, the config in screen coordinates
-	return int(n.Left) + int(dx), int(n.Top) + int(dy), int(n.Right) + int(dx), int(n.Bottom) + int(dy), wp.ShowCmd == win.SW_SHOWMAXIMIZED, true
+	return int(n.Left) + int(dx), int(n.Top) + int(dy), int(n.Right) + int(dx), int(n.Bottom) + int(dy), true
 }
 
 // workOffset is the difference between screen and workspace coordinates on the window's monitor

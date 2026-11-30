@@ -1,136 +1,238 @@
 [
   {
     "scaling": 100,
-    "outer": "960x656",
+    "outer": "1180x481",
     "few": {
       "viewport": [
-        944,
-        617
+        1164,
+        442
       ],
       "bottoms": [
-        577,
-        577,
-        577
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 445,
-        "scroll": 445,
+        "client": 270,
+        "scroll": 270,
         "top": 0
       },
       "buttons": [
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 519,
-          "scroll": 519,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 517,
-          "scroll": 517,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
     "many": {
       "viewport": [
-        944,
-        617
+        1164,
+        442
       ],
       "bottoms": [
-        577,
-        577,
-        577
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 445,
+        "client": 270,
         "scroll": 750,
-        "top": 305
+        "top": 480
       },
       "buttons": [
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 519,
-          "scroll": 519,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 517,
-          "scroll": 517,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1164,
+        442
+      ],
+      "bottoms": [
+        402,
+        402,
+        402
+      ],
+      "doc": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "root": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "list": {
+        "client": 270,
+        "scroll": 750,
+        "top": 480
+      },
+      "buttons": [
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "content": [
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        },
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
@@ -148,136 +250,238 @@
   },
   {
     "scaling": 125,
-    "outer": "1200x821",
+    "outer": "1475x602",
     "few": {
       "viewport": [
-        944,
-        618
+        1164,
+        442
       ],
       "bottoms": [
-        578,
-        578,
-        578
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        618,
-        618
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        618,
-        618
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 446,
-        "scroll": 446,
+        "client": 270,
+        "scroll": 270,
         "top": 0
       },
       "buttons": [
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 520,
-          "scroll": 520,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 518,
-          "scroll": 518,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
     "many": {
       "viewport": [
-        944,
-        618
+        1164,
+        442
       ],
       "bottoms": [
-        578,
-        578,
-        578
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        618,
-        618
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        618,
-        618
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 446,
+        "client": 270,
         "scroll": 750,
-        "top": 304
+        "top": 480
       },
       "buttons": [
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 545,
-          "bottom": 569,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 520,
-          "scroll": 520,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 518,
-          "scroll": 518,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1164,
+        442
+      ],
+      "bottoms": [
+        402,
+        402,
+        402
+      ],
+      "doc": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "root": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "list": {
+        "client": 270,
+        "scroll": 750,
+        "top": 480
+      },
+      "buttons": [
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "content": [
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        },
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
@@ -295,136 +499,238 @@
   },
   {
     "scaling": 150,
-    "outer": "1440x985",
+    "outer": "1770x722",
     "few": {
       "viewport": [
-        944,
-        617
+        1164,
+        442
       ],
       "bottoms": [
-        577,
-        577,
-        577
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 445,
-        "scroll": 445,
+        "client": 270,
+        "scroll": 270,
         "top": 0
       },
       "buttons": [
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 519,
-          "scroll": 519,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 517,
-          "scroll": 517,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
     "many": {
       "viewport": [
-        944,
-        617
+        1164,
+        442
       ],
       "bottoms": [
-        577,
-        577,
-        577
+        402,
+        402,
+        402
       ],
       "doc": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "root": [
-        944,
-        944,
-        617,
-        617
+        1164,
+        1164,
+        442,
+        442
       ],
       "list": {
-        "client": 445,
+        "client": 270,
         "scroll": 750,
-        "top": 305
+        "top": 480
       },
       "buttons": [
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 53.71875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 68.484375,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 48.046875,
           "height": 24
         },
         {
-          "top": 544,
-          "bottom": 568,
+          "top": 369,
+          "bottom": 393,
           "width": 63.75,
           "height": 24
         }
       ],
-      "formScroll": [
+      "content": [
         {
-          "client": 519,
-          "scroll": 519,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
         },
         {
-          "client": 517,
-          "scroll": 517,
-          "overflow": "hidden"
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1164,
+        442
+      ],
+      "bottoms": [
+        402,
+        402,
+        402
+      ],
+      "doc": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "root": [
+        1164,
+        1164,
+        442,
+        442
+      ],
+      "list": {
+        "client": 270,
+        "scroll": 750,
+        "top": 480
+      },
+      "buttons": [
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 53.71875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 68.484375,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 48.046875,
+          "height": 24
+        },
+        {
+          "top": 369,
+          "bottom": 393,
+          "width": 63.75,
+          "height": 24
+        }
+      ],
+      "content": [
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        },
+        {
+          "card": 344,
+          "content": 335,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        },
+        {
+          "client": 342,
+          "scroll": 342,
+          "overflow": "auto"
         }
       ]
     },
@@ -439,5 +745,161 @@
       24
     ],
     "errors": []
+  },
+  {
+    "clamped": true,
+    "work": [
+      1366,
+      400
+    ],
+    "outer": "1365x400",
+    "reach": [
+      {
+        "client": 183,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "ed-name",
+            "reachable": true
+          },
+          {
+            "label": "ed-group",
+            "reachable": true
+          },
+          {
+            "label": "ed-enabled",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "Toggle hotkey",
+            "reachable": true
+          }
+        ]
+      },
+      {
+        "client": 181,
+        "scroll": 342,
+        "controls": [
+          {
+            "label": "Move",
+            "reachable": true
+          },
+          {
+            "label": "Left Click",
+            "reachable": true
+          },
+          {
+            "label": "Right Click",
+            "reachable": true
+          },
+          {
+            "label": "Left Double",
+            "reachable": true
+          },
+          {
+            "label": "Right Double",
+            "reachable": true
+          },
+          {
+            "label": "Left Down",
+            "reachable": true
+          },
+          {
+            "label": "Right Down",
+            "reachable": true
+          },
+          {
+            "label": "Left Up",
+            "reachable": true
+          },
+          {
+            "label": "Right Up",
+            "reachable": true
+          },
+          {
+            "label": "Store Pos",
+            "reachable": true
+          },
+          {
+            "label": "Move Stored",
+            "reachable": true
+          },
+          {
+            "label": "Key",
+            "reachable": true
+          },
+          {
+            "label": "Press",
+            "reachable": true
+          },
+          {
+            "label": "Key Down",
+            "reachable": true
+          },
+          {
+            "label": "Key Up",
+            "reachable": true
+          },
+          {
+            "label": "Wait ms",
+            "reachable": true
+          },
+          {
+            "label": "Wait",
+            "reachable": true
+          },
+          {
+            "label": "Loop count",
+            "reachable": true
+          },
+          {
+            "label": "Start Loop",
+            "reachable": true
+          },
+          {
+            "label": "End Loop",
+            "reachable": true
+          },
+          {
+            "label": "Lock Mouse",
+            "reachable": true
+          },
+          {
+            "label": "Unlock Mouse",
+            "reachable": true
+          },
+          {
+            "label": "Lock Keyboard",
+            "reachable": true
+          },
+          {
+            "label": "Unlock Keyboard",
+            "reachable": true
+          }
+        ]
+      }
+    ],
+    "doc": [
+      281,
+      281,
+      1076,
+      1076
+    ]
   }
 ]
