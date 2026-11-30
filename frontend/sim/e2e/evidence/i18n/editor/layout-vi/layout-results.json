@@ -1,0 +1,1758 @@
+[
+  {
+    "scaling": 100,
+    "outer": "1090x483",
+    "few": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 272,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "scaling": 125,
+    "outer": "1363x604",
+    "few": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 272,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "scaling": 150,
+    "outer": "1635x725",
+    "few": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 272,
+        "top": 0
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "many": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "separate": {
+      "viewport": [
+        1074,
+        444
+      ],
+      "bottoms": [
+        404,
+        404,
+        404
+      ],
+      "doc": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "root": [
+        1074,
+        1074,
+        444,
+        444
+      ],
+      "subColumns": [
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        },
+        {
+          "content": 337,
+          "card": 346,
+          "leftover": 9
+        }
+      ],
+      "buttonOverflow": [],
+      "tools": {
+        "top": 363,
+        "bottom": 403,
+        "width": 248,
+        "height": 40,
+        "left": 811,
+        "right": 1059
+      },
+      "actionsCard": {
+        "top": 58,
+        "bottom": 404,
+        "width": 250,
+        "height": 346,
+        "left": 810,
+        "right": 1060
+      },
+      "list": {
+        "client": 272,
+        "scroll": 750,
+        "top": 478
+      },
+      "buttons": [
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.5,
+          "height": 24,
+          "left": 817,
+          "right": 869.5
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 52.546875,
+          "height": 24,
+          "left": 873.5,
+          "right": 926.046875
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 51.484375,
+          "height": 24,
+          "left": 930.046875,
+          "right": 981.53125
+        },
+        {
+          "top": 371,
+          "bottom": 395,
+          "width": 67.46875,
+          "height": 24,
+          "left": 985.53125,
+          "right": 1053
+        }
+      ],
+      "content": [
+        {
+          "card": 346,
+          "content": 335,
+          "leftover": 11
+        },
+        {
+          "card": 346,
+          "content": 337,
+          "leftover": 9
+        }
+      ],
+      "formScroll": [
+        {
+          "client": 346,
+          "scroll": 346,
+          "overflow": "auto"
+        },
+        {
+          "client": 344,
+          "scroll": 344,
+          "overflow": "auto"
+        }
+      ]
+    },
+    "heights": [
+      24,
+      24,
+      24
+    ],
+    "settingHeights": [
+      24,
+      24,
+      24
+    ],
+    "errors": []
+  },
+  {
+    "clamped": true,
+    "scaling": 125,
+    "work": [
+      1366,
+      400
+    ],
+    "clampMetrics": {
+      "horizontal": [
+        1046,
+        1046
+      ],
+      "gaps": [
+        9,
+        1,
+        1
+      ],
+      "buttonOverflow": []
+    },
+    "outer": "1363x400",
+    "reach": [
+      {
+        "client": 183,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "ed-name",
+            "reachable": true
+          },
+          {
+            "label": "ed-group",
+            "reachable": true
+          },
+          {
+            "label": "ed-enabled",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "Hotkey bật/tắt",
+            "reachable": true
+          }
+        ]
+      },
+      {
+        "client": 181,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "Di chuyển",
+            "reachable": true
+          },
+          {
+            "label": "Click trái",
+            "reachable": true
+          },
+          {
+            "label": "Click phải",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp trái",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp phải",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Lưu tọa độ",
+            "reachable": true
+          },
+          {
+            "label": "Về tọa độ lưu",
+            "reachable": true
+          },
+          {
+            "label": "Khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Khóa bàn phím",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa phím",
+            "reachable": true
+          },
+          {
+            "label": "Phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhả phím",
+            "reachable": true
+          },
+          {
+            "label": "Chờ ms",
+            "reachable": true
+          },
+          {
+            "label": "Chờ",
+            "reachable": true
+          },
+          {
+            "label": "Số lần lặp",
+            "reachable": true
+          },
+          {
+            "label": "Bắt đầu lặp",
+            "reachable": true
+          },
+          {
+            "label": "Kết thúc lặp",
+            "reachable": true
+          }
+        ]
+      }
+    ],
+    "doc": [
+      281,
+      281,
+      1074,
+      1074
+    ]
+  },
+  {
+    "clamped": true,
+    "scaling": 125,
+    "work": [
+      1366,
+      728
+    ],
+    "clampMetrics": {
+      "horizontal": [
+        1046,
+        1046
+      ],
+      "gaps": [
+        11,
+        9,
+        9
+      ],
+      "buttonOverflow": []
+    },
+    "outer": "1363x604",
+    "reach": [
+      {
+        "client": 346,
+        "scroll": 346,
+        "controls": [
+          {
+            "label": "ed-name",
+            "reachable": true
+          },
+          {
+            "label": "ed-group",
+            "reachable": true
+          },
+          {
+            "label": "ed-enabled",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "Hotkey bật/tắt",
+            "reachable": true
+          }
+        ]
+      },
+      {
+        "client": 344,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "Di chuyển",
+            "reachable": true
+          },
+          {
+            "label": "Click trái",
+            "reachable": true
+          },
+          {
+            "label": "Click phải",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp trái",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp phải",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Lưu tọa độ",
+            "reachable": true
+          },
+          {
+            "label": "Về tọa độ lưu",
+            "reachable": true
+          },
+          {
+            "label": "Khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Khóa bàn phím",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa phím",
+            "reachable": true
+          },
+          {
+            "label": "Phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhả phím",
+            "reachable": true
+          },
+          {
+            "label": "Chờ ms",
+            "reachable": true
+          },
+          {
+            "label": "Chờ",
+            "reachable": true
+          },
+          {
+            "label": "Số lần lặp",
+            "reachable": true
+          },
+          {
+            "label": "Bắt đầu lặp",
+            "reachable": true
+          },
+          {
+            "label": "Kết thúc lặp",
+            "reachable": true
+          }
+        ]
+      }
+    ],
+    "doc": [
+      444,
+      444,
+      1074,
+      1074
+    ]
+  },
+  {
+    "clamped": true,
+    "scaling": 125,
+    "work": [
+      1280,
+      728
+    ],
+    "clampMetrics": {
+      "horizontal": [
+        1046,
+        980
+      ],
+      "gaps": [
+        11,
+        9,
+        9
+      ],
+      "buttonOverflow": []
+    },
+    "outer": "1280x604",
+    "reach": [
+      {
+        "client": 346,
+        "scroll": 346,
+        "controls": [
+          {
+            "label": "ed-name",
+            "reachable": true
+          },
+          {
+            "label": "ed-group",
+            "reachable": true
+          },
+          {
+            "label": "ed-enabled",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "Hotkey bật/tắt",
+            "reachable": true
+          }
+        ]
+      },
+      {
+        "client": 344,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "Di chuyển",
+            "reachable": true
+          },
+          {
+            "label": "Click trái",
+            "reachable": true
+          },
+          {
+            "label": "Click phải",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp trái",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp phải",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Lưu tọa độ",
+            "reachable": true
+          },
+          {
+            "label": "Về tọa độ lưu",
+            "reachable": true
+          },
+          {
+            "label": "Khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Khóa bàn phím",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa phím",
+            "reachable": true
+          },
+          {
+            "label": "Phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhả phím",
+            "reachable": true
+          },
+          {
+            "label": "Chờ ms",
+            "reachable": true
+          },
+          {
+            "label": "Chờ",
+            "reachable": true
+          },
+          {
+            "label": "Số lần lặp",
+            "reachable": true
+          },
+          {
+            "label": "Bắt đầu lặp",
+            "reachable": true
+          },
+          {
+            "label": "Kết thúc lặp",
+            "reachable": true
+          }
+        ]
+      }
+    ],
+    "doc": [
+      444,
+      444,
+      1008,
+      1008
+    ]
+  },
+  {
+    "clamped": true,
+    "scaling": 100,
+    "work": [
+      1024,
+      720
+    ],
+    "clampMetrics": {
+      "horizontal": [
+        1046,
+        980
+      ],
+      "gaps": [
+        11,
+        9,
+        9
+      ],
+      "buttonOverflow": []
+    },
+    "outer": "1024x483",
+    "reach": [
+      {
+        "client": 346,
+        "scroll": 346,
+        "controls": [
+          {
+            "label": "ed-name",
+            "reachable": true
+          },
+          {
+            "label": "ed-group",
+            "reachable": true
+          },
+          {
+            "label": "ed-enabled",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "",
+            "reachable": true
+          },
+          {
+            "label": "Hotkey bật/tắt",
+            "reachable": true
+          }
+        ]
+      },
+      {
+        "client": 344,
+        "scroll": 344,
+        "controls": [
+          {
+            "label": "Di chuyển",
+            "reachable": true
+          },
+          {
+            "label": "Click trái",
+            "reachable": true
+          },
+          {
+            "label": "Click phải",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp trái",
+            "reachable": true
+          },
+          {
+            "label": "Click đúp phải",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Giữ chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột trái",
+            "reachable": true
+          },
+          {
+            "label": "Nhả chuột phải",
+            "reachable": true
+          },
+          {
+            "label": "Lưu tọa độ",
+            "reachable": true
+          },
+          {
+            "label": "Về tọa độ lưu",
+            "reachable": true
+          },
+          {
+            "label": "Khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa chuột",
+            "reachable": true
+          },
+          {
+            "label": "Khóa bàn phím",
+            "reachable": true
+          },
+          {
+            "label": "Mở khóa phím",
+            "reachable": true
+          },
+          {
+            "label": "Phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn",
+            "reachable": true
+          },
+          {
+            "label": "Nhấn phím",
+            "reachable": true
+          },
+          {
+            "label": "Nhả phím",
+            "reachable": true
+          },
+          {
+            "label": "Chờ ms",
+            "reachable": true
+          },
+          {
+            "label": "Chờ",
+            "reachable": true
+          },
+          {
+            "label": "Số lần lặp",
+            "reachable": true
+          },
+          {
+            "label": "Bắt đầu lặp",
+            "reachable": true
+          },
+          {
+            "label": "Kết thúc lặp",
+            "reachable": true
+          }
+        ]
+      }
+    ],
+    "doc": [
+      444,
+      444,
+      1008,
+      1008
+    ]
+  }
+]
