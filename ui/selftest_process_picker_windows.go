@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 	"unicode/utf16"
@@ -26,17 +27,78 @@ const helperExe = "powershell.exe"
 
 var procGetWindowTextW = syscall.NewLazyDLL("user32.dll").NewProc("GetWindowTextW")
 
-func startWindowHelper(title string) (*exec.Cmd, error) {
-	script := "Add-Type -AssemblyName System.Windows.Forms;$f=New-Object System.Windows.Forms.Form;$f.Text='" + title +
-		"';$f.StartPosition='CenterScreen';$f.Width=420;$f.Height=160;[System.Windows.Forms.Application]::Run($f)"
+// Helper output can arrive while the readiness deadline is running. Bound it and synchronize
+// snapshots so a failed startup reports its last milestone instead of silently timing out.
+type helperOutput struct {
+	mu   sync.Mutex
+	text []byte
+}
+
+func (o *helperOutput) Write(p []byte) (int, error) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	const limit = 16 * 1024
+	if n := min(len(p), limit-len(o.text)); n > 0 {
+		o.text = append(o.text, p[:n]...)
+	}
+	return len(p), nil
+}
+func (o *helperOutput) String() string {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return string(o.text)
+}
+
+type windowHelper struct {
+	cmd            *exec.Cmd
+	stdout, stderr helperOutput
+	done           chan struct{}
+	waitErr        error // read only after done is closed
+	started        time.Time
+}
+
+func (h *windowHelper) exited() bool {
+	select {
+	case <-h.done:
+		return true
+	default:
+		return false
+	}
+}
+func (h *windowHelper) diagnostics() string {
+	status := "running"
+	if h.exited() {
+		status = fmt.Sprintf("exited code=%d err=%v", h.cmd.ProcessState.ExitCode(), h.waitErr)
+	}
+	return fmt.Sprintf("pid=%d elapsed_ms=%d status=%s stdout=%q stderr=%q", h.cmd.Process.Pid, time.Since(h.started).Milliseconds(), status, h.stdout.String(), h.stderr.String())
+}
+
+func startWindowHelper(title string) (*windowHelper, error) {
+	// Fail immediately on script errors and retain milestones around the potentially cold WinForms
+	// assembly load. Do not change the fixture readiness deadline without evidence of the cause.
+	script := "$ErrorActionPreference='Stop';$sw=[Diagnostics.Stopwatch]::StartNew();try {" +
+		"[Console]::Out.WriteLine('helper script started');Add-Type -AssemblyName System.Windows.Forms;" +
+		"[Console]::Out.WriteLine('WinForms loaded at '+$sw.ElapsedMilliseconds+'ms');" +
+		"$f=New-Object System.Windows.Forms.Form;$f.Text='" + title +
+		"';$f.StartPosition='CenterScreen';$f.Width=420;$f.Height=160;" +
+		"[Console]::Out.WriteLine('form created at '+$sw.ElapsedMilliseconds+'ms');" +
+		"$f.Add_Shown({[Console]::Out.WriteLine('form shown at '+$sw.ElapsedMilliseconds+'ms')});" +
+		"[System.Windows.Forms.Application]::Run($f)" +
+		"} catch {[Console]::Error.WriteLine($_.Exception.ToString());exit 1}"
 	u := utf16.Encode([]rune(script))
 	b := make([]byte, 0, len(u)*2)
 	for _, c := range u {
 		b = append(b, byte(c), byte(c>>8))
 	}
-	cmd := exec.Command(helperExe, "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", base64.StdEncoding.EncodeToString(b))
-	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
-	return cmd, cmd.Start()
+	h := &windowHelper{done: make(chan struct{}), started: time.Now()}
+	h.cmd = exec.Command(helperExe, "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", base64.StdEncoding.EncodeToString(b))
+	h.cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
+	h.cmd.Stdout, h.cmd.Stderr = &h.stdout, &h.stderr
+	if err := h.cmd.Start(); err != nil {
+		return nil, err
+	}
+	go func() { h.waitErr = h.cmd.Wait(); close(h.done) }()
+	return h, nil
 }
 
 func findWindowByTitle(title string) win.HWND {
@@ -87,9 +149,26 @@ func (s *SelfTest) processPickerSuite(h ProductionHooks, step func(string, bool,
 		step(name("start helper process"), false, err.Error())
 		return
 	}
-	defer func() { _ = helper.Process.Kill(); _ = helper.Wait() }()
+	windowMS := int64(-1)
+	defer func() {
+		beforeCleanup := helper.diagnostics()
+		killed := false
+		if !helper.exited() {
+			killed = helper.cmd.Process.Kill() == nil
+		}
+		<-helper.done
+		step(name("helper startup diagnostics"), true, fmt.Sprintf("window_creation_ms=%d terminated_by_test=%v before_cleanup={%s} final={%s}", windowMS, killed, beforeCleanup, helper.diagnostics()))
+	}()
 	var helperWnd win.HWND
-	if !step(name("helper window with a unique title appears"), waitFor(20*time.Second, func() bool { helperWnd = findWindowByTitle(title); return helperWnd != 0 }), title) {
+	ready := waitFor(20*time.Second, func() bool {
+		helperWnd = findWindowByTitle(title)
+		if helperWnd != 0 {
+			windowMS = time.Since(helper.started).Milliseconds()
+			return true
+		}
+		return helper.exited() // fail early with the actual exit code/output instead of waiting 20s
+	}) && helperWnd != 0
+	if !step(name("helper window with a unique title appears"), ready, fmt.Sprintf("title=%s window_creation_ms=%d %s", title, windowMS, helper.diagnostics())) {
 		return
 	}
 
