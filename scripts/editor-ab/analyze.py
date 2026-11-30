@@ -1,5 +1,8 @@
 """Temporary same-VM experiment; milliseconds, nearest-rank p90, paired rounds."""
 import json, math, pathlib, random, re, statistics, sys
+# Keep console output readable even when redirected through a Windows code page.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(errors='backslashreplace')
 root = pathlib.Path(sys.argv[1])
 rx = re.compile(r'^open-latency (\w+) #(\d+) visible=(\d+)ms usable=(\d+)ms firstFrame=\[(.*?)\] blankFrames=(\d+) \|(.*)$')
 trials, failures = [], []
@@ -54,6 +57,17 @@ for kind in ['new', 'dblclick', 'edit', 'pooled']:
         item = dict(kind=kind, metric=metric, round_differences=differences, mean=statistics.mean(differences), minimum=min(differences), maximum=max(differences), bootstrap95=[samples[249], samples[9749]])
         paired.append(item)
         lines.append(f"| {kind} | {metric} | {differences} | {item['mean']:.2f} | {min(differences):g} / {max(differences):g} | {samples[249]:.2f} / {samples[9749]:.2f} |")
+summary = ['## Pooled comparison', '', 'Sign convention: B−A; positive means B is slower. Pooled medians use all repeat trials. The paired estimator is the mean of per-round paired median differences; its bootstrap interval is not an interval for the difference of pooled medians.', '']
+for metric in ['visible', 'usable']:
+    pooled = {v: next(a[f'{metric}_median'] for a in aggregates if a['binary'] == v and a['kind'] == 'pooled') for v in ['A', 'B']}
+    delta = pooled['B'] - pooled['A']
+    estimate = next(p for p in paired if p['kind'] == 'pooled' and p['metric'] == metric)
+    low, high = estimate['bootstrap95']
+    summary.append(f"- {metric.capitalize()}: pooled median A {pooled['A']:g} ms / B {pooled['B']:g} ms; B−A {delta:+g} ms. Mean of paired round median differences B−A {estimate['mean']:+.2f} ms; bootstrap 95% interval [{low:g}, {high:g}] ms.")
+    verdict = 'within 10 ms' if delta <= 10 else f'B slower by {delta:g} ms'
+    uncertainty = 'exceeds 10 ms' if high > 10 else 'does not exceed 10 ms'
+    summary.append(f'- {metric.capitalize()} verdict: {verdict}; bootstrap upper bound {high:g} ms {uncertainty}.')
+lines[2:2] = summary + ['']
 lines += ['', 'Bootstrap resamples the three paired rounds (10,000 samples, fixed seed); three clusters give limited precision.', '', '| Binary | Controller | Nav | Mount | DCL | Ready | Session | Measured last | Placed | Painted | Shown | Mount→session | Measure retry |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
 stages = {}
 keys = ['controller-ready', 'page:nav', 'page:mounted', 'page:dcl', 'rpc-windowReady', 'page:session', 'rpc-measured', 'placed', 'page:painted', 'shown']
@@ -65,7 +79,7 @@ for variant in ['A', 'B']:
     stages[variant] = values
     lines.append('| ' + variant + ' | ' + ' | '.join(f'{v:g}' for v in values.values()) + ' |')
 lines += ['', f'Full-suite failed steps (including unrelated post-latency checks): {len(failures)}. See analysis.json. No latency failure or blank frame is permitted.']
-(root / 'analysis.json').write_text(json.dumps(dict(trials=trials, aggregates=aggregates, paired=paired, stages=stages, failures=failures), indent=2))
+(root / 'analysis.json').write_text(json.dumps(dict(trials=trials, aggregates=aggregates, paired=paired, stages=stages, failures=failures), indent=2), encoding='utf-8')
 report = '\n'.join(lines) + '\n'
-(root / 'REVIEW.md').write_text(report)
+(root / 'REVIEW.md').write_text(report, encoding='utf-8')
 print(report)

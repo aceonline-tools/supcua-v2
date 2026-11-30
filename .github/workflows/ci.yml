@@ -2,10 +2,15 @@ name: CI
 on:
   workflow_dispatch:
     inputs:
-      candidate:
-        description: Immutable candidate SHA (B)
+      baseline:
+        description: Baseline ref (A; tag, branch, or SHA)
+        type: string
         required: true
-        default: e1b010fd511dd5fbc38368ad7e8655df9caedd18
+        default: v1.9.0
+      candidate:
+        description: Candidate ref (B; tag, branch, or SHA)
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
@@ -16,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 9a38bf3ba7d6fd034de0a59d4cd2e77cbf267626
+          ref: ${{ inputs.baseline }}
           path: A
       - uses: actions/checkout@v4
         with:
@@ -43,10 +48,16 @@ jobs:
           git diff --no-index "$scripts_root/A/testdata/prod-fixture" "$scripts_root/B/testdata/prod-fixture"
       - name: Alternate production latency suites on this VM
         shell: pwsh
+        env:
+          AB_BASELINE_REF: ${{ inputs.baseline }}
+          AB_CANDIDATE_REF: ${{ inputs.candidate }}
         run: |
           $results = Join-Path $PWD 'out/results'
           New-Item -ItemType Directory -Force $results | Out-Null
           $provenance = @{
+            requestedA = $env:AB_BASELINE_REF
+            requestedB = $env:AB_CANDIDATE_REF
+            harness = (git rev-parse HEAD)
             A = (git -C A rev-parse HEAD)
             B = (git -C B rev-parse HEAD)
             image = $env:ImageVersion
@@ -57,7 +68,7 @@ jobs:
             hashes = @(Get-FileHash out/bin/A/supcua-v2.exe, out/bin/B/supcua-v2.exe)
             order = @('A-r1','B-r1','A-r2','B-r2','A-r3','B-r3')
           }
-          $provenance | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $results 'provenance.json')
+          $provenance | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $results 'provenance.json')
           $fixture = Join-Path $PWD 'A/testdata/prod-fixture'
           $statuses = @()
           $failed = $false
@@ -77,7 +88,7 @@ jobs:
               if ($timedOut) { $p.Kill($true); $p.WaitForExit(); $failed = $true }
               elseif ($p.ExitCode -ne 0) { $failed = $true }
               $statuses += @{label=$label; exit=$p.ExitCode; timeout=$timedOut; started=$started; ended=[DateTime]::UtcNow}
-              $statuses | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $results 'processes.json')
+              $statuses | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (Join-Path $results 'processes.json')
               Write-Host "$label exit=$($p.ExitCode) timeout=$timedOut"
               Get-Content (Join-Path $dir 'stdout.txt') | Select-String 'open-latency |open latency:' | ForEach-Object { Write-Host $_ }
               Remove-Item -LiteralPath $exe
@@ -90,7 +101,7 @@ jobs:
         run: |
           python scripts/editor-ab/analyze.py out/results
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content out/results/REVIEW.md | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content -Encoding utf8 out/results/REVIEW.md | Add-Content -Encoding utf8 $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
