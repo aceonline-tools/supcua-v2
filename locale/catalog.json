@@ -502,72 +502,63 @@
   "vi": "supcua-v2 đang chạy rồi.",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.alreadyRunningTitle": {
   "en": "Already Running",
   "vi": "Đang chạy rồi",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.editorTitle": {
   "en": "Script editor",
   "vi": "Trình soạn thảo script",
   "scope": [
    "native"
-  ],
-  "pending": "C5"
+  ]
  },
  "native.loadTimeout": {
   "en": "supcua-v2 is taking unusually long to load its window.\n\nIt keeps trying and this message closes by itself if it succeeds. Last startup stage: {stage}\n\nIf the window stays blank, close the app and send this log file:\n{logPath}",
-  "vi": "supcua-v2 đang tải cửa sổ lâu bất thường.\n\nỨng dụng vẫn đang thử và hộp thoại này tự đóng nếu thành công. Bước khởi động gần nhất: {stage}\n\nNếu cửa sổ vẫn trống, hãy đóng ứng dụng và gửi file log này:\n{logPath}",
+  "vi": "supcua-v2 đang tải cửa sổ lâu bất thường.\n\nỨng dụng vẫn đang thử lại; thông báo này sẽ tự đóng khi tải xong. Bước khởi động gần nhất: {stage}\n\nNếu cửa sổ vẫn trống, hãy đóng ứng dụng và gửi file log này:\n{logPath}",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.loadTimeoutTitle": {
   "en": "supcua-v2 is still loading",
   "vi": "supcua-v2 vẫn đang tải",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.runtimeMissing": {
   "en": "supcua needs the Microsoft Edge WebView2 Runtime, which is not installed on this PC.\n\nDownload the Evergreen installer from:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
-  "vi": "supcua cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nTải bộ cài Evergreen tại:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
+  "vi": "supcua cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nTải bộ cài Evergreen tại:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, cài xong thì mở lại ứng dụng.",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.runtimeMissingTitle": {
   "en": "WebView2 Runtime missing",
   "vi": "Thiếu WebView2 Runtime",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.startupFailed": {
   "en": "supcua could not start its WebView2 user interface (the runtime did not respond in time).\n\nReinstall or repair the Microsoft Edge WebView2 Runtime:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
-  "vi": "supcua không khởi động được giao diện WebView2 (runtime không phản hồi kịp).\n\nHãy cài lại hoặc sửa Microsoft Edge WebView2 Runtime:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
+  "vi": "supcua không khởi động được giao diện WebView2 (runtime không phản hồi kịp).\n\nHãy cài lại hoặc sửa lỗi Microsoft Edge WebView2 Runtime:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "native.startupFailedTitle": {
   "en": "WebView2 failed to start",
   "vi": "WebView2 không khởi động được",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "settings.afterRestart": {
   "en": "takes effect after restart",
@@ -1218,88 +1209,77 @@
   "vi": "Tự kích hoạt",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.autoActiveProcess": {
   "en": "Auto Active Process...",
   "vi": "Tiến trình tự kích hoạt...",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.dragOff": {
   "en": "Overlay: Drag OFF",
-  "vi": "Overlay: Kéo TẮT",
+  "vi": "Overlay: Kéo thả TẮT",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.dragOn": {
   "en": "Overlay: Drag ON",
-  "vi": "Overlay: Kéo BẬT",
+  "vi": "Overlay: Kéo thả BẬT",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.exit": {
   "en": "Exit",
   "vi": "Thoát",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.showWindow": {
   "en": "Show Window",
   "vi": "Hiện cửa sổ",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.toggleActive": {
   "en": "Toggle Active",
-  "vi": "Bật/tắt",
+  "vi": "Bật/tắt toàn cục",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.toggleOverlay": {
   "en": "Toggle Overlay",
   "vi": "Bật/tắt overlay",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.tooltipActive": {
   "en": "supcua-v2 - Active",
   "vi": "supcua-v2 - Đang bật",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.tooltipInactive": {
   "en": "supcua-v2 - Inactive",
   "vi": "supcua-v2 - Đang tắt",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "tray.tooltipRunning": {
   "en": "supcua-v2 - Active - Running: {script}",
   "vi": "supcua-v2 - Đang bật - Đang chạy: {script}",
   "scope": [
    "native"
-  ],
-  "pending": "C2"
+  ]
  },
  "update.newVersion": {
   "en": "New version {tag} available.",

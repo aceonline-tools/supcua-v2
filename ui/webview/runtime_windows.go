@@ -5,11 +5,14 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"time"
 	"unsafe"
 
 	"github.com/jchv/go-webview2/webviewloader"
 	"golang.org/x/sys/windows"
+
+	"github.com/yanmad27/supcua-v2/locale"
 )
 
 const (
@@ -42,57 +45,72 @@ func CheckRuntime() (string, error) {
 
 // RuntimeMissingText is the user-facing message (kept free of Go error text).
 func RuntimeMissingText() string {
-	return "supcua needs the Microsoft Edge WebView2 Runtime, which is not installed on this PC.\n\n" +
-		"Download the Evergreen installer from:\n" + RuntimeInstallerURL +
-		"\n\nChoose Yes to open the download page now, then start the app again."
+	return locale.T("native.runtimeMissing", locale.Params{"url": RuntimeInstallerURL})
 }
 
 // StartupFailureText explains a runtime that is present but did not start.
 func StartupFailureText() string {
-	return "supcua could not start its WebView2 user interface (the runtime did not respond in time).\n\n" +
-		"Reinstall or repair the Microsoft Edge WebView2 Runtime:\n" + RuntimeInstallerURL +
-		"\n\nChoose Yes to open the download page now, then start the app again."
+	return locale.T("native.startupFailed", locale.Params{"url": RuntimeInstallerURL})
 }
 
 // ShowRuntimeMissing shows the native MessageBox (Yes opens the installer link). It is
 // the only place the pump is intentionally blocked: call it before any window exists.
-func ShowRuntimeMissing() { showInstallerBox("WebView2 Runtime missing", RuntimeMissingText()) }
+func ShowRuntimeMissing() {
+	showInstallerBox(locale.T("native.runtimeMissingTitle"), RuntimeMissingText())
+}
 
 // ShowStartupFailure is the same box for a runtime that failed or timed out.
-func ShowStartupFailure() { showInstallerBox("WebView2 failed to start", StartupFailureText()) }
+func ShowStartupFailure() {
+	showInstallerBox(locale.T("native.startupFailedTitle"), StartupFailureText())
+}
 
 // ShowLoadTimeout tells the user the window never rendered the app, with where to look. It
 // blocks until dismissed (modal MessageBox); call it off the UI thread.
 func ShowLoadTimeout(logPath, stage string) {
-	t, _ := windows.UTF16PtrFromString("supcua-v2 is taking unusually long to load its window.\n\nIt keeps trying and this message closes by itself if it succeeds. Last startup stage: " + stage + "\n\nIf the window stays blank, close the app and send this log file:\n" + logPath)
-	windows.MessageBox(0, t, loadTimeoutTitle, windows.MB_OK|windows.MB_ICONWARNING|windows.MB_TOPMOST)
+	lang := locale.Current()
+	title, _ := windows.UTF16PtrFromString(locale.TL(lang, "native.loadTimeoutTitle"))
+	// Retain the exact UTF-16 buffer used by MessageBox even if the language changes.
+	loadTimeoutTitle.Store(title)
+	t, _ := windows.UTF16PtrFromString(locale.TL(lang, "native.loadTimeout", locale.Params{"stage": stage, "logPath": logPath}))
+	windows.MessageBox(0, t, title, windows.MB_OK|windows.MB_ICONWARNING|windows.MB_TOPMOST)
 }
 
-const loadTimeoutTitleText = "supcua-v2 is still loading"
-
-var loadTimeoutTitle = func() *uint16 { p, _ := windows.UTF16PtrFromString(loadTimeoutTitleText); return p }()
+var loadTimeoutTitle atomic.Pointer[uint16]
 
 var (
 	procFindWindowEx       = user32.NewProc("FindWindowExW")
 	procGetWindowThreadPID = user32.NewProc("GetWindowThreadProcessId")
 )
 
+// Function seams preserve native behaviour while making the exact lookup title testable.
+var findLoadWindow = func(prev uintptr, class, title *uint16) uintptr {
+	hwnd, _, _ := procFindWindowEx.Call(0, prev, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(title)))
+	return hwnd
+}
+var loadWindowPID = func(hwnd uintptr) uint32 {
+	var pid uint32
+	procGetWindowThreadPID.Call(hwnd, uintptr(unsafe.Pointer(&pid)))
+	return pid
+}
+var closeLoadWindow = func(hwnd uintptr) { procPostMessage.Call(hwnd, 0x0010, 0, 0) }
+
 // closeOurLoadBoxes posts WM_CLOSE to every top-level #32770 dialog of THIS process with the
 // load-timeout title. It walks the windows with FindWindowEx (no callback: the process's
 // NewCallback count is a self-test invariant).
 func closeOurLoadBoxes() {
-	const wmClose = 0x0010
+	title := loadTimeoutTitle.Load()
+	if title == nil {
+		return
+	}
 	class, _ := windows.UTF16PtrFromString("#32770")
 	var prev uintptr
 	for i := 0; i < 16; i++ {
-		hwnd, _, _ := procFindWindowEx.Call(0, prev, uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(loadTimeoutTitle)))
+		hwnd := findLoadWindow(prev, class, title)
 		if hwnd == 0 {
 			return
 		}
-		var pid uint32
-		procGetWindowThreadPID.Call(hwnd, uintptr(unsafe.Pointer(&pid)))
-		if pid == windows.GetCurrentProcessId() {
-			procPostMessage.Call(hwnd, wmClose, 0, 0)
+		if loadWindowPID(hwnd) == windows.GetCurrentProcessId() {
+			closeLoadWindow(hwnd)
 		}
 		prev = hwnd
 	}

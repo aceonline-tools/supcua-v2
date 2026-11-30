@@ -261,12 +261,12 @@ type ProductionHooks struct {
 	OverlayHotkey     model.Hotkey
 
 	// Latency measurement (RCtrl): Register adds a hotkey with production-equivalent dispatch.
-	Register func(hk model.Hotkey, action func(epoch uint64), preview func(epoch uint64) uint64) (int, error)
-	Unregister func(int)
-	ToggleGlobal func(epoch uint64)
+	Register      func(hk model.Hotkey, action func(epoch uint64), preview func(epoch uint64) uint64) (int, error)
+	Unregister    func(int)
+	ToggleGlobal  func(epoch uint64)
 	PreviewToggle func(epoch uint64) uint64
 	PreviewStop   func(epoch uint64) uint64
-	StopRunning  func(epoch uint64)
+	StopRunning   func(epoch uint64)
 	PhysicalRCtrl func(down bool) // runs the keyboard-lock hook proc for a physical RCtrl event
 }
 
@@ -381,6 +381,7 @@ await __st.sleep(100)}return null})()`, h.ExpectRow)
 		step("script hotkeys unregistered when inactive", waitFor(4*time.Second, func() bool { return h.ScriptHotkeyCount() == 0 }), fmt.Sprintf("count=%d", h.ScriptHotkeyCount()))
 	}
 	s.processPickerSuite(h, step)
+	s.nativeLanguageSuite(step)
 	done()
 }
 

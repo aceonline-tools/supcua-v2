@@ -227,6 +227,9 @@ func (b *Bridge) settingsUpdate(p struct {
 	ev := settingsChangedEvent{Fields: append(append([]string{}, immediate...), restart...)}
 	if newLang != "" {
 		locale.Set(newLang)
+		if b.d.OnLanguageChanged != nil {
+			b.d.OnLanguageChanged()
+		}
 		ev.Language = string(newLang)
 	}
 	if len(immediate)+len(restart) > 0 {
