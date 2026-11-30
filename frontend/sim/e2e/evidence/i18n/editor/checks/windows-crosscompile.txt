@@ -1,0 +1,3 @@
+Command: GOOS=windows GOARCH=amd64 go test -c ./ui -o /tmp/t4-repair-ui.test.exe
+Result: exit 0; Windows UI self-tests cross-compile.
+Native execution: not available on macOS; CI must run app-selftest in en and vi.

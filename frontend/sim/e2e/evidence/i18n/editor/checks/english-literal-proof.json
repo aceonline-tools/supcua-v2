@@ -1,0 +1,2064 @@
+{
+  "base": "be8211a16adcda68776bcdf34229e6f71f6b2293",
+  "originalNewKeys": 135,
+  "matched": 135,
+  "oldEnglishUnchanged": true,
+  "rows": [
+    {
+      "id": "editor.actionDelay",
+      "en": "Delay: {ms}ms",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 210,
+        "kind": "Go literal / fmt template",
+        "original": "\"Delay: %dms\"",
+        "rendered": "Delay: %dms",
+        "canonical": "Delay: {}ms"
+      }
+    },
+    {
+      "id": "editor.actionIfImage",
+      "en": "If Image (then: {yes}, else: {no})",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 219,
+        "kind": "Go literal / fmt template",
+        "original": "\"If Image (then: %d, else: %d)\"",
+        "rendered": "If Image (then: %d, else: %d)",
+        "canonical": "If Image (then: {}, else: {})"
+      }
+    },
+    {
+      "id": "editor.actionKeyDown",
+      "en": "Key Down: {key}",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 206,
+        "kind": "Go concatenation",
+        "original": "return \"Key Down: \" + a.Key",
+        "rendered": "Key Down: {}",
+        "canonical": "Key Down: {}"
+      }
+    },
+    {
+      "id": "editor.actionKeyPress",
+      "en": "Key Press: {keys}",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 230,
+        "kind": "Go concatenation",
+        "original": "return \"Key Press: \" + strings.Join(parts, \" → \")",
+        "rendered": "Key Press: {}",
+        "canonical": "Key Press: {}"
+      }
+    },
+    {
+      "id": "editor.actionKeyUp",
+      "en": "Key Up: {key}",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 208,
+        "kind": "Go concatenation",
+        "original": "return \"Key Up: \" + a.Key",
+        "rendered": "Key Up: {}",
+        "canonical": "Key Up: {}"
+      }
+    },
+    {
+      "id": "editor.actionLockKeyboard",
+      "en": "Lock Keyboard",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 187,
+        "kind": "Go literal / fmt template",
+        "original": "\"Lock Keyboard\"",
+        "rendered": "Lock Keyboard",
+        "canonical": "Lock Keyboard"
+      }
+    },
+    {
+      "id": "editor.actionLockMouse",
+      "en": "Lock Mouse",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 185,
+        "kind": "Go literal / fmt template",
+        "original": "\"Lock Mouse\"",
+        "rendered": "Lock Mouse",
+        "canonical": "Lock Mouse"
+      }
+    },
+    {
+      "id": "editor.actionLoopEnd",
+      "en": "End Loop",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 189,
+        "kind": "Go literal / fmt template",
+        "original": "\"End Loop\"",
+        "rendered": "End Loop",
+        "canonical": "End Loop"
+      }
+    },
+    {
+      "id": "editor.actionMouseLeftClick",
+      "en": "Mouse Left Click",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 175,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Left Click\"",
+        "rendered": "Mouse Left Click",
+        "canonical": "Mouse Left Click"
+      }
+    },
+    {
+      "id": "editor.actionMouseLeftDouble",
+      "en": "Mouse Left Double Click",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 177,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Left Double Click\"",
+        "rendered": "Mouse Left Double Click",
+        "canonical": "Mouse Left Double Click"
+      }
+    },
+    {
+      "id": "editor.actionMouseLeftDown",
+      "en": "Mouse Left Down",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 179,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Left Down\"",
+        "rendered": "Mouse Left Down",
+        "canonical": "Mouse Left Down"
+      }
+    },
+    {
+      "id": "editor.actionMouseLeftUp",
+      "en": "Mouse Left Up",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 180,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Left Up\"",
+        "rendered": "Mouse Left Up",
+        "canonical": "Mouse Left Up"
+      }
+    },
+    {
+      "id": "editor.actionMouseMoveStored",
+      "en": "Mouse Move to Stored",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 184,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Move to Stored\"",
+        "rendered": "Mouse Move to Stored",
+        "canonical": "Mouse Move to Stored"
+      }
+    },
+    {
+      "id": "editor.actionMouseRightClick",
+      "en": "Mouse Right Click",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 176,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Right Click\"",
+        "rendered": "Mouse Right Click",
+        "canonical": "Mouse Right Click"
+      }
+    },
+    {
+      "id": "editor.actionMouseRightDouble",
+      "en": "Mouse Right Double Click",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 178,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Right Double Click\"",
+        "rendered": "Mouse Right Double Click",
+        "canonical": "Mouse Right Double Click"
+      }
+    },
+    {
+      "id": "editor.actionMouseRightDown",
+      "en": "Mouse Right Down",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 181,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Right Down\"",
+        "rendered": "Mouse Right Down",
+        "canonical": "Mouse Right Down"
+      }
+    },
+    {
+      "id": "editor.actionMouseRightUp",
+      "en": "Mouse Right Up",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 182,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Right Up\"",
+        "rendered": "Mouse Right Up",
+        "canonical": "Mouse Right Up"
+      }
+    },
+    {
+      "id": "editor.actionMouseStorePos",
+      "en": "Mouse Store Position",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 183,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Store Position\"",
+        "rendered": "Mouse Store Position",
+        "canonical": "Mouse Store Position"
+      }
+    },
+    {
+      "id": "editor.actionUnlockKeyboard",
+      "en": "Unlock Keyboard",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 188,
+        "kind": "Go literal / fmt template",
+        "original": "\"Unlock Keyboard\"",
+        "rendered": "Unlock Keyboard",
+        "canonical": "Unlock Keyboard"
+      }
+    },
+    {
+      "id": "editor.actionUnlockMouse",
+      "en": "Unlock Mouse",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 186,
+        "kind": "Go literal / fmt template",
+        "original": "\"Unlock Mouse\"",
+        "rendered": "Unlock Mouse",
+        "canonical": "Unlock Mouse"
+      }
+    },
+    {
+      "id": "editor.actionWaitImage",
+      "en": "Wait For Image (timeout: {ms}ms)",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 217,
+        "kind": "Go literal / fmt template",
+        "original": "\"Wait For Image (timeout: %dms)\"",
+        "rendered": "Wait For Image (timeout: %dms)",
+        "canonical": "Wait For Image (timeout: {}ms)"
+      }
+    },
+    {
+      "id": "editor.actions",
+      "en": "Actions",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 223,
+        "kind": "markup literal",
+        "original": "Actions",
+        "rendered": "Actions",
+        "canonical": "Actions"
+      }
+    },
+    {
+      "id": "editor.addAction",
+      "en": "Add action",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 180,
+        "kind": "markup literal",
+        "original": "Add action",
+        "rendered": "Add action",
+        "canonical": "Add action"
+      }
+    },
+    {
+      "id": "editor.addKey",
+      "en": "Add key",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 49,
+        "kind": "markup literal",
+        "original": "Add key",
+        "rendered": "Add key",
+        "canonical": "Add key"
+      }
+    },
+    {
+      "id": "editor.addTypedKey",
+      "en": "Add typed key",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 53,
+        "kind": "markup literal",
+        "original": "Add typed key",
+        "rendered": "Add typed key",
+        "canonical": "Add typed key"
+      }
+    },
+    {
+      "id": "editor.atLeastOneKey",
+      "en": "Add at least one key.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/keySequence.ts",
+        "line": 63,
+        "kind": "TypeScript literal",
+        "original": "'Add at least one key.'",
+        "rendered": "Add at least one key.",
+        "canonical": "Add at least one key."
+      }
+    },
+    {
+      "id": "editor.buttonLeftClick",
+      "en": "Left Click",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'Left Click'",
+        "rendered": "Left Click",
+        "canonical": "Left Click"
+      }
+    },
+    {
+      "id": "editor.buttonLeftDouble",
+      "en": "Left Double",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'Left Double'",
+        "rendered": "Left Double",
+        "canonical": "Left Double"
+      }
+    },
+    {
+      "id": "editor.buttonLeftDown",
+      "en": "Left Down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'Left Down'",
+        "rendered": "Left Down",
+        "canonical": "Left Down"
+      }
+    },
+    {
+      "id": "editor.buttonLeftUp",
+      "en": "Left Up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'Left Up'",
+        "rendered": "Left Up",
+        "canonical": "Left Up"
+      }
+    },
+    {
+      "id": "editor.buttonLockKeyboard",
+      "en": "Lock Keyboard",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 187,
+        "kind": "Go literal / fmt template",
+        "original": "\"Lock Keyboard\"",
+        "rendered": "Lock Keyboard",
+        "canonical": "Lock Keyboard"
+      }
+    },
+    {
+      "id": "editor.buttonLockMouse",
+      "en": "Lock Mouse",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 185,
+        "kind": "Go literal / fmt template",
+        "original": "\"Lock Mouse\"",
+        "rendered": "Lock Mouse",
+        "canonical": "Lock Mouse"
+      }
+    },
+    {
+      "id": "editor.buttonMoveStored",
+      "en": "Move Stored",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'Move Stored'",
+        "rendered": "Move Stored",
+        "canonical": "Move Stored"
+      }
+    },
+    {
+      "id": "editor.buttonRightClick",
+      "en": "Right Click",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'Right Click'",
+        "rendered": "Right Click",
+        "canonical": "Right Click"
+      }
+    },
+    {
+      "id": "editor.buttonRightDouble",
+      "en": "Right Double",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'Right Double'",
+        "rendered": "Right Double",
+        "canonical": "Right Double"
+      }
+    },
+    {
+      "id": "editor.buttonRightDown",
+      "en": "Right Down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'Right Down'",
+        "rendered": "Right Down",
+        "canonical": "Right Down"
+      }
+    },
+    {
+      "id": "editor.buttonRightUp",
+      "en": "Right Up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'Right Up'",
+        "rendered": "Right Up",
+        "canonical": "Right Up"
+      }
+    },
+    {
+      "id": "editor.buttonStorePos",
+      "en": "Store Pos",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'Store Pos'",
+        "rendered": "Store Pos",
+        "canonical": "Store Pos"
+      }
+    },
+    {
+      "id": "editor.buttonUnlockKeyboard",
+      "en": "Unlock Keyboard",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 188,
+        "kind": "Go literal / fmt template",
+        "original": "\"Unlock Keyboard\"",
+        "rendered": "Unlock Keyboard",
+        "canonical": "Unlock Keyboard"
+      }
+    },
+    {
+      "id": "editor.buttonUnlockMouse",
+      "en": "Unlock Mouse",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 186,
+        "kind": "Go literal / fmt template",
+        "original": "\"Unlock Mouse\"",
+        "rendered": "Unlock Mouse",
+        "canonical": "Unlock Mouse"
+      }
+    },
+    {
+      "id": "editor.capturePosition",
+      "en": "Press {key} to capture cursor position",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 188,
+        "kind": "markup with interpolation",
+        "original": "Press {store.settings?.capture_hotkey ?? 'P'} to capture cursor position",
+        "rendered": "Press {} to capture cursor position",
+        "canonical": "Press {} to capture cursor position"
+      }
+    },
+    {
+      "id": "editor.clickKey",
+      "en": "Click & press key",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 204,
+        "kind": "markup literal",
+        "original": "Click &amp; press key",
+        "rendered": "Click & press key",
+        "canonical": "Click & press key"
+      }
+    },
+    {
+      "id": "editor.conflictBody",
+      "en": "Hotkey “{hotkey}” conflicts with the {field} hotkey of script “{name}”.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ConflictDialog.svelte",
+        "line": 16,
+        "kind": "markup with interpolation",
+        "original": "Hotkey “{formatHotkey(c.hotkey)}” conflicts with the {FIELD_LABEL[c.field]} hotkey of script “{c.name}”.",
+        "rendered": "Hotkey “{}” conflicts with the {} hotkey of script “{}”.",
+        "canonical": "Hotkey “{}” conflicts with the {} hotkey of script “{}”."
+      }
+    },
+    {
+      "id": "editor.conflictOverride",
+      "en": "Override and remove it from “{name}”?",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ConflictDialog.svelte",
+        "line": 17,
+        "kind": "markup with interpolation",
+        "original": "Override and remove it from “{c.name}”?",
+        "rendered": "Override and remove it from “{}”?",
+        "canonical": "Override and remove it from “{}”?"
+      }
+    },
+    {
+      "id": "editor.createGroup",
+      "en": "Create \"{name}\"",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/GroupCombobox.svelte",
+        "line": 15,
+        "kind": "JavaScript template",
+        "original": "`Create \"${text.trim()}\"`",
+        "rendered": "Create \"{}\"",
+        "canonical": "Create \"{}\""
+      }
+    },
+    {
+      "id": "editor.delayRange",
+      "en": "Delay must be a whole number from 0 to {max} ms.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/keySequence.ts",
+        "line": 66,
+        "kind": "TypeScript template",
+        "original": "`Delay must be a whole number from 0 to ${MAX_DELAY_MS} ms.`",
+        "rendered": "Delay must be a whole number from 0 to {} ms.",
+        "canonical": "Delay must be a whole number from 0 to {} ms."
+      }
+    },
+    {
+      "id": "editor.discardChanges",
+      "en": "Discard changes",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/DiscardDialog.svelte",
+        "line": 19,
+        "kind": "markup literal",
+        "original": "Discard changes",
+        "rendered": "Discard changes",
+        "canonical": "Discard changes"
+      }
+    },
+    {
+      "id": "editor.discardHint",
+      "en": "Keep editing to fix it, or discard your changes and close.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/DiscardDialog.svelte",
+        "line": 15,
+        "kind": "markup literal",
+        "original": "Keep editing to fix it, or discard your changes and close.",
+        "rendered": "Keep editing to fix it, or discard your changes and close.",
+        "canonical": "Keep editing to fix it, or discard your changes and close."
+      }
+    },
+    {
+      "id": "editor.dismissSaveError",
+      "en": "Dismiss save error",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 138,
+        "kind": "markup literal",
+        "original": "Dismiss save error",
+        "rendered": "Dismiss save error",
+        "canonical": "Dismiss save error"
+      }
+    },
+    {
+      "id": "editor.down",
+      "en": "Down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 241,
+        "kind": "markup literal",
+        "original": "Down",
+        "rendered": "Down",
+        "canonical": "Down"
+      }
+    },
+    {
+      "id": "editor.dragReorder",
+      "en": "Drag to reorder",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 229,
+        "kind": "markup literal",
+        "original": "Drag to reorder",
+        "rendered": "Drag to reorder",
+        "canonical": "Drag to reorder"
+      }
+    },
+    {
+      "id": "editor.editAction",
+      "en": "Edit: {type}",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 45,
+        "kind": "markup with interpolation",
+        "original": "Edit: {d.action.type}",
+        "rendered": "Edit: {}",
+        "canonical": "Edit: {}"
+      }
+    },
+    {
+      "id": "editor.editScript",
+      "en": "Edit Script",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 131,
+        "kind": "JavaScript literal",
+        "original": "'Edit Script'",
+        "rendered": "Edit Script",
+        "canonical": "Edit Script"
+      }
+    },
+    {
+      "id": "editor.enabled",
+      "en": "Enabled:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 151,
+        "kind": "markup literal",
+        "original": "Enabled:",
+        "rendered": "Enabled:",
+        "canonical": "Enabled:"
+      }
+    },
+    {
+      "id": "editor.endLoop",
+      "en": "End Loop",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 189,
+        "kind": "Go literal / fmt template",
+        "original": "\"End Loop\"",
+        "rendered": "End Loop",
+        "canonical": "End Loop"
+      }
+    },
+    {
+      "id": "editor.fieldStart",
+      "en": "Start",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 26,
+        "kind": "TypeScript literal",
+        "original": "'Start'",
+        "rendered": "Start",
+        "canonical": "Start"
+      }
+    },
+    {
+      "id": "editor.fieldStop",
+      "en": "Stop",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 26,
+        "kind": "TypeScript literal",
+        "original": "'Stop'",
+        "rendered": "Stop",
+        "canonical": "Stop"
+      }
+    },
+    {
+      "id": "editor.fieldToggle",
+      "en": "Toggle",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 160,
+        "kind": "markup literal",
+        "original": " Toggle",
+        "rendered": "Toggle",
+        "canonical": "Toggle"
+      }
+    },
+    {
+      "id": "editor.group",
+      "en": "Group:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 149,
+        "kind": "markup literal",
+        "original": "Group:",
+        "rendered": "Group:",
+        "canonical": "Group:"
+      }
+    },
+    {
+      "id": "editor.groups",
+      "en": "Groups",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/GroupCombobox.svelte",
+        "line": 65,
+        "kind": "markup literal",
+        "original": "Groups",
+        "rendered": "Groups",
+        "canonical": "Groups"
+      }
+    },
+    {
+      "id": "editor.hotkeyConflict",
+      "en": "Hotkey Conflict",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ConflictDialog.svelte",
+        "line": 13,
+        "kind": "markup literal",
+        "original": "Hotkey Conflict",
+        "rendered": "Hotkey Conflict",
+        "canonical": "Hotkey Conflict"
+      }
+    },
+    {
+      "id": "editor.hotkeyHint",
+      "en": "Click the hotkey field, then press your shortcut.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 176,
+        "kind": "markup literal",
+        "original": "Click the hotkey field, then press your shortcut.",
+        "rendered": "Click the hotkey field, then press your shortcut.",
+        "canonical": "Click the hotkey field, then press your shortcut."
+      }
+    },
+    {
+      "id": "editor.hotkeyMode",
+      "en": "Hotkey Mode:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 158,
+        "kind": "markup literal",
+        "original": "Hotkey Mode:",
+        "rendered": "Hotkey Mode:",
+        "canonical": "Hotkey Mode:"
+      }
+    },
+    {
+      "id": "editor.invalidJSON",
+      "en": "Invalid JSON",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 646,
+        "kind": "TypeScript literal",
+        "original": "'Invalid JSON'",
+        "rendered": "Invalid JSON",
+        "canonical": "Invalid JSON"
+      }
+    },
+    {
+      "id": "editor.keepEditing",
+      "en": "Keep editing",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/DiscardDialog.svelte",
+        "line": 18,
+        "kind": "markup literal",
+        "original": "Keep editing",
+        "rendered": "Keep editing",
+        "canonical": "Keep editing"
+      }
+    },
+    {
+      "id": "editor.key",
+      "en": "Key",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 203,
+        "kind": "markup literal",
+        "original": "Key",
+        "rendered": "Key",
+        "canonical": "Key"
+      }
+    },
+    {
+      "id": "editor.keyCount",
+      "en": "{n}/{max} keys. Modifiers held before a key are recorded with it.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 64,
+        "kind": "markup with interpolation",
+        "original": "{keys.length}/{MAX_KEYS} keys. Modifiers held before a key are recorded with it.",
+        "rendered": "{}/{} keys. Modifiers held before a key are recorded with it.",
+        "canonical": "{}/{} keys. Modifiers held before a key are recorded with it."
+      }
+    },
+    {
+      "id": "editor.keyDelay",
+      "en": "Delay between keys (ms):",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 60,
+        "kind": "markup literal",
+        "original": "Delay between keys (ms):",
+        "rendered": "Delay between keys (ms):",
+        "canonical": "Delay between keys (ms):"
+      }
+    },
+    {
+      "id": "editor.keyDown",
+      "en": "Key Down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 207,
+        "kind": "markup literal",
+        "original": "Key Down",
+        "rendered": "Key Down",
+        "canonical": "Key Down"
+      }
+    },
+    {
+      "id": "editor.keyExample",
+      "en": "e.g. Ctrl+Shift+A",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 49,
+        "kind": "markup literal",
+        "original": "e.g. Ctrl+Shift+A",
+        "rendered": "e.g. Ctrl+Shift+A",
+        "canonical": "e.g. Ctrl+Shift+A"
+      }
+    },
+    {
+      "id": "editor.keySequence",
+      "en": "Key sequence",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 31,
+        "kind": "markup literal",
+        "original": "Key sequence",
+        "rendered": "Key sequence",
+        "canonical": "Key sequence"
+      }
+    },
+    {
+      "id": "editor.keyUp",
+      "en": "Key Up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 207,
+        "kind": "markup literal",
+        "original": "Key Up",
+        "rendered": "Key Up",
+        "canonical": "Key Up"
+      }
+    },
+    {
+      "id": "editor.keyboard",
+      "en": "Keyboard",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 201,
+        "kind": "markup literal",
+        "original": "Keyboard",
+        "rendered": "Keyboard",
+        "canonical": "Keyboard"
+      }
+    },
+    {
+      "id": "editor.keys",
+      "en": "Keys",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 32,
+        "kind": "markup literal",
+        "original": "Keys",
+        "rendered": "Keys",
+        "canonical": "Keys"
+      }
+    },
+    {
+      "id": "editor.loading",
+      "en": "Loading…",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorApp.svelte",
+        "line": 12,
+        "kind": "markup literal",
+        "original": "Loading…",
+        "rendered": "Loading…",
+        "canonical": "Loading…"
+      }
+    },
+    {
+      "id": "editor.lock",
+      "en": "Lock",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 193,
+        "kind": "markup literal",
+        "original": "Lock",
+        "rendered": "Lock",
+        "canonical": "Lock"
+      }
+    },
+    {
+      "id": "editor.loop",
+      "en": "Loop",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 215,
+        "kind": "markup literal",
+        "original": "Loop",
+        "rendered": "Loop",
+        "canonical": "Loop"
+      }
+    },
+    {
+      "id": "editor.loopCount",
+      "en": "Loop count",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 216,
+        "kind": "markup literal",
+        "original": "Loop count",
+        "rendered": "Loop count",
+        "canonical": "Loop count"
+      }
+    },
+    {
+      "id": "editor.loopInfinite",
+      "en": "Loop (infinite)",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 213,
+        "kind": "Go literal / fmt template",
+        "original": "\"Loop (infinite)\"",
+        "rendered": "Loop (infinite)",
+        "canonical": "Loop (infinite)"
+      }
+    },
+    {
+      "id": "editor.loopTimes",
+      "en": "Loop ({n}x)",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 215,
+        "kind": "Go literal / fmt template",
+        "original": "\"Loop (%dx)\"",
+        "rendered": "Loop (%dx)",
+        "canonical": "Loop ({}x)"
+      }
+    },
+    {
+      "id": "editor.maxKeys",
+      "en": "At most {max} keys.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/keySequence.ts",
+        "line": 64,
+        "kind": "TypeScript template",
+        "original": "`At most ${MAX_KEYS} keys.`",
+        "rendered": "At most {} keys.",
+        "canonical": "At most {} keys."
+      }
+    },
+    {
+      "id": "editor.maximumKeys",
+      "en": "Maximum keys reached.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 409,
+        "kind": "TypeScript literal",
+        "original": "'Maximum keys reached.'",
+        "rendered": "Maximum keys reached.",
+        "canonical": "Maximum keys reached."
+      }
+    },
+    {
+      "id": "editor.mouse",
+      "en": "Mouse",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 184,
+        "kind": "markup literal",
+        "original": "Mouse",
+        "rendered": "Mouse",
+        "canonical": "Mouse"
+      }
+    },
+    {
+      "id": "editor.move",
+      "en": "Move",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 186,
+        "kind": "markup literal",
+        "original": "Move",
+        "rendered": "Move",
+        "canonical": "Move"
+      }
+    },
+    {
+      "id": "editor.moveFound",
+      "en": "Mouse Move -> found position",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 200,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Move -> found position\"",
+        "rendered": "Mouse Move -> found position",
+        "canonical": "Mouse Move -> found position"
+      }
+    },
+    {
+      "id": "editor.moveKeyDown",
+      "en": "Move {key} down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 36,
+        "kind": "JavaScript template",
+        "original": "`Move ${formatStroke(k)} down`",
+        "rendered": "Move {} down",
+        "canonical": "Move {} down"
+      }
+    },
+    {
+      "id": "editor.moveKeyUp",
+      "en": "Move {key} up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 35,
+        "kind": "JavaScript template",
+        "original": "`Move ${formatStroke(k)} up`",
+        "rendered": "Move {} up",
+        "canonical": "Move {} up"
+      }
+    },
+    {
+      "id": "editor.moveXY",
+      "en": "Mouse Move -> ({x}, {y})",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 202,
+        "kind": "Go literal / fmt template",
+        "original": "\"Mouse Move -> (%d, %d)\"",
+        "rendered": "Mouse Move -> (%d, %d)",
+        "canonical": "Mouse Move -> ({}, {})"
+      }
+    },
+    {
+      "id": "editor.ms",
+      "en": "ms",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 258,
+        "kind": "Go literal / fmt template",
+        "original": "\"ms\"",
+        "rendered": "ms",
+        "canonical": "ms"
+      }
+    },
+    {
+      "id": "editor.name",
+      "en": "Name:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 147,
+        "kind": "markup literal",
+        "original": "Name:",
+        "rendered": "Name:",
+        "canonical": "Name:"
+      }
+    },
+    {
+      "id": "editor.nameRequired",
+      "en": "Not saved: name required",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 92,
+        "kind": "TypeScript literal",
+        "original": "'Not saved: name required'",
+        "rendered": "Not saved: name required",
+        "canonical": "Not saved: name required"
+      }
+    },
+    {
+      "id": "editor.nameTaken",
+      "en": "Not saved: name taken",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 93,
+        "kind": "TypeScript literal",
+        "original": "'Not saved: name taken'",
+        "rendered": "Not saved: name taken",
+        "canonical": "Not saved: name taken"
+      }
+    },
+    {
+      "id": "editor.newScript",
+      "en": "New Script",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 131,
+        "kind": "JavaScript literal",
+        "original": "'New Script'",
+        "rendered": "New Script",
+        "canonical": "New Script"
+      }
+    },
+    {
+      "id": "editor.noKeys",
+      "en": "(no keys)",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 31,
+        "kind": "markup literal",
+        "original": "(no keys)",
+        "rendered": "(no keys)",
+        "canonical": "(no keys)"
+      }
+    },
+    {
+      "id": "editor.notSaved",
+      "en": "Not saved",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 96,
+        "kind": "TypeScript literal",
+        "original": "'Not saved'",
+        "rendered": "Not saved",
+        "canonical": "Not saved"
+      }
+    },
+    {
+      "id": "editor.notifications",
+      "en": "Notifications",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorApp.svelte",
+        "line": 15,
+        "kind": "markup literal",
+        "original": "Notifications",
+        "rendered": "Notifications",
+        "canonical": "Notifications"
+      }
+    },
+    {
+      "id": "editor.paramcount",
+      "en": "Count (0=infinite):",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Count (0=infinite):'",
+        "rendered": "Count (0=infinite):",
+        "canonical": "Count (0=infinite):"
+      }
+    },
+    {
+      "id": "editor.paramkey",
+      "en": "Key:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Key:'",
+        "rendered": "Key:",
+        "canonical": "Key:"
+      }
+    },
+    {
+      "id": "editor.paramms",
+      "en": "Delay (ms):",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Delay (ms):'",
+        "rendered": "Delay (ms):",
+        "canonical": "Delay (ms):"
+      }
+    },
+    {
+      "id": "editor.paramtimeoutms",
+      "en": "Timeout (ms):",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Timeout (ms):'",
+        "rendered": "Timeout (ms):",
+        "canonical": "Timeout (ms):"
+      }
+    },
+    {
+      "id": "editor.paramusefoundposition",
+      "en": "Use found position:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Use found position:'",
+        "rendered": "Use found position:",
+        "canonical": "Use found position:"
+      }
+    },
+    {
+      "id": "editor.paramx",
+      "en": "X:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'X:'",
+        "rendered": "X:",
+        "canonical": "X:"
+      }
+    },
+    {
+      "id": "editor.paramy",
+      "en": "Y:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 9,
+        "kind": "JavaScript literal",
+        "original": "'Y:'",
+        "rendered": "Y:",
+        "canonical": "Y:"
+      }
+    },
+    {
+      "id": "editor.press",
+      "en": "Press",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 188,
+        "kind": "markup literal",
+        "original": "Press ",
+        "rendered": "Press",
+        "canonical": "Press"
+      }
+    },
+    {
+      "id": "editor.pressKey",
+      "en": "Press a key…",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 59,
+        "kind": "markup literal",
+        "original": "Press a key…",
+        "rendered": "Press a key…",
+        "canonical": "Press a key…"
+      }
+    },
+    {
+      "id": "editor.rawJSON",
+      "en": "Raw JSON",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 246,
+        "kind": "markup literal",
+        "original": "Raw JSON",
+        "rendered": "Raw JSON",
+        "canonical": "Raw JSON"
+      }
+    },
+    {
+      "id": "editor.recordKeys",
+      "en": "Record keys",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 45,
+        "kind": "markup literal",
+        "original": "Record keys",
+        "rendered": "Record keys",
+        "canonical": "Record keys"
+      }
+    },
+    {
+      "id": "editor.recording",
+      "en": "Recording… press keys (Esc to stop)",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 43,
+        "kind": "markup literal",
+        "original": "Recording… press keys (Esc to stop)",
+        "rendered": "Recording… press keys (Esc to stop)",
+        "canonical": "Recording… press keys (Esc to stop)"
+      }
+    },
+    {
+      "id": "editor.removeKey",
+      "en": "Remove {key}",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 37,
+        "kind": "JavaScript template",
+        "original": "`Remove ${formatStroke(k)}`",
+        "rendered": "Remove {}",
+        "canonical": "Remove {}"
+      }
+    },
+    {
+      "id": "editor.runMode",
+      "en": "Run Mode:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 153,
+        "kind": "markup literal",
+        "original": "Run Mode:",
+        "rendered": "Run Mode:",
+        "canonical": "Run Mode:"
+      }
+    },
+    {
+      "id": "editor.saveFailed",
+      "en": "Not saved: save failed",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 95,
+        "kind": "TypeScript literal",
+        "original": "'Not saved: save failed'",
+        "rendered": "Not saved: save failed",
+        "canonical": "Not saved: save failed"
+      }
+    },
+    {
+      "id": "editor.saveTitle",
+      "en": "Script not saved",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 137,
+        "kind": "markup literal",
+        "original": "Script not saved",
+        "rendered": "Script not saved",
+        "canonical": "Script not saved"
+      }
+    },
+    {
+      "id": "editor.saveTooFast",
+      "en": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 539,
+        "kind": "TypeScript literal",
+        "original": "'Script could not be saved: changes are arriving too quickly. Stop editing and try again.'",
+        "rendered": "Script could not be saved: changes are arriving too quickly. Stop editing and try again.",
+        "canonical": "Script could not be saved: changes are arriving too quickly. Stop editing and try again."
+      }
+    },
+    {
+      "id": "editor.saved",
+      "en": "Saved",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 90,
+        "kind": "TypeScript literal",
+        "original": "'Saved'",
+        "rendered": "Saved",
+        "canonical": "Saved"
+      }
+    },
+    {
+      "id": "editor.script",
+      "en": "Script",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 146,
+        "kind": "markup literal",
+        "original": "Script",
+        "rendered": "Script",
+        "canonical": "Script"
+      }
+    },
+    {
+      "id": "editor.scriptJSON",
+      "en": "Script JSON",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/RawEditorDialog.svelte",
+        "line": 12,
+        "kind": "markup literal",
+        "original": "Script JSON",
+        "rendered": "Script JSON",
+        "canonical": "Script JSON"
+      }
+    },
+    {
+      "id": "editor.separateHint",
+      "en": "Start / Stop Hotkeys (click & press keys)",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 168,
+        "kind": "markup literal",
+        "original": "Start / Stop Hotkeys (click &amp; press keys)",
+        "rendered": "Start / Stop Hotkeys (click & press keys)",
+        "canonical": "Start / Stop Hotkeys (click & press keys)"
+      }
+    },
+    {
+      "id": "editor.start",
+      "en": "Start:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 169,
+        "kind": "markup literal",
+        "original": "Start:",
+        "rendered": "Start:",
+        "canonical": "Start:"
+      }
+    },
+    {
+      "id": "editor.startLoop",
+      "en": "Start Loop",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 217,
+        "kind": "markup literal",
+        "original": "Start Loop",
+        "rendered": "Start Loop",
+        "canonical": "Start Loop"
+      }
+    },
+    {
+      "id": "editor.stop",
+      "en": "Stop:",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 172,
+        "kind": "markup literal",
+        "original": "Stop:",
+        "rendered": "Stop:",
+        "canonical": "Stop:"
+      }
+    },
+    {
+      "id": "editor.stopRecording",
+      "en": "Stop recording",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 43,
+        "kind": "markup literal",
+        "original": "Stop recording",
+        "rendered": "Stop recording",
+        "canonical": "Stop recording"
+      }
+    },
+    {
+      "id": "editor.toggleHint",
+      "en": "Toggle Hotkey (click & press keys)",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 164,
+        "kind": "markup literal",
+        "original": "Toggle Hotkey (click &amp; press keys)",
+        "rendered": "Toggle Hotkey (click & press keys)",
+        "canonical": "Toggle Hotkey (click & press keys)"
+      }
+    },
+    {
+      "id": "editor.unknownKey",
+      "en": "Unknown key name.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/keySequence.ts",
+        "line": 65,
+        "kind": "TypeScript literal",
+        "original": "'Unknown key name.'",
+        "rendered": "Unknown key name.",
+        "canonical": "Unknown key name."
+      }
+    },
+    {
+      "id": "editor.unknownKeyHint",
+      "en": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/KeySequenceInput.svelte",
+        "line": 56,
+        "kind": "markup literal",
+        "original": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A.",
+        "rendered": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A.",
+        "canonical": "Unknown key. Use a key name with optional Ctrl/Alt/Shift/Win, e.g. Ctrl+A."
+      }
+    },
+    {
+      "id": "editor.unsavedChanges",
+      "en": "Unsaved Changes",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/DiscardDialog.svelte",
+        "line": 12,
+        "kind": "markup literal",
+        "original": "Unsaved Changes",
+        "rendered": "Unsaved Changes",
+        "canonical": "Unsaved Changes"
+      }
+    },
+    {
+      "id": "editor.unsupportedKey",
+      "en": "Unsupported key ignored ({key}).",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 409,
+        "kind": "TypeScript template",
+        "original": "`Unsupported key ignored (${key}).`",
+        "rendered": "Unsupported key ignored ({}).",
+        "canonical": "Unsupported key ignored ({})."
+      }
+    },
+    {
+      "id": "editor.up",
+      "en": "Up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 240,
+        "kind": "markup literal",
+        "original": "Up",
+        "rendered": "Up",
+        "canonical": "Up"
+      }
+    },
+    {
+      "id": "editor.wait",
+      "en": "Wait",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 212,
+        "kind": "markup literal",
+        "original": "Wait",
+        "rendered": "Wait",
+        "canonical": "Wait"
+      }
+    },
+    {
+      "id": "editor.waitLoop",
+      "en": "Wait & Loop",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 211,
+        "kind": "markup literal",
+        "original": "Wait &amp; Loop",
+        "rendered": "Wait & Loop",
+        "canonical": "Wait & Loop"
+      }
+    },
+    {
+      "id": "editor.waitMs",
+      "en": "Wait ms",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 213,
+        "kind": "markup literal",
+        "original": "Wait ms",
+        "rendered": "Wait ms",
+        "canonical": "Wait ms"
+      }
+    },
+    {
+      "id": "editor.zeroInfinite",
+      "en": "0 = infinite",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 216,
+        "kind": "markup literal",
+        "original": "0 = infinite",
+        "rendered": "0 = infinite",
+        "canonical": "0 = infinite"
+      }
+    },
+    {
+      "id": "error.internal.editorClose",
+      "en": "Could not close the editor.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 516,
+        "kind": "TypeScript literal",
+        "original": "'Could not close the editor.'",
+        "rendered": "Could not close the editor.",
+        "canonical": "Could not close the editor."
+      }
+    },
+    {
+      "id": "error.internal.editorOpen",
+      "en": "Failed to open editor",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 116,
+        "kind": "TypeScript literal",
+        "original": "'Failed to open editor'",
+        "rendered": "Failed to open editor",
+        "canonical": "Failed to open editor"
+      }
+    },
+    {
+      "id": "error.internal.editorRaw",
+      "en": "Could not open the raw editor.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 634,
+        "kind": "TypeScript literal",
+        "original": "'Could not open the raw editor.'",
+        "rendered": "Could not open the raw editor.",
+        "canonical": "Could not open the raw editor."
+      }
+    },
+    {
+      "id": "error.internal.editorReset",
+      "en": "The editor session was reset; unsaved changes were lost.",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 376,
+        "kind": "TypeScript literal",
+        "original": "'The editor session was reset; unsaved changes were lost.'",
+        "rendered": "The editor session was reset; unsaved changes were lost.",
+        "canonical": "The editor session was reset; unsaved changes were lost."
+      }
+    }
+  ],
+  "typeTitleRows": [
+    {
+      "id": "editor.typeDelay",
+      "en": "delay",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 173,
+        "kind": "TypeScript literal",
+        "original": "'delay'",
+        "rendered": "delay",
+        "canonical": "delay"
+      }
+    },
+    {
+      "id": "editor.typeIfImage",
+      "en": "if_image",
+      "pass": true,
+      "source": {
+        "file": "model/action.go",
+        "line": 31,
+        "kind": "Go literal / fmt template",
+        "original": "\"if_image\"",
+        "rendered": "if_image",
+        "canonical": "if_image"
+      }
+    },
+    {
+      "id": "editor.typeKeyDown",
+      "en": "key_down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 207,
+        "kind": "JavaScript literal",
+        "original": "'key_down'",
+        "rendered": "key_down",
+        "canonical": "key_down"
+      }
+    },
+    {
+      "id": "editor.typeKeyPress",
+      "en": "key_press",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/ActionDialog.svelte",
+        "line": 12,
+        "kind": "JavaScript literal",
+        "original": "'key_press'",
+        "rendered": "key_press",
+        "canonical": "key_press"
+      }
+    },
+    {
+      "id": "editor.typeKeyUp",
+      "en": "key_up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 207,
+        "kind": "JavaScript literal",
+        "original": "'key_up'",
+        "rendered": "key_up",
+        "canonical": "key_up"
+      }
+    },
+    {
+      "id": "editor.typeLockKeyboard",
+      "en": "lock_keyboard",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 24,
+        "kind": "JavaScript literal",
+        "original": "'lock_keyboard'",
+        "rendered": "lock_keyboard",
+        "canonical": "lock_keyboard"
+      }
+    },
+    {
+      "id": "editor.typeLockMouse",
+      "en": "lock_mouse",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 24,
+        "kind": "JavaScript literal",
+        "original": "'lock_mouse'",
+        "rendered": "lock_mouse",
+        "canonical": "lock_mouse"
+      }
+    },
+    {
+      "id": "editor.typeLoop",
+      "en": "loop",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 259,
+        "kind": "Go literal / fmt template",
+        "original": "\"loop\"",
+        "rendered": "loop",
+        "canonical": "loop"
+      }
+    },
+    {
+      "id": "editor.typeLoopEnd",
+      "en": "loop_end",
+      "pass": true,
+      "source": {
+        "file": "bridge/format.go",
+        "line": 189,
+        "kind": "Go literal / fmt template",
+        "original": "\"loop_end\"",
+        "rendered": "loop_end",
+        "canonical": "loop_end"
+      }
+    },
+    {
+      "id": "editor.typeMouseLeftClick",
+      "en": "mouse_left_click",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'mouse_left_click'",
+        "rendered": "mouse_left_click",
+        "canonical": "mouse_left_click"
+      }
+    },
+    {
+      "id": "editor.typeMouseLeftDouble",
+      "en": "mouse_left_double",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'mouse_left_double'",
+        "rendered": "mouse_left_double",
+        "canonical": "mouse_left_double"
+      }
+    },
+    {
+      "id": "editor.typeMouseLeftDown",
+      "en": "mouse_left_down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'mouse_left_down'",
+        "rendered": "mouse_left_down",
+        "canonical": "mouse_left_down"
+      }
+    },
+    {
+      "id": "editor.typeMouseLeftUp",
+      "en": "mouse_left_up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'mouse_left_up'",
+        "rendered": "mouse_left_up",
+        "canonical": "mouse_left_up"
+      }
+    },
+    {
+      "id": "editor.typeMouseMove",
+      "en": "mouse_move",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/lib/editor.svelte.ts",
+        "line": 171,
+        "kind": "TypeScript literal",
+        "original": "'mouse_move'",
+        "rendered": "mouse_move",
+        "canonical": "mouse_move"
+      }
+    },
+    {
+      "id": "editor.typeMouseMoveStored",
+      "en": "mouse_move_stored",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'mouse_move_stored'",
+        "rendered": "mouse_move_stored",
+        "canonical": "mouse_move_stored"
+      }
+    },
+    {
+      "id": "editor.typeMouseRightClick",
+      "en": "mouse_right_click",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 19,
+        "kind": "JavaScript literal",
+        "original": "'mouse_right_click'",
+        "rendered": "mouse_right_click",
+        "canonical": "mouse_right_click"
+      }
+    },
+    {
+      "id": "editor.typeMouseRightDouble",
+      "en": "mouse_right_double",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'mouse_right_double'",
+        "rendered": "mouse_right_double",
+        "canonical": "mouse_right_double"
+      }
+    },
+    {
+      "id": "editor.typeMouseRightDown",
+      "en": "mouse_right_down",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 20,
+        "kind": "JavaScript literal",
+        "original": "'mouse_right_down'",
+        "rendered": "mouse_right_down",
+        "canonical": "mouse_right_down"
+      }
+    },
+    {
+      "id": "editor.typeMouseRightUp",
+      "en": "mouse_right_up",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'mouse_right_up'",
+        "rendered": "mouse_right_up",
+        "canonical": "mouse_right_up"
+      }
+    },
+    {
+      "id": "editor.typeMouseStorePos",
+      "en": "mouse_store_pos",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 21,
+        "kind": "JavaScript literal",
+        "original": "'mouse_store_pos'",
+        "rendered": "mouse_store_pos",
+        "canonical": "mouse_store_pos"
+      }
+    },
+    {
+      "id": "editor.typeUnlockKeyboard",
+      "en": "unlock_keyboard",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 24,
+        "kind": "JavaScript literal",
+        "original": "'unlock_keyboard'",
+        "rendered": "unlock_keyboard",
+        "canonical": "unlock_keyboard"
+      }
+    },
+    {
+      "id": "editor.typeUnlockMouse",
+      "en": "unlock_mouse",
+      "pass": true,
+      "source": {
+        "file": "frontend/src/components/EditorScreen.svelte",
+        "line": 24,
+        "kind": "JavaScript literal",
+        "original": "'unlock_mouse'",
+        "rendered": "unlock_mouse",
+        "canonical": "unlock_mouse"
+      }
+    },
+    {
+      "id": "editor.typeWaitForImage",
+      "en": "wait_for_image",
+      "pass": true,
+      "source": {
+        "file": "model/action.go",
+        "line": 30,
+        "kind": "Go literal / fmt template",
+        "original": "\"wait_for_image\"",
+        "rendered": "wait_for_image",
+        "canonical": "wait_for_image"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # C5 editor evidence
 
-Implementation: `3a035f4`, simulator reply fix `ee16f50`, on `feat/i18n-core`, after merge `be8211a` of main `fb8282e` (PR #55). Original i18n base: `6616eac`.
+Implementation: `3a035f4`, simulator reply fix `ee16f50`, review repair `35919da`, on `feat/i18n-core`, after merge `be8211a` of main `fb8282e` (PR #55). Original i18n base: `6616eac`.
 
 ## Scope and merge
 
@@ -10,7 +10,7 @@ C5 enrolls EditorApp, EditorScreen, ActionDialog, ConflictDialog, DiscardDialog,
 
 Authorized scope additions: the store's temporary EDITOR_TEXT adapter is replaced by an ErrorRef pass-through, so retained editor errors translate at render time. icon-rendered.test.ts and saveError.test.ts now establish dialog/save state through the real guard instead of assigning English strings. The simulator rejection serializer preserves ApiError.body; it previously dropped field/conflicts and produced an empty conflict dialog. This simulator-only fix changes no production bridge behavior.
 
-135 new keys: [complete English/Vietnamese table](c5-new-keys.md), also available as c5-new-keys.json. All 237 pre-existing catalogue English values and all 229 pre-existing en-baseline entries are unchanged. Intentional untranslated content is Script/ms/X/Y, key names, JSON wire data, user-provided names/groups, and the simulator's own English window chrome. Production native editor-title translation was implemented by C2; simulator chrome does not verify it.
+158 new keys: [original 135 English/Vietnamese entries](c5-new-keys.md), also available as c5-new-keys.json, plus [23 type-only title entries](c5-type-title-keys.md). All 237 pre-existing catalogue English values and all 229 pre-existing en-baseline entries are unchanged. Intentional untranslated content is Script/ms/X/Y, key names, JSON wire data, user-provided names/groups, and the simulator's own English window chrome. Production native editor-title translation was implemented by C2; simulator chrome does not verify it.
 
 ## Environment and results
 
@@ -18,7 +18,7 @@ macOS 26.6 arm64, Go 1.26.5, Node 26.5.0, system Google Chrome driven by Playwri
 
 - `go test ./...`: pass, including catalogue/native literal checks and English baseline.
 - `cd frontend && npm ci`: pass.
-- `npm test`: 40 files, 400 tests pass. Editor.i18n.test.ts proves settings.changed preserves draft object/text, dirty state, focused element and selection; retained raw/save/close errors re-render; every catalogued action/sequence validation branch translates; removing editor.saveTitle.vi is rejected by the real catalogue validator.
+- `npm test`: 40 files, 408 tests pass. Editor.i18n.test.ts proves settings.changed preserves draft object/text, dirty state, focused element and selection; retained raw/save/close errors re-render; every catalogued action/sequence validation branch translates; removing editor.saveTitle.vi is rejected by the real catalogue validator.
 - `npm run check`: zero errors/warnings.
 - `npm run i18n:check`: pass.
 - `npm run sim:test`: 55 tests pass.
@@ -47,3 +47,20 @@ Committed screenshots and JSON results: `frontend/sim/e2e/evidence/i18n/editor/{
 ## Remaining T5 evidence
 
 Windows CI/native selftests are not run or watched here. Windows WebView2/Segoe UI Vietnamese glyphs, native title/tray/dialogs, real monitor DPI 100/125/150%, persistence across application restart, and the full Windows live-language path remain T5. The event-path browser test does not establish OS-native delivery. RCtrl preview-on-down/action-on-release and overlay fixes are untouched by C5; existing tests pass, Windows-specific proof stays with CI/T5.
+
+
+## Review repair 35919da (items 0–10)
+
+0. Windows self-tests: Raw JSON, raw textarea and Toggle/Start/Stop capture fields now have stable data-testid hooks. The separate-hotkey and E1c tests use those hooks. Every ui/selftest_*_windows.go was grepped for C5 text-based selectors; the audit is checks/windows-selector-audit.txt. Bilingual DOM tests prove the exact hooks exist. GOOS=windows GOARCH=amd64 go test -c ./ui passes; native execution is deferred to CI.
+1. The close dialog snapshots the structured save failure at waitDiscard. Toast dismissal does not change its reason; the retained failure still translates live. Both en/vi regressions pass.
+2. Vietnamese action labels are $derived and cached across per-row reads. The regression checks a 1,000-action list, dependency invalidation and English array stability.
+3. Separate labels are Chạy:/Dừng: and conflict fields chạy/dừng. Toggle remains bật/tắt. Conflict assertions and Vietnamese screenshots were refreshed.
+4. Action-dialog titles use catalogue type labels, never parameterized live descriptions. English still renders the wire type; parameter edits do not alter the title.
+5. parseHotkey accepts both English and localized no-hotkey text; round-trip tests pass in en/vi. The stale FormatHotkey parity comment was removed.
+6. describeKeyPress remains English-only as the mock stand-in for Go. Vietnamese action presentation stays in describeEditorAction.
+7. Original style:margin-bottom directives were restored. Only their CSS values are allowlisted in the literal scanner.
+8. Merge blank lines were removed from main.go and HotkeyInput; Go files were formatted with gofmt.
+9. Glossary corrections: common.capture = Lấy; common.copied = Đã chép. Existing English tests still pass.
+10. editor-english-proof.mjs mechanically matches all 135 original new English values against source at be8211a, independent of en-baseline. It records file/line/original expression per key, decodes markup entities and normalizes only dynamic argument names/printf slots. All 23 additional type-title English values also match original wire-type literals. Output: checks/english-literal-proof.{json,txt}. Both en/vi editor-layout and save-notice matrices were rerun after wording changes; coverage screenshots were refreshed.
+
+Final repair checks: go test ./..., 408 frontend tests, zero type errors/warnings, i18n:check, 55 sim tests, and Windows UI cross-compilation pass. English and Vietnamese layout matrices retain 11px/9px card slack and 24px capture fields. Both languages pass all 16 save-notice cases. The native app-selftest CI result is not claimed locally.
