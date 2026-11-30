@@ -1,0 +1,9 @@
+{
+  "base": "ac0e496565f3e5ad41113a2f38bc7a1e188f5751",
+  "heights": [
+    24,
+    24,
+    24
+  ],
+  "method": "base global CSS applied to unchanged HotkeyInput markup; values set through Raw JSON"
+}

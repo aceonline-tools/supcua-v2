@@ -174,10 +174,14 @@ func main() {
 	selftestFlag := flag.Bool("selftest", false, "run the headless UI self-test and exit (0 = pass)")
 	noRuntimeFlag := flag.Bool("selftest-noruntime", false, "self-test the missing-WebView2-runtime path and exit")
 	prodFlag := flag.Bool("selftest-production", false, "run the production startup sequence against a fixture data dir and exit (0 = pass)")
+	pickerHelperTitle := flag.String("selftest-picker-helper", "", "window title for the isolated production-selftest fixture")
 	fixtureDir := flag.String("fixture", "", "fixture data directory copied into the throw-away data dir (-selftest-production)")
 	label := flag.String("label", "plain", "build label echoed in the self-test result")
 	timeout := flag.Duration("timeout", 210*time.Second, "hard self-test timeout")
 	flag.Parse()
+	if *prodFlag && *pickerHelperTitle != "" {
+		os.Exit(ui.RunProcessPickerHelper(*pickerHelperTitle))
+	}
 
 	if *selftestFlag || *noRuntimeFlag || *prodFlag {
 		webview.AttachParentConsole()

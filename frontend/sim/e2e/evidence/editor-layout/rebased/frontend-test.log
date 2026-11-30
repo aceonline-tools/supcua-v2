@@ -1,0 +1,17 @@
+
+> supcua-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/t3-editor-rebase/frontend
+
+
+ Test Files  33 passed (33)
+      Tests  343 passed (343)
+   Start at  13:55:30
+   Duration  3.91s (environment 49%, tests 24%, transform 19%, import 7%, worker 1%)
+
+Environment  jsdom was created 33 times · 11.19s total, 49% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

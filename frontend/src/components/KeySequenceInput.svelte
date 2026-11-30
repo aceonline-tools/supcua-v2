@@ -28,7 +28,7 @@
 </script>
 
 <div class="keyseq">
-  <div class="seq-preview" aria-label="Key sequence">{#if keys.length}<kbd title={formatSequence(keys)}>{formatSequence(keys)}</kbd>{:else}<span class="muted">(no keys)</span>{/if}</div>
+  <div class="seq-preview input full" aria-label="Key sequence">{#if keys.length}<kbd title={formatSequence(keys)}>{formatSequence(keys)}</kbd>{:else}<span class="muted">(no keys)</span>{/if}</div>
   <ol class="chips" aria-label="Keys">
     {#each keys as k, i (i)}
       <li class="chip"><span class="num">{i + 1}</span><kbd>{formatStroke(k)}</kbd>
@@ -69,8 +69,8 @@
   .chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; list-style: none; margin: 0; padding: 0; height: 66px; overflow-y: auto; scrollbar-gutter: stable; }
   .keyseq > * { min-width: 0; }
   .count { height: 32px; overflow: hidden; }
-  .seq-preview { height: 20px; overflow: hidden; }
-  .seq-preview kbd { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .seq-preview { height: 24px; display: flex; align-items: center; overflow: hidden; }
+  .seq-preview kbd { display: block; min-width: 0; padding: 0 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--border, #8884); border-radius: 6px; }
   .num { opacity: 0.6; font-size: 11px; }
   .error { color: var(--danger, #d33); }

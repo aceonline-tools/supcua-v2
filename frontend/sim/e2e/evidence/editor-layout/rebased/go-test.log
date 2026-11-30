@@ -1,0 +1,23 @@
+ok  	github.com/yanmad27/supcua-v2	2.371s
+ok  	github.com/yanmad27/supcua-v2/app	1.565s
+ok  	github.com/yanmad27/supcua-v2/app/status	1.486s
+ok  	github.com/yanmad27/supcua-v2/autoactive	1.030s
+ok  	github.com/yanmad27/supcua-v2/bridge	6.581s
+?   	github.com/yanmad27/supcua-v2/capture	[no test files]
+ok  	github.com/yanmad27/supcua-v2/executor	4.084s
+ok  	github.com/yanmad27/supcua-v2/hotkey	2.951s
+ok  	github.com/yanmad27/supcua-v2/image	2.314s
+?   	github.com/yanmad27/supcua-v2/latency	[no test files]
+?   	github.com/yanmad27/supcua-v2/license	[no test files]
+ok  	github.com/yanmad27/supcua-v2/model	3.355s
+?   	github.com/yanmad27/supcua-v2/otrace	[no test files]
+ok  	github.com/yanmad27/supcua-v2/storage	3.368s
+ok  	github.com/yanmad27/supcua-v2/ui	6.589s
+ok  	github.com/yanmad27/supcua-v2/ui/webview	3.309s
+ok  	github.com/yanmad27/supcua-v2/ui/webview/assets	3.412s
+?   	github.com/yanmad27/supcua-v2/ui/webview/cmd/hostprobe	[no test files]
+ok  	github.com/yanmad27/supcua-v2/ui/webview/rpc	4.107s
+ok  	github.com/yanmad27/supcua-v2/ui/webview/serve	2.550s
+ok  	github.com/yanmad27/supcua-v2/updater	3.388s
+?   	github.com/yanmad27/supcua-v2/version	[no test files]
+ok  	github.com/yanmad27/supcua-v2/winlist	2.897s

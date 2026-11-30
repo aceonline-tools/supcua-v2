@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--actions-pref-h:360px;--w-title:650;--font:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif;--lh:20px;--row-h:24px;--th-h:22px;--ctl-h:24px;--ctl-px:10px;--chip-h:20px;--pad-x:12px;--pad-y:6px;--gap:8px;--radius:5px;--radius-card:8px}
+:root{--w-title:650;--font:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif;--lh:20px;--row-h:24px;--th-h:22px;--ctl-h:24px;--ctl-px:10px;--chip-h:20px;--pad-x:12px;--pad-y:6px;--gap:8px;--radius:5px;--radius-card:8px}
 :root,:root[data-theme=dark]{color-scheme:dark;--bg:#101318;--surface:#191e26;--raised:#222934;--line:#303946;--text:#eef2f8;--muted:#a6b1c2;--accent:#8bb8ff;--on-accent:#101318;--selected:#233d5e;--green:#79dcb3;--danger:#ff8a8a;--shadow:0 16px 48px #0003}
 :root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--surface:#fff;--raised:#f2f5fa;--line:#dce3ee;--text:#19283b;--muted:#5c6b7e;--accent:#155db1;--on-accent:#fff;--selected:#e6efff;--green:#177a56;--danger:#b3261e;--shadow:0 16px 48px #22436612}
 html,body,#app{height:100%}
@@ -29,7 +29,7 @@ kbd{font:12px/16px var(--font);border:1px solid var(--line);border-radius:4px;pa
 .sidebar footer{font-size:12px;color:var(--muted);padding:8px 10px;line-height:20px}
 main{padding:10px 18px calc(10px + var(--notice-h,0px));min-width:0;overflow-y:auto}
 /* layout stability: reserve scrollbar space, keep transient messages out of the flow */
-main,.editor-col,.action-list .list,.combo-list,.dialog-body,textarea{scrollbar-gutter:stable}
+main,.combo-list,.dialog-body,textarea{scrollbar-gutter:stable}
 .msg-slot{height:18px;display:flow-root;overflow:auto}
 .msg-slot.one{height:24px}
 .msg-slot.two{height:48px}
@@ -133,18 +133,33 @@ strong{font-weight:400}
 .editor-main .page-head{margin-bottom:8px}
 .indicator{white-space:nowrap;font-size:12px;line-height:16px;color:var(--danger)}
 .indicator.ok{color:var(--green)}
-.editor-grid{display:grid;grid-template-columns:minmax(216px,var(--f1,30fr)) minmax(250px,var(--f2,34fr)) minmax(160px,var(--f3,26fr));gap:8px}
+.editor-grid{display:grid;grid-template-columns:320px 460px 250px;gap:8px;overflow-x:auto;overflow-y:hidden}
 .editor-grid>*{min-width:0;min-height:0}
 .editor-col{display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.editor-col>.card{flex:none}
+.script-col>.card{flex:1 0 auto}
+.add-col{display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto auto;align-content:start;gap:4px 8px}
+.add-col>h3{grid-column:1/-1}
+.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start}
+.action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
+.keyboard-section .inline{flex-direction:column;align-items:stretch;gap:0}
+.keyboard-section .inline .input{flex:none;width:100%}
+.keyboard-section .button-grid{grid-template-columns:1fr;gap:0}
+.wait-section .inline{row-gap:6px;column-gap:4px}
+.wait-section .side{flex-basis:100%;width:auto}
+.key-column .wait-section .loop-row .input{flex:0 0 100%;width:100%;min-width:0}
+.key-column .wait-section button{padding:1px 2px}
+.add-col .button-grid>button:has(>.icon){padding-left:5px}
+.hotkey-pair{display:flex;gap:8px}
+.hotkey-pair>.inline{flex:1;min-width:0;gap:3px}
+.hotkey-pair .hk{min-width:0}
 /* intrinsic measurement (editor-window contract §5.2): no viewport units, natural column widths, bounded actions height */
 html[data-measure],html[data-measure] body,html[data-measure] #app{height:auto}
 html[data-measure] body{overflow:visible}
 html[data-measure] .editor-main{height:auto;width:max-content}
-html[data-measure]:not([data-measure-fit]) .editor-grid{grid-template-columns:calc(300px + var(--sbw,0px)) calc(340px + var(--sbw,0px)) 260px}
 html[data-measure][data-measure-fit] .editor-main{width:var(--measure-w)}
 html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
-html[data-measure] .action-list{min-height:var(--actions-pref-h)}
+/* Actions never contributes its list length to the intrinsic grid height. */
+.action-list{contain:size}
 /* end intrinsic measurement */
 .editor-card{padding:8px 10px}
 .editor-card h3,.action-list h3{font-size:14px;line-height:20px;margin:0 0 4px}
@@ -173,8 +188,8 @@ html[data-measure] .action-list{min-height:var(--actions-pref-h)}
 .action-list .list{flex:1 1 0;height:0;min-height:var(--row-h);overflow-y:auto}
 .action-row{display:flex;align-items:center;gap:10px;padding:2px 10px;min-height:var(--row-h);border-bottom:1px solid var(--line);font-size:14px;line-height:var(--lh);cursor:default}
 .num{font:12px/16px ui-monospace,Consolas,monospace;color:var(--muted);font-variant-numeric:tabular-nums}
-.action-tools{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px}
-.action-tools button{font-size:12px;padding:1px 10px}
+.action-tools{display:flex;flex-wrap:nowrap;gap:4px;padding:8px 6px;flex:none}
+.action-tools button{font-size:12px;padding:1px 4px;min-width:0;flex:1 1 auto;gap:3px}
 .editor-foot{display:flex;align-items:center;margin-top:8px}
 /* action drag reorder */
 .action-list .list{position:relative}
@@ -233,3 +248,21 @@ button.switch:has(>.icon){display:block}
 .picker-title{font-size:12px;color:var(--muted)}
 .picker-msg{margin:0;padding:8px;font-size:12px;line-height:16px;color:var(--muted)}
 .picker-msg.err{color:var(--danger)}
+
+/* Fixed capture geometry: chips and placeholders share the field padding. */
+.hk-field,.hk-rec-value{height:var(--ctl-h);min-height:var(--ctl-h);min-width:0;overflow:hidden}
+.hk-field>kbd,.hk-rec-value>kbd{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;line-height:16px;padding:0 4px}
+.hk-field>span,.hk-rec-value>span,.capture-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-field>.icon{flex:none}
+
+/* Block inputs avoid font-dependent inline baseline space in the Script card. */
+.script-col .field>.input,.script-col .combo>.input{display:block}
+
+/* Keep Clear visible in paired captures; only key values may ellipsize. */
+.hotkey-pair .hk-field{padding-right:52px}
+.hotkey-pair .hk:not(:has(>.link)) .hk-field{padding-right:8px}
+
+/* Let real controls end both action sub-columns at the card inset. */
+.add-column>.action-section:last-child>section:last-child{margin-bottom:0}
+.mouse-column .button-grid>button{padding:1px 3px}
+.mouse-column .button-grid>button:has(>.icon){padding-left:3px;gap:2px}

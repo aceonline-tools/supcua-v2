@@ -147,14 +147,17 @@ export function resizeRect(start: Placement, edge: Edge, dx: number, dy: number,
 }
 
 // Editor window bounds: TypeScript port of bridge/bounds.go computeEditorBounds (no remembered-bounds layout-version branch).
-export const EDITOR_MIN_CSS = { w: 720, h: 480 } as const;
+export const EDITOR_MIN_CSS = { w: 720, h: 240 } as const;
 export const EDITOR_FALLBACK_CSS = { w: 960, h: 720 } as const;
 const MAX_CSS = 8192;
 export const scalePx = (css: number, dpi: number): number => Math.floor((css * dpi + 95) / 96);
 
 export const editorFrame = (dpi: number): { w: number; h: number } => {
-  const { border, caption } = frameMetrics(dpi);
-  return { w: 2 * border, h: caption + border };
+  // Windows 11 native fixed editor: 8px non-client border, 23px caption at 96 DPI.
+  // Round each native metric independently (not caption+border as one scaled value).
+  const border = Math.round(8 * dpi / 96);
+  const caption = Math.round(23 * dpi / 96);
+  return { w: 2 * border, h: 2 * border + caption };
 };
 
 export const editorMinSize = (dpi: number, work: Rect): [number, number] => {
@@ -162,7 +165,7 @@ export const editorMinSize = (dpi: number, work: Rect): [number, number] => {
   return [Math.min(scalePx(EDITOR_MIN_CSS.w, dpi) + f.w, work.R - work.L), Math.min(scalePx(EDITOR_MIN_CSS.h, dpi) + f.h, work.B - work.T)];
 };
 
-export interface EditorBounds { place: Placement; clamped: boolean; widthClamped: boolean; remeasureCssW: number; fromMemory: boolean }
+export interface EditorBounds { place: Placement; clamped: boolean; widthClamped: boolean; remeasureCssW: number }
 
 export function editorBounds(
   cssW: number, cssH: number, dpi: number, work: Rect, owner: { cx: number; cy: number }, remembered: Placement | null,
@@ -172,14 +175,9 @@ export function editorBounds(
   const f = editorFrame(dpi);
   const [minW, minH] = editorMinSize(dpi, work);
   const clampTo = (v: number, lo: number, hi: number) => clampInt(v, lo, Math.max(lo, hi));
-  if (remembered) {
-    const w = clampTo(remembered.w, minW, ww);
-    const h = clampTo(remembered.h, minH, wh);
-    return {
-      place: { w, h, x: clampTo(remembered.x, work.L, work.R - w), y: clampTo(remembered.y, work.T, work.B - h) },
-      clamped: false, widthClamped: false, remeasureCssW: 0, fromMemory: true,
-    };
-  }
+  const keepPos = remembered && remembered.w >= scalePx(720,dpi) && remembered.h >= scalePx(480,dpi) &&
+    Math.min(remembered.x+remembered.w,work.R)-Math.max(remembered.x,work.L)>=120 &&
+    Math.min(remembered.y+remembered.h,work.B)-Math.max(remembered.y,work.T)>=60;
   const cw = clampTo(cssW, EDITOR_MIN_CSS.w, MAX_CSS);
   const ch = clampTo(cssH, EDITOR_MIN_CSS.h, MAX_CSS);
   let w = scalePx(cw, dpi) + f.w;
@@ -195,7 +193,7 @@ export function editorBounds(
   w = Math.max(w, minW);
   h = Math.max(h, minH);
   return {
-    place: { w, h, x: clampTo(owner.cx - Math.trunc(w / 2), work.L, work.R - w), y: clampTo(owner.cy - Math.trunc(h / 2), work.T, work.B - h) },
-    clamped, widthClamped, remeasureCssW, fromMemory: false,
+    place: { w, h, x: clampTo(keepPos ? remembered.x : owner.cx - Math.trunc(w / 2), work.L, work.R - w), y: clampTo(keepPos ? remembered.y : owner.cy - Math.trunc(h / 2), work.T, work.B - h) },
+    clamped, widthClamped, remeasureCssW,
   };
 }

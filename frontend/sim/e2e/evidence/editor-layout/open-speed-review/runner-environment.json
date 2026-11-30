@@ -1,0 +1,79 @@
+{
+  "verified_image": "windows-2025-vs2026 20261123.321.1",
+  "os": "Windows Server 2025 10.0.26100",
+  "runner_version": "2.338.2",
+  "regions_verified": {
+    "main-9a38bf3": "westus3",
+    "0472318": "southcentralus",
+    "e1b010f": "eastus"
+  },
+  "same_physical_vm": false,
+  "jobs": [
+    {
+      "completed_at": "2026-11-30T03:52:24Z",
+      "id": 141618285325,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000001963,
+      "runner_name": "GitHub Actions 1000001963",
+      "started_at": "2026-11-30T03:46:13Z"
+    },
+    {
+      "completed_at": "2026-11-30T04:07:55Z",
+      "id": 141623103345,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000001995,
+      "runner_name": "GitHub Actions 1000001995",
+      "started_at": "2026-11-30T04:01:41Z"
+    },
+    {
+      "completed_at": "2026-11-30T04:12:29Z",
+      "id": 141624787537,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000002006,
+      "runner_name": "GitHub Actions 1000002006",
+      "started_at": "2026-11-30T04:06:51Z"
+    },
+    {
+      "completed_at": "2026-11-30T04:42:10Z",
+      "id": 141634577759,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000002054,
+      "runner_name": "GitHub Actions 1000002054",
+      "started_at": "2026-11-30T04:35:57Z"
+    },
+    {
+      "completed_at": "2026-11-30T05:02:59Z",
+      "id": 141641378567,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000002091,
+      "runner_name": "GitHub Actions 1000002091",
+      "started_at": "2026-11-30T04:56:49Z"
+    },
+    {
+      "completed_at": "2026-11-30T06:04:15Z",
+      "id": 141662393661,
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000002137,
+      "runner_name": "GitHub Actions 1000002137",
+      "started_at": "2026-11-30T05:57:58Z"
+    }
+  ]
+}

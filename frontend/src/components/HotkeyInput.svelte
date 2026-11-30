@@ -12,7 +12,7 @@
   <button type="button" class="input hk-field" class:capturing aria-label={label}
     onclick={() => (capturing ? oncancel() : onstart())} onblur={() => capturing && oncancel()}><Icon name="keyboard" />
     {#if capturing}<span class="accent">Press keys… (Esc to cancel)</span>
-    {:else if hotkey}<kbd>{formatHotkey(hotkey)}</kbd>
+    {:else if hotkey}<kbd title={formatHotkey(hotkey)}>{formatHotkey(hotkey)}</kbd>
     {:else}<span class="muted">(none)</span>{/if}
   </button>
   {#if hotkey && !capturing}<button type="button" class="link" aria-label={`Clear ${label}`} onclick={onclear}><Icon name="x" size={12} />Clear</button>{/if}
