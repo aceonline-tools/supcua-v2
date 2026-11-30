@@ -88,14 +88,14 @@ func TestHostCallbacksAreTheKnownOnceGuardedSites(t *testing.T) {
 	}
 }
 
-// ui/overlay.go is the only other package creating a callback: once, for the shared overlay
-// window procedure (class registration inside overlayClassOnce.Do).
+// The UI package has two explicitly once-guarded callbacks: the shared overlay class and
+// the plain Win32 picker fixture, allocated only inside its isolated helper process.
 func TestUIPackageCallbackSites(t *testing.T) {
 	got := map[string]int{}
 	for _, s := range callSites(t, "..", "NewCallback", "newCallback") {
 		got[s.file+":"+s.fn]++
 	}
-	if len(got) != 1 || got["overlay.go:NewOverlayWindow"] != 1 {
+	if len(got) != 2 || got["overlay.go:NewOverlayWindow"] != 1 || got["selftest_process_picker_windows.go:runPickerWindow"] != 1 {
 		t.Fatalf("ui callback sites changed: %v", got)
 	}
 }

@@ -1,0 +1,35 @@
+{
+  "run": 46356397183,
+  "candidate": "4833b3e7b9bc4836eca271a5f0c1ae4a914cac72",
+  "native_observed": {
+    "natural_css": [
+      1104,
+      444
+    ],
+    "shown_css": [
+      1008,
+      459
+    ],
+    "viewport_content_evidence": "viewport=1008x459 content=1008x459",
+    "dpi": 96,
+    "work_area": [
+      0,
+      0,
+      1024,
+      720
+    ],
+    "segoe_available": true
+  },
+  "new_fixed_tracks_css": [
+    320,
+    460,
+    250
+  ],
+  "grid_gaps_css": 16,
+  "root_horizontal_padding_css": 28,
+  "new_fixed_natural_width_css": 1074,
+  "outer_width_at_125_percent": 1363,
+  "calculation": "ceil(1074 * 1.25) + 20",
+  "fits_1366": true,
+  "latest_native_measurement": "pending Windows CI"
+}

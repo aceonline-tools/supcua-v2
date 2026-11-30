@@ -64,8 +64,8 @@ func (h *EditorHost) CreateEditor() (uint64, error) {
 		OnCloseRequest: func(w *webview.Window) { ev.CloseRequested(w.Gen()) },
 		OnDPIChanged:   func(w *webview.Window) { ev.DPIChanged(w.Gen()) },
 		OnBoundsDone: func(w *webview.Window) {
-			if l, t, r, b, max, ok := h.U.EditorWindowBounds(w.Gen()); ok {
-				ev.BoundsChanged(w.Gen(), bridge.Rect{L: l, T: t, R: r, B: b}, max)
+			if l, t, r, b, ok := h.U.EditorWindowBounds(w.Gen()); ok {
+				ev.BoundsChanged(w.Gen(), bridge.Rect{L: l, T: t, R: r, B: b})
 			}
 		},
 		OnActivate: func(_ *webview.Window, active bool) {
@@ -102,16 +102,16 @@ func (h *EditorHost) PrepareEditor(gen uint64, rem model.EditorWindow) (bridge.E
 		Work: bridge.Rect{L: f.WorkL, T: f.WorkT, R: f.WorkR, B: f.WorkB}, OwnerCX: f.OwnerCX, OwnerCY: f.OwnerCY}, nil
 }
 
-func (h *EditorHost) PlaceEditor(gen uint64, r bridge.Rect, maximized bool) {
-	h.U.PlaceEditorWindow(gen, r.L, r.T, r.R, r.B, maximized)
+func (h *EditorHost) PlaceEditor(gen uint64, r bridge.Rect) {
+	h.U.PlaceEditorWindow(gen, r.L, r.T, r.R, r.B)
 }
 
 func (h *EditorHost) EditorStaged(gen uint64) bool { return h.U.EditorStaged(gen) }
 func (h *EditorHost) ShowEditor(gen uint64) bool   { h.rec("show"); return h.U.ShowEditorWindow(gen) }
 
-func (h *EditorHost) EditorBounds(gen uint64) (bridge.Rect, bool, bool) {
-	l, t, r, b, max, ok := h.U.EditorWindowBounds(gen)
-	return bridge.Rect{L: l, T: t, R: r, B: b}, max, ok
+func (h *EditorHost) EditorBounds(gen uint64) (bridge.Rect, bool) {
+	l, t, r, b, ok := h.U.EditorWindowBounds(gen)
+	return bridge.Rect{L: l, T: t, R: r, B: b}, ok
 }
 
 func (h *EditorHost) DestroyEditor(gen uint64) { h.rec("destroy"); h.U.DestroyEditorWindow(gen) }

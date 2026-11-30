@@ -428,6 +428,21 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 		u := w.host
 		switch msg {
 		case win.WM_SIZE:
+			if w.role == rpc.RoleEditor && wp == 2 /* SIZE_MAXIMIZED */ {
+				// ShowWindow(SW_MAXIMIZE) bypasses WM_SYSCOMMAND; restore synchronously.
+				// WINDOWPLACEMENT restores geometry without activating the transparent editor.
+				var placement win.WINDOWPLACEMENT
+				placement.Length = uint32(unsafe.Sizeof(placement))
+				if win.GetWindowPlacement(hwnd, &placement) {
+					if win.IsWindowVisible(hwnd) {
+						placement.ShowCmd = win.SW_SHOWNOACTIVATE
+					} else {
+						placement.ShowCmd = win.SW_HIDE
+					}
+					win.SetWindowPlacement(hwnd, &placement)
+				}
+				return 0
+			}
 			w.browser.Resize()
 		case win.WM_SHOWWINDOW:
 			if wp != 0 {
@@ -464,6 +479,10 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 		}
 		if w.role == rpc.RoleEditor {
 			switch msg {
+			case win.WM_SYSCOMMAND:
+				if wp&0xFFF0 == win.SC_MAXIMIZE || wp&0xFFF0 == win.SC_SIZE {
+					return 0
+				}
 			case wmDisplayChange: // a monitor was removed or rearranged
 				u.RecoverEditorOnScreen()
 			case wmExitSizeMove:
@@ -480,7 +499,7 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 				if wk, ok := workArea(hwnd); ok {
 					aw, ah = wk.R-wk.L, wk.B-wk.T
 				}
-				// The floor is the CLIENT area (720×480 CSS px): add this window's frame, then cap at the work area.
+				// Width keeps the compact floor; content controls height. Cap both at the work area.
 				fw, fh := frameSize(hwnd)
 				mw, mh := scaledMin(windowDPI(hwnd), editorMinCssW, editorMinCssH, 0, 0)
 				mw, mh = capDim(mw+fw, aw), capDim(mh+fh, ah)

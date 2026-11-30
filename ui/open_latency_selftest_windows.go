@@ -457,86 +457,83 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 	}
 }
 
-// stagingEdgeCases opens the editor with a remembered maximised state and with a second open right
-// after the click, and checks that nothing activates the transparent window, the first revealed
-// frame is not blank and its size never changes afterwards. A second REAL click is impossible (main
-// is disabled within ~2 ms of the first), so the repeats are the same editor.openWindow RPC.
+// stagingEdgeCases verifies fixed editor styles and rejects both command and API maximization,
+// then checks repeated opens while transparent. Main retains its normal resize/maximize styles.
 func (s *SelfTest) stagingEdgeCases(scriptName string, step func(string, bool, string) bool) {
-	// maximised: Windows activates a window when it is maximised, so the transient activation is
-	// recorded as data and the assertion is that the focus is back on main before the reveal.
-	// Otherwise the transparent window must never take the foreground at all.
-	check := func(name string, tr openTrial, maximised bool, want func(openTrial) bool) {
-		focusOK := !tr.EarlyFocus
-		if maximised {
-			focusOK = tr.FocusBack
-		}
-		ok := tr.err == nil && tr.Usable > 0 && focusOK && tr.ByPainted && !tr.ByGrace && tr.BlankFrames == 0 && tr.FirstW == tr.ClientW && tr.FirstH == tr.ClientH && (want == nil || want(tr))
-		step("staging: "+name, ok, fmt.Sprintf("err=%v transientActivation=%v (%.0fms) focusBackOnMainBeforeReveal=%v revealedByPainted=%v blank=%d first=%dx%d usable=%dx%d visible=%.0fms",
-			tr.err, tr.EarlyFocus, tr.ActMs, tr.FocusBack, tr.ByPainted, tr.BlankFrames, tr.FirstW, tr.FirstH, tr.ClientW, tr.ClientH, ms(tr.Visible)))
+	check := func(name string, tr openTrial) {
+		ok := tr.err == nil && tr.Usable > 0 && !tr.EarlyFocus && tr.ByPainted && !tr.ByGrace && tr.BlankFrames == 0 && tr.FirstW == tr.ClientW && tr.FirstH == tr.ClientH
+		step("staging: "+name, ok, fmt.Sprintf("err=%v earlyFocus=%v painted=%v blank=%d first=%dx%d final=%dx%d visible=%.0fms", tr.err, tr.EarlyFocus, tr.ByPainted, tr.BlankFrames, tr.FirstW, tr.FirstH, tr.ClientW, tr.ClientH, ms(tr.Visible)))
 	}
-	// remembered maximised: maximise once, close, reopen (maximised), close while maximised, reopen
-	// (maximised), restore: the restored size must be the ORIGINAL normal one, not the staging rectangle.
-	rect := func() (r win.RECT, ok bool) {
-		if ed := s.UI.Editor(); ed != nil {
-			ok = win.GetWindowRect(win.HWND(ed.HWND()), &r)
-		}
-		return
-	}
-	near := func(a, b win.RECT) bool {
-		d := func(x, y int32) bool { return x-y <= 2 && y-x <= 2 }
-		return d(a.Left, b.Left) && d(a.Top, b.Top) && d(a.Right, b.Right) && d(a.Bottom, b.Bottom)
-	}
-	isMax := func() bool {
-		ed := s.UI.Editor()
-		if ed == nil {
-			return false
-		}
-		var wp win.WINDOWPLACEMENT
-		wp.Length = uint32(unsafe.Sizeof(wp))
-		return win.GetWindowPlacement(win.HWND(ed.HWND()), &wp) && wp.ShowCmd == win.SW_SHOWMAXIMIZED
-	}
-	reopen := func(shot string) openTrial {
-		s.closeEditorAndWait()
-		time.Sleep(1500 * time.Millisecond)
-		return s.openByClick("dblclick", scriptName, shot, nil)
-	}
-	tr := s.openByClick("dblclick", scriptName, "", nil)
-	r0, ok0 := rect()
-	if tr.err != nil || !ok0 {
-		step("staging: remembered maximised (setup open)", false, fmt.Sprint(tr.err))
-		s.closeEditorAndWait()
-		return
-	}
+	trial := s.openByClick("dblclick", scriptName, "fixed-editor-first-frame", nil)
+	check("fixed editor first frame", trial)
 	if ed := s.UI.Editor(); ed != nil {
-		win.ShowWindow(win.HWND(ed.HWND()), win.SW_MAXIMIZE)
-		time.Sleep(600 * time.Millisecond)
+		done := make(chan struct{})
+		s.UI.Post(func() {
+			defer close(done)
+			h := win.HWND(ed.HWND())
+			style := win.GetWindowLong(h, win.GWL_STYLE)
+			step("fixed editor: no sizing frame or maximize box", style&(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX) == 0, fmt.Sprintf("style=%#x", style))
+			mainStyle := win.GetWindowLong(win.HWND(s.UI.HWND()), win.GWL_STYLE)
+			step("main still resizable and maximizable", mainStyle&(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX) == win.WS_THICKFRAME|win.WS_MAXIMIZEBOX, fmt.Sprintf("style=%#x", mainStyle))
+			var before, after win.RECT
+			win.GetWindowRect(h, &before)
+			for _, api := range []bool{false, true} {
+				if api {
+					win.ShowWindow(h, win.SW_MAXIMIZE)
+				} else {
+					win.SendMessage(h, win.WM_SYSCOMMAND, win.SC_MAXIMIZE, 0)
+				}
+				win.GetWindowRect(h, &after)
+				var placement win.WINDOWPLACEMENT
+				placement.Length = uint32(unsafe.Sizeof(placement))
+				ok := win.GetWindowPlacement(h, &placement) && placement.ShowCmd != win.SW_SHOWMAXIMIZED && before == after
+				step(fmt.Sprintf("fixed editor: maximize rejected (ShowWindow=%v)", api), ok, fmt.Sprintf("before=%v after=%v show=%d", before, after, placement.ShowCmd))
+			}
+		})
+		<-done
+		h := win.HWND(ed.HWND())
+		var before, after win.RECT
+		win.GetWindowRect(h, &before)
+		for _, g := range []struct {
+			name string
+			key  uint16
+		}{{"Win+Up", win.VK_UP}, {"Win+Left", win.VK_LEFT}, {"Win+Right", win.VK_RIGHT}, {"title-bar double-click", 0}} {
+			if !activate(h) {
+				step("fixed editor: "+g.name+" leaves rectangle unchanged", false, "editor did not become foreground; input not sent")
+				continue
+			}
+			var err error
+			if g.key == 0 {
+				_, err = clickAt(int(before.Left)+120, int(before.Top)+15, 2)
+			} else {
+				err = SendKey(win.VK_LWIN, false)
+				for _, flags := range []uint32{keyEventExtended, keyEventExtended | keyEventKeyUp} {
+					input := kbInput{typ: inputKeyboard, vk: g.key, flags: flags}
+					n, _, e := procSendInput.Call(1, uintptr(unsafe.Pointer(&input)), unsafe.Sizeof(input))
+					if n != 1 && err == nil {
+						err = e
+					}
+				}
+				if e := SendKey(win.VK_LWIN, true); err == nil {
+					err = e
+				}
+			}
+			time.Sleep(600 * time.Millisecond) // let the shell finish any snap/maximize animation
+			got := win.GetWindowRect(h, &after)
+			step("fixed editor: "+g.name+" leaves rectangle unchanged", err == nil && got && before == after, fmt.Sprintf("err=%v before=%v after=%v", err, before, after))
+		}
 	}
-	tr = reopen("staging-maximized-first-frame")
-	check("remembered maximised opens maximised; the focus is back on main before the reveal", tr, true, func(openTrial) bool { return isMax() })
-	tr = reopen("") // closed while maximised: what is persisted must still be the normal rectangle
-	check("reopened maximised again after closing while maximised; the focus is back on main before the reveal", tr, true, func(openTrial) bool { return isMax() })
-	if ed := s.UI.Editor(); ed != nil {
-		win.ShowWindow(win.HWND(ed.HWND()), win.SW_RESTORE)
-		time.Sleep(600 * time.Millisecond)
-	}
-	r1, ok1 := rect()
-	step("staging: restoring a remembered-maximised open returns the original normal bounds (+-2px)", ok1 && !isMax() && near(r0, r1),
-		fmt.Sprintf("original=%v restored=%v", r0, r1))
-	tr = reopen("")
-	r2, ok2 := rect()
-	step("staging: bounds persisted after close are the normal ones (+-2px, not maximised)", tr.err == nil && ok2 && !isMax() && near(r0, r2),
-		fmt.Sprintf("original=%v reopened=%v err=%v", r0, r2, tr.err))
 	s.closeEditorAndWait()
 	time.Sleep(1500 * time.Millisecond)
 
 	// repeated open while the first is still being created / measured / waiting for its paint.
-	tr = s.openByClick("new", "", "staging-double-open-first-frame", func() {
+	tr := s.openByClick("new", "", "staging-double-open-first-frame", func() {
 		for _, d := range []time.Duration{30, 60, 120} {
 			time.Sleep(d * time.Millisecond)
 			_, _ = s.call("editor.openWindow", `{"id":null}`)
 		}
 	})
-	check("repeated open during creation/measure/paint reveals once and never takes the focus while transparent", tr, false, nil)
+	check("repeated open during creation/measure/paint reveals once and never takes the focus while transparent", tr)
 	s.closeEditorAndWait()
 	step("open latency: reveal cause", revealByGrace == 0 && revealByPainted > 0, fmt.Sprintf("revealed by editor.painted=%d, by grace timer=%d", revealByPainted, revealByGrace))
 }

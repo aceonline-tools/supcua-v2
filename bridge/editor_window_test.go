@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
+	"github.com/yanmad27/supcua-v2/storage"
 )
 
 // ---- fakes ----
@@ -84,7 +85,6 @@ type fakeEdHost struct {
 	createErr   error
 	metrics     EditorMetrics
 	bounds      Rect
-	maximized   bool
 	destroyed   map[uint64]bool
 	mainEnabled bool
 	snap        func() bool // EditDialogOpen at the time of the call
@@ -133,19 +133,18 @@ func (h *fakeEdHost) PrepareEditor(uint64, model.EditorWindow) (EditorMetrics, e
 	h.rec("prepare")
 	return h.metrics, nil
 }
-func (h *fakeEdHost) PlaceEditor(_ uint64, r Rect, max bool) {
+func (h *fakeEdHost) PlaceEditor(_ uint64, r Rect) {
 	h.rec("place")
 	h.mu.Lock()
-	h.maximized = max
 	h.bounds = r
 	h.mu.Unlock()
 }
 func (h *fakeEdHost) ShowEditor(uint64) bool   { h.rec("show"); return !h.showFails }
 func (h *fakeEdHost) EditorStaged(uint64) bool { return h.staged }
-func (h *fakeEdHost) EditorBounds(uint64) (Rect, bool, bool) {
+func (h *fakeEdHost) EditorBounds(uint64) (Rect, bool) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	return h.bounds, h.maximized, h.bounds.W() > 0
+	return h.bounds, h.bounds.W() > 0
 }
 func (h *fakeEdHost) DestroyEditor(g uint64) {
 	h.mu.Lock()
@@ -624,7 +623,7 @@ func TestMeasureAckShowsAFallbackImmediately(t *testing.T) {
 	}
 }
 
-func TestBoundsPersistedOnCloseAndRememberedOnReopen(t *testing.T) {
+func TestBoundsPersistedOnCloseButOnlyPositionRememberedOnReopen(t *testing.T) {
 	e := newEdRig(t, edScript("a"))
 	e.openAll(t, "a")
 	e.h.bounds = Rect{200, 100, 1100, 800}
@@ -636,8 +635,8 @@ func TestBoundsPersistedOnCloseAndRememberedOnReopen(t *testing.T) {
 		t.Fatalf("%+v", got)
 	}
 	e.openAll(t, "a")
-	if e.h.bounds != (Rect{200, 100, 1100, 800}) {
-		t.Fatalf("remembered bounds take precedence: %+v", e.h.bounds)
+	if e.h.bounds != (Rect{200, 100, 1216, 839}) {
+		t.Fatalf("measured size at remembered position: %+v", e.h.bounds)
 	}
 }
 
@@ -1289,17 +1288,25 @@ func TestFailedRevealRollsTheEditorBackAndReEnablesMain(t *testing.T) {
 	}
 }
 
-func TestRememberedMaximizedStagedWindowIsNotShownBeforePainted(t *testing.T) {
+func TestOldMaximizedAndSizeIgnoredWhileStagedUntilPainted(t *testing.T) {
 	e := newEdRig(t, edScript("a"))
 	e.h.staged = true
-	e.b.d.Config.Update(func(a *model.AppConfig) {
-		a.EditorWindow = model.EditorWindow{X: 10, Y: 10, W: 1000, H: 700, Maximized: true, Version: model.EditorLayoutVersion}
-	})
+	persisted := storage.NewConfigStore(filepath.Join(t.TempDir(), "config.json"))
+	cfg := model.DefaultConfig()
+	cfg.EditorWindow = model.EditorWindow{X: 10, Y: 10, W: 1800, H: 1000, Maximized: true, Version: model.EditorLayoutVersion}
+	if err := persisted.Save(cfg); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := NewConfigService(persisted)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.b.d.Config = loaded
 	e.mustCall(t, "editor.openWindow", `{"id":"a"}`)
 	e.mustCall(t, "editor.windowReady", ``)
 	e.mustCall(t, "editor.measured", `{"token":1,"cssW":1000,"cssH":700,"dpr":1}`)
-	if !e.h.maximized || e.h.countLog("show") != 0 {
-		t.Fatalf("placed maximised, but nothing activates before painted: max=%v %v", e.h.maximized, e.h.log)
+	if e.h.countLog("show") != 0 || e.h.bounds.W() != 1016 || e.h.bounds.H() != 739 {
+		t.Fatalf("old size/maximized state ignored, nothing activates before painted: %v", e.h.log)
 	}
 	e.mustCall(t, "editor.painted", ``)
 	if e.h.countLog("show") != 1 {

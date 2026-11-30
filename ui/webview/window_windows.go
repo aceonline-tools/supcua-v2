@@ -45,7 +45,6 @@ type Window struct {
 	onActivate      func(bool)     // editor (de)activated
 	hw              atomic.Uintptr // hwnd mirror readable from any goroutine (capture hooks); 0 once destroyed
 	preparing       bool           // PrepareEditorWindow is moving the hidden window: ignore DPI changes
-	wantMax         bool           // show maximised on first show
 	shownOnce       bool
 	staged          bool // shown but fully transparent until revealed (editor)
 }

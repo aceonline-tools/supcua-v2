@@ -30,13 +30,13 @@ type EditorHost interface {
 	// PrepareEditor positions the hidden window on the target monitor (the remembered rect's, else
 	// the owner's), lets its DPI settle and returns that monitor's facts.
 	PrepareEditor(gen uint64, remembered model.EditorWindow) (EditorMetrics, error)
-	PlaceEditor(gen uint64, r Rect, maximized bool)
+	PlaceEditor(gen uint64, r Rect)
 	// ShowEditor restores when iconic or hidden, reveals a staged window, then activates. It reports
 	// whether the window is visible afterwards (false: a staged window could not be revealed).
 	ShowEditor(gen uint64) bool
 	// EditorStaged: the window is shown but transparent; the page's `editor.painted` (or revealGrace) reveals it.
 	EditorStaged(gen uint64) bool
-	EditorBounds(gen uint64) (r Rect, maximized bool, ok bool)
+	EditorBounds(gen uint64) (r Rect, ok bool)
 	// DestroyEditor invalidates the generation, posts the controller Close() and destroys the HWND.
 	// It never blocks (no COM call, no lock).
 	DestroyEditor(gen uint64)
@@ -164,7 +164,7 @@ type EditorEvents interface {
 	CloseRequested(gen uint64)
 	ProcessFailed(gen uint64, kind int32)
 	DPIChanged(gen uint64)
-	BoundsChanged(gen uint64, r Rect, maximized bool)
+	BoundsChanged(gen uint64, r Rect)
 	SharedBrowserFailed()
 }
 
@@ -433,7 +433,7 @@ func (c *windowCtl) measured(token uint64, cssW, cssH int) (measuredResult, erro
 		return measuredResult{Next: "show"}, nil
 	}
 	out := computeEditorBounds(c.boundsInLocked(cssW, cssH))
-	if out.WidthClamped && !out.FromMemory && c.tries < maxMeasureTries {
+	if out.WidthClamped && c.tries < maxMeasureTries {
 		c.tries++
 		c.token++
 		c.armMeasureLocked(gen)
@@ -467,7 +467,7 @@ func (c *windowCtl) present(gen uint64, out BoundsOut) {
 		}
 	}
 	c.mu.Unlock()
-	c.h.PlaceEditor(gen, out.Outer, out.Maximized)
+	c.h.PlaceEditor(gen, out.Outer)
 	otrace.At("placed")
 	if !c.h.EditorStaged(gen) {
 		c.h.ShowEditor(gen)
@@ -736,8 +736,8 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 		s.detach(c.b) // the commit fence and the detach, lock-free, before anything is destroyed
 		sess = s
 	}
-	if r, max, ok := c.h.EditorBounds(gen); ok && c.shownBefore() {
-		c.saveBounds(r, max)
+	if r, ok := c.h.EditorBounds(gen); ok && c.shownBefore() {
+		c.saveBounds(r)
 	}
 	c.h.EnableMain(true) // before destroy: otherwise Windows activates another application
 	c.mu.Lock()
@@ -776,11 +776,11 @@ func (c *windowCtl) shownBefore() bool {
 	return c.shown
 }
 
-func (c *windowCtl) saveBounds(r Rect, maximized bool) {
+func (c *windowCtl) saveBounds(r Rect) {
 	if c.b.d.Config == nil || r.W() <= 0 || r.H() <= 0 {
 		return
 	}
-	want := model.EditorWindow{X: r.L, Y: r.T, W: r.W(), H: r.H(), Maximized: maximized, Version: model.EditorLayoutVersion}
+	want := model.EditorWindow{X: r.L, Y: r.T, W: r.W(), H: r.H(), Maximized: false, Version: model.EditorLayoutVersion}
 	if c.b.d.Config.Get().EditorWindow == want {
 		return
 	}
@@ -788,12 +788,12 @@ func (c *windowCtl) saveBounds(r Rect, maximized bool) {
 }
 
 // BoundsChanged is the end of a move or resize of the editor window.
-func (c *windowCtl) BoundsChanged(gen uint64, r Rect, maximized bool) {
+func (c *windowCtl) BoundsChanged(gen uint64, r Rect) {
 	c.mu.Lock()
 	ok := c.gen == gen && c.shown
 	c.mu.Unlock()
 	if ok {
-		c.saveBounds(r, maximized)
+		c.saveBounds(r)
 	}
 }
 

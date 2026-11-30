@@ -25,7 +25,7 @@ const edShotsEnv = "SUPCUA_EDITOR_SHOTS"
 // of every column (column box bottom minus its last child's bottom), the root and document scroll
 // extents, and the font actually used.
 const edMetricsJS = `(function(){var m=window.__editorMetrics?window.__editorMetrics():null;var root=document.getElementById('editor-root');
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
 var de=document.documentElement;
 return {m:m,blank:cols,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null}})()`
@@ -36,12 +36,40 @@ font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fo
 const edIntrinsicJS = `(async function(){var de=document.documentElement,had=('measure' in de.dataset);de.dataset.measure='';
 await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});
 var root=document.getElementById('editor-root'),rr=root.getBoundingClientRect();
-var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
+var cols=[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){if(c.classList.contains('script-col'))c=c.firstElementChild;var r=c.getBoundingClientRect(),b=r.top;[].slice.call(c.children).forEach(function(k){b=Math.max(b,k.getBoundingClientRect().bottom)});return Math.round(r.bottom-b)});
 var list=document.querySelector('.action-list .list'),card=document.querySelector('.card.action-list');
 var out={w:Math.round(rr.width),h:Math.round(rr.height),blank:cols,actionsListH:list?list.clientHeight:0,actionCardH:card?Math.round(card.getBoundingClientRect().height):0,
 colH:[].slice.call(document.querySelectorAll('.editor-col')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null};
 if(!had)delete de.dataset.measure;await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});return out})()`
+
+// Test-only probe: each control is brought into view through its own scroll ancestors, then
+// all four edges are checked against every clipping ancestor and the viewport. Restore scroll
+// positions so the probe does not alter subsequent screenshots or editor interactions.
+const edReachJS = `(function(){
+var root=document.getElementById('editor-root'),de=document.documentElement;
+var saved=[de,document.body,root].concat([].slice.call(root.querySelectorAll('*'))).map(function(e){return {e:e,x:e.scrollLeft,y:e.scrollTop}});
+try {
+ var controls=[].slice.call(root.querySelectorAll('button,input,textarea,select,[role="button"],[role="option"]'));
+ var bad=[];
+ controls.forEach(function(e){
+  e.scrollIntoView({block:'nearest',inline:'nearest'});
+  var r=e.getBoundingClientRect(),clip={left:0,top:0,right:innerWidth,bottom:innerHeight};
+  for(var p=e.parentElement;p;p=p.parentElement){
+   var st=getComputedStyle(p),b=p.getBoundingClientRect();
+   if(st.overflowX!=='visible'){clip.left=Math.max(clip.left,b.left+p.clientLeft);clip.right=Math.min(clip.right,b.left+p.clientLeft+p.clientWidth)}
+   if(st.overflowY!=='visible'){clip.top=Math.max(clip.top,b.top+p.clientTop);clip.bottom=Math.min(clip.bottom,b.top+p.clientTop+p.clientHeight)}
+  }
+  if(r.left<clip.left-1||r.right>clip.right+1||r.top<clip.top-1||r.bottom>clip.bottom+1)
+   bad.push({label:e.getAttribute('aria-label')||e.id||e.textContent.trim(),rect:[r.left,r.top,r.right,r.bottom],clip:clip});
+ });
+ var ports=[].slice.call(root.querySelectorAll('.editor-col')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
+ var grid=root.querySelector('.editor-grid');
+ return {viewport:[innerWidth,innerHeight],checked:controls.length,unreachable:bad,ports:ports,
+ horizontal:[grid.scrollWidth,grid.clientWidth],root:[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight],
+ doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],rootScroll:[root.scrollLeft,root.scrollTop],docScroll:[de.scrollLeft,de.scrollTop]};
+} finally {saved.forEach(function(p){p.e.scrollLeft=p.x;p.e.scrollTop=p.y})}
+})()`
 
 type edIntrinsic struct {
 	W, H         float64
@@ -348,10 +376,52 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	s.estep("shown window: content, client/outer bounds, DPI, work area (evidence)", true,
 		fmt.Sprintf("shown as %s; outer=%v client=%v (css %.0fx%.0f) dpi=%d work=%v; shown layout: %s", shownAs, g.Outer, g.Client, cw0, ch0, g.DPI, g.Work, m))
-	s.estep("intrinsic natural size: no empty space (≤24px blank per column, measure mode)", ierr == nil && in.W > 0 && in.maxBlank() <= 24,
+	s.estep("intrinsic natural size: no empty space (≤12px content gap per card, measure mode)", ierr == nil && in.W > 0 && in.maxBlank() <= 12,
 		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerColumn=%v columnH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
 	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())
+	layoutRaw, layoutErr := s.driveEd(`(function(){var cols=[].slice.call(document.querySelector('.editor-grid').children);var bottoms=cols.map(function(e,i){return (i===0?e.firstElementChild:e).getBoundingClientRect().bottom});var tops=[].slice.call(document.querySelectorAll('.action-tools button')).map(function(e){return e.getBoundingClientRect().top});return {equal:Math.max.apply(null,bottoms)-Math.min.apply(null,bottoms)<=1,singleRow:Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1,bottoms:bottoms,tops:tops}})()`, 5*time.Second)
+	var layout struct {
+		Equal     bool `json:"equal"`
+		SingleRow bool `json:"singleRow"`
+	}
+	layoutParse := json.Unmarshal(layoutRaw, &layout)
+	s.estep("three card bottoms align within 1px and action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
+
+	// Inspect native Segoe UI clipping, including descendant labels hidden by text-overflow.
+	// Captured hotkey values (kbd/capture-text) are deliberately omitted from descendant checks.
+	clippingRaw, clippingErr := s.driveEd(`(function(){
+ var root=document.getElementById('editor-root');
+ var buttons=[].slice.call(root.querySelectorAll('button'));
+ var placeholders=[].slice.call(root.querySelectorAll('.hk-field>.muted,input[placeholder],textarea[placeholder]'));
+ var labels=[].slice.call(root.querySelectorAll('button .btn-label'));
+ var nodes=buttons.concat(placeholders,labels),clipped=[];
+ nodes.forEach(function(e){if(e.scrollWidth>e.clientWidth)clipped.push({text:e.getAttribute('aria-label')||e.textContent||e.getAttribute('placeholder'),scroll:e.scrollWidth,client:e.clientWidth})});
+ var card=root.querySelector('.add-col').getBoundingClientRect();
+ var gaps=[].slice.call(root.querySelectorAll('.add-column')).map(function(c){
+  var leaves=[].slice.call(c.querySelectorAll('button,input,.tight'));
+  return card.bottom-Math.max.apply(null,leaves.map(function(e){return e.getBoundingClientRect().bottom}));
+ });
+ return {clipped:clipped,buttons:buttons.length,placeholders:placeholders.length,gaps:gaps,
+ font:getComputedStyle(document.body).fontFamily,segoe:document.fonts&&document.fonts.check('12px "Segoe UI"'),
+ viewport:innerWidth,content:root.getBoundingClientRect().width,tracks:getComputedStyle(root.querySelector('.editor-grid')).gridTemplateColumns};
+ })()`, 5*time.Second)
+	var clipping struct {
+		Clipped      []json.RawMessage `json:"clipped"`
+		Buttons      int               `json:"buttons"`
+		Placeholders int               `json:"placeholders"`
+		Gaps         []float64         `json:"gaps"`
+		Segoe        bool              `json:"segoe"`
+	}
+	clippingParse := json.Unmarshal(clippingRaw, &clipping)
+	clippingOK := clippingErr == nil && clippingParse == nil
+	s.estep("native Segoe UI: every editor button and placeholder fits (key values may ellipsize)", clippingOK && clipping.Segoe && clipping.Buttons > 0 && clipping.Placeholders > 0 && len(clipping.Clipped) == 0, fmt.Sprintf("err=%v parse=%v layout=%s", clippingErr, clippingParse, clippingRaw))
+	gapsOK := len(clipping.Gaps) == 2
+	for _, gap := range clipping.Gaps {
+		gapsOK = gapsOK && gap >= 0 && gap <= 12
+	}
+	s.estep("native Add action: both sub-column content gaps are <=12px", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
+
 	s.shot("1-new-natural-editor", h)
 	s.shot("1-new-natural-main-disabled", s.UI.HWND())
 
@@ -381,8 +451,22 @@ func (s *SelfTest) realEditorSuite() {
 	win.SetWindowPos(win.HWND(h), 0, 0, 0, 200, 150, win.SWP_NOMOVE|win.SWP_NOZORDER|win.SWP_NOACTIVATE)
 	floor, _ := s.waitSettled(5 * time.Second)
 	cw, ch, dpi := clientCSS(h)
-	s.estep("smaller: clamped at the 720×480 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
+	s.estep("smaller: clamped at the 720×240 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
 		fmt.Sprintf("client css=%.0fx%.0f dpi=%d; %s", cw, ch, dpi, floor))
+	reachRaw, reachErr := s.driveEd(edReachJS, 5*time.Second)
+	var reach struct {
+		Checked     int               `json:"checked"`
+		Unreachable []json.RawMessage `json:"unreachable"`
+		Root        []float64         `json:"root"`
+		Doc         []float64         `json:"doc"`
+		RootScroll  [2]int            `json:"rootScroll"`
+		DocScroll   [2]int            `json:"docScroll"`
+	}
+	reachParse := json.Unmarshal(reachRaw, &reach)
+	noOverflow := func(v []float64) bool { return len(v) == 4 && v[0] <= v[1]+1 && v[2] <= v[3]+1 }
+	s.estep("720x240 clamp: every control reachable on all four edges; no root/document overflow or scrolling",
+		reachErr == nil && reachParse == nil && reach.Checked > 0 && len(reach.Unreachable) == 0 && noOverflow(reach.Root) && noOverflow(reach.Doc) && reach.RootScroll == [2]int{} && reach.DocScroll == [2]int{},
+		fmt.Sprintf("err=%v parse=%v reach=%s", reachErr, reachParse, reachRaw))
 	s.shot("3-existing-floor-editor", h)
 	s.shot("3-existing-floor-main-disabled", s.UI.HWND())
 

@@ -141,9 +141,9 @@
     </div>
 
     <div class="editor-grid">
-      <div class="editor-col">
+      <div class="editor-col script-col">
         <div class="card editor-card">
-          <h3>Script Properties</h3>
+          <h3>Script</h3>
           <div class="field"><label for="ed-name">Name:</label>
             <input id="ed-name" class="input full" bind:value={sc.name} oninput={() => ed.markDirty()} /></div>
           <div class="field"><label for="ed-group">Group:</label>
@@ -166,26 +166,20 @@
                 onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} /></div>
           {:else}
             <div class="field"><span class="lbl">Start / Stop Hotkeys (click &amp; press keys)</span>
-              <div class="inline"><span>Start:</span>
+              <div class="hotkey-pair"><div class="inline"><span>Start:</span>
                 <HotkeyInput label="Start hotkey" hotkey={hk('start')} capturing={ed.capturing === 'start'}
                   onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} /></div>
-              <div class="inline" style:margin-top="8px"><span>Stop:</span>
+              <div class="inline"><span>Stop:</span>
                 <HotkeyInput label="Stop hotkey" hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
-                  onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div>
+                  onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div></div>
           {/if}
           <div class="muted small">Click the hotkey field, then press your shortcut.</div>
         </div>
-        <div class="card editor-card builder">
-          <section class="inline"><span class="side">Wait</span>
-            <input class="input" type="number" min="1" aria-label="Wait ms" bind:value={ed.builder.delay} /><span class="muted">ms</span>
-            <button onclick={() => ed.addDelay()}><Icon name="timer" size={12} />Wait</button></section>
-          <section class="inline"><span class="side">Loop</span>
-            <input class="input" type="number" min="0" title="0 = infinite" aria-label="Loop count" bind:value={ed.builder.loop} />
-            <button onclick={() => ed.addLoop()}><Icon name="repeat" size={12} />Start Loop</button><button onclick={() => ed.addSimple('loop_end')}><Icon name="circle-stop" size={12} />End Loop</button></section>
-          </div>
       </div>
-      <div class="editor-col">
-        <div class="card editor-card builder">
+      <div class="editor-col add-col card editor-card builder">
+        <h3>Add action</h3>
+        <div class="add-column mouse-column">
+        <div class="action-section">
         <section>
           <h3>Mouse</h3>
           <div class="inline" style:margin-bottom="8px"><span>X: {ed.mouse.x}</span><span>Y: {ed.mouse.y}</span><span class="spacer"></span>
@@ -194,22 +188,35 @@
           <div class="muted small tight">Press {store.settings?.capture_hotkey ?? 'P'} to capture cursor position</div>
         </section>
         </div>
-        <div class="card editor-card builder">
+        <div class="action-section">
+        <section>
+          <h3>Lock</h3>
+          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
+        </section>
+        </div>
+        </div>
+        <div class="add-column key-column">
+        <div class="action-section keyboard-section">
         <section>
           <h3>Keyboard</h3>
           <div class="inline" style:margin-bottom="6px">
             <button type="button" class="input hk-field" class:capturing={ed.capturing === 'key'} aria-label="Key"
-              onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />{#if ed.capturing === 'key'}<span class="accent">Press a key…</span>{:else if ed.builder.key}{ed.builder.key}{:else}<span class="muted">Click &amp; press key</span>{/if}</button>
+              onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />{#if ed.capturing === 'key'}<span class="accent">Press a key…</span>{:else if ed.builder.key}<span class="capture-text">{ed.builder.key}</span>{:else}<span class="muted">Click &amp; press key</span>{/if}</button>
             <button onclick={() => ed.addKey('key_press')}><Icon name="corner-down-left" size={12} />Press</button>
           </div>
           <div class="button-grid"><button title="Key Down" onclick={() => ed.addKey('key_down')}><Icon name="arrow-down-to-line" size={12} /><span class="btn-label">Key Down</span></button><button title="Key Up" onclick={() => ed.addKey('key_up')}><Icon name="arrow-up-from-line" size={12} /><span class="btn-label">Key Up</span></button></div>
         </section>
         </div>
-        <div class="card editor-card builder">
-        <section>
-          <h3>Lock</h3>
-          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
-        </section>
+        <div class="action-section wait-section">
+          <h3>Wait &amp; Loop</h3>
+          <section class="inline"><span class="side">Wait</span>
+            <input class="input" type="number" min="1" aria-label="Wait ms" bind:value={ed.builder.delay} /><span class="muted">ms</span>
+            <button onclick={() => ed.addDelay()}><Icon name="timer" size={12} />Wait</button></section>
+          <section class="inline loop-row"><span class="side">Loop</span>
+            <input class="input" type="number" min="0" title="0 = infinite" aria-label="Loop count" bind:value={ed.builder.loop} />
+            <button onclick={() => ed.addLoop()}><Icon name="repeat" size={12} />Start Loop</button><button onclick={() => ed.addSimple('loop_end')}><Icon name="circle-stop" size={12} />End Loop</button></section>
+          </div>
+
         </div>
       </div>
       <div class="card action-list">
