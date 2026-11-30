@@ -199,7 +199,7 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		closed := waitFor(3*time.Second, func() bool { return menuWindow() == 0 })
 		var after int
 		s.onUI(func() { after = counts[id] })
-		detail = fmt.Sprintf("item=%d text=%q rect=%v click=%v Triggered=%d→%d closed=%v", index, shown, rect, err, before, after, closed)
+		detail = fmt.Sprintf("item=%d text=%q rect=%v click=%v Triggered=%d→%d closed=%v foreground=%#x", index, shown, rect, err, before, after, closed, win.GetForegroundWindow())
 		return err == nil && fired && closed
 	}
 	// The preceding process-picker suite leaves auto-active watching powershell.exe. Disable it
@@ -251,6 +251,23 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 	if ok {
 		restored := choose("tray.dragOff") && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.overlay.IsDraggable() == draggable }); return v })
 		step(name("Overlay Drag restored"), restored, detail)
+	}
+	// Opt-in stress only: each cycle uses one physical click, never a retry.
+	if os.Getenv("SUPCUA_TRAY_STRESS") == "1" {
+		for _, lang := range []locale.Locale{locale.EN, locale.VI} {
+			s.onUI(func() { locale.Set(lang); s.Tray.ApplyLanguage() })
+			passed := 0
+			for i := 0; i < 50; i++ {
+				ok := choose("tray.toggleOverlay")
+				step(fmt.Sprintf("tray stress %s cycle %02d", lang, i+1), ok, detail)
+				if !ok {
+					break
+				}
+				passed++
+			}
+			step("tray stress count "+string(lang), passed == 50, fmt.Sprintf("%d/50 single-click dispatches", passed))
+		}
+		s.onUI(func() { locale.Set(locale.VI); s.Tray.ApplyLanguage() })
 	}
 	// Start on Scripts so a no-op navigation cannot pass the Settings assertion.
 	r, navErr := s.drive("i18n-before-process-nav", `(function(){document.querySelectorAll('button.nav')[0].click();return true})()`, 5*time.Second)
