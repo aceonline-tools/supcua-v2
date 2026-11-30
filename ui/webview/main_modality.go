@@ -3,6 +3,7 @@ package webview
 import (
 	"context"
 	"encoding/json"
+	"errors"
 
 	"github.com/yanmad27/supcua-v2/ui/webview/rpc"
 )
@@ -19,13 +20,16 @@ func publishMainEnabled(post func(func()), enabled func() bool, emit func(string
 	})
 }
 
-// Every main-page ready (including recovery/reload) resynchronizes after subscribing.
-func mainEnabledReady(ready rpc.Handler, publish func()) rpc.HandlerCtx {
-	return func(ctx context.Context, p json.RawMessage) (any, error) {
-		out, err := ready(p)
-		if c, ok := rpc.CallerFrom(ctx); ok && c.Role == rpc.RoleMain && err == nil {
-			publish()
+// MethodMainSyncEnabled resynchronizes only modality, never renderer health.
+const MethodMainSyncEnabled = "main.syncEnabled"
+
+func mainEnabledSync(publish func()) rpc.HandlerCtx {
+	return func(ctx context.Context, _ json.RawMessage) (any, error) {
+		c, ok := rpc.CallerFrom(ctx)
+		if !ok || c.Role != rpc.RoleMain {
+			return nil, errors.New("main modality sync requires main caller")
 		}
-		return out, err
+		publish()
+		return struct{}{}, nil
 	}
 }

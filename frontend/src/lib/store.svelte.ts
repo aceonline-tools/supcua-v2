@@ -158,8 +158,13 @@ export class AppStore {
         void this.loadSettings();
       }),
     );
+    // Modality is independent of the renderer-health app.ready handshake.
+    let mainSync: Promise<unknown> | undefined;
+    if (this.role === 'main') {
+      this.disposers.push(this.api.on('main.enabled', (e) => { this.mainEnabled = e.enabled; }));
+      mainSync = this.api.call('main.syncEnabled');
+    }
     if (this.role === 'main') this.disposers.push(
-      this.api.on('main.enabled', (e) => { this.mainEnabled = e.enabled; }),
       this.api.on('scripts.changed', () => void this.loadScripts()),
       this.api.on('update.available', (e) => { this.update = { tag: e.tag, applying: false, pct: 0, failed: null }; }),
       this.api.on('update.progress', (e) => {
@@ -185,23 +190,19 @@ export class AppStore {
       this.api.on('app.closing', () => void this.onAppClosing()),
     );
     try {
+      if (mainSync) await mainSync;
       this.boot = await this.api.call('app.getBootState');
       if (this.boot.mode !== 'main') {
-        if (this.role === 'editor') await this.api.call('app.ready');
+        await this.api.call('app.ready');
         return;
       }
       this.state = await this.api.call('state.get');
       this.applyTheme();
       await Promise.all([this.role === 'main' ? this.loadScripts() : Promise.resolve(), this.loadSettings()]);
-      if (this.role === 'editor') await this.api.call('app.ready');
+      await this.api.call('app.ready');
     } catch (e) {
       this.error = toErrorRef(e);
     } finally {
-      // Native modality must resync after a main-page reload even if any load failed.
-      if (this.role === 'main') {
-        try { await this.api.call('app.ready'); }
-        catch (e) { this.error ??= toErrorRef(e); }
-      }
       this.loaded = true;
     }
   }

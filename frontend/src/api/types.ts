@@ -226,6 +226,7 @@ export interface ApiErrorBody {
 
 export interface Methods {
   'app.getBootState': { params: undefined; result: BootState };
+  'main.syncEnabled': { params: undefined; result: Record<string, never> };
   'app.ready': { params: undefined; result: Record<string, never> };
   'state.get': { params: undefined; result: StateDTO };
   'app.setGlobalActive': { params: { active: boolean }; result: StateDTO };

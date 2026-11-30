@@ -1,7 +1,7 @@
-Repair-round source: native-enable clear suppressed in the repaired AppStore; restored immediately after test.
+R1 source: independent early main.syncEnabled; app.ready only on successful initialization.
 Mutation: replace `this.mainEnabled = e.enabled` with `if (!e.enabled) this.mainEnabled = false`.
 Command: npm test -- --run src/lib/mainBlur.test.ts
-Expected/result: exit 1; eight failing clear assertions, including all four failed-load resync cases.
+Result: exit 1; eight clear assertions fail. Source restored immediately afterward.
 
 
 > supcua-frontend@0.0.0 test
@@ -10,21 +10,21 @@ Expected/result: exit 1; eight failing clear assertions, including all four fail
 
  RUN  v5.1.0 /private/tmp/main-blur/frontend
 
- ❯ src/lib/mainBlur.test.ts (9 tests | 8 failed) 94ms
-   ❯ main content blur follows native modality (9)
-     × opens blurred and clears on save 43ms
-     × opens blurred and clears on discard 9ms
-     × opens blurred and clears on error-recovery 10ms
-     × restores disabled state when main attaches/reloads during an editor session 6ms
-     × resyncs native modality after reload when app.getBootState fails 5ms
-     × resyncs native modality after reload when state.get fails 5ms
-     × resyncs native modality after reload when scripts.list fails 7ms
-     × resyncs native modality after reload when settings.get fails 4ms
+ ❯ src/lib/mainBlur.test.ts (10 tests | 8 failed) 296ms
+   ❯ main content blur follows native modality (10)
+     × opens blurred and clears on save 85ms
+     × opens blurred and clears on discard 20ms
+     × opens blurred and clears on error-recovery 45ms
+     × restores disabled state when main attaches/reloads during an editor session 26ms
+     × resyncs native modality after reload when app.getBootState fails 8ms
+     × resyncs native modality after reload when state.get fails 27ms
+     × resyncs native modality after reload when scripts.list fails 21ms
+     × resyncs native modality after reload when settings.get fails 29ms
 
  Test Files  1 failed (1)
-      Tests  8 failed | 1 passed (9)
-   Start at  17:17:31
-   Duration  800ms (environment 56%, transform 22%, tests 13%, import 8%)
+      Tests  8 failed | 2 passed (10)
+   Start at  17:26:16
+   Duration  2.70s (transform 41%, environment 37%, tests 11%, import 10%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
@@ -81,13 +81,13 @@ AssertionError: expected false to be true // Object.is equality
 - true
 + false
 
- ❯ src/lib/mainBlur.test.ts:72:38
-     70|         expect(reloaded.mainEnabled).toBe(false);
-     71|         s.hub.failWindow('renderer', 'recovery');
-     72|         expect(reloaded.mainEnabled).toBe(true);
+ ❯ src/lib/mainBlur.test.ts:103:38
+    101|         expect(reloaded.mainEnabled).toBe(false);
+    102|         s.hub.failWindow('renderer', 'recovery');
+    103|         expect(reloaded.mainEnabled).toBe(true);
        |                                      ^
-     73|       } finally { reloaded?.dispose(); s.store.dispose(); await unmoun…
-     74|     });
+    104|       } finally { reloaded?.dispose(); s.store.dispose(); await unmoun…
+    105|     });
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
 

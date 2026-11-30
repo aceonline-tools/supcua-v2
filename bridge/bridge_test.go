@@ -82,6 +82,9 @@ func TestTypesParserIsLineEndingAgnostic(t *testing.T) {
 func TestEveryContractMethodHasHandler(t *testing.T) {
 	r := newRig(t)
 	for _, name := range typesBlock(t, "Methods") {
+		if name == webview.MethodMainSyncEnabled {
+			continue
+		} // implemented by native UI, not bridge
 		if _, ok := r.m[name]; !ok {
 			t.Errorf("types.ts method %s has no handler", name)
 		}

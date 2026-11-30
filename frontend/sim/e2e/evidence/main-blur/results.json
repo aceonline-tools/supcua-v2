@@ -288,7 +288,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   },
   {
@@ -580,7 +580,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   },
   {
@@ -872,7 +872,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   },
   {
@@ -1164,7 +1164,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   },
   {
@@ -1456,7 +1456,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   },
   {
@@ -1748,7 +1748,7 @@
       "filter": "none"
     },
     "errors": [],
-    "bootstrapResync": true,
+    "earlyModalityResync": true,
     "editorFilter": "none"
   }
 ]

@@ -10,20 +10,21 @@ SIM_TAGS=none SIM_PORT=5920 npm run sim
 PLAYWRIGHT_DIR=/path/to/playwright-install node sim/e2e/main-blur.mjs http://127.0.0.1:5920 sim/e2e/evidence/main-blur
 ```
 
-`{en,vi}-{100,125,150}-open.png` shows the main content blurred behind the clear editor. `*-main-blurred.png` captures just main content while disabled; `*-closed.png` shows it restored. All six combinations passed. `results.json` records identical before/during/after boxes for the shell, sidebar, main content, toolbar and main buttons, and identical scrollbar extents. Computed filter during open is `blur(3px) brightness(0.72)`, then `none`. The editor filter stays `none`. Each combination also checks main-ready resynchronization while disabled. Reduced motion is enabled; there is no transition.
+`{en,vi}-{100,125,150}-open.png` shows the main content blurred behind the clear editor. `*-main-blurred.png` captures just main content while disabled; `*-closed.png` shows it restored. All six combinations passed. `results.json` records identical before/during/after boxes for the shell, sidebar, main content, toolbar and main buttons, and identical scrollbar extents. Computed filter during open is `blur(3px) brightness(0.72)`, then `none`. The editor filter stays `none`. Each combination also checks independent early main.syncEnabled resynchronization while disabled. Reduced motion is enabled; there is no transition.
 
 ## Lifecycle proof
 
 - `bridge/main_blur_lifecycle_test.go`: actual controller open + save, discard, renderer error recovery, forced app shutdown, watchdog close, synchronous create rollback, and main renderer reset followed by editor recovery. Duplicate close/session-close aliases were removed; they had exercised the discard branch.
 - `frontend/src/lib/mainBlur.test.ts`: actual AppStore + App mount through shared MockHub: save, discard and renderer failure clear the blur class; disabled state restores for a newly attached main store even when boot, state, script-list or settings initialization fails; hotkey-gate changes and editor-ready never control main blur. Shutdown/reset aliases were removed because MockHub did not exercise distinct shutdown/reset behavior.
-- `ui/webview/main_modality_test.go`: no synchronous delivery on the open path; queued callback reads current native enablement after intervening recovery; main ready resends disabled state for first attach and reload, then enabled state after close; editor ready sends no main state.
+- `ui/webview/main_modality_test.go`: no synchronous delivery on the open path; queued callback reads current native enablement after intervening recovery; the dedicated main-only sync republishes disabled state for first attach and reload, then enabled state after close, without invoking app.ready; editor sync is rejected.
+- `readiness-negative-proof.txt`: restoring the erroneous app.ready-in-finally behavior makes all four failed-initialization cases fail; production source restored.
 - `negative-proof.txt`: deliberately skipping the clear made eight tests fail (exit 1). Production source restored; full suite subsequently passed.
 
-A main-renderer reset intentionally leaves a separate live editor untouched. It must retain blur, then resync on main-ready, rather than incorrectly clearing while native main remains disabled. There is no distinct `session.closed` event in this architecture: closing the session goes through the editor controller's normal teardown. The tests call that route.
+A main-renderer reset intentionally leaves a separate live editor untouched. It must retain blur, then resync immediately after the main.enabled subscription, rather than incorrectly clearing while native main remains disabled. There is no distinct `session.closed` event in this architecture: closing the session goes through the editor controller's normal teardown. The tests call that route.
 
 ## Single source and latency
 
-`ui/webview/window_windows.go` calls the asynchronous publisher immediately after its existing `EnableWindow`. That native enabled bit is the sole source. Close teardown and startup rollback already re-enable main before destroy. The hotkey gate can remain raised during recovery, so `state.editor_open` is deliberately not used. Main-only `main.enabled` events update AppStore; only App.svelte owns the blur wrapper. Tray and game overlay do not load this component.
+`ui/webview/window_windows.go` calls the asynchronous publisher immediately after its existing `EnableWindow`. That native enabled bit is the sole source. Close teardown and startup rollback already re-enable main before destroy. The hotkey gate can remain raised during recovery, so `state.editor_open` is deliberately not used. A separate main-only `main.syncEnabled` RPC requests this publication immediately after subscribing, before boot/state/scripts/settings loads. It never calls recovery.Ready or marks boot healthy. `app.ready` remains success-only inside the original init try block. Four failed-load cases assert no app.ready; a pending-boot case proves blur resync precedes load completion. Main-only `main.enabled` events update AppStore; only App.svelte owns the blur wrapper. Tray and game overlay do not load this component.
 
 The added open-path work is one nonblocking queue post. The Win32 read, encoding, event dispatch, Svelte update and paint run afterward. There is no RPC, await, sleep, COM call or frontend measurement added before editor show. `ui/open_latency_selftest_windows.go` and editor layout/sizing are unchanged. Actual Windows latency remains for existing CI to measure.
 
@@ -31,7 +32,7 @@ The added open-path work is one nonblocking queue post. The Win32 read, encoding
 
 - `go test ./...`: pass.
 - `npm ci`: pass, zero vulnerabilities reported.
-- `npm test`: 41 files, 424 tests passed.
+- `npm test`: 41 files, 425 tests passed.
 - `npm run check`: zero errors/warnings.
 - `npm run i18n:check`: pass.
 - `npm run sim:test`: 55 tests passed.

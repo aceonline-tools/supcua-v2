@@ -44,7 +44,7 @@ try {
   await page.screenshot({path:path.join(out,`${lang}-${scale}-open.png`)});
   await main.locator('.app').screenshot({path:path.join(out,`${lang}-${scale}-main-blurred.png`)});
   await frame.evaluate(() => window.__editorTestStore.mainEnabled = true);
-  await frame.evaluate(() => window.__editorTestStore.api.call('app.ready'));
+  await frame.evaluate(() => window.__editorTestStore.api.call('main.syncEnabled'));
   await expect(main.locator('.main-content')).toHaveClass(/editor-blocked/);
   await ed.getByRole('button',{name:harness.text('Close'),exact:true}).click();
   await page.locator('.win[data-role=editor]').waitFor({state:'detached'});
@@ -55,9 +55,9 @@ try {
   assert.deepEqual(after.scroll,before.scroll,'close scrollbar shift');
   await page.screenshot({path:path.join(out,`${lang}-${scale}-closed.png`)});
   assert.deepEqual(errors,[]);
-  results.push({lang,scale,before,during,after,errors,bootstrapResync:true,editorFilter:'none'});
+  results.push({lang,scale,before,during,after,errors,earlyModalityResync:true,editorFilter:'none'});
   await page.close();
  }
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2)+'\n');
- console.log(`PASS: ${results.length} language/scale combinations; blur, close, ready resync, content boxes and scrollbars`);
+ console.log(`PASS: ${results.length} language/scale combinations; blur, close, early modality resync, content boxes and scrollbars`);
 } finally { await browser.close(); }

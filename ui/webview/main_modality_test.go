@@ -1,6 +1,7 @@
 package webview
 
 import (
+	"context"
 	"encoding/json"
 	"testing"
 	"time"
@@ -33,7 +34,7 @@ func TestMainEnabledPublishesAsynchronouslyAndReadsCurrentState(t *testing.T) {
 	}
 }
 
-func TestMainReadyResynchronizesAfterReloadWhileDisabled(t *testing.T) {
+func TestMainSyncResynchronizesWithoutMarkingReady(t *testing.T) {
 	for _, role := range []rpc.Role{rpc.RoleMain, rpc.RoleEditor} {
 		t.Run(role.String(), func(t *testing.T) {
 			published := make(chan bool, 2)
@@ -47,13 +48,15 @@ func TestMainReadyResynchronizesAfterReloadWhileDisabled(t *testing.T) {
 				})
 			}
 			d := rpc.New(nil, 4)
-			d.HandleCtx("app.ready", mainEnabledReady(func(json.RawMessage) (any, error) { return struct{}{}, nil }, publish))
+			readyCalls := 0
+			d.HandleCtx(MethodMainSyncEnabled, mainEnabledSync(publish))
+			d.HandleCtx("app.ready", func(_ context.Context, _ json.RawMessage) (any, error) { readyCalls++; return struct{}{}, nil })
 			d.Start()
 			defer d.Close()
 			for i := 0; i < 3; i++ { // attach disabled, reload disabled, then attach enabled
 				enabled = i == 2
 				reply := make(chan struct{}, 1)
-				d.Submit(`{"id":1,"method":"app.ready"}`, rpc.Caller{Role: role}, func([]byte) { reply <- struct{}{} })
+				d.Submit(`{"id":1,"method":"main.syncEnabled"}`, rpc.Caller{Role: role}, func([]byte) { reply <- struct{}{} })
 				select {
 				case <-reply:
 				case <-time.After(time.Second):
@@ -66,11 +69,14 @@ func TestMainReadyResynchronizesAfterReloadWhileDisabled(t *testing.T) {
 							t.Fatalf("ready state=%v native enabled=%v", got, enabled)
 						}
 					default:
-						t.Fatal("missing bootstrap enabled state")
+						t.Fatal("missing initial enabled state")
 					}
 				} else if len(published) != 0 {
-					t.Fatal("editor ready must not update main")
+					t.Fatal("editor sync must not update main")
 				}
+			}
+			if readyCalls != 0 {
+				t.Fatal("modality sync marked renderer healthy")
 			}
 		})
 	}

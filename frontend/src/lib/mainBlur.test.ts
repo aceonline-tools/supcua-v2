@@ -48,6 +48,35 @@ describe('main content blur follows native modality', () => {
       reloaded.dispose();
     } finally { s.store.dispose(); await unmount(s.app); s.target.remove(); }
   });
+  it('resyncs before a pending boot load and marks ready only after success', async () => {
+    const s = await setup();
+    let reloaded: AppStore | undefined;
+    let enterBoot!: () => void;
+    const entered = new Promise<void>(resolve => { enterBoot = resolve; });
+    let releaseBoot!: (boot: unknown) => void;
+    const boot = new Promise<unknown>(resolve => { releaseBoot = resolve; });
+    const transport = s.hub.transport('main');
+    const calls: string[] = [];
+    try {
+      reloaded = new AppStore(createClient({
+        subscribe: transport.subscribe,
+        async call(method, params) {
+          calls.push(method);
+          if (method === 'app.getBootState') { enterBoot(); return boot; }
+          return transport.call(method, params);
+        },
+      }));
+      const initialized = reloaded.init();
+      await entered;
+      expect(calls[0]).toBe('main.syncEnabled');
+      expect(reloaded.mainEnabled).toBe(false);
+      expect(calls).not.toContain('app.ready');
+      releaseBoot(await s.store.api.call('app.getBootState'));
+      await initialized;
+      expect(calls.at(-1)).toBe('app.ready');
+      expect(calls.filter(m => m === 'app.ready')).toHaveLength(1);
+    } finally { reloaded?.dispose(); s.hub.failWindow('renderer', 'cleanup'); s.store.dispose(); await unmount(s.app); s.target.remove(); }
+  });
   for (const failedMethod of ['app.getBootState', 'state.get', 'scripts.list', 'settings.get']) {
     it(`resyncs native modality after reload when ${failedMethod} fails`, async () => {
       const s = await setup();
@@ -66,7 +95,9 @@ describe('main content blur follows native modality', () => {
         await reloaded.init();
         expect(reloaded.error).not.toBeNull();
         expect(reloaded.loaded).toBe(true);
-        expect(calls.filter(m => m === 'app.ready')).toHaveLength(1);
+        expect(calls[0]).toBe('main.syncEnabled');
+        expect(calls.filter(m => m === 'main.syncEnabled')).toHaveLength(1);
+        expect(calls).not.toContain('app.ready');
         expect(reloaded.mainEnabled).toBe(false);
         s.hub.failWindow('renderer', 'recovery');
         expect(reloaded.mainEnabled).toBe(true);

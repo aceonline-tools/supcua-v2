@@ -7,7 +7,7 @@ type Target = 'both' | 'main' | 'editor';
 // Mirrors bridge/roles.go Roles(): main = Both + MainOnly, editor = Both + EditorOnly, anything else denied for the editor.
 const BOTH = ['app.getBootState', 'app.ready', 'state.get', 'actions.catalog', 'clipboard.write', 'settings.get', 'app.closingReady'];
 const MAIN_ONLY = [
-  'app.setGlobalActive', 'app.exit', 'window.hide', 'window.show', 'window.reportBounds',
+  'main.syncEnabled', 'app.setGlobalActive', 'app.exit', 'window.hide', 'window.show', 'window.reportBounds',
   'scripts.list', 'scripts.get', 'scripts.setEnabled', 'scripts.setGroupEnabled', 'scripts.setGroupCollapsed',
   'scripts.clone', 'scripts.delete', 'scripts.retrySave', 'settings.update', 'settings.setSidebarCollapsed',
   'overlay.set', 'overlay.setStyle', 'overlay.resetStyle', 'autoactive.set', 'update.apply', 'update.skip', 'update.check',
@@ -121,6 +121,10 @@ export class MockHub {
     if (method === 'editor.openWindow' && p.id !== undefined && typeof p.id !== 'string') {
       throw new ApiError({ code: 'BAD_REQUEST', message: 'id must be a string' });
     }
+    if (method === 'main.syncEnabled') {
+      this.route('main.enabled', { enabled: this.liveGen === 0 });
+      return {};
+    }
     const result = await this.backend.call(method, params);
     if (method === 'editor.openWindow' && (result as { status: string }).status === 'opening') {
       const gen = (result as { gen: number }).gen;
@@ -132,7 +136,6 @@ export class MockHub {
       this.endWindow(gen);
       this.route('editor.windowClosed', { gen, saved: p.decision === 'saved', forced: false });
     }
-    if (method === 'app.ready' && ch.role === 'main') this.route('main.enabled', { enabled: this.liveGen === 0 });
     return result;
   }
 }
