@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.8.1...v1.9.0) (2026-11-30)
+
+
+### Features
+
+* pick the auto-active process from running windows ([593c088](https://github.com/aceonline-tools/supcua-v2/commit/593c08878d03dcd142a673e10d283104821af2ee))
+
+
+### Bug Fixes
+
+* open the editor window without the 5 s stall ([0c648d3](https://github.com/aceonline-tools/supcua-v2/commit/0c648d39d6d9c43bf6f4308f333ecf684c0349b0))
+
 ## [1.8.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.8.0...v1.8.1) (2026-11-28)
 
 
