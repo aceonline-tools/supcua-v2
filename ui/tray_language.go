@@ -17,21 +17,37 @@ func applyTrayLanguage(actions map[string]trayTextAction) {
 // truncate user content on rune boundaries so no surrogate pair can be split.
 func trayTooltip(active bool, script string) string {
 	if !active {
-		return locale.T("tray.tooltipInactive")
+		return fitTrayTooltip(locale.T("tray.tooltipInactive"), "")
 	}
 	if script == "" {
-		return locale.T("tray.tooltipActive")
+		return fitTrayTooltip(locale.T("tray.tooltipActive"), "")
 	}
 	prefix := locale.T("tray.tooltipRunning", locale.Params{"script": ""})
-	budget := 127 - len(utf16.Encode([]rune(prefix)))
+	return fitTrayTooltip(prefix, script)
+}
+
+func fitTrayTooltip(prefix, script string) string {
+	const limit = 127
+	if len(utf16.Encode([]rune(prefix+script))) <= limit {
+		return prefix + script
+	}
+	// One UTF-16 unit is reserved for the truncation marker. This also clamps an
+	// unexpectedly long translated prefix before considering the user script name.
+	prefix, _ = takeTrayUTF16(prefix, limit-1)
+	budget := limit - 1 - len(utf16.Encode([]rune(prefix)))
+	kept, _ := takeTrayUTF16(script, max(0, budget))
+	return prefix + kept + "…"
+}
+
+func takeTrayUTF16(s string, budget int) (string, bool) {
 	var kept []rune
-	for _, r := range script {
+	for _, r := range s {
 		n := utf16.RuneLen(r)
 		if n > budget {
-			break
+			return string(kept), true
 		}
 		budget -= n
 		kept = append(kept, r)
 	}
-	return prefix + string(kept)
+	return string(kept), false
 }

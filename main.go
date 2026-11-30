@@ -182,7 +182,8 @@ func main() {
 	flag.Parse()
 	if *langFlag != "" {
 		if _, ok := locale.Parse(*langFlag); !ok {
-			log.Fatal("invalid -lang: expected en or vi")
+			log.Printf("invalid -lang: expected en or vi; ignoring override")
+			*langFlag = ""
 		}
 	}
 	selftesting := *selftestFlag || *prodFlag || *noRuntimeFlag
@@ -385,16 +386,12 @@ func main() {
 	if err != nil {
 		log.Fatalf("failed to load config: %v", err)
 	}
-	// Selftests own a throw-away data directory; -lang is also an explicit language choice.
-	// Persist the override so settings.get, bootstrap and native UI agree.
-	if selftesting || *langFlag != "" {
-		if err := configService.Update(func(c *model.AppConfig) { c.Language = string(bootLang) }); err != nil {
-			log.Fatal(err)
-		}
+	// A normal -lang override is session-only. Only selftests write their disposable config.
+	if err := configureStartupLanguage(configService, selftesting, *langFlag, locale.DefaultDetector); err != nil {
+		res.Step("selftest language config", false, err.Error())
+		os.Exit(res.Finish(1))
 	}
 	appConfig := configService.Get()
-	// The fixture config must not override the selftest language policy.
-	locale.Set(locale.Resolve(appConfig.Language, locale.DefaultDetector))
 
 	stages.Mark("config loaded")
 

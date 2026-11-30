@@ -520,7 +520,7 @@
  },
  "native.loadTimeout": {
   "en": "supcua-v2 is taking unusually long to load its window.\n\nIt keeps trying and this message closes by itself if it succeeds. Last startup stage: {stage}\n\nIf the window stays blank, close the app and send this log file:\n{logPath}",
-  "vi": "supcua-v2 đang tải cửa sổ lâu bất thường.\n\nỨng dụng vẫn đang thử và hộp thoại này tự đóng nếu thành công. Bước khởi động gần nhất: {stage}\n\nNếu cửa sổ vẫn trống, hãy đóng ứng dụng và gửi file log này:\n{logPath}",
+  "vi": "supcua-v2 đang tải cửa sổ lâu bất thường.\n\nỨng dụng vẫn đang thử lại; thông báo này sẽ tự đóng khi tải xong. Bước khởi động gần nhất: {stage}\n\nNếu cửa sổ vẫn trống, hãy đóng ứng dụng và gửi file log này:\n{logPath}",
   "scope": [
    "native"
   ]
@@ -534,7 +534,7 @@
  },
  "native.runtimeMissing": {
   "en": "supcua needs the Microsoft Edge WebView2 Runtime, which is not installed on this PC.\n\nDownload the Evergreen installer from:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
-  "vi": "supcua cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nTải bộ cài Evergreen tại:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
+  "vi": "supcua cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nTải bộ cài Evergreen tại:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, cài xong thì mở lại ứng dụng.",
   "scope": [
    "native"
   ]
@@ -548,7 +548,7 @@
  },
  "native.startupFailed": {
   "en": "supcua could not start its WebView2 user interface (the runtime did not respond in time).\n\nReinstall or repair the Microsoft Edge WebView2 Runtime:\n{url}\n\nChoose Yes to open the download page now, then start the app again.",
-  "vi": "supcua không khởi động được giao diện WebView2 (runtime không phản hồi kịp).\n\nHãy cài lại hoặc sửa Microsoft Edge WebView2 Runtime:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
+  "vi": "supcua không khởi động được giao diện WebView2 (runtime không phản hồi kịp).\n\nHãy cài lại hoặc sửa lỗi Microsoft Edge WebView2 Runtime:\n{url}\n\nChọn Yes (Có) để mở trang tải ngay, rồi mở lại ứng dụng.",
   "scope": [
    "native"
   ]
@@ -646,14 +646,14 @@
  },
  "tray.dragOff": {
   "en": "Overlay: Drag OFF",
-  "vi": "Overlay: Kéo TẮT",
+  "vi": "Overlay: Kéo thả TẮT",
   "scope": [
    "native"
   ]
  },
  "tray.dragOn": {
   "en": "Overlay: Drag ON",
-  "vi": "Overlay: Kéo BẬT",
+  "vi": "Overlay: Kéo thả BẬT",
   "scope": [
    "native"
   ]
@@ -674,7 +674,7 @@
  },
  "tray.toggleActive": {
   "en": "Toggle Active",
-  "vi": "Bật/tắt",
+  "vi": "Bật/tắt toàn cục",
   "scope": [
    "native"
   ]

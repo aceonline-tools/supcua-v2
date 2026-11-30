@@ -149,8 +149,7 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		return
 	}
 	detail := ""
-	choose := func(index int) bool {
-		id := ids[index]
+	choose := func(id string) bool {
 		var before int
 		s.onUI(func() { before = counts[id] })
 		if !open() {
@@ -160,13 +159,27 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		popup := menuWindow()
 		// MN_GETHMENU returns the menu currently displayed by this popup window.
 		menu := win.HMENU(win.SendMessage(popup, 0x01E1, 0, 0))
-		buf := make([]uint16, 256)
-		n, _, _ := user32DLL.NewProc("GetMenuStringW").Call(uintptr(menu), uintptr(index), uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), win.MF_BYPOSITION)
-		shown := syscall.UTF16ToString(buf[:n])
 		want := locale.T(id)
 		if id == "tray.dragOff" {
 			s.onUI(func() { want = s.Tray.dragAction.Text() })
 		}
+		index, shown := -1, ""
+		for i := 0; i < int(win.GetMenuItemCount(menu)); i++ {
+			buf := make([]uint16, 256)
+			n, _, _ := user32DLL.NewProc("GetMenuStringW").Call(uintptr(menu), uintptr(i), uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)), win.MF_BYPOSITION)
+			text := syscall.UTF16ToString(buf[:n])
+			if text == want {
+				index = i
+				shown = text
+				break
+			}
+		}
+		if index < 0 {
+			detail = fmt.Sprintf("native menu has no text %q", want)
+			_ = SendHotkey(model.Hotkey{Key: "escape"})
+			return false
+		}
+
 		var rect win.RECT
 		got, _, rectErr := user32DLL.NewProc("GetMenuItemRect").Call(0, uintptr(menu), uintptr(index), uintptr(unsafe.Pointer(&rect)))
 		if got == 0 || shown != want {
@@ -186,34 +199,34 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 	// via the real tray action first so it cannot immediately undo a manual global toggle.
 	var auto bool
 	s.onUI(func() { auto = s.Tray.autoAction.Checked() })
-	ok := choose(1) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() != auto }); return v })
+	ok := choose("tray.autoActive") && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() != auto }); return v })
 	step(name("Auto Active callback and checked state work after live switch"), ok, detail)
 	autoChanged := ok
 	if !auto && autoChanged { // original state was disabled: restore it before testing manual activation
-		step(name("Auto Active restored disabled before manual toggle"), choose(1), detail)
+		step(name("Auto Active restored disabled before manual toggle"), choose("tray.autoActive"), detail)
 		autoChanged = false
 	}
 	var before bool
 	s.onUI(func() { before = s.Tray.appController.IsGlobalActive() })
-	ok = choose(0) && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() != before })
+	ok = choose("tray.toggleActive") && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() != before })
 	step(name("Toggle Active callback works after live switch"), ok, detail)
 	if ok {
-		restored := choose(0) && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() == before })
+		restored := choose("tray.toggleActive") && waitFor(3*time.Second, func() bool { return s.Tray.appController.IsGlobalActive() == before })
 		step(name("Toggle Active restored"), restored, detail)
 	}
 	s.onUI(func() { s.UI.Hide() })
-	ok = choose(3) && waitFor(3*time.Second, func() bool { var visible bool; s.onUI(func() { visible = s.UI.Visible() }); return visible })
+	ok = choose("tray.showWindow") && waitFor(3*time.Second, func() bool { var visible bool; s.onUI(func() { visible = s.UI.Visible() }); return visible })
 	step(name("Show Window callback works after live switch"), ok, detail)
 	var overlayVisible bool
 	s.onUI(func() { overlayVisible = s.Overlay.Window() != nil && s.Overlay.Window().IsVisible() })
-	ok = choose(4) && waitFor(3*time.Second, func() bool {
+	ok = choose("tray.toggleOverlay") && waitFor(3*time.Second, func() bool {
 		var changed bool
 		s.onUI(func() { changed = s.Overlay.Window() != nil && s.Overlay.Window().IsVisible() != overlayVisible })
 		return changed
 	})
 	step(name("Toggle Overlay callback works after live switch"), ok, detail)
 	if ok {
-		restored := choose(4) && waitFor(3*time.Second, func() bool {
+		restored := choose("tray.toggleOverlay") && waitFor(3*time.Second, func() bool {
 			var v bool
 			s.onUI(func() { v = s.Overlay.Window().IsVisible() == overlayVisible })
 			return v
@@ -222,20 +235,29 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 	}
 	var draggable bool
 	s.onUI(func() { draggable = s.Tray.overlay.IsDraggable() })
-	ok = choose(5) && waitFor(3*time.Second, func() bool {
+	ok = choose("tray.dragOff") && waitFor(3*time.Second, func() bool {
 		var changed bool
 		s.onUI(func() { changed = s.Tray.overlay.IsDraggable() != draggable })
 		return changed
 	})
 	step(name("Overlay Drag callback works after live switch"), ok, detail)
 	if ok {
-		restored := choose(5) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.overlay.IsDraggable() == draggable }); return v })
+		restored := choose("tray.dragOff") && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.overlay.IsDraggable() == draggable }); return v })
 		step(name("Overlay Drag restored"), restored, detail)
 	}
-	ok = choose(2)
+	// Start on Scripts so a no-op navigation cannot pass the Settings assertion.
+	r, navErr := s.drive("i18n-before-process-nav", `(function(){document.querySelectorAll('button.nav')[0].click();return true})()`, 5*time.Second)
+	onScripts := navErr == nil && r.OK && waitFor(3*time.Second, func() bool {
+		r, err := s.drive("i18n-on-scripts", `!!document.querySelectorAll('button.nav')[0].getAttribute('aria-current')`, 3*time.Second)
+		return err == nil && string(r.V) == "true"
+	})
+	ok = onScripts && choose("tray.autoActiveProcess") && waitFor(3*time.Second, func() bool {
+		r, err := s.drive("i18n-process-nav-settings", `!!document.querySelectorAll('button.nav')[1].getAttribute('aria-current')`, 3*time.Second)
+		return err == nil && string(r.V) == "true"
+	})
 	step(name("Auto Active Process callback opens Settings after live switch"), ok, detail)
 	if autoChanged {
-		restored := choose(1) && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() == auto }); return v })
+		restored := choose("tray.autoActive") && waitFor(3*time.Second, func() bool { var v bool; s.onUI(func() { v = s.Tray.autoAction.Checked() == auto }); return v })
 		step(name("Auto Active restored"), restored, detail)
 	}
 }
@@ -287,11 +309,13 @@ func dialogContains(box win.HWND, want string) bool {
 func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) bool) {
 	mutexName := syscall.StringToUTF16Ptr("Local\\supcua-v2-instance")
 	mutex, err := windows.CreateMutex(nil, false, mutexName)
+	if mutex != 0 {
+		defer windows.CloseHandle(mutex)
+	}
 	if err != nil {
 		step("native i18n: own test mutex", false, err.Error())
 		return
 	}
-	defer windows.CloseHandle(mutex)
 	dir, err := os.MkdirTemp("", "supcua-i18n-instance-")
 	if err != nil {
 		step("native i18n: instance temp dir", false, err.Error())

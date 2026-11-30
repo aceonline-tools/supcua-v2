@@ -65,3 +65,23 @@ func TestTrayTooltipUTF16(t *testing.T) {
 		}
 	}
 }
+
+func TestTrayTooltipTruncationMarkerAndPrefixClamp(t *testing.T) {
+	for _, tc := range []struct{ name, prefix, script, want string }{
+		{"exact limit", "status: ", strings.Repeat("x", 119), "status: " + strings.Repeat("x", 119)},
+		{"reserve marker", "status: ", strings.Repeat("x", 120), "status: " + strings.Repeat("x", 118) + "…"},
+		{"astral boundary", "status: ", strings.Repeat("🎮", 60), "status: " + strings.Repeat("🎮", 59) + "…"},
+		{"prefix exceeds cap", strings.Repeat("x", 200), "script", strings.Repeat("x", 126) + "…"},
+		{"astral prefix exceeds cap", strings.Repeat("🎮", 100), "script", strings.Repeat("🎮", 63) + "…"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got := fitTrayTooltip(tc.prefix, tc.script)
+			if got != tc.want {
+				t.Errorf("got %q want %q", got, tc.want)
+			}
+			if n := len(utf16.Encode([]rune(got))); n > 127 {
+				t.Fatalf("%d units", n)
+			}
+		})
+	}
+}

@@ -1,7 +1,9 @@
 package main
 
 import (
+	"errors"
 	"github.com/yanmad27/supcua-v2/locale"
+	"github.com/yanmad27/supcua-v2/model"
 	"os"
 	"path/filepath"
 	"testing"
@@ -38,5 +40,52 @@ func TestStartupLanguageEarlyCallSites(t *testing.T) {
 				t.Fatalf("explicit English: %s", got)
 			}
 		})
+	}
+}
+
+type startupLanguageConfigFake struct {
+	cfg    model.AppConfig
+	writes int
+	err    error
+}
+
+func (c *startupLanguageConfigFake) Get() model.AppConfig { return c.cfg }
+func (c *startupLanguageConfigFake) Update(f func(*model.AppConfig)) error {
+	c.writes++
+	if c.err != nil {
+		return c.err
+	}
+	f(&c.cfg)
+	return nil
+}
+
+func TestProductionLanguageOverrideIsSessionOnly(t *testing.T) {
+	old := locale.Current()
+	defer locale.Set(old)
+	for _, readOnly := range []bool{false, true} {
+		c := &startupLanguageConfigFake{cfg: model.AppConfig{Language: "en"}}
+		if readOnly {
+			c.err = errors.New("read-only config")
+		}
+		err := configureStartupLanguage(c, false, "vi", locale.Detector{})
+		if err != nil || c.writes != 0 || c.cfg.Language != "en" || locale.Current() != locale.VI {
+			t.Fatalf("readOnly=%v err=%v writes=%d persisted=%s current=%s", readOnly, err, c.writes, c.cfg.Language, locale.Current())
+		}
+	}
+}
+func TestSelftestLanguageOverridePersistsOnlyFixture(t *testing.T) {
+	old := locale.Current()
+	defer locale.Set(old)
+	for _, tc := range []struct {
+		override string
+		want     locale.Locale
+	}{{"", locale.EN}, {"vi", locale.VI}} {
+		c := &startupLanguageConfigFake{cfg: model.AppConfig{Language: "vi"}}
+		if err := configureStartupLanguage(c, true, tc.override, locale.Detector{}); err != nil {
+			t.Fatal(err)
+		}
+		if c.writes != 1 || c.cfg.Language != string(tc.want) || locale.Current() != tc.want {
+			t.Fatalf("override=%s config=%+v current=%s", tc.override, c, locale.Current())
+		}
 	}
 }

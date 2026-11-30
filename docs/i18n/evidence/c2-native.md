@@ -11,7 +11,7 @@ Implementation branch: `feat/i18n-native`. Candidate identity is the commit cont
 - Windows test binaries for `./ui` and `./ui/webview`: compile successfully; not executed on macOS.
 - `npm test -- --run`: 37 files, 368 tests pass. Local output: `/tmp/c2-frontend-tests.log`.
 - `npm run check`: zero errors/warnings. `npm run build`: pass. Vite's existing warnings for the three classic startup scripts remain (they are copied as public assets).
-- English catalogue baseline unchanged. Native AST guard allows only six reviewed OS identifier/brand/shell-verb literals, requires every allowance to be used, and rejects literal text in SetText/SetToolTip/MessageBox/UTF16 conversion calls.
+- English catalogue baseline unchanged. Native AST guard allows six reviewed OS identifier/brand/shell-verb literals plus the diagnostic hostprobe title, requires every allowance to be used, and rejects literal text in SetText/SetToolTip/MessageBox/UTF16 conversion calls.
 
 ## Focused unit evidence
 
@@ -44,7 +44,7 @@ Production fixture DOM rendering, pixel paint, registered hotkeys, SendInput glo
 
 Pending manual/Windows review: actual no-tofu/no-clipping tray/menu rendering, box rendering at 125/150%, first-frame absence of English during delayed/error loaders, whole-app restart persistence, the real Exit callback after a switch, and the collected editor title screenshots. Unit invariants and screenshot generation do not substitute for these checks. Overlay RUN/IDLE/DISABLED, hotkey behavior and editor layout are untouched.
 
-`-lang` is an explicit choice: normal licensed startup persists it; selftests persist it only in their disposable fixture directory. Detection alone never persists a language. There is no new open-path RPC.
+`-lang` is session-only in a normal launch, including with read-only config; selftests persist it only in their disposable fixture directory. Detection alone never persists a language. There is no new open-path RPC.
 
 ## Repair after run 46353886438 (dca61d5)
 
@@ -57,3 +57,14 @@ The repair clicks the text-verified native menu item's GetMenuItemRect screen re
 The second-instance harness posted a synthetic WM_COMMAND/IDOK without a button HWND or input-result check. The visible modal remained open until the test killed its process. The repair verifies the dialog PID, locates the real IDOK button, checks foreground activation, clicks its screen rectangle with SendInput, then requires the original process exit assertion. This avoids relying on an unverified posted command. The precise Windows reason that command was ignored was not captured by the old harness.
 
 The loader screenshot producer was skipped after the failed production step, while upload ran under always() and required its nonexistent directory. The workflow now uses PR #55's producer-id/outcome conditional: upload is skipped only when its producer was skipped; missing files remain an error if the producer ran.
+
+
+## Review repair after 929c54d
+
+Production -lang no longer writes config or fails on a read-only config: configureStartupLanguage uses locale.Set for the normal session, and writes only selftest fixture config. Tests cover writable/read-only production config and English/vi selftest policy. Invalid -lang is logged and ignored rather than calling log.Fatal.
+
+Tooltip fitting reserves one UTF-16 unit for … when truncating, clamps even an overlong prefix, and keeps surrogate pairs intact; unit cases cover exact fit, truncation, emoji and long prefixes. Revised Vietnamese tray/dialog wording preserves all English entries. The existing native-menu screenshot producer captures the new text; actual fit/no-tofu review of the new screenshots remains pending Windows CI.
+
+Native tray selection searches all native items for the expected translated text. Each click still requires one Triggered event and its original state effect. The Process action check now begins on Scripts and verifies Settings' active navigation state after dispatch. CreateMutex's returned handle is deferred for closure even on ERROR_ALREADY_EXISTS. CI relies on process exit and the aggregate pass result rather than a stale minimum native-step count.
+
+The optional AST guard extension covers root Go files, SetTitle, concatenated literals, fmt.Sprintf expressions and keyed Title fields, with a negative coverage test. Picker selectors and their imports remain unchanged pending the requested C4 rebase.
