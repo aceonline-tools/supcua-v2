@@ -1,0 +1,12 @@
+{
+  "base": "1ee3284a619efb1dcd6107ea1da876426aff1451",
+  "baselineWorktreeStatus": "",
+  "browserMode": "headless: true enforced in shared runner",
+  "mainPort": 5897,
+  "candidatePort": 5898,
+  "originalRecordedBaselineFixtureDifference": "Auto attack uses element 191 in recorded 100% minimum; fresh main and candidate use element 125.",
+  "candidateProductionCommit": "457cedd8a3a0af7533b36843c092e9064e699ba7",
+  "candidateSourceCommitAtRunStart": "159767efea7d2c0a87237e365d5e739be3682e55",
+  "nonProductionChangesDuringRun": "Terminology negative-proof test strengthened; evidence scripts and documentation only.",
+  "allFinalBrowserChecksHeadless": true
+}

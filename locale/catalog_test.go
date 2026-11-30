@@ -284,7 +284,7 @@ func TestReferencedIDsExistAndNoDeadIDs(t *testing.T) {
 // visible Vietnamese terminology must use kịch bản. User content is not scanned.
 func vietnameseScriptLoanwords(c Catalog) []string {
 	var ids []string
-	loanword := regexp.MustCompile(`(?i)\bscripts?\b`)
+	loanword := regexp.MustCompile(`(?i)script`)
 	param := regexp.MustCompile(`\{[^{}]+\}`)
 	for id, e := range c {
 		texts := []string{e.VI.Plain}
@@ -307,7 +307,7 @@ func TestVietnameseScriptTerminology(t *testing.T) {
 		t.Fatalf("Vietnamese must use kịch bản instead of script: %v", ids)
 	}
 	for _, text := range []Text{
-		{Plain: "Sửa script"}, {Plain: "Script mới"},
+		{Plain: "Sửa script"}, {Plain: "Script mới"}, {Plain: "script.json"},
 		{Forms: map[string]string{"other": "{n} script"}},
 	} {
 		if ids := vietnameseScriptLoanwords(Catalog{"negative.proof": {VI: text}}); len(ids) != 1 {
