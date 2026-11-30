@@ -37,7 +37,7 @@ afterEach(() => { if (app) unmount(app); app = undefined; });
 describe('rendered buttons all contain an svg icon', () => {
   it('scripts, expanded sidebar, selected row, unsaved retry, error banner', async () => {
     await boot();
-    store.select('s3'); store.unsaved['s3'] = 'disk full'; store.error = 'boom';
+    store.select('s3'); store.unsaved['s3'] = { code: 'SAVE_FAILED' }; store.error = { code: 'INTERNAL' };
     await settle();
     expectIcons('scripts expanded', 8);
   });
@@ -60,7 +60,7 @@ describe('rendered buttons all contain an svg icon', () => {
   it('update dialog', async () => {
     await boot('?mock=update');
     await settle();
-    store.update = { tag: 'v9.9.9', applying: false, pct: 0, failed: '' };
+    store.update = { tag: 'v9.9.9', applying: false, pct: 0, failed: null };
     await settle();
     expect(host.textContent).toContain('Update');
     expectIcons('update dialog', 6);

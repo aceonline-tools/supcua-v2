@@ -42,12 +42,12 @@ func Roles() RoleLists {
 			"scripts.clone", "scripts.delete", "scripts.retrySave",
 			"settings.update", "settings.setSidebarCollapsed", "settings.capture.start", "settings.capture.stop",
 			"overlay.set", "overlay.setStyle", "overlay.resetStyle", "autoactive.set", "update.apply", "update.skip", "update.check",
-			"editor.openWindow",
+			"editor.openWindow", "processes.list",
 		},
 		// The selftest-only gen-0 route's close (the leak check's main-page cycles): no production caller.
 		SelftestOnly: []string{"editor.close"},
 		EditorOnly: append([]string{
-			"editor.windowReady", "editor.measured", "editor.measureAck", "editor.checkpoint", "editor.guardActive", "editor.closeDecision", "editor.requestClose",
+			"editor.windowReady", "editor.measured", "editor.measureAck", "editor.painted", "editor.checkpoint", "editor.guardActive", "editor.closeDecision", "editor.requestClose",
 		}, legacyEditor...),
 	}
 }

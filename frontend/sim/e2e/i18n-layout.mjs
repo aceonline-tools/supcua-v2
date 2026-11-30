@@ -1,0 +1,276 @@
+// i18n overflow/clipping harness (contract 7.3) for the main window.
+//   PLAYWRIGHT_DIR=<dir with node_modules/playwright> node sim/e2e/i18n-layout.mjs [--out <dir>] [--base <url>] [--sim <shellUrl> --shots <dir>]
+// Without --base it starts its own Vite dev server on the working tree (MockBackend, no host). The page's
+// window.__store is exposed by rewriting the served main.ts in the browser only; nothing in src/ changes.
+// For scaling 100/125/150 it uses the reduced logical viewport the real window gets (sim/src/sizing.ts: the default
+// window and the minimum window, cssViewport) with deviceScaleFactor = scaling/100, scans every surface in en then
+// live-switches to vi and reports the vi violations that en did not have. Exit 1 on any regression.
+// --sim/--shots: also screenshots every surface in vi inside the FHD simulator shell (`SIM_TAGS=none npm run sim`).
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { RULES, cssViewport, dpiOf, workArea } from '../src/sizing.ts';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const frontend = path.resolve(here, '../..');
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const outDir = path.resolve(opt('--out') ?? path.join(frontend, '../docs/i18n/evidence/c3'));
+const simUrl = opt('--sim');
+const shotsDir = opt('--shots') ? path.resolve(opt('--shots')) : path.join(outDir, 'shots');
+fs.mkdirSync(outDir, { recursive: true });
+
+const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.json'));
+const { chromium } = require('playwright');
+
+let server;
+let base = opt('--base');
+if (!base) {
+  const frontendRequire = createRequire(path.join(frontend, 'package.json'));
+  const { createServer } = await import(frontendRequire.resolve('vite'));
+  server = await createServer({ root: frontend, logLevel: 'error', server: { host: '127.0.0.1', port: 5790, strictPort: true, fs: { allow: [path.resolve(frontend, '..')] } } });
+  await server.listen();
+  base = 'http://127.0.0.1:5790';
+}
+
+const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+
+// Expose the store in the page by editing the served entry module (browser-side only).
+async function exposeStore(ctx) {
+  await ctx.route(/\/src\/main\.ts(\?.*)?$/, async (route) => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace(/const store = new AppStore\(client, role\);/, 'const store = window.__store = new AppStore(client, role);');
+    await route.fulfill({ response: res, body });
+  });
+}
+
+// Each surface: how to reach it from a clean scripts page (runs in the page; `s` is the AppStore).
+const SURFACES = [
+  { id: 'scripts', setup: '' },
+  { id: 'scripts-selected', setup: "s.select(s.scripts.find((x) => x.name === 'Auto attack')?.id ?? s.scripts[0].id)" },
+  { id: 'scripts-group-collapsed', setup: "s.toggleCollapsed(s.rows.find((r) => r.kind === 'group').group.name)" },
+  { id: 'scripts-sidebar-collapsed', setup: 's.setSidebarCollapsed(true)' },
+  { id: 'scripts-banners', setup: "s.error = { code: 'NAME_TAKEN' }; s.unsaved[s.scripts[0].id] = { code: 'SAVE_FAILED' }; s.unsaved[s.scripts[1].id] = { code: 'SAVE_FAILED' }" },
+  { id: 'scripts-error-long', setup: "s.error = { code: 'INTERNAL', field: 'editor_recovered', params: { path: 'C:\\\\Users\\\\player\\\\AppData\\\\Local\\\\supcua\\\\recovered\\\\draft-2026-11-28.json' } }" },
+  { id: 'scripts-empty', setup: 's.scripts = []' },
+  { id: 'delete-dialog', setup: "s.select(s.scripts[0].id); s.requestDelete()" },
+  { id: 'update-dialog', setup: "s.update = { tag: 'v1.0.29', applying: false, pct: 0, failed: null }" },
+  { id: 'update-dialog-failed', setup: "s.update = { tag: 'v1.0.29', applying: false, pct: 0, failed: { code: 'UPDATE_STALE', fallback: 'A newer update was found. Check again.' } }" },
+  { id: 'update-dialog-applying', setup: "s.update = { tag: 'v1.0.29', applying: true, pct: 42, failed: null }" },
+  { id: 'licence', setup: "s.boot = { ...s.boot, mode: 'notLicensed' }" },
+  { id: 'licence-copied', setup: "s.boot = { ...s.boot, mode: 'notLicensed' };", copied: true },
+  { id: 'settings', setup: "s.go({ name: 'settings' })", info: 'Settings body is C4 (still English); only the sidebar chrome is C3' },
+  { id: 'settings-sidebar-collapsed', setup: "s.go({ name: 'settings' }); s.setSidebarCollapsed(true)", info: 'Settings body is C4' },
+];
+const RESET = "(s) => { s.boot = { ...s.boot, mode: 'main' }; s.go({ name: 'scripts' }); s.error = null; for (const k of Object.keys(s.unsaved)) delete s.unsaved[k]; s.update = null; if (s.pendingDelete) s.cancelDelete(); s.setSidebarCollapsed(false); for (const g of s.rows.filter((r) => r.kind === 'group' && r.collapsed)) s.toggleCollapsed(g.group.name); }";
+
+const settle = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
+
+async function openApp(ctx, url, vp) {
+  const page = await ctx.newPage();
+  await page.setViewportSize(vp);
+  await page.goto(url);
+  await page.waitForFunction(() => window.__store?.loaded === true, null, { timeout: 30000 });
+  await page.waitForSelector('#boot', { state: 'detached', timeout: 10000 }).catch(() => {});
+  await settle(page);
+  return page;
+}
+
+// What layoutScan cannot see: text that wraps to more lines, blocks that change size, and a page that starts to scroll.
+const metricsOf = (page) => page.evaluate(() => {
+  const r = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; };
+  const lines = Array.from(document.querySelectorAll('button, h1, h2, strong, small, kbd, p, .muted, .badge-unsaved, .dialog-title, .dialog-body, label, .banner, .hint')).map((e, i) => {
+    const cs = getComputedStyle(e);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+    const h = e.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth);
+    return [`${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}#${i}`, Math.max(1, Math.round(h / lh))];
+  });
+  const root = document.scrollingElement;
+  const mainEl = document.querySelector('main');
+  return {
+    blocks: { sidebar: r('.sidebar'), pageHead: r('.page-head'), status: r('.card.status'), toolbar: r('.toolbar'), tableFoot: r('.table-foot'), notices: r('.notices'), dialog: r('.dialog') },
+    lines,
+    scrolls: { page: root.scrollHeight > innerHeight + 1, main: mainEl ? mainEl.scrollHeight > mainEl.clientHeight + 1 : false },
+  };
+});
+
+function compareMetrics(en, vi) {
+  const out = [];
+  for (const [k, a] of Object.entries(en.blocks)) {
+    const b = vi.blocks[k];
+    const sized = k === 'notices' || k === 'dialog' ? a && b && b[1] > a[1] : a && b && (a[0] !== b[0] || a[1] !== b[1]); // popups are content-sized: only a taller one counts
+    if (sized) out.push({ kind: 'layout-jump', selector: k, detail: `en ${a[0]}x${a[1]} -> vi ${b[0]}x${b[1]}` });
+    if (!!a !== !!b) out.push({ kind: 'layout-jump', selector: k, detail: 'present in one language only' });
+  }
+  if (en.lines.length === vi.lines.length) {
+    en.lines.forEach(([key, n], i) => { if (vi.lines[i][1] > n) out.push({ kind: 'wrap', selector: key, detail: `en ${n} line(s) -> vi ${vi.lines[i][1]}` }); });
+  }
+  for (const k of ['page', 'main']) if (!en.scrolls[k] && vi.scrolls[k]) out.push({ kind: 'scroll', selector: k, detail: 'scrolls in vi only' });
+  return out;
+}
+
+async function runSurface(page, surface, lang) {
+  await page.evaluate(`(async () => { const { i18n } = await import('/src/i18n/index.ts'); i18n.set(${JSON.stringify(lang)}); const s = window.__store; (${RESET})(s); await s.loadScripts(); })()`);
+  await settle(page);
+  if (surface.setup) await page.evaluate(`(() => { const s = window.__store; ${surface.setup}; })()`);
+  await settle(page);
+  await page.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) { if (e && (e.scrollTop || e.scrollLeft)) { e.scrollTop = 0; e.scrollLeft = 0; } } });
+  // a modal covers the page behind it by design: scan the page as the app treats it (inert), not as "covered"
+  await page.evaluate(() => { for (const e of document.querySelectorAll('.shell, .notices')) { if (document.querySelector('.modal-back')) e.setAttribute('inert', ''); else e.removeAttribute('inert'); } });
+  if (surface.copied) { await page.locator('.copy-btn').click(); await settle(page); }
+  await page.screenshot({ path: path.join(outDir, `${page.viewportSize().width}x${page.viewportSize().height}-${surface.id}-${lang}.png`) });
+  const violations = await page.evaluate(async () => (await import('/src/lib/layoutScan.ts')).scanLayout(window));
+  const metrics = await metricsOf(page);
+  return { violations, metrics };
+}
+
+const report = { generated: new Date().toISOString(), rules: 'sim/src/sizing.ts RULES.current', combos: [], regressions: 0, viTotal: 0, enTotal: 0 };
+const shotsFor = [];
+// Negative proof: the scan must see an over-long Vietnamese string (otherwise "0 regressions" means nothing).
+{
+  const vp = cssViewport(RULES.current.initial(dpiOf(100), workArea(100)).w, RULES.current.initial(dpiOf(100), workArea(100)).h, dpiOf(100));
+  const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h } });
+  await exposeStore(ctx);
+  const page = await openApp(ctx, `${base}/`, { width: vp.w, height: vp.h });
+  const surface = SURFACES[0];
+  const en = await runSurface(page, surface, 'en');
+  await page.evaluate(async () => { const { catalog } = await import('/src/i18n/catalog.ts'); catalog['main.cloneScript'].vi = 'Nhân bản script này thành một bản sao hoàn toàn mới'; catalog['main.globalActive'].vi = 'Bật hoặc tắt toàn bộ script trên toàn cục'; });
+  const vi = await runSurface(page, surface, 'vi');
+  const seen = new Set(en.violations.map((v) => `${v.kind}|${v.selector}`));
+  report.sensitivityProof = vi.violations.filter((v) => !seen.has(`${v.kind}|${v.selector}`)).length + compareMetrics(en.metrics, vi.metrics).length;
+  if (!report.sensitivityProof) { console.error('scan is insensitive: an over-long vi string was not detected'); report.regressions++; }
+  await ctx.close();
+}
+
+
+for (const scaling of [100, 125, 150]) {
+  const dpi = dpiOf(scaling);
+  const work = workArea(scaling);
+  const def = RULES.current.initial(dpi, work);
+  const [mw, mh] = RULES.current.minSize(dpi, work);
+  for (const [kind, outer] of [['default', { w: def.w, h: def.h }], ['minimum', { w: mw, h: mh }]]) {
+    const vp = cssViewport(outer.w, outer.h, dpi);
+    const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: scaling / 100 });
+    await exposeStore(ctx);
+    const page = await openApp(ctx, `${base}/`, { width: vp.w, height: vp.h }, scaling);
+    const combo = { scaling, window: kind, outer: `${outer.w}x${outer.h}`, viewport: `${vp.w}x${vp.h}`, surfaces: [] };
+    for (const surface of SURFACES) {
+      const en = await runSurface(page, surface, 'en');
+      const vi = await runSurface(page, surface, 'vi');
+      const key = (v) => `${v.kind}|${v.selector.replace(/\[aria-label="[^"]*"\]/g, '[aria-label]')}`;
+      const seen = new Set(en.violations.map(key));
+      for (const v of vi.violations) {
+        v.classification = seen.has(key(v)) ? 'pre-existing en layout issue' : 'real vi regression';
+        v.classificationReason = seen.has(key(v)) ? 'Same kind and element-index in English at this viewport and surface.' : 'Absent from English at this viewport and element-index.';
+      }
+      const regress = [...vi.violations.filter((v) => !seen.has(key(v))), ...compareMetrics(en.metrics, vi.metrics).map((v) => ({ ...v, classification: 'real vi regression' }))];
+      report.enTotal += en.violations.length;
+      report.viTotal += vi.violations.length;
+      report.regressions += regress.length;
+      combo.surfaces.push({ id: surface.id, info: surface.info, enViolations: en.violations, viViolations: vi.violations, regressions: regress, });
+    }
+    // live switch must not remount: the focused sidebar toggle keeps focus and the DOM node
+    const kept = await page.evaluate(async () => {
+      const { i18n } = await import('/src/i18n/index.ts');
+      i18n.set('en');
+      const el = document.querySelector('.side-toggle');
+      el.focus();
+      i18n.set('vi');
+      await new Promise((r) => setTimeout(r, 50));
+      return document.activeElement === el && el === document.querySelector('.side-toggle');
+    });
+    combo.liveSwitchKeepsFocusedNode = kept;
+    if (!kept) report.regressions++;
+    // loader first paint (lang-init.js) and states, real index.html
+    await page.close();
+    const loaderResults = [];
+    const loaderScan = async (name, query, lang) => {
+      const lp = await ctx.newPage();
+      if (lang === 'vi') await lp.addInitScript(() => { window.__lang = 'vi'; });
+      await lp.goto(`${base}/${query}`);
+      await lp.waitForSelector(name === 'failed' ? '#boot.err #boot-go:not([hidden])' : '#boot', { timeout: 15000 });
+      if (name === 'starting') await lp.waitForSelector('#boot[data-status=visible]', { timeout: 6000 }).catch(() => {});
+      await settle(lp);
+      const texts = await lp.evaluate(() => ({ st: document.getElementById('boot-st')?.textContent, go: document.getElementById('boot-go')?.textContent, lang: document.documentElement.lang }));
+      const violations = await lp.evaluate(async () => (await import('/src/lib/layoutScan.ts')).scanLayout(window));
+      await lp.screenshot({ path: path.join(outDir, `${scaling}-${kind}-loader-${name}-${lang}.png`) });
+      await lp.close();
+      return { texts, violations };
+    };
+    for (const [name, query] of [['starting', '?loaderDelay=4000'], ['failed', '?loaderFail=settings.get']]) {
+      const en = await loaderScan(name, query, 'en');
+      const vi = await loaderScan(name, query, 'vi');
+      const seen = new Set(en.violations.map((v) => `${v.kind}|${v.selector}`));
+      for (const v of vi.violations) {
+        v.classification = seen.has(`${v.kind}|${v.selector}`) ? 'pre-existing en layout issue' : 'real vi regression';
+        v.classificationReason = 'Compared by kind and element-index with English in the same loader state and viewport.';
+      }
+      const regressions = vi.violations.filter((v) => !seen.has(`${v.kind}|${v.selector}`));
+      loaderResults.push({ state: name, texts: vi.texts, enTexts: en.texts, enViolations: en.violations, viViolations: vi.violations, regressions });
+      report.enTotal += en.violations.length;
+      report.viTotal += vi.violations.length;
+      report.regressions += regressions.length;
+    }
+    combo.loader = loaderResults;
+    await ctx.close();
+    report.combos.push(combo);
+    console.log(`${scaling}% ${kind} ${vp.w}x${vp.h}: ${combo.surfaces.reduce((n, s) => n + s.regressions.length, 0)} vi regressions, ${combo.surfaces.reduce((n, s) => n + s.viViolations.length, 0)} vi / ${combo.surfaces.reduce((n, s) => n + s.enViolations.length, 0)} en violations, loader ${loaderResults.map((l) => `${l.state}=${l.texts.st}/${l.texts.go}`).join(' ')}`);
+  }
+}
+
+fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(report, null, 1) + '\n');
+
+if (simUrl) {
+  fs.mkdirSync(shotsDir, { recursive: true });
+  for (const scaling of [100, 125, 150]) {
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+    await exposeStore(ctx);
+    const page = await ctx.newPage();
+    await page.goto(`${simUrl}/?v=current&s=${scaling}`);
+    const frame = page.frameLocator('iframe[data-role="main"]');
+    await frame.locator('.page-head').waitFor({ timeout: 30000 });
+    const fr = page.frames().find((f) => f.parentFrame() === page.mainFrame() && f.url().includes('role=main')) ?? page.frames().find((f) => f.parentFrame() === page.mainFrame());
+    await fr.waitForFunction(() => window.__store?.loaded === true, null, { timeout: 30000 });
+    for (const surface of SURFACES.filter((s) => !s.info)) {
+      await fr.evaluate(`(async () => { const { i18n } = await import('/src/i18n/index.ts'); i18n.set('vi'); const s = window.__store; (${RESET})(s); await s.loadScripts(); })()`);
+      if (surface.setup) await fr.evaluate(`(() => { const s = window.__store; ${surface.setup}; })()`);
+      if (surface.copied) await frame.locator('.copy-btn').click();
+      await page.waitForTimeout(250);
+      const file = path.join(shotsDir, `vi-${scaling}-${surface.id}.png`);
+      await page.screenshot({ path: file });
+      shotsFor.push(path.relative(outDir, file));
+    }
+    await ctx.addInitScript(() => { window.__lang = 'vi'; });
+    const appUrl = fr.url();
+    for (const [name, knob] of [['starting', 'loaderDelay=4000'], ['failed', 'loaderFail=settings.get']]) {
+      await fr.goto(`${appUrl}&${knob}`);
+      await frame.locator(name === 'failed' ? '#boot.err #boot-go:not([hidden])' : '#boot').waitFor();
+      const file = path.join(shotsDir, `vi-${scaling}-loader-${name}.png`);
+      await page.screenshot({ path: file });
+      shotsFor.push(path.relative(outDir, file));
+    }
+    await ctx.close();
+  }
+  report.screenshots = shotsFor;
+}
+
+await browser.close();
+if (server) await server.close();
+
+fs.writeFileSync(path.join(outDir, 'overflow-report.json'), JSON.stringify(report, null, 1) + '\n');
+const lines = [
+  '# C3 overflow report (contract 7.3)', '',
+  `Generated ${report.generated}. Viewports: sim RULES.current default and minimum window at 100/125/150% (cssViewport), deviceScaleFactor = scaling/100. Baseline = the same surface in en; a vi violation counts only if en lacks it.`, '',
+  `en violations: ${report.enTotal}, vi violations: ${report.viTotal}, **vi regressions: ${report.regressions}**. Negative proof: an over-long vi string is detected as ${report.sensitivityProof} new violation(s).`, '',
+  '| scaling | window | outer | css viewport | surfaces | en viol. | vi viol. | vi regressions | live switch keeps node |', '|---|---|---|---|---|---|---|---|---|',
+  ...report.combos.map((c) => `| ${c.scaling}% | ${c.window} | ${c.outer} | ${c.viewport} | ${c.surfaces.length} | ${c.surfaces.reduce((n, s) => n + s.enViolations.length, 0)} | ${c.surfaces.reduce((n, s) => n + s.viViolations.length, 0)} | ${c.surfaces.reduce((n, s) => n + s.regressions.length, 0)} | ${c.liveSwitchKeepsFocusedNode} |`),
+  '', `Surfaces: ${SURFACES.map((s) => s.id).join(', ')}, plus loader (starting, failed) with window.__lang=vi.`, '',
+  'Regression = a layoutScan violation absent in en, or (compared with en on the same surface) a changed size of sidebar/page-head/status/toolbar/table-foot/notices/dialog, any text block with more lines, or a page/main that scrolls only in vi.',
+];
+const viList = report.combos.flatMap((c) => c.surfaces.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} ${s.id}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+const loaderList = report.combos.flatMap((c) => c.loader.flatMap((s) => s.viViolations.map((v) => `- ${c.scaling}% ${c.window} loader-${s.state}: ${v.kind} ${v.selector} (${v.detail}) — **${v.classification}**: ${v.classificationReason}`)));
+lines.push('', '## All vi violations', '', ...([...viList, ...loaderList].length ? [...viList, ...loaderList] : ['none']), '', 'No scan-artifact exemptions are applied. Every comparison uses the element-index key; every unmatched Vietnamese finding remains a regression.');
+fs.writeFileSync(path.join(outDir, 'overflow-report.md'), lines.join('\n') + '\n');
+console.log(`vi regressions: ${report.regressions} (report: ${path.join(outDir, 'overflow-report.md')})`);
+process.exit(report.regressions ? 1 : 0);

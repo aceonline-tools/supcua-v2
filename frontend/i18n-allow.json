@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "file": "src/components/Sidebar.svelte",
+    "match": "supcua",
+    "reason": "brand"
+  },
+  {
+    "file": "src/components/Sidebar.svelte",
+    "match": "supcua-v2 ·",
+    "reason": "brand"
+  },
+  {
+    "file": "src/lib/store.svelte.ts",
+    "match": "A newer update was found. Check again.",
+    "reason": "code"
+  },
+  {
+    "file": "src/lib/store.svelte.ts",
+    "match": "(prefers-color-scheme: dark)",
+    "reason": "css"
+  },
+  {
+    "file": "src/lib/loader.ts",
+    "match": "(prefers-reduced-motion: reduce)",
+    "reason": "css"
+  },
+  {
+    "file": "src/lib/loader.ts",
+    "match": "visible",
+    "reason": "css"
+  },
+  {
+    "file": "src/api/client.ts",
+    "match": "ApiError",
+    "reason": "code"
+  },
+  {
+    "file": "src/api/client.ts",
+    "match": "Internal error",
+    "reason": "diagnostic"
+  },
+  {
+    "file": "src/api/client.ts",
+    "match": "Request timed out",
+    "reason": "diagnostic"
+  },
+  {
+    "file": "src/api/client.ts",
+    "match": "Disconnected from the application. Restart it and try again.",
+    "reason": "diagnostic"
+  }
+]

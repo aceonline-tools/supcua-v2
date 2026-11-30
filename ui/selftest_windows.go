@@ -373,11 +373,14 @@ await __st.sleep(100)}return null})()`, h.ExpectRow)
 		}
 		s.rctrlLatency(h, step)
 		if s.Host != nil {
+			s.openLatency(h.ExpectRow, step)
+			s.stagingEdgeCases(h.ExpectRow, step)
 			s.prodEditorGate(h, step)
 		}
 		fire(h.GlobalHotkey, "global hotkey (SendInput) turns global active off", func() bool { return !h.GlobalActive() })
 		step("script hotkeys unregistered when inactive", waitFor(4*time.Second, func() bool { return h.ScriptHotkeyCount() == 0 }), fmt.Sprintf("count=%d", h.ScriptHotkeyCount()))
 	}
+	s.processPickerSuite(h, step)
 	done()
 }
 

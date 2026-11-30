@@ -100,7 +100,7 @@ describe('retained errors re-render on a language switch', () => {
     expect(errorMessage(ref)).toBe('a script with this name already exists');
     i18n.set('vi');
     expect(errorMessage(ref)).toBe('Đã có script trùng tên');
-    expect(errorMessage(toErrorRef(new Error('boom')))).toBe('Lỗi nội bộ');
+    expect(errorMessage(toErrorRef(new Error('boom')))).toBe('Đã xảy ra lỗi');
     const unknown = { code: 'FUTURE_CODE' as never, fallback: 'server text' };
     expect(errorId(unknown)).toBe('');
     expect(errorMessage(unknown)).toBe('server text');
@@ -129,6 +129,14 @@ describe('literal scan (contract 7.2)', () => {
     expect(scan('a.svelte', '<script lang="ts">\n  let label = String("hello");\n</script>')).toEqual(['hello']);
     expect(scan('a.svelte', '<p>{String("hello")}</p>')).toEqual(['hello']);
     expect(scan('a.svelte', '<p class={on ? "active" : ""} data-x={"abc"}>{t(\'a.b\')}</p>')).toEqual([]);
+  });
+
+  it('ignores comparison operands and conditional tests but still scans the displayed branches', () => {
+    expect(scan('a.svelte', '<p>{status === "idle" ? t(\'a.b\') : t(\'a.c\')}</p>')).toEqual([]);
+    expect(scan('a.svelte', '<input onkeydown={(e) => { if (e.key === "Enter") go(); }} />')).toEqual([]);
+    expect(scan('a.svelte', '<p>{kind !== "idle" && "Not idle"}</p>')).toEqual(['Not idle']);
+    expect(scan('a.svelte', '<p>{status === "idle" ? "Waiting here" : "Busy right now"}</p>')).toEqual(['Waiting here', 'Busy right now']);
+    expect(scan('a.svelte', '<p>{(a === "x" ? "Visible one" : "b") + (b == "Hello" ? t(\'a.b\') : t(\'a.c\'))}</p>')).toEqual(['Visible one', 'b']);
   });
 
   it('ignores ids, css, calls to t(), types, comparisons, logs and imports', () => {

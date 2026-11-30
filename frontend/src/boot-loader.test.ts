@@ -31,7 +31,7 @@ describe('loader hand-off on the integrated store', () => {
     expect(loads.notLicensed()).toBe(true);
     flushSync();
     expect(backend.calls.map((c) => c.method).filter((m) => TRACKED.includes(m))).toEqual(['app.getBootState', 'app.ready']);
-    expect(store.error).toBe('');
+    expect(store.error).toBeNull();
     expect(host.textContent).toContain('Not Licensed');
   });
 

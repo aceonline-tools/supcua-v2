@@ -1,17 +1,12 @@
 <script lang="ts">
   import type { AppStore } from '../lib/store.svelte';
-  import { errorMessage, i18n, parseLocale, t, toErrorRef, type Locale, type MsgId } from '../i18n';
+  import { i18n, parseLocale, t, toErrorRef, type Locale, type MsgId } from '../i18n';
   let { store }: { store: AppStore } = $props();
 
   const options: { id: Locale; label: MsgId }[] = [
     { id: 'en', label: 'settings.languageEnglish' },
     { id: 'vi', label: 'settings.languageVietnamese' },
   ];
-
-  $effect(() => {
-    const l = parseLocale(store.settings?.language);
-    if (l) i18n.set(l);
-  });
 
   async function choose(e: Event): Promise<void> {
     const select = e.currentTarget as HTMLSelectElement;
@@ -24,7 +19,7 @@
     } catch (err) {
       i18n.set(prev);
       select.value = prev;
-      store.error = errorMessage(toErrorRef(err));
+      store.error = toErrorRef(err);
     }
   }
 </script>

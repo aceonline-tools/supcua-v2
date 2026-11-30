@@ -41,7 +41,8 @@ export function describe(el: Element): string {
   const id = el.id ? `#${el.id}` : '';
   const cls = typeof el.className === 'string' && el.className ? `.${el.className.trim().split(/\s+/).slice(0, 2).join('.')}` : '';
   const label = el.getAttribute('aria-label');
-  return `${el.tagName.toLowerCase()}${id}${cls}${label ? `[aria-label="${label}"]` : ''}`;
+  const index = Array.from(el.ownerDocument.querySelectorAll('*')).indexOf(el);
+  return `${el.tagName.toLowerCase()}${id}${cls}${label ? `[aria-label="${label}"]` : ''}[element-index=${index}]`;
 }
 
 const CONTROLS = 'button, a[href], input, select, textarea, [role=button], [role=tab], [role=switch], [role=radio], [role=combobox], [tabindex]:not([tabindex="-1"])';

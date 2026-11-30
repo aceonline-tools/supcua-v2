@@ -95,6 +95,9 @@ export type LanguageSetting = 'en' | 'vi';
 
 export type SettingsPatch = Partial<Omit<SettingsDTO, 'collapsed_groups' | 'sidebar_collapsed' | 'overlay_style'>>;
 
+export interface ProcessRow { exe: string; title: string }
+export interface ProcessListDTO { rows: ProcessRow[]; truncated: boolean }
+
 export type UpdateCheckError = 'offline' | 'rate_limited' | 'other' | 'stale';
 export interface UpdateCheckResult {
   status: 'up_to_date' | 'available' | 'error';
@@ -241,6 +244,7 @@ export interface Methods {
   'editor.open': { params: { id: string | null }; result: EditorSession };
   'editor.measured': { params: { token: number; cssW: number; cssH: number; dpr: number }; result: MeasureReply };
   'editor.measureAck': { params: { token: number }; result: Record<string, never> };
+  'editor.painted': { params: Record<string, never>; result: Record<string, never> };
   'editor.checkpoint': { params: { sessionId: string; revision: number; script: Script }; result: { applied: boolean; revision: number } };
   'editor.guardActive': { params: { sessionId: string }; result: { leaseMs: number } };
   'editor.closeDecision': { params: { sessionId: string; decision: CloseDecision }; result: Record<string, never> };
@@ -266,6 +270,7 @@ export interface Methods {
   'overlay.set': { params: Partial<Pick<OverlayDTO, 'enabled' | 'visible' | 'draggable'>>; result: OverlayDTO };
   'overlay.setStyle': { params: OverlayStyleDTO; result: OverlayStyleDTO };
   'overlay.resetStyle': { params: undefined; result: OverlayStyleDTO };
+  'processes.list': { params: undefined; result: ProcessListDTO };
   'autoactive.set': { params: { enabled?: boolean; processName?: string }; result: { enabled: boolean; processName: string } };
 }
 

@@ -3,6 +3,7 @@ import { flushSync, mount, unmount } from 'svelte';
 import { createClient, type Client } from '../api/client';
 import { MockBackend } from '../api/mock';
 import { AppStore } from './store.svelte';
+import { errorMessage } from '../i18n';
 import { applyScrollbarMetrics, MeasureController, scrollbarWidth } from './measure';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { pageGen, pageRole } from './role';
@@ -84,7 +85,7 @@ describe('main window opens the editor window', () => {
   it('a second open reports "Editor already open"', async () => {
     await main.openNew();
     await main.openEditor('s3');
-    expect(main.error).toBe('Editor already open');
+    expect(errorMessage(main.error!)).toBe('Editor already open');
   });
 
   it('refreshes the list when the host reports saved changes', async () => {
@@ -96,10 +97,10 @@ describe('main window opens the editor window', () => {
 
   it('toasts a recovered draft path from the editor window events', () => {
     mock.push('editor.windowClosed', { gen: 1, saved: false, forced: true, recoveredPath: 'C:\\r\\a.json' });
-    expect(main.error).toContain('C:\\r\\a.json');
-    main.error = '';
+    expect(errorMessage(main.error!)).toBe('Your draft was saved to C:\\r\\a.json');
+    main.error = null;
     mock.push('editor.windowFailed', { gen: 1, stage: 'renderer', message: 'gone' });
-    expect(main.error).toContain('gone');
+    expect(errorMessage(main.error!)).toBe('The editor stopped: the editor stopped responding');
   });
 
   it('the in-main editor route is gone', () => {
@@ -123,6 +124,20 @@ describe('measure handshake', () => {
     return new MeasureController(api, { root: () => root, ready: async () => {}, frames: async () => {}, fonts: async () => {} });
   };
   beforeEach(() => { mock = new MockBackend(); api = createClient(mock); size = { w: 900.2, h: 500.4 }; });
+
+  it('measures without any animation frame (a hidden window never runs them) and reports painted after the ack', async () => {
+    root = document.createElement('div');
+    root.id = 'editor-root';
+    root.getBoundingClientRect = () => ({ top: 0, left: 0, right: 900, bottom: 500, width: 900, height: 500, x: 0, y: 0, toJSON() {} });
+    document.body.replaceChildren(root);
+    const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 0);
+    const m = new MeasureController(api, { root: () => root, ready: async () => {}, fonts: async () => {}, paint: async () => {} });
+    await m.request(3);
+    expect(raf).not.toHaveBeenCalled();
+    raf.mockRestore();
+    const order = mock.calls.map((c) => c.method).filter((n) => ['editor.measured', 'editor.measureAck', 'editor.painted'].includes(n));
+    expect(order).toEqual(['editor.measured', 'editor.measureAck', 'editor.painted']);
+  });
 
   it('starts in measure mode, reports ceil CSS px once, and shows + acks on {next:show}', async () => {
     const m = make();

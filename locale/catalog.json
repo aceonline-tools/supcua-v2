@@ -2,104 +2,104 @@
  "common.add": {
   "en": "Add",
   "vi": "Thêm",
-  "pending": "C3"
+  "pending": "C4"
  },
  "common.apply": {
   "en": "Apply",
   "vi": "Áp dụng",
-  "pending": "C3"
+  "pending": "C4"
  },
  "common.cancel": {
   "en": "Cancel",
-  "vi": "Hủy",
-  "pending": "C3"
+  "vi": "Hủy"
  },
  "common.capture": {
   "en": "Capture",
-  "vi": "Lấy",
-  "pending": "C3"
+  "vi": "Gán phím"
  },
  "common.clear": {
   "en": "Clear",
-  "vi": "Xóa",
-  "pending": "C3"
+  "vi": "Xóa"
+ },
+ "common.clearLabel": {
+  "en": "Clear {label}",
+  "vi": "Xóa {label}"
  },
  "common.close": {
   "en": "Close",
   "vi": "Đóng",
-  "pending": "C3"
+  "pending": "C4"
  },
  "common.copied": {
   "en": "Copied",
-  "vi": "Đã chép",
-  "pending": "C3"
+  "vi": "Đã sao chép"
  },
  "common.copy": {
   "en": "Copy",
-  "vi": "Sao chép",
-  "pending": "C3"
+  "vi": "Sao chép"
  },
  "common.delete": {
   "en": "Delete",
-  "vi": "Xóa",
-  "pending": "C3"
+  "vi": "Xóa"
  },
  "common.dismiss": {
   "en": "Dismiss",
-  "vi": "Đóng",
-  "pending": "C3"
+  "vi": "Đóng"
  },
  "common.edit": {
   "en": "Edit",
-  "vi": "Sửa",
-  "pending": "C3"
+  "vi": "Sửa"
  },
  "common.loading": {
   "en": "Loading…",
-  "vi": "Đang tải…",
-  "pending": "C3"
+  "vi": "Đang tải…"
  },
  "common.new": {
   "en": "New",
-  "vi": "Mới",
-  "pending": "C3"
+  "vi": "Mới"
  },
  "common.no": {
   "en": "No",
   "vi": "Không",
-  "pending": "C3"
+  "pending": "C4"
+ },
+ "common.none": {
+  "en": "(none)",
+  "vi": "(không có)"
  },
  "common.ok": {
   "en": "OK",
   "vi": "OK",
-  "pending": "C3",
+  "pending": "C4",
   "same": true,
   "why": "identical in Vietnamese UI"
+ },
+ "common.pressKeys": {
+  "en": "Press keys… (Esc to cancel)",
+  "vi": "Bấm phím… (Esc để hủy)",
+  "tight": true
  },
  "common.record": {
   "en": "Record",
   "vi": "Ghi",
-  "pending": "C3"
+  "pending": "C4"
  },
  "common.retry": {
   "en": "Retry",
-  "vi": "Thử lại",
-  "pending": "C3"
+  "vi": "Thử lại"
  },
  "common.skip": {
   "en": "Skip",
-  "vi": "Bỏ qua",
-  "pending": "C3"
+  "vi": "Bỏ qua"
  },
  "common.update": {
   "en": "Update",
-  "vi": "Cập nhật",
-  "pending": "C3"
+  "vi": "Cập nhật"
  },
  "common.yes": {
   "en": "Yes",
   "vi": "Có",
-  "pending": "C3"
+  "pending": "C4"
  },
  "error.bad_request": {
   "en": "invalid request",
@@ -133,6 +133,10 @@
   "en": "an editor window is already open",
   "vi": "Đã có một cửa sổ soạn thảo đang mở"
  },
+ "error.editor_window_busy.focused": {
+  "en": "Editor already open",
+  "vi": "Trình soạn thảo đã mở"
+ },
  "error.forbidden_role": {
   "en": "method not allowed for this window",
   "vi": "Cửa sổ này không được dùng lệnh đó"
@@ -152,6 +156,42 @@
  "error.internal": {
   "en": "internal error",
   "vi": "Lỗi nội bộ"
+ },
+ "error.internal.draft_saved": {
+  "en": "Your draft was saved to {path}",
+  "vi": "Bản nháp của bạn đã được lưu tại {path}"
+ },
+ "error.internal.editor_create": {
+  "en": "The editor stopped: could not open the editor window",
+  "vi": "Trình soạn thảo đã dừng: không mở được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_embed": {
+  "en": "The editor stopped: the editor window could not be created",
+  "vi": "Trình soạn thảo đã dừng: không tạo được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_measure": {
+  "en": "The editor stopped: could not prepare the editor window",
+  "vi": "Trình soạn thảo đã dừng: không chuẩn bị được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_recovered": {
+  "en": "The editor stopped; your draft was saved to {path}",
+  "vi": "Trình soạn thảo đã dừng; bản nháp đã được lưu tại {path}"
+ },
+ "error.internal.editor_renderer": {
+  "en": "The editor stopped: the editor stopped responding",
+  "vi": "Trình soạn thảo đã dừng: không còn phản hồi"
+ },
+ "error.internal.editor_reveal": {
+  "en": "The editor stopped: the editor window could not be shown",
+  "vi": "Trình soạn thảo đã dừng: không hiện được cửa sổ soạn thảo"
+ },
+ "error.internal.editor_stopped": {
+  "en": "The editor stopped",
+  "vi": "Trình soạn thảo đã dừng"
+ },
+ "error.internal.editor_timeout": {
+  "en": "The editor stopped: the editor window did not start in time",
+  "vi": "Trình soạn thảo đã dừng: cửa sổ soạn thảo không khởi động kịp"
  },
  "error.invalid_setting": {
   "en": "invalid setting",
@@ -201,9 +241,21 @@
   "en": "update failed",
   "vi": "Cập nhật thất bại"
  },
+ "error.update_failed.apply": {
+  "en": "Update failed.",
+  "vi": "Cập nhật thất bại."
+ },
  "error.update_stale": {
   "en": "A newer update was found. Check again.",
   "vi": "Đã có bản cập nhật mới hơn. Hãy kiểm tra lại."
+ },
+ "licence.machineAddress": {
+  "en": "Machine address",
+  "vi": "Địa chỉ máy"
+ },
+ "licence.title": {
+  "en": "Not Licensed",
+  "vi": "Chưa có giấy phép"
  },
  "loader.continue": {
   "en": "Continue",
@@ -215,18 +267,23 @@
  },
  "loader.failed": {
   "en": "Failed to load",
-  "vi": "Không tải được",
-  "pending": "C3"
+  "vi": "Không tải được"
  },
  "loader.loadingInterface": {
   "en": "Loading interface…",
-  "vi": "Đang tải giao diện…",
-  "pending": "C3"
+  "vi": "Đang tải giao diện…"
  },
  "loader.loadingScripts": {
   "en": "Loading scripts…",
-  "vi": "Đang tải script…",
-  "pending": "C3"
+  "vi": "Đang tải script…"
+ },
+ "loader.scriptsFailed": {
+  "en": "Couldn't load your scripts: {error}",
+  "vi": "Không tải được script: {error}",
+  "scope": [
+   "web",
+   "boot"
+  ]
  },
  "loader.starting": {
   "en": "Starting…",
@@ -238,8 +295,207 @@
  },
  "loader.stillLoading": {
   "en": "Still loading… this is taking longer than usual",
-  "vi": "Vẫn đang tải… lâu hơn bình thường",
-  "pending": "C3"
+  "vi": "Vẫn đang tải… lâu hơn bình thường"
+ },
+ "main.changesNotSaved": {
+  "en": {
+   "one": "{n} change not saved to disk.",
+   "other": "{n} changes not saved to disk."
+  },
+  "vi": {
+   "other": "{n} thay đổi chưa lưu vào đĩa."
+  },
+  "tight": true,
+  "ctx": "Banner"
+ },
+ "main.cloneScript": {
+  "en": "Clone script",
+  "vi": "Nhân bản",
+  "tight": true,
+  "ctx": "Toolbar button"
+ },
+ "main.colHotkey": {
+  "en": "Hotkey",
+  "vi": "Hotkey",
+  "same": true,
+  "why": "Loanword used as is by Vietnamese gamers (glossary 4)"
+ },
+ "main.colMode": {
+  "en": "Mode",
+  "vi": "Chế độ"
+ },
+ "main.colName": {
+  "en": "Name",
+  "vi": "Tên"
+ },
+ "main.collapseGroup": {
+  "en": "Collapse {name}",
+  "vi": "Thu gọn {name}"
+ },
+ "main.collapseSidebar": {
+  "en": "Collapse sidebar",
+  "vi": "Thu gọn thanh bên"
+ },
+ "main.dblclickEdit": {
+  "en": "Double-click to edit",
+  "vi": "Nhấp đúp để sửa",
+  "tight": true
+ },
+ "main.deleteBody": {
+  "en": "Delete “{name}”? This cannot be undone.",
+  "vi": "Xóa “{name}”? Không thể hoàn tác."
+ },
+ "main.deleteTitle": {
+  "en": "Delete script",
+  "vi": "Xóa script"
+ },
+ "main.enableAllIn": {
+  "en": "Enable all in {name}",
+  "vi": "Bật tất cả trong {name}"
+ },
+ "main.enableScript": {
+  "en": "Enable {name}",
+  "vi": "Bật {name}"
+ },
+ "main.expandGroup": {
+  "en": "Expand {name}",
+  "vi": "Mở rộng {name}"
+ },
+ "main.expandSidebar": {
+  "en": "Expand sidebar",
+  "vi": "Mở rộng thanh bên"
+ },
+ "main.globalActive": {
+  "en": "Global Active",
+  "vi": "Bật toàn cục",
+  "tight": true,
+  "ctx": "Status card title and switch label"
+ },
+ "main.globalToggle": {
+  "en": "Global toggle",
+  "vi": "Bật/tắt chung",
+  "tight": true,
+  "ctx": "Sidebar footer label before the hotkey"
+ },
+ "main.hotkeySeparate": {
+  "en": "Separate",
+  "vi": "Tách riêng"
+ },
+ "main.hotkeyToggle": {
+  "en": "Toggle",
+  "vi": "Bật/tắt"
+ },
+ "main.keyboardLocked": {
+  "en": "Keyboard: locked",
+  "vi": "Bàn phím: khóa",
+  "tight": true
+ },
+ "main.keyboardUnlocked": {
+  "en": "Keyboard: unlocked",
+  "vi": "Bàn phím: mở khóa",
+  "tight": true
+ },
+ "main.libraryTitle": {
+  "en": "Script library",
+  "vi": "Thư viện script"
+ },
+ "main.mouseLocked": {
+  "en": "Mouse: locked",
+  "vi": "Chuột: khóa",
+  "tight": true
+ },
+ "main.mouseUnlocked": {
+  "en": "Mouse: unlocked",
+  "vi": "Chuột: mở khóa",
+  "tight": true
+ },
+ "main.navSettings": {
+  "en": "Settings",
+  "vi": "Cài đặt"
+ },
+ "main.noScripts": {
+  "en": "No scripts yet",
+  "vi": "Chưa có script nào"
+ },
+ "main.noScriptsHint": {
+  "en": "Create your first script to bind actions to a hotkey.",
+  "vi": "Tạo script đầu tiên để gán thao tác cho hotkey."
+ },
+ "main.notifications": {
+  "en": "Notifications",
+  "vi": "Thông báo"
+ },
+ "main.runInfinite": {
+  "en": "Infinite",
+  "vi": "Lặp vô hạn"
+ },
+ "main.runOnce": {
+  "en": "Once",
+  "vi": "Một lần"
+ },
+ "main.scriptCount": {
+  "en": {
+   "one": "{n} script",
+   "other": "{n} scripts"
+  },
+  "vi": {
+   "other": "{n} script"
+  },
+  "tight": true,
+  "ctx": "Group row badge"
+ },
+ "main.selected": {
+  "en": "Selected: {name}",
+  "vi": "Đã chọn: {name}",
+  "tight": true
+ },
+ "main.statusInactive": {
+  "en": "Inactive",
+  "vi": "Đang tắt",
+  "tight": true
+ },
+ "main.statusReady": {
+  "en": "Ready for script hotkeys",
+  "vi": "Sẵn sàng nhận hotkey script",
+  "tight": true
+ },
+ "main.statusRunning": {
+  "en": "Running: {name}",
+  "vi": "Đang chạy: {name}",
+  "tight": true
+ },
+ "main.subtitle": {
+  "en": "Game macro tools",
+  "vi": "Công cụ macro game",
+  "tight": true,
+  "ctx": "Sidebar brand subtitle"
+ },
+ "main.summary": {
+  "en": {
+   "one": "{n} script · {enabled} enabled",
+   "other": "{n} scripts · {enabled} enabled"
+  },
+  "vi": {
+   "other": "{n} script · {enabled} đang bật"
+  },
+  "tight": true,
+  "ctx": "Table footer"
+ },
+ "main.tagline": {
+  "en": "Your routines, one hotkey away.",
+  "vi": "Macro của bạn, chỉ cần một hotkey.",
+  "tight": true,
+  "ctx": "Page header under the title"
+ },
+ "main.title": {
+  "en": "Scripts",
+  "vi": "Script"
+ },
+ "main.unsaved": {
+  "en": "unsaved",
+  "vi": "chưa lưu",
+  "tight": true,
+  "ctx": "Row badge; non-breaking space keeps it on one line"
  },
  "native.alreadyRunning": {
   "en": "supcua-v2 is already running.",
@@ -312,6 +568,56 @@
    "native"
   ],
   "pending": "C2"
+ },
+ "settings.captureLabel": {
+  "en": "Capture {label}",
+  "vi": "Gán phím cho {label}"
+ },
+ "settings.hotkeyBusy": {
+  "en": "Cannot record now",
+  "vi": "Chưa thể ghi lúc này",
+  "tight": true
+ },
+ "settings.hotkeyBusyFull": {
+  "en": "Cannot record right now.",
+  "vi": "Hiện chưa thể ghi."
+ },
+ "settings.hotkeyInUse": {
+  "en": "In use by another app",
+  "vi": "Ứng dụng khác đang dùng",
+  "tight": true
+ },
+ "settings.hotkeyInUseFull": {
+  "en": "Could not register that hotkey; another app may be using it. The previous hotkey is kept.",
+  "vi": "Không đăng ký được hotkey này; có thể ứng dụng khác đang dùng. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyInvalid": {
+  "en": "Invalid or already used",
+  "vi": "Không hợp lệ hoặc đã bị dùng",
+  "tight": true
+ },
+ "settings.hotkeyInvalidFull": {
+  "en": "That hotkey is invalid or already used by another hotkey. The previous hotkey is kept.",
+  "vi": "Hotkey này không hợp lệ hoặc đã được dùng. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyRecording": {
+  "en": "Press a key… (Esc to cancel)",
+  "vi": "Bấm một phím… (Esc để hủy)",
+  "tight": true
+ },
+ "settings.hotkeyRestoreFailed": {
+  "en": "Could not restore old hotkey",
+  "vi": "Không khôi phục được hotkey cũ",
+  "tight": true
+ },
+ "settings.hotkeyRestoreFailedFull": {
+  "en": "Could not register the new hotkey and could not restore the previous one. Restart the app.",
+  "vi": "Không đăng ký được hotkey mới và cũng không khôi phục được hotkey cũ. Hãy khởi động lại ứng dụng."
+ },
+ "settings.invalidValue": {
+  "en": "Invalid value",
+  "vi": "Giá trị không hợp lệ",
+  "tight": true
  },
  "settings.language": {
   "en": "Language",
@@ -420,5 +726,13 @@
    "native"
   ],
   "pending": "C2"
+ },
+ "update.newVersion": {
+  "en": "New version {tag} available.",
+  "vi": "Đã có phiên bản mới {tag}."
+ },
+ "update.title": {
+  "en": "Update Available",
+  "vi": "Có bản cập nhật"
  }
 }

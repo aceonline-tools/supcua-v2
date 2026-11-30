@@ -1,7 +1,8 @@
 import type { Hotkey, HotkeyMode, RunMode } from '../api/types';
+import { t } from '../i18n';
 
-export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? 'Infinite' : 'Once');
-export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? 'Separate' : 'Toggle');
+export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? t('main.runInfinite') : t('main.runOnce'));
+export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t('main.hotkeySeparate') : t('main.hotkeyToggle'));
 
 // Parity with ui/hotkey_input.go FormatHotkey.
 export function formatHotkey(h: Hotkey | null | undefined): string {

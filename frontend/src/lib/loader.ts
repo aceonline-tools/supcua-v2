@@ -1,3 +1,6 @@
+import { ApiError } from '../api/client';
+import { errorMessage, t, toErrorRef, type MsgId } from '../i18n';
+
 export type LoaderStage = 'starting' | 'interface' | 'scripts';
 
 export interface LoaderOptions {
@@ -16,8 +19,7 @@ export interface Loader {
   fail(message: string): void;
 }
 
-const TEXT: Record<LoaderStage, string> = { starting: 'Starting…', interface: 'Loading interface…', scripts: 'Loading scripts…' };
-const SLOW = 'Still loading… this is taking longer than usual';
+const TEXT: Record<LoaderStage, MsgId> = { starting: 'loader.starting', interface: 'loader.loadingInterface', scripts: 'loader.loadingScripts' };
 
 // Drives the inline #boot screen from index.html. `now` is time since navigation start (performance.now),
 // so the thresholds count from the moment the page began loading, not from when this bundle ran.
@@ -47,7 +49,7 @@ export function createLoader(opts: LoaderOptions = {}): Loader {
   let failed = false;
   const timers: ReturnType<typeof setTimeout>[] = [];
 
-  const render = () => { if (st && !failed) st.textContent = slow ? SLOW : TEXT[current]; };
+  const render = () => { if (st && !failed) st.textContent = slow ? t('loader.stillLoading') : t(TEXT[current]); };
   timers.push(setTimeout(() => { root.dataset.status = 'visible'; }, Math.max(0, statusDelay - now())));
   timers.push(setTimeout(() => { slow = true; root.dataset.status = 'visible'; render(); }, Math.max(0, slowMs - now())));
 
@@ -79,7 +81,7 @@ export function createLoader(opts: LoaderOptions = {}): Loader {
       root.dataset.status = 'visible';
       root.classList.add('err');
       if (st) st.textContent = message;
-      if (go) { go.hidden = false; go.addEventListener('click', () => { failed = false; leave(); }, { once: true }); go.focus(); }
+      if (go) { go.textContent = t('loader.continue'); go.hidden = false; go.addEventListener('click', () => { failed = false; leave(); }, { once: true }); go.focus(); }
     },
   };
 }
@@ -113,7 +115,8 @@ export function trackFirstCalls<T extends { call: (...a: never[]) => Promise<unk
         const bad = rs.find((r): r is PromiseRejectedResult => r.status === 'rejected');
         if (!bad) return null;
         const r = bad.reason;
-        return (r && (r.message || String(r))) || 'Failed to load';
+        if (r instanceof ApiError) return errorMessage(toErrorRef(r));
+        return (r && (r.message || String(r))) || t('loader.failed');
       },
     },
   };

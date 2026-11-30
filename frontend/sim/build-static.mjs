@@ -13,7 +13,7 @@ await build({
   configFile: false,
   root: path.join(simDir, 'web'),
   base: './',
-  plugins: [seedMockPlugin(frontendDir, version)],
+  plugins: [seedMockPlugin(frontendDir, version), svelte()],
   logLevel: 'warn',
   define: { __SIM_STATIC__: 'true', __SIM_PORTS__: '{}' },
   build: { outDir: out, emptyOutDir: true, target: 'es2022', sourcemap: false },
