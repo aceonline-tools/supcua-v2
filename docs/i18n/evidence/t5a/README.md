@@ -1,6 +1,6 @@
 # T5a repaired evidence
 
-This supersedes rejected candidate `a9c3ea4`. The six local suites pass; the full browser matrix deliberately exits **1**, reporting **513 raw new/worsened Vietnamese findings** rather than incorrectly claiming zero. User-visible results are the **13 paired known-limit cases** in [visible-clipping.md](visible-clipping.md).
+This supersedes rejected candidate `a9c3ea4`. The six local suites pass; the full browser matrix deliberately exits **1**, reporting **513 raw new/worsened Vietnamese findings** rather than incorrectly claiming zero. User-visible results are the **10 known-limit cases (with expected picker behaviour separated)** in [visible-clipping.md](visible-clipping.md).
 
 48 states × 2 languages × 3 scales × 2 window sizes = **576 surface scans**. English baseline occurrences: **10630**; Vietnamese: **10282**. All 23 editor action types appear; all 8 editable dialogs run, and 15 parameterless types are documented as no dialog by design.
 
