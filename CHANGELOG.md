@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.10.0...v1.10.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* two-column editor, main-window blur, Vietnamese default and UI polish ([#67](https://github.com/aceonline-tools/supcua-v2/issues/67)) ([6e7e092](https://github.com/aceonline-tools/supcua-v2/commit/6e7e092834c02cf9e2545c67387ea4d05db64807))
+
 ## [1.10.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.9.0...v1.10.0) (2026-11-30)
 
 
