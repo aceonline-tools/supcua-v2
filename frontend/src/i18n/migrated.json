@@ -22,5 +22,6 @@
   "src/components/Settings.svelte",
   "src/components/OverlayStyle.svelte",
   "src/components/ProcessPicker.svelte",
-  "src/lib/overlayStyle.ts"
+  "src/lib/overlayStyle.ts",
+  "src/lib/saveError.ts"
 ]

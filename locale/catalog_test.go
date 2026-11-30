@@ -41,8 +41,9 @@ func TestParityDetectsBreakage(t *testing.T) {
 		return p
 	}
 	for name, f := range map[string]func(Catalog){
-		"vi value deleted": func(c Catalog) { e := c["tray.exit"]; e.VI = Text{}; c["tray.exit"] = e },
-		"vi equals en":     func(c Catalog) { e := c["tray.exit"]; e.VI = e.EN; c["tray.exit"] = e },
+		"new save reason vi deleted": func(c Catalog) { e := c["editor.saveFileFailed"]; e.VI = Text{}; c["editor.saveFileFailed"] = e },
+		"vi value deleted":           func(c Catalog) { e := c["tray.exit"]; e.VI = Text{}; c["tray.exit"] = e },
+		"vi equals en":               func(c Catalog) { e := c["tray.exit"]; e.VI = e.EN; c["tray.exit"] = e },
 		"param dropped in vi": func(c Catalog) {
 			e := c["tray.tooltipRunning"]
 			e.VI = Text{Plain: "supcua-v2 - Đang bật"}
