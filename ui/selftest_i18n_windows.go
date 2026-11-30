@@ -197,12 +197,12 @@ func (s *SelfTest) trayLanguageInteraction(step func(string, bool, string) bool)
 		x, y := (rect.Left+rect.Right)/2, (rect.Top+rect.Bottom)/2
 		// Visibility and a measured rectangle do not prove that the native menu
 		// has entered its input loop. Move first, then require that Windows itself
-		// highlights this item and owns the point before the single button pair.
+		// highlights this item before the single button pair.
 		win.SetCursorPos(x, y)
 		var state uintptr
 		ready := waitFor(3*time.Second, func() bool {
 			state, _, _ = user32DLL.NewProc("GetMenuState").Call(uintptr(menu), uintptr(index), win.MF_BYPOSITION)
-			return menuWindow() == popup && win.WindowFromPoint(win.POINT{X: x, Y: y}) == popup && state != 0xffffffff && state&0x80 != 0
+			return menuWindow() == popup && state != 0xffffffff && state&0x80 != 0
 		})
 		if !ready {
 			detail = fmt.Sprintf("item=%d text=%q rect=%v not ready: state=%#x foreground=%#x pointWindow=%#x popup=%#x", index, shown, rect, state, win.GetForegroundWindow(), win.WindowFromPoint(win.POINT{X: x, Y: y}), popup)

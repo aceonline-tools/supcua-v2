@@ -13,8 +13,8 @@ WM_NULL afterwards. ApplyLanguage changes the retained action texts; it does not
 replace the menu or action IDs. Overlay visibility uses SW_SHOWNOACTIVATE.
 These facts alone do not identify the cause of the intermittent cancellation.
 
-The test now moves to the measured item center and waits for both native
-MF_HILITE and WindowFromPoint matching the popup, before one SendInput button
+The test now moves to the measured item center and waits for native
+MF_HILITE on that exact item, before one SendInput button
 down/up pair. It still requires the handler count to increase by exactly one and
 the popup to close. It never retries a click. Readiness failures report the
 native state, foreground window, and point owner instead of being counted as
@@ -27,3 +27,9 @@ suite runs for plain and garble builds; results are in app-selftest-results.
 Normal CI leaves this mode disabled. Counts alone cannot establish the cause of
 an earlier failure; compare the baseline diagnostic revision with the readiness
 revision and retain unsuccessful readiness checks as failures.
+
+The first readiness experiment (02dd5ca, run 46403536613) used an invalid
+WindowFromPoint equality requirement: every menu highlighted the intended item,
+but WindowFromPoint returned another HWND. No stress clicks were sent in that
+revision (0/50 for both languages/builds). The revised check uses MF_HILITE on
+the exact measured item, which establishes that the menu processed the hover.
