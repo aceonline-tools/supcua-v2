@@ -5,6 +5,7 @@ frontend/sim/e2e/editor-layout.mjs
 frontend/sim/e2e/evidence/editor-layout/README.md
 frontend/sim/e2e/evidence/editor-tall/README.md
 frontend/sim/e2e/evidence/editor-tall/changed-paths.txt
+frontend/sim/e2e/evidence/editor-tall/compact-buttons.json
 frontend/sim/e2e/evidence/editor-tall/coverage-results.json
 frontend/sim/e2e/evidence/editor-tall/en-fhd-100-36.png
 frontend/sim/e2e/evidence/editor-tall/en-fhd-100-5.png

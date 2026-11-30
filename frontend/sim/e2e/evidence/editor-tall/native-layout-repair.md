@@ -17,7 +17,7 @@ The alignment failure was a stale selector: `.firstElementChild` of the left
 column selected Script, whose bottom is 232. The right card really ends at
 534 and already aligned with the full left content. The Mouse sub-column's
 55px band was a real layout defect: `align-self:start` left a shorter sub-column.
-It now stretches and distributes extra height through the five button rows,
+It now stretches and distributes extra height between five fixed-height button rows,
 keeping its final hint level with the last Lock controls. Text and capture
 field sizes are unchanged; all supported window sizes and visible row counts
 remain unchanged.
@@ -73,3 +73,21 @@ The earlier broad i18n scan/archive is historical evidence for 76de63a, not a
 newly green check for this repair. Its acknowledged limitations remain. Native
 post-repair plain/garble execution and latency proof are left to Windows CI;
 no CI watch was started. All local browser checks were explicitly headless.
+
+
+## Compact-height follow-up after 9d80146
+
+Mouse rows use the shared 24px control height and `align-content:space-between`;
+only the row gaps absorb the surplus. The Mouse section flex rules remain, so
+its hint still ends at 9px. A DOM assertion requires the heights of **all**
+`.add-col button` nodes to differ by at most 1px; the actual heights are uniformly
+24px for Mouse and Keyboard/Wait/Lock across all 12 en/vi cells. Card slack stays
+9/9/9 and sub-column gaps 9/9. Window sizes and visible row counts compare equal
+to 9d80146; see `compact-buttons.json`. All screenshot cells were refreshed,
+including FHD 100 en/vi and HD 150 en/vi (5/36 actions and lower controls).
+
+Editor-layout and editor-coverage now also use bundled Chromium unless PW_CHROME
+is explicitly set, with headless always true. This completes the fallback audit
+of all five editor check scripts. Local runs used an explicit PW_CHROME override.
+The Enabled accessible name also strips a trailing ASCII/full-width colon and
+surrounding spaces. The native Go checks are unchanged in this follow-up.

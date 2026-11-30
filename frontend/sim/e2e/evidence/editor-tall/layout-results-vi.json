@@ -118,6 +118,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -234,6 +346,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -350,6 +574,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -850,6 +1186,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -966,6 +1414,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1082,6 +1642,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -1582,6 +2254,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1698,6 +2482,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1814,6 +2710,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -2314,6 +3322,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -2430,6 +3550,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -2546,6 +3778,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -3048,6 +4392,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -3165,6 +4621,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -3282,6 +4850,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -3917,6 +5597,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -4034,6 +5826,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -4151,6 +6055,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Di chuyển",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Click đúp phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Giữ chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột trái",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Nhả chuột phải",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Lưu tọa độ",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Về tọa độ lưu",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhấn",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Giữ phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Nhả phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Chờ",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Bắt đầu lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Kết thúc lặp",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa chuột",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Khóa phím",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Mở khóa phím",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,

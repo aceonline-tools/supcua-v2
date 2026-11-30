@@ -14,7 +14,7 @@
   import DiscardDialog from './DiscardDialog.svelte';
   let { store }: { store: AppStore } = $props();
   const ed = $derived(store.editor);
-  const enabledLabel = $derived(t('editor.enabled').replace(/:$/, ''));
+  const enabledLabel = $derived(t('editor.enabled').replace(/\s*[:：]\s*$/, ''));
   const groupNames = $derived(ed.groups);
   const sc = $derived(ed.script);
   const num = (i: number) => String(i + 1).padStart(2, '0');

@@ -118,6 +118,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -234,6 +346,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -350,6 +574,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -850,6 +1186,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -966,6 +1414,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1082,6 +1642,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -1582,6 +2254,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1698,6 +2482,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -1814,6 +2710,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -2314,6 +3322,118 @@
       ],
       "scrollports": [],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -2430,6 +3550,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -2546,6 +3778,118 @@
         "actions"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -3048,6 +4392,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -3165,6 +4621,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -3282,6 +4850,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,
@@ -3917,6 +5597,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -4034,6 +5826,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24
@@ -4151,6 +6055,118 @@
         "left"
       ],
       "buttonOverflow": [],
+      "builderButtons": [
+        {
+          "group": "mouse",
+          "label": "Move",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Click",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Double",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Down",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Left Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Right Up",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Store Pos",
+          "height": 24
+        },
+        {
+          "group": "mouse",
+          "label": "Move Stored",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Press",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Down",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Key Up",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Wait",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Start Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "End Loop",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Mouse",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Lock Keyboard",
+          "height": 24
+        },
+        {
+          "group": "keyboard/wait/lock",
+          "label": "Unlock Keyboard",
+          "height": 24
+        }
+      ],
       "captureHeights": [
         24,
         24,

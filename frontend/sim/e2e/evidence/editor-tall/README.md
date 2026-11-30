@@ -11,8 +11,11 @@ the right (~70:30), with 8px between columns. At the HD 150% width clamp, left
 is 598px and right stays 260px. Script contains only its settings; Add action
 retains all four builder sections. Both visible columns end level (0px offset).
 Natural Script/Add heights are 174/294px, with 9px bottom insets after their
-last control/hint. Both Add sub-columns now end at 9px too: Mouse button rows
-share the available height instead of leaving the former 55px bottom gap. Capture fields are 24px high. Changing Enabled or switching
+last control/hint. Both Add sub-columns now end at 9px too: Mouse buttons remain at the shared 24px height; surplus space is distributed
+between rows instead of leaving the former 55px bottom gap. All 22 Add-card
+buttons (including the key capture) measure 24px in both languages at every
+supported screen/scale. `compact-buttons.json` compares dimensions/rows with
+9d80146 and records the 24/24px button heights and 9/9px sub-column gaps. Capture fields are 24px high. Changing Enabled or switching
 Toggle/Separate leaves Script height and window bounds unchanged. New Script
 and Edit Script also measure to the same size.
 

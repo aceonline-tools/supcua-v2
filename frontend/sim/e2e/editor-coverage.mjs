@@ -8,7 +8,7 @@ const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR, 'package.jso
 const { chromium } = require('playwright');
 const [base = 'http://127.0.0.1:5800', out = '/tmp/editor-coverage'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({ headless: true, ...(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {}) });
 const results = [];
 try {
  for (const lang of ['en','vi']) {

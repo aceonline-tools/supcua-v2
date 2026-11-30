@@ -286,4 +286,4 @@ button.switch:has(>.icon){display:block}
 /* Balance real Mouse controls against the taller Keyboard/Wait/Lock stack. */
 .mouse-column>.action-section{display:flex;flex:1;min-height:0}
 .mouse-column>.action-section>section{display:flex;flex-direction:column;flex:1;min-height:0}
-.mouse-column section>.button-grid{flex:1;grid-auto-rows:minmax(var(--ctl-h),1fr)}
+.mouse-column section>.button-grid{flex:1;grid-auto-rows:var(--ctl-h);align-content:space-between}
