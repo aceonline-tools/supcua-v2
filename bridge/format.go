@@ -8,13 +8,11 @@ import (
 	"github.com/yanmad27/supcua-v2/storage"
 )
 
-// validKeys is the key vocabulary hotkey.Manager can register (hotkey/manager.go
-// convertKeyNameToVirtualKeyCode); it is mirrored here because that package is Windows-only.
-var validKeys = func() map[string]bool {
+// settingsKeys preserves the pre-navigation Settings hotkey vocabulary.
+var settingsKeys = func() map[string]bool {
 	m := map[string]bool{}
 	for _, k := range []string{
-		"space", "enter", "escape", "tab",
-		"backspace", "delete", "insert", "home", "end", "pageup", "pagedown", "left", "up", "right", "down", "lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt", "lwin", "rwin",
+		"space", "enter", "escape", "tab", "lctrl", "rctrl", "lshift", "rshift", "lalt", "ralt", "lwin", "rwin",
 		";", "=", ",", "-", ".", "/", "`", "[", `\`, "]", "'",
 	} {
 		m[k] = true
@@ -27,6 +25,18 @@ var validKeys = func() map[string]bool {
 	}
 	for n := 1; n <= 12; n++ {
 		m[fmt.Sprintf("f%d", n)] = true
+	}
+	return m
+}()
+
+// Scripts accept every key the script capture field can emit.
+var validKeys = func() map[string]bool {
+	m := map[string]bool{}
+	for key := range settingsKeys {
+		m[key] = true
+	}
+	for _, key := range []string{"backspace", "delete", "insert", "home", "end", "pageup", "pagedown", "left", "up", "right", "down"} {
+		m[key] = true
 	}
 	return m
 }()

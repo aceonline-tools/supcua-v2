@@ -120,3 +120,75 @@ func TestInvalidHotkeyNamesField(t *testing.T) {
 		}
 	}
 }
+
+func TestSettingsKeepOriginalHotkeyVocabulary(t *testing.T) {
+	for _, key := range []string{"UP", "DOWN", "LEFT", "RIGHT", "ArrowUp", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown"} {
+		for _, field := range []string{"global_hotkey", "overlay_hotkey", "capture_hotkey"} {
+			t.Run(field+"/"+key, func(t *testing.T) {
+				r := newRig(t)
+				_, err := r.call(t, "settings.update", mustJSON(map[string]any{"patch": map[string]any{field: key}}))
+				e := wantCode(t, err, CodeInvalidSetting)
+				if e.Field != field {
+					t.Fatalf("field=%s want %s", e.Field, field)
+				}
+				sc := script("s1", "Script key", "", true)
+				sc.ToggleHotkey = &model.Hotkey{Key: key}
+				sid, _ := openEditor(t, r, "")
+				r.mustCall(t, "editor.save", mustJSON(map[string]any{"sessionId": sid, "script": sc}))
+			})
+		}
+	}
+	for key := range settingsKeys {
+		hk, ok := ParseHotkey(key)
+		if !ok || !settingsKeys[hk.Key] {
+			t.Errorf("legacy Settings key %q rejected", key)
+		}
+	}
+}
+
+func TestSeparateConflictsUseOnlyActiveFields(t *testing.T) {
+	for _, ownMode := range []string{model.HotkeyModeSeparate, model.HotkeyModeToggle} {
+		for _, otherMode := range []string{model.HotkeyModeSeparate, model.HotkeyModeToggle} {
+			t.Run(ownMode+"/"+otherMode, func(t *testing.T) {
+				own := script("own", "Mine", "", true)
+				own.HotkeyMode = ownMode
+				other := script("other", "Other", "", true)
+				other.HotkeyMode = otherMode
+				key := &model.Hotkey{Key: "up"}
+				if ownMode == model.HotkeyModeSeparate {
+					own.ToggleHotkey = key // inactive stale field, equal to an active peer field
+					own.StartHotkey = &model.Hotkey{Key: "left"}
+					own.StopHotkey = &model.Hotkey{Key: "down"}
+				} else {
+					own.ToggleHotkey = &model.Hotkey{Key: "left"}
+					own.StartHotkey = key
+					own.StopHotkey = key
+				}
+				if otherMode == model.HotkeyModeSeparate {
+					other.ToggleHotkey = &model.Hotkey{Key: "left"}
+					other.StartHotkey = key
+				} else {
+					other.ToggleHotkey = key
+					other.StartHotkey = &model.Hotkey{Key: "left"}
+				}
+				r := newRig(t, own, other)
+				sid, _ := openEditor(t, r, own.ID)
+				r.mustCall(t, "editor.save", mustJSON(map[string]any{"sessionId": sid, "script": own}))
+				if ownMode == model.HotkeyModeSeparate {
+					own.StopHotkey = key
+				} else {
+					own.ToggleHotkey = key
+				}
+				_, err := r.call(t, "editor.save", mustJSON(map[string]any{"sessionId": sid, "script": own}))
+				e := wantCode(t, err, CodeHotkeyConflict)
+				want := "stop_hotkey"
+				if ownMode == model.HotkeyModeToggle {
+					want = "toggle_hotkey"
+				}
+				if e.Field != want || len(e.Conflicts) != 1 {
+					t.Fatalf("conflict=%+v want own field %s", e, want)
+				}
+			})
+		}
+	}
+}

@@ -493,24 +493,23 @@ func TestInvalidParamsAreRejected(t *testing.T) {
 	wantCode(t, err, CodeNotFound)
 
 	sid, edit := openEditor(t, r, "s1")
-	for i, mutate := range []func(){
-		func() { edit["run_mode"] = "forever" },
-		func() { edit["run_mode"] = "once"; edit["hotkey_mode"] = "x" },
-		func() { edit["hotkey_mode"] = "toggle"; edit["actions"] = []any{map[string]any{"type": "format_disk"}} },
-		func() { edit["actions"] = []any{map[string]any{"type": "delay", "ms": -5}} },
-		func() {
+	for _, tc := range []struct {
+		mutate func()
+		code   string
+	}{
+		{func() { edit["run_mode"] = "forever" }, CodeBadRequest},
+		{func() { edit["run_mode"] = "once"; edit["hotkey_mode"] = "x" }, CodeBadRequest},
+		{func() { edit["hotkey_mode"] = "toggle"; edit["actions"] = []any{map[string]any{"type": "format_disk"}} }, CodeBadRequest},
+		{func() { edit["actions"] = []any{map[string]any{"type": "delay", "ms": -5}} }, CodeBadRequest},
+		{func() {
 			edit["actions"] = []any{}
 			edit["toggle_hotkey"] = map[string]any{"modifiers": []string{"super"}, "key": "a"}
-		},
+		}, CodeHotkeyInvalid},
 	} {
-		mutate()
+		tc.mutate()
 		body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
 		_, err := r.call(t, "editor.save", string(body))
-		if i == 4 {
-			wantCode(t, err, CodeHotkeyInvalid)
-		} else {
-			wantCode(t, err, CodeBadRequest)
-		}
+		wantCode(t, err, tc.code)
 	}
 	_, err = r.call(t, "editor.save", `{"sessionId":"nope","script":{}}`)
 	wantCode(t, err, CodeEditorClosed)

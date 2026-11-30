@@ -112,7 +112,7 @@ func (b *Bridge) settingsUpdate(p struct {
 			continue
 		}
 		hk, ok := ParseHotkey(*h.val)
-		if !ok {
+		if !ok || !settingsKeys[hk.Key] {
 			return nil, invalidSetting(h.field)
 		}
 		*h.dst = hk

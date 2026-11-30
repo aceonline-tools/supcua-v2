@@ -34,3 +34,21 @@ it('uses exactly the toast reason in the close dialog', async () => {
   await closing;
 
 });
+it('leaves conflicts to the dialog without a duplicate toast', async () => {
+  class ConflictBackend extends MockBackend {
+    override async call(method: string, params: unknown): Promise<unknown> {
+      if (method === 'editor.save') throw new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'conflict', conflicts: [{ scriptId: 'other', name: 'Other', field: 'toggle_hotkey', hotkey: { modifiers: [], key: 'down' } }] });
+      return super.call(method, params);
+    }
+  }
+  const app = await editorStore(new ConflictBackend(), 's3');
+  app.editor.markDirty();
+  app.editor.saveError = 'Previous save error';
+  const closing = app.editor.guard();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  expect(app.editor.conflicts).toHaveLength(1);
+  expect(app.editor.saveError).toBeNull();
+  app.editor.resolveConflict(false);
+  await closing;
+  expect(app.editor.saveError).toBeNull();
+});

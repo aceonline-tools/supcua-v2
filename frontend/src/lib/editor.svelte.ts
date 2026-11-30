@@ -437,7 +437,7 @@ export class EditorStore {
       });
       if (this.sessionId !== sid || !this.script) return 'failed';
       this.saveFailed = false;
-    this.saveError = null;
+      this.saveError = null;
       this.nameError = null;
       this.savedRev = Math.max(this.savedRev, r.savedRev ?? snap);
       if (snap !== this.rev) {
@@ -452,9 +452,13 @@ export class EditorStore {
     } catch (e) {
       if (this.sessionId !== sid) return 'failed';
       if (snap !== this.rev) return 'stale';
+      if (e instanceof ApiError && e.code === 'HOTKEY_CONFLICT') {
+        this.saveError = null;
+        this.conflicts = e.body.conflicts ?? [];
+        return 'conflict';
+      }
       this.saveError = saveErrorMessage(e, this.script!);
       if (e instanceof ApiError) {
-        if (e.code === 'HOTKEY_CONFLICT') { this.conflicts = e.body.conflicts ?? []; return 'conflict'; }
         if (e.code === 'NAME_EMPTY' || e.code === 'NAME_TAKEN') { this.nameError = e.code; return 'name'; }
       }
       this.saveFailed = true;

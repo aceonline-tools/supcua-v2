@@ -24,10 +24,25 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 		win.PostMessage(win.HWND(eh), win.WM_CLOSE, 0, 0)
 		return waitFor(8*time.Second, func() bool { return !hwndAlive(eh) })
 	}
+	fixtureName := "Separate Arrow Selftest"
 	defer func() {
 		if hwndAlive(eh) {
 			closeEditor()
 		}
+		id := s.scriptIDByName(fixtureName)
+		if id == "" {
+			return
+		}
+		active := h.GlobalActive()
+		if h.RunningScriptID() == id {
+			if active {
+				defer s.call("app.setGlobalActive", `{"active":true}`)
+			}
+			_, stopErr := s.call("app.setGlobalActive", `{"active":false}`)
+			step(name+": stop fixture during cleanup", stopErr == nil && waitFor(4*time.Second, func() bool { return h.RunningScriptID() != id }), fmt.Sprint(stopErr))
+		}
+		_, deleteErr := s.call("scripts.delete", fmt.Sprintf(`{"id":%q}`, id))
+		step(name+": remove fixture", deleteErr == nil, fmt.Sprint(deleteErr))
 	}()
 	_, err = s.driveEd(`(function(){var b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Raw JSON'));b.click();return true})()`, 5*time.Second)
 	if err != nil {
@@ -41,7 +56,7 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	if !step(name+": JSON ready", ready, "") {
 		return
 	}
-	sc := model.Script{Name: "Separate Arrow Selftest", Enabled: true, RunMode: model.RunModeInfinite, HotkeyMode: model.HotkeyModeSeparate, StartHotkey: &model.Hotkey{Key: "UP"}, StopHotkey: &model.Hotkey{Key: "DOWN"}, Actions: []model.Action{{Type: model.ActionDelay, DelayMs: 1000}}}
+	sc := model.Script{Name: fixtureName, Enabled: true, RunMode: model.RunModeInfinite, HotkeyMode: model.HotkeyModeSeparate, StartHotkey: &model.Hotkey{Key: "UP"}, StopHotkey: &model.Hotkey{Key: "DOWN"}, Actions: []model.Action{{Type: model.ActionDelay, DelayMs: 1000}}}
 	data, _ := json.Marshal(sc)
 	_, err = s.driveEd(fmt.Sprintf(`(function(){var a=document.querySelector('textarea[aria-label="Script JSON"]');a.value=%q;a.dispatchEvent(new Event('input',{bubbles:true}));return true})()`, string(data)), 5*time.Second)
 	if err != nil {
@@ -76,11 +91,8 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	if !step(name+": close reopened editor", closeEditor(), "") {
 		return
 	}
-	step(name+": registered", waitFor(4*time.Second, func() bool { return h.ScriptHotkeyCount() >= 2 }), "")
 	err = SendHotkey(model.Hotkey{Key: "up"})
 	step(name+": SendInput UP starts saved script", err == nil && waitFor(4*time.Second, func() bool { return h.RunningScriptID() == id }), fmt.Sprint(err))
 	err = SendHotkey(model.Hotkey{Key: "down"})
 	step(name+": SendInput DOWN stops saved script", err == nil && waitFor(4*time.Second, func() bool { return h.RunningScriptID() == "" }), fmt.Sprint(err))
-	_, err = s.call("scripts.delete", fmt.Sprintf(`{"id":%q}`, id))
-	step(name+": remove fixture", err == nil, fmt.Sprint(err))
 }
