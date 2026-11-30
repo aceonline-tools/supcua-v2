@@ -64,12 +64,12 @@ func (s *SelfTest) updateCheckSuite() {
 		return str("uc-btn", `(function(){var b=document.querySelector('.upd-ctl button.upd-btn');return b?(b.getAttribute('aria-label')+'|'+(b.disabled?'disabled':'enabled')):""})()`)
 	}
 	click := func() bool {
-		r, err := s.drive("uc-click", `(function(){var b=document.querySelector('.upd-ctl button[aria-label="Check for updates"]');if(!b||b.disabled)return false;b.click();return true})()`, 5*time.Second)
+		r, err := s.drive("uc-click", `(function(){var b=document.querySelector('.upd-ctl button[data-testid="check-updates"]');if(!b||b.disabled)return false;b.click();return true})()`, 5*time.Second)
 		var ok bool
 		return err == nil && json.Unmarshal(r.V, &ok) == nil && ok
 	}
 
-	if _, err := s.drive("uc-nav", `(function(){var b=document.querySelector('button.nav[aria-label="Settings"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
+	if _, err := s.drive("uc-nav", `(function(){var b=document.querySelector('button[data-testid="nav-settings"]');if(!b)return false;b.click();return true})()`, 5*time.Second); err != nil {
 		s.ucstep("open Settings", false, err.Error())
 		return
 	}
@@ -83,7 +83,7 @@ func (s *SelfTest) updateCheckSuite() {
 	// One page-side turn: click the real button, observe the checking state, then fire two more RPC
 	// checks while the first request is still held by the stub (driver round trips are too slow to
 	// do this step by step).
-	probe := str("uc-probe", `(async function(){var b=document.querySelector('.upd-ctl button[aria-label="Check for updates"]');if(!b||b.disabled)return "noclick";b.click();await new Promise(function(r){setTimeout(r,80)});var d=document.querySelector('.upd-ctl button.upd-btn');var during=(d.disabled?'disabled':'enabled')+'|'+document.querySelector('.upd-ctl .upd-status').textContent;var r=await Promise.all([__st.call('update.check'),__st.call('update.check')]);return during+'|'+r.map(function(x){return x.status}).join(',')})()`)
+	probe := str("uc-probe", `(async function(){var b=document.querySelector('.upd-ctl button[data-testid="check-updates"]');if(!b||b.disabled)return "noclick";b.click();await new Promise(function(r){setTimeout(r,80)});var d=document.querySelector('.upd-ctl button.upd-btn');var during=(d.disabled?'disabled':'enabled')+'|'+document.querySelector('.upd-ctl .upd-status').textContent;var r=await Promise.all([__st.call('update.check'),__st.call('update.check')]);return during+'|'+r.map(function(x){return x.status}).join(',')})()`)
 	s.ucstep("click shows the checking state and disables the button", strings.HasPrefix(probe, "disabled|Checking…|"), fmt.Sprintf("probe=%q", probe))
 	joined := probe
 	var final string

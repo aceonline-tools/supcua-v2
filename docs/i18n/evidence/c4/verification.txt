@@ -1,0 +1,79 @@
+$ npm test (cwd /tmp/i18n-c4/frontend)
+
+> supcua-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /private/tmp/i18n-c4/frontend
+
+
+ Test Files  38 passed (38)
+      Tests  381 passed (381)
+   Start at  11:30:12
+   Duration  5.40s (environment 54%, tests 23%, transform 12%, import 10%, worker 1%)
+
+Environment  jsdom was created 38 times · 17.67s total, 54% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+Exit: 0
+
+$ npm run check (cwd /tmp/i18n-c4/frontend)
+
+> supcua-frontend@0.0.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: /private/tmp/i18n-c4/frontend
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+Exit: 0
+
+$ npm run build (cwd /tmp/i18n-c4/frontend)
+
+> supcua-frontend@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+<script src="./diag-init.js"> in "/index.html" can't be bundled without type="module" attribute
+<script src="./theme-init.js"> in "/index.html" can't be bundled without type="module" attribute
+<script src="./lang-init.js"> in "/index.html" can't be bundled without type="module" attribute
+✓ 159 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   2.67 kB │ gzip:  1.20 kB
+dist/assets/index-B0xEkSCc.css   18.18 kB │ gzip:  4.64 kB
+dist/assets/index-P0RGihO7.js   185.14 kB │ gzip: 59.33 kB
+
+✓ built in 272ms
+Exit: 0
+
+$ npm run sim:test (cwd /tmp/i18n-c4/frontend)
+
+> supcua-frontend@0.0.0 sim:test
+> vitest run --config sim/vitest.config.ts
+
+
+ RUN  v5.1.0 /private/tmp/i18n-c4/frontend/sim
+
+
+ Test Files  2 passed (2)
+      Tests  53 passed (53)
+   Start at  11:30:20
+   Duration  81ms (import 40%, tests 25%, transform 23%, worker 11%)
+
+Exit: 0
+
+$ go test ./locale ./bridge ./model (cwd /tmp/i18n-c4)
+ok  	github.com/yanmad27/supcua-v2/locale	0.480s
+ok  	github.com/yanmad27/supcua-v2/bridge	3.337s
+ok  	github.com/yanmad27/supcua-v2/model	(cached)
+Exit: 0
+
+
+$ GOOS=windows GOARCH=amd64 go build ./ui
+Exit: 0 (cross-build on macOS; no Windows runtime execution)
+
+$ git diff --check
+Exit: 0

@@ -6,7 +6,7 @@
   },
   {
     "file": "src/components/Sidebar.svelte",
-    "match": "supcua-v2 ·",
+    "match": "supcua-v2 \u00b7",
     "reason": "brand"
   },
   {
@@ -48,5 +48,10 @@
     "file": "src/api/client.ts",
     "match": "Disconnected from the application. Restart it and try again.",
     "reason": "diagnostic"
+  },
+  {
+    "file": "src/components/OverlayStyle.svelte",
+    "match": "px",
+    "reason": "code"
   }
 ]

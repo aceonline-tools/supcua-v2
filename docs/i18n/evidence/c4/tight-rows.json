@@ -1,0 +1,1334 @@
+{
+ "ids": [
+  "settings.autoActive",
+  "settings.background",
+  "settings.backgroundOpacity",
+  "settings.captureHotkey",
+  "settings.checkUpdates",
+  "settings.globalHotkey",
+  "settings.keyDuration",
+  "settings.overallOpacity",
+  "settings.overlayDraggable",
+  "settings.overlayEnabled",
+  "settings.overlayHotkey",
+  "settings.overlayVisible",
+  "settings.position",
+  "settings.processName",
+  "settings.radius",
+  "settings.scriptsDir",
+  "settings.size",
+  "settings.textColour",
+  "settings.theme",
+  "settings.version"
+ ],
+ "results": [
+  {
+   "scale": 100,
+   "kind": "default",
+   "width": 984,
+   "height": 921,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 100,
+   "kind": "default",
+   "width": 984,
+   "height": 921,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 100,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 100,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 125,
+   "kind": "default",
+   "width": 984,
+   "height": 777,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 125,
+   "kind": "default",
+   "width": 984,
+   "height": 777,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 125,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 125,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 150,
+   "kind": "default",
+   "width": 984,
+   "height": 633,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 150,
+   "kind": "default",
+   "width": 984,
+   "height": 633,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 150,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "en",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Auto-active when game focused",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Background colour",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Background opacity",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Capture hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Check for updates",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Global hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Key press duration (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Overall opacity",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Overlay draggable",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Overlay enabled",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Overlay hotkey",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Overlay visible",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Position (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Game process name",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Corner radius",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Scripts directory",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Size (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Text colour",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Theme",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Version",
+     "present": true
+    }
+   ]
+  },
+  {
+   "scale": 150,
+   "kind": "minimum",
+   "width": 624,
+   "height": 381,
+   "lang": "vi",
+   "rows": [
+    {
+     "id": "settings.autoActive",
+     "text": "Tự bật khi focus game",
+     "present": true
+    },
+    {
+     "id": "settings.background",
+     "text": "Màu nền",
+     "present": true
+    },
+    {
+     "id": "settings.backgroundOpacity",
+     "text": "Độ mờ nền",
+     "present": true
+    },
+    {
+     "id": "settings.captureHotkey",
+     "text": "Hotkey tọa độ",
+     "present": true
+    },
+    {
+     "id": "settings.checkUpdates",
+     "text": "Kiểm tra cập nhật",
+     "present": true
+    },
+    {
+     "id": "settings.globalHotkey",
+     "text": "Hotkey chung",
+     "present": true
+    },
+    {
+     "id": "settings.keyDuration",
+     "text": "Thời gian nhấn phím (ms)",
+     "present": true
+    },
+    {
+     "id": "settings.overallOpacity",
+     "text": "Độ mờ chung",
+     "present": true
+    },
+    {
+     "id": "settings.overlayDraggable",
+     "text": "Kéo overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayEnabled",
+     "text": "Bật overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayHotkey",
+     "text": "Hotkey overlay",
+     "present": true
+    },
+    {
+     "id": "settings.overlayVisible",
+     "text": "Hiện overlay",
+     "present": true
+    },
+    {
+     "id": "settings.position",
+     "text": "Vị trí (px)",
+     "present": true
+    },
+    {
+     "id": "settings.processName",
+     "text": "Tên tiến trình game",
+     "present": true
+    },
+    {
+     "id": "settings.radius",
+     "text": "Bo góc",
+     "present": true
+    },
+    {
+     "id": "settings.scriptsDir",
+     "text": "Thư mục script",
+     "present": true
+    },
+    {
+     "id": "settings.size",
+     "text": "Kích thước (px)",
+     "present": true
+    },
+    {
+     "id": "settings.textColour",
+     "text": "Màu chữ",
+     "present": true
+    },
+    {
+     "id": "settings.theme",
+     "text": "Chủ đề",
+     "present": true
+    },
+    {
+     "id": "settings.version",
+     "text": "Bản",
+     "present": true
+    }
+   ]
+  }
+ ]
+}
