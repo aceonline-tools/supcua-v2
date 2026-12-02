@@ -21,30 +21,33 @@ import (
 
 const edShotsEnv = "SUPCUA_EDITOR_SHOTS"
 
-// edCardSlackJS measures actual controls/hints, including the pinned Actions toolbar.
-// Callers require exactly three cards so an obsolete selector cannot pass vacuously.
-const edCardSlackJS = `(function(){return [].slice.call(document.querySelectorAll('.script-card,.add-col,.action-list')).map(function(c){
- var leaves=[].slice.call(c.querySelectorAll('button,input,.small')).filter(function(e){return e.getBoundingClientRect().height>0});
+// edCardSlackJS measures the content slack of the two framed zones (settings header and add-action bar)
+// against their last visible control. Callers require exactly two zones so an obsolete selector cannot pass vacuously.
+const edCardSlackJS = `(function(){return [].slice.call(document.querySelectorAll('.ea-head,.ea-toolbar')).map(function(c){
+ var leaves=[].slice.call(c.querySelectorAll('button,input,.lbl,.radio-line,.ea-insert,.ea-zone')).filter(function(e){return e.getBoundingClientRect().height>0});
  return c.getBoundingClientRect().bottom-Math.max.apply(null,leaves.map(function(e){return e.getBoundingClientRect().bottom}));
 })})()`
 
-const edAddSlackJS = `(function(){var card=document.querySelector('.add-col').getBoundingClientRect();
- return [].slice.call(document.querySelectorAll('.add-column')).map(function(c){
-  return card.bottom-Math.max.apply(null,[].slice.call(c.querySelectorAll('button,input,.tight')).map(function(e){return e.getBoundingClientRect().bottom}));
- });
+// edAddSlackJS reads the add-action bar: the gap under each of the four always-visible add menus.
+const edAddSlackJS = `(function(){var bar=document.querySelector('.ea-toolbar').getBoundingClientRect();
+ return [].slice.call(document.querySelectorAll('.ea-toolbar .ea-menubtn')).map(function(b){return bar.bottom-b.getBoundingClientRect().bottom});
 })()`
 
-// edLayoutJS compares the two visible columns, not the nested Script card.
+// edLayoutJS checks the single-column structure: [header, add bar + list] in the body, the footer below,
+// the bar's four menus on one row, and the action list as the only vertical extent that can scroll.
 const edLayoutJS = `(function(){
- var grid=document.querySelector('.editor-grid');
- var left=grid.querySelector(':scope > .editor-left'),actions=grid.querySelector(':scope > .action-list');
- var valid=grid.children.length===2&&left&&actions&&left.querySelector('.script-card')&&left.querySelector('.add-col');
+ var root=document.getElementById('editor-root');
+ var body=root.querySelector(':scope > .ea-body'),foot=root.querySelector(':scope > .ea-foot');
+ var head=body&&body.querySelector(':scope > .ea-head'),card=body&&body.querySelector(':scope > .ea-list-card');
+ var bar=card&&card.querySelector(':scope > .ea-toolbar'),list=card&&card.querySelector(':scope > .list');
+ var valid=head&&card&&bar&&list&&foot&&body.children.length===2&&root.children.length===2;
  if(!valid)return {equal:false,singleRow:false,bottoms:[],tops:[]};
- var a=actions.getBoundingClientRect(),l=left.getBoundingClientRect(),contentBottom=left.querySelector('.add-col').getBoundingClientRect().bottom,clamped=left.scrollHeight>left.clientHeight+1;
- var bottoms=[clamped?l.bottom:contentBottom,a.bottom];
- var tools=[].slice.call(actions.querySelectorAll('.action-tools button')).map(function(e){return e.getBoundingClientRect()});
- var tops=tools.map(function(r){return r.top});
- return {equal:Math.abs(bottoms[0]-bottoms[1])<=1&&Math.abs(l.bottom-a.bottom)<=1,singleRow:tools.length===4&&Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1&&tools.every(function(r){return r.width>0&&r.left>=a.left&&r.right<=a.right&&r.bottom<=a.bottom}),bottoms:bottoms,tops:tops,contentBottom:contentBottom,portBottom:l.bottom,clamped:clamped};
+ var b=body.getBoundingClientRect(),c=card.getBoundingClientRect(),f=foot.getBoundingClientRect(),br=bar.getBoundingClientRect();
+ var clamped=body.scrollHeight>body.clientHeight+1||body.scrollWidth>body.clientWidth+1;
+ var bottoms=[c.bottom,b.bottom];
+ var btns=[].slice.call(bar.querySelectorAll('.ea-menubtn')).map(function(e){return e.getBoundingClientRect()});
+ var tops=btns.map(function(r){return r.top});
+ return {equal:Math.abs(f.top-b.bottom-8)<=1&&(clamped||Math.abs(c.bottom-b.bottom)<=1),singleRow:btns.length===4&&Math.max.apply(null,tops)-Math.min.apply(null,tops)<=1&&btns.every(function(r){return r.width>0&&r.left>=br.left&&r.right<=br.right&&r.bottom<=br.bottom}),bottoms:bottoms,tops:tops,clamped:clamped};
 })()`
 
 // edMetricsJS reads the page's layout: the page's own __editorMetrics, the blank height at the bottom
@@ -53,7 +56,7 @@ const edLayoutJS = `(function(){
 const edMetricsJS = `(function(){var m=window.__editorMetrics?window.__editorMetrics():null;var root=document.getElementById('editor-root');
 var cols=` + edCardSlackJS + `;
 var de=document.documentElement;
-return {m:m,blank:cols,layout:` + edLayoutJS + `,addGaps:` + edAddSlackJS + `,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
+return {m:m,body:(function(){var b=root&&root.querySelector(':scope > .ea-body');return b?[b.scrollWidth,b.clientWidth,b.scrollHeight,b.clientHeight]:null})(),blank:cols,layout:` + edLayoutJS + `,addGaps:` + edAddSlackJS + `,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null}})()`
 
 // edIntrinsicJS reads the same values in the page's own measure mode (data-measure on <html>, the
@@ -65,7 +68,7 @@ var root=document.getElementById('editor-root'),rr=root.getBoundingClientRect();
 var cols=` + edCardSlackJS + `;
 var list=document.querySelector('.action-list .list'),card=document.querySelector('.card.action-list');
 var out={w:Math.round(rr.width),h:Math.round(rr.height),blank:cols,actionsListH:list?list.clientHeight:0,actionCardH:card?Math.round(card.getBoundingClientRect().height):0,
-colH:[].slice.call(document.querySelectorAll('.script-card,.add-col,.action-list')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
+colH:[].slice.call(document.querySelectorAll('.ea-head,.ea-toolbar,.ea-list-card')).map(function(c){return Math.round(c.getBoundingClientRect().height)}),
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null};
 if(!had)delete de.dataset.measure;await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})});return out})()`
 
@@ -89,10 +92,10 @@ try {
   if(r.left<clip.left-1||r.right>clip.right+1||r.top<clip.top-1||r.bottom>clip.bottom+1)
    bad.push({label:e.getAttribute('aria-label')||e.id||e.textContent.trim(),rect:[r.left,r.top,r.right,r.bottom],clip:clip});
  });
- var ports=[].slice.call(root.querySelectorAll('.editor-left,.action-list .list')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
- var grid=root.querySelector('.editor-grid');
+ var ports=[].slice.call(root.querySelectorAll('.ea-body,.action-list .list')).map(function(e){return {client:e.clientHeight,scroll:e.scrollHeight}});
+ var body=root.querySelector('.ea-body');
  return {viewport:[innerWidth,innerHeight],checked:controls.length,unreachable:bad,ports:ports,
- horizontal:[grid.scrollWidth,grid.clientWidth],root:[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight],
+ horizontal:[body.scrollWidth,body.clientWidth],root:[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight],
  doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],rootScroll:[root.scrollLeft,root.scrollTop],docScroll:[de.scrollLeft,de.scrollTop]};
 } finally {saved.forEach(function(p){p.e.scrollLeft=p.x;p.e.scrollTop=p.y})}
 })()`
@@ -118,11 +121,11 @@ func (s *SelfTest) edIntrinsic() (edIntrinsic, error) {
 
 // Strict for all three cards; empty/missing probe results must fail.
 func editorCardSlackOK(gaps []float64) bool {
-	if len(gaps) != 3 {
+	if len(gaps) != 2 {
 		return false
 	}
 	for _, gap := range gaps {
-		if !(gap >= 9 && gap <= 12) {
+		if !(gap >= 6 && gap <= 10) {
 			return false
 		}
 	}
@@ -140,6 +143,7 @@ type edMetrics struct {
 		CssH         float64 `json:"cssH"`
 	} `json:"m"`
 	Blank  []float64 `json:"blank"`
+	Body   []float64 `json:"body"`
 	Layout *struct {
 		Equal     bool `json:"equal"`
 		SingleRow bool `json:"singleRow"`
@@ -156,12 +160,22 @@ func (m edMetrics) noScroll() bool {
 	return in(m.Root) && in(m.Doc)
 }
 
+// bodyFits is the supported-size contract: the non-list body (settings header + add bar + list card) neither
+// scrolls nor overflows; only the action list may scroll. The 720x240 floor is the one named exception
+// (it uses noScroll alone: the body is a scrollport there by design).
+func (m edMetrics) bodyFits() bool {
+	return len(m.Body) == 4 && m.Body[0] <= m.Body[1]+1 && m.Body[2] <= m.Body[3]+1
+}
+
 func (m edMetrics) layoutOK() bool {
-	if m.Layout == nil || !m.Layout.Equal || !m.Layout.SingleRow || !editorCardSlackOK(m.Blank) || len(m.AddGaps) != 2 {
+	if !m.bodyFits() {
+		return false
+	}
+	if m.Layout == nil || !m.Layout.Equal || !m.Layout.SingleRow || !editorCardSlackOK(m.Blank) || len(m.AddGaps) != 4 {
 		return false
 	}
 	for _, gap := range m.AddGaps {
-		if !(gap >= 9 && gap <= 12) {
+		if !(gap >= 6 && gap <= 8) {
 			return false
 		}
 	}
@@ -413,31 +427,31 @@ func (s *SelfTest) realEditorSuite() {
 	}
 	s.estep("shown window: content, client/outer bounds, DPI, work area (evidence)", true,
 		fmt.Sprintf("shown as %s; outer=%v client=%v (css %.0fx%.0f) dpi=%d work=%v; shown layout: %s", shownAs, g.Outer, g.Client, cw0, ch0, g.DPI, g.Work, m))
-	s.estep("intrinsic natural size: all three cards have 9–12px content slack (measure mode)", ierr == nil && in.W > 0 && editorCardSlackOK(in.Blank),
+	s.estep("intrinsic natural size: both framed zones have 6–10px content slack (measure mode)", ierr == nil && in.W > 0 && editorCardSlackOK(in.Blank),
 		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerCard=%v cardH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
-	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())
+	s.estep("shown window: the root does not scroll and the non-list body does not overflow", m.noScroll() && m.bodyFits(), m.String())
 	layoutRaw, layoutErr := s.driveEd(edLayoutJS, 5*time.Second)
 	var layout struct {
 		Equal     bool `json:"equal"`
 		SingleRow bool `json:"singleRow"`
 	}
 	layoutParse := json.Unmarshal(layoutRaw, &layout)
-	s.estep("left-column and Actions bottoms align within 1px and four action tools stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
+	s.estep("header+list column ends flush above the footer and the four add menus stay on one row", layoutErr == nil && layoutParse == nil && layout.Equal && layout.SingleRow, fmt.Sprintf("err=%v parse=%v layout=%s", layoutErr, layoutParse, layoutRaw))
 
 	// Inspect native Segoe UI clipping, including descendant labels hidden by text-overflow.
 	// Captured hotkey values (kbd/capture-text) are deliberately omitted from descendant checks.
 	clippingRaw, clippingErr := s.driveEd(`(function(){
  var root=document.getElementById('editor-root');
  var buttons=[].slice.call(root.querySelectorAll('button'));
- var placeholders=[].slice.call(root.querySelectorAll('.hk-field>.muted,input[placeholder],textarea[placeholder]'));
+ var placeholders=[].slice.call(root.querySelectorAll('.kc-val>.muted,input[placeholder],textarea[placeholder]'));
  var labels=[].slice.call(root.querySelectorAll('button .btn-label'));
  var nodes=buttons.concat(placeholders,labels),clipped=[];
  nodes.forEach(function(e){if(e.scrollWidth>e.clientWidth)clipped.push({text:e.getAttribute('aria-label')||e.textContent||e.getAttribute('placeholder'),scroll:e.scrollWidth,client:e.clientWidth})});
  var gaps=`+edAddSlackJS+`;
  return {clipped:clipped,buttons:buttons.length,placeholders:placeholders.length,gaps:gaps,cardGaps:`+edCardSlackJS+`,
  font:getComputedStyle(document.body).fontFamily,segoe:document.fonts&&document.fonts.check('12px "Segoe UI"'),
- viewport:innerWidth,content:root.getBoundingClientRect().width,tracks:getComputedStyle(root.querySelector('.editor-grid')).gridTemplateColumns};
+ viewport:innerWidth,content:root.getBoundingClientRect().width,tracks:getComputedStyle(root.querySelector('.ea-body')).display};
  })()`, 5*time.Second)
 	var clipping struct {
 		Clipped      []json.RawMessage `json:"clipped"`
@@ -450,13 +464,13 @@ func (s *SelfTest) realEditorSuite() {
 	clippingParse := json.Unmarshal(clippingRaw, &clipping)
 	clippingOK := clippingErr == nil && clippingParse == nil
 	s.estep("native Segoe UI: every editor button and placeholder fits (key values may ellipsize)", clippingOK && clipping.Segoe && clipping.Buttons > 0 && clipping.Placeholders > 0 && len(clipping.Clipped) == 0, fmt.Sprintf("err=%v parse=%v layout=%s", clippingErr, clippingParse, clippingRaw))
-	gapsOK := len(clipping.Gaps) == 2
+	gapsOK := len(clipping.Gaps) == 4
 	for _, gap := range clipping.Gaps {
-		gapsOK = gapsOK && gap >= 9 && gap <= 12
+		gapsOK = gapsOK && gap >= 6 && gap <= 8
 	}
-	s.estep("native Add action: both sub-column content gaps are 9–12px", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
+	s.estep("native Add action: the four always-visible add menus keep a 6–8px gap to the bar bottom", clippingOK && gapsOK, fmt.Sprintf("err=%v gaps=%v", clippingErr, clipping.Gaps))
 
-	s.estep("native Script, Add action and Actions: all card content gaps are 9–12px", clippingOK && editorCardSlackOK(clipping.CardGaps), fmt.Sprintf("err=%v cardGaps=%v", clippingErr, clipping.CardGaps))
+	s.estep("native settings header and add bar: content gaps are 6–10px", clippingOK && editorCardSlackOK(clipping.CardGaps), fmt.Sprintf("err=%v cardGaps=%v", clippingErr, clipping.CardGaps))
 
 	s.shot("1-new-natural-editor", h)
 	s.shot("1-new-natural-main-disabled", s.UI.HWND())
@@ -491,7 +505,7 @@ func (s *SelfTest) realEditorSuite() {
 	win.SetWindowPos(win.HWND(h), 0, 0, 0, 200, 150, win.SWP_NOMOVE|win.SWP_NOZORDER|win.SWP_NOACTIVATE)
 	floor, _ := s.waitSettled(5 * time.Second)
 	cw, ch, dpi := clientCSS(h)
-	s.estep("smaller: clamped at the 720×240 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
+	s.estep("smaller: clamped at the 720×240 CLIENT floor (named exception: the body may scroll) and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
 		fmt.Sprintf("client css=%.0fx%.0f dpi=%d; %s", cw, ch, dpi, floor))
 	reachRaw, reachErr := s.driveEd(edReachJS, 5*time.Second)
 	var reach struct {
@@ -515,7 +529,7 @@ func (s *SelfTest) realEditorSuite() {
 	big, _ := s.waitSettled(5 * time.Second)
 	bw, bh, _ := clientCSS(h)
 	grew := floor.M != nil && big.M != nil && big.M.ActionsListH > floor.M.ActionsListH
-	s.estep("larger (floor → whole work area): reflows, the root does not scroll and the action list takes the extra height", big.noScroll() && grew,
+	s.estep("larger (floor → whole work area): reflows, the root does not scroll, the non-list body does not overflow and the action list takes the extra height", big.noScroll() && big.bodyFits() && grew,
 		fmt.Sprintf("client css %.0fx%.0f -> %.0fx%.0f; actionsListH %.0f -> %.0f; %s", cw, ch, bw, bh, listH(floor), listH(big), big))
 	s.shot("4-existing-larger-editor", h)
 
@@ -613,7 +627,7 @@ func (s *SelfTest) captureTargeting(h uintptr) {
 	}
 	var text string
 	ok := waitFor(4*time.Second, func() bool {
-		raw, e := s.driveEd(`document.querySelector('button[data-testid="editor-hotkey-toggle"]').textContent`, 3*time.Second)
+		raw, e := s.driveEd(`document.querySelector('button[data-testid="editor-hotkey-toggle"]').closest('.kc').querySelector('.kc-val').textContent`, 3*time.Second)
 		if e != nil || json.Unmarshal(raw, &text) != nil {
 			return false
 		}

@@ -28,11 +28,11 @@ try {
   const ed = page.frameLocator('iframe[data-role=editor]');
   const frame = page.frames().find(f => f.url().includes('window=editor'));
   // Navigation hotkey: inject the native capture event, save, close/reopen and read persistence.
-  await ed.getByLabel(L('Toggle hotkey'), { exact: true }).click();
+  await ed.locator('[data-testid=editor-hotkey-toggle]').click();
   await frame.waitForFunction(()=>{const e=window.__editorTestStore.editor;return e.capturing==='toggle' && !e.capturePending() && e.curKind==='hotkey' && e.curId!==null;});
   const captureId=await frame.evaluate(()=>window.__editorTestStore.editor.curId);
   await page.evaluate(captureId => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:captureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'Up' }); }, captureId);
-  await ed.locator('.hk-field kbd').getByText('UP', {exact:true}).waitFor();
+  await ed.locator('.kc-val kbd').getByText('UP', {exact:true}).waitFor();
   await ed.getByRole('button', { name:L('Close'), exact:true }).click();
   await page.locator('.win[data-role=editor]').waitFor({state:'detached'});
   await main.getByRole('button', { name:L('Edit'), exact:true }).click();
@@ -51,7 +51,7 @@ try {
   assert.deepEqual(await ef.evaluate(() => {const e=document.querySelector('#ed-name');return [e===document.activeElement,e.value,e.selectionStart,e.selectionEnd,window.__editorTestStore.editor.dirty];}),[true,'Draft Tiếng Việt',6,11,true]);
   await page.evaluate(async language => {await window.__coverageBackend.call('settings.update',{patch:{language}});window.__coverageBackend.push('settings.changed',{fields:['language'],language});}, lang);
   await ed.locator(`html[lang=${lang}]`).waitFor();
-  // Fill a structured sample of every action and open every editable action dialog.
+  // Fill a structured sample of every action and open every inline action editor.
   const types = await ef.evaluate(() => {
    const e=window.__editorTestStore.editor;
    e.script.actions=e.catalog.map(s=>({type:s.type,x:640,y:360,key:'a',ms:100,count:2,timeout_ms:500,use_found_position:true,then:[],else:[]}));
@@ -62,17 +62,16 @@ try {
   await page.screenshot({path:path.join(out,`${lang}-all-actions.png`)});
   const dialogs=[];
   for(let i=0;i<types.length;i++) {
-   const opened=await ef.evaluate(i=>{const e=window.__editorTestStore.editor;e.selectAction(i);e.editSelected();return !!e.actionDialog;},i);
+   const opened=await ef.evaluate(async i=>{const e=window.__editorTestStore.editor;e.selectAction(i);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return !!e.actionDialog;},i);
    if(!opened) continue;
-   await ed.getByRole('dialog').waitFor();
+   await ed.locator('.action-row.selected .ea-inline').waitFor();
    if(types[i]==='key_press') {
-    await ed.getByLabel(L('Add key'),{exact:true}).fill('not-a-key');
-    await ed.getByRole('button',{name:L('Add typed key'),exact:true}).click();
-    await ed.getByRole('alert').waitFor();
+    await ed.getByLabel(L('Key sequence'),{exact:true}).fill('not-a-key');
+    await ed.locator('.ea-note.bad').waitFor();
    }
    await page.screenshot({path:path.join(out,`${lang}-action-${types[i]}-${i}.png`)});
    dialogs.push(types[i]);
-   await ed.getByRole('button',{name:L('Cancel'),exact:true}).click();
+   await ed.locator('.action-row.selected .ea-inline input,.action-row.selected .ea-inline button').first().press('Escape');
   }
   await ed.getByRole('button',{name:L('Raw JSON'),exact:true}).click();
   await ed.getByLabel(L('Script JSON')).fill('invalid');

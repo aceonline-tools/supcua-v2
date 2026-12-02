@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import css from '../app.css?raw';
+import editorCss from '../editor-a.css?raw';
 import overlay from '../components/OverlayStyle.svelte?raw';
-import keyseq from '../components/KeySequenceInput.svelte?raw';
 
 describe('layout stability rules', () => {
   it('reserves scrollbar space on every scroll container', () => {
     for (const s of ['main', '.combo-list', '.dialog-body', 'textarea']) {
       expect(css).toMatch(new RegExp(`${s.replace('.', '\\.')}[^{]*\\{scrollbar-gutter:stable`));
     }
-    expect(keyseq).toContain('scrollbar-gutter: stable');
   });
   it('uses tabular numerals and a fixed slot for readouts', () => {
     expect(css).toMatch(/body\{[^}]*font-variant-numeric:tabular-nums/);
@@ -29,15 +28,17 @@ describe('layout stability rules', () => {
         expect(css).toMatch(/\.msg-float\{position:absolute/);
     expect(css).toMatch(/\.msg-slot\{height/);
   });
-  it('the editor root never scrolls; form overflow stays reachable when clamped', () => {
-    expect(css).toMatch(/\.editor-main>\.editor-grid\{flex:1 1 0;min-height:0;grid-template-rows:minmax\(0,1fr\)\}/);
-    expect(css).toMatch(/\.editor-left\{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto\}/);
-    expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
-    expect(css).toMatch(/html\[data-measure\] \.editor-main>\.editor-grid\{flex:none/);
-    expect(css).not.toMatch(/html\[data-measure\][^{]*\.editor-left\s*\{[^}]*overflow(?:-y)?:\s*visible/); // natural measurement must not disable reachability
+  it('the editor root never scrolls; only the action list scrolls', () => {
     expect(css).toMatch(/\.editor-main\{[^}]*overflow:hidden/);
     expect(css).toMatch(/\.editor-main\{scrollbar-gutter:auto\}/); // the root never scrolls: no reserved gutter
-    expect(css).toContain('grid-template-columns:minmax(580px,600px) minmax(250px,260px)');
+    expect(css).toMatch(/\.action-list \.list\{[^}]*overflow-y:auto/);
+    expect(css).toMatch(/html\[data-measure\] \.editor-main\{height:auto;width:max-content\}/);
+    expect(editorCss).toMatch(/\.ea \.list\{[^}]*overflow-y:auto/);
+    expect(editorCss).toMatch(/\.ea-body>\*\{flex:none;min-width:840px\}/);
+  });
+  it('rows keep a constant height and add no layout shift on selection or hover', () => {
+    expect(editorCss).toMatch(/\.ea \.action-row\{[^}]*height:var\(--ea-row\)/);
+    expect(editorCss).not.toMatch(/\.action-row(\.selected|:hover)[^{]*\{[^}]*(height|padding|margin|border-width|font-weight)/);
   });
   it('never changes box metrics on selection', () => {
     expect(css).not.toMatch(/\.(nav\.active|chosen|selected)\{[^}]*(font-weight|border-width|padding|margin)/);

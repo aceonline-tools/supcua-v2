@@ -2,7 +2,7 @@ import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
 import { describeEditorAction } from './format';
 import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
-import { recordEvent, sequenceOf, type KeyPressAction } from './keySequence';
+import { DEFAULT_DELAY_MS, canonKey, recordEvent, sequenceOf, toKeyPressPayload, type KeyPressAction } from './keySequence';
 import type { Action, ActionSpec, CaptureEndReason, CloseDecision, HotkeyConflict, HotkeyField, Script } from '../api/types';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { dropIndex, insertIndex } from './reorder';
@@ -23,6 +23,7 @@ export interface ActionDialogState {
   index: number;
   action: Action;
   spec: ActionSpec;
+  base?: Action;
 }
 
 export const FIELD_LABEL = { toggle_hotkey: 'editor.fieldToggle', start_hotkey: 'editor.fieldStart', stop_hotkey: 'editor.fieldStop' } as const;
@@ -184,24 +185,38 @@ export class EditorStore {
 
   selectAction(i: number): void { this.selected = i; }
 
-  editSelected(): void {
-    const a = this.script?.actions[this.selected];
+  // Inline editing: `actionDialog` is the live draft of the selected row. Committed drafts are mirrored into the
+  // script in place (identity stays stable) so capture plumbing that targets the row keeps working.
+  private inlineFor: object | null = null;
+  // Bumped by revertInline so the inline editor drops every local draft field (typed text, delay text, errors).
+  draftRev = $state(0);
+
+  syncInline(i: number): void {
+    const a = this.script?.actions[i];
+    if (a && this.inlineFor === a) return;
+    if (this.actionDialog && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending())) void this.cancelCapture();
     const spec = this.catalog.find((c) => c.type === a?.type);
-    if (!a || !spec || spec.params.length === 0) return;
-    this.actionDialog = { index: this.selected, action: structuredClone($state.snapshot(a)), spec };
+    this.inlineFor = a ?? null;
+    if (!a || !spec || spec.params.length === 0 || (a.type === 'mouse_move' && a.source === 'found')) { this.actionDialog = null; return; }
+    this.actionDialog = { index: i, action: structuredClone($state.snapshot(a)), spec, base: structuredClone($state.snapshot(a)) };
   }
 
-  async applyActionDialog(action: Action): Promise<void> {
-    const d = this.actionDialog;
-    this.actionDialog = null;
-    if (!d || !this.script) return;
-    this.script.actions[d.index] = action;
+  async commitInline(next: Action): Promise<void> {
+    const t = this.inlineFor as Record<string, unknown> | null;
+    if (!t) return;
+    for (const k of Object.keys(t)) delete t[k];
+    Object.assign(t, next);
     await this.changed();
   }
 
-  closeActionDialog(): void {
-    this.actionDialog = null;
+  revertInline(): void {
+    const d = this.actionDialog;
+    if (!d?.base) return;
     if (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()) void this.cancelCapture();
+    const base = $state.snapshot(d.base) as Action;
+    d.action = structuredClone(base);
+    this.draftRev++;
+    void this.commitInline(structuredClone(base));
   }
 
   async deleteSelected(): Promise<void> {
@@ -308,16 +323,50 @@ export class EditorStore {
   }
 
   startCapture(field: HotkeyField): Promise<void> {
+    this.pendingKey = null;
     return this.requestStart('hotkey', field, (sessionId) => this.api.call('capture.hotkey.start', { sessionId, field }));
   }
 
-  startKeyCapture(): Promise<void> {
+  // A keyboard row is created only once its key is captured: no keyless Press / Key Down / Key Up can exist, so none can be autosaved.
+  pendingKey = $state<'key_press' | 'key_down' | 'key_up' | null>(null);
+
+  addKeyed(type: 'key_press' | 'key_down' | 'key_up'): Promise<void> {
+    this.pendingKey = type;
+    return type === 'key_press' ? this.startKeyRecording(true) : this.startKeyCapture(true);
+  }
+
+  get addingKey(): boolean { return this.pendingKey !== null && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()); }
+
+  private onPendingKey(key: string, mods?: string[] | null): void {
+    const type = this.pendingKey;
+    const n = canonKey(key);
+    if (!type || n === 'escape' || n === 'esc') { void this.cancelCapture(); return; }
+    let action: Action;
+    if (type === 'key_press') {
+      const r = recordEvent({ keys: [], mods: this.recordMods }, key, mods);
+      if (r.ignored) { this.recordNoteRef = { id: 'editor.unsupportedKey', key }; return; }
+      this.recordMods = r.mods;
+      if (!r.keys.length) return;
+      action = toKeyPressPayload({ type: 'key_press' } as KeyPressAction, r.keys, DEFAULT_DELAY_MS);
+    } else {
+      action = { type, key: n };
+    }
+    this.pendingKey = null;
+    this.capturing = null;
+    this.capturingOp = null;
+    void this.stopAndResume({ id: this.curId ?? undefined });
+    void this.insert(action);
+  }
+
+  startKeyCapture(pending = false): Promise<void> {
+    if (!pending) this.pendingKey = null;
     return this.requestStart('key', 'key', (sessionId) => this.api.call('capture.key.start', { sessionId }));
   }
 
   // Records a key sequence into the open key_press dialog; the host keeps streaming key-downs
   // until Esc / Stop, and global hotkeys stay suspended for the whole capture.
-  startKeyRecording(): Promise<void> {
+  startKeyRecording(pending = false): Promise<void> {
+    if (!pending) this.pendingKey = null;
     this.recordMods = [];
     this.recordNoteRef = null;
     return this.requestStart('key', 'keys', (sessionId) => this.api.call('capture.key.start', { sessionId }));
@@ -329,6 +378,7 @@ export class EditorStore {
 
   // Cancels the most recent capture request (queued or active); later requests are unaffected.
   cancelCapture(): Promise<void> {
+    this.pendingKey = null;
     if (!this.capturing && this.pendingStarts === 0) return Promise.resolve();
     const sid = this.sessionId;
     const target = this.pendingStarts > 0 ? this.lastReqOp : this.capturingOp ?? this.curOp;
@@ -402,6 +452,7 @@ export class EditorStore {
   }
 
   private onCaptureKey(key: string, mods?: string[] | null): void {
+    if (this.pendingKey && this.curKind === 'key' && (this.capturing === 'key' || this.capturing === 'keys') && this.capturingOp === this.curOp) { this.onPendingKey(key, mods); return; }
     if (this.curKind === 'key' && this.capturing === 'keys' && this.capturingOp === this.curOp) { this.onRecordKey(key, mods); return; }
     if (this.curKind !== 'key' || this.capturing !== 'key' || this.capturingOp !== this.curOp) return;
     if (this.actionDialog) this.actionDialog.action.key = key;

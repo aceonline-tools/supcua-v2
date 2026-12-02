@@ -102,7 +102,9 @@ import { describeKeyPress } from '../lib/keySequence';
 
 function describe(a: Action): string {
   switch (a.type) {
-    case 'mouse_move': return `Mouse Move → (${a.x ?? 0}, ${a.y ?? 0})`;
+    case 'mouse_move': return a.source === 'found' ? 'Mouse Move → found position' : `Mouse Move → (${a.x ?? 0}, ${a.y ?? 0})`;
+    case 'wait_for_image': return `Wait For Image (timeout: ${a.timeout_ms ?? 0}ms)`;
+    case 'if_image': return `If Image (then: ${a.then?.length ?? 0}, else: ${a.else?.length ?? 0})`;
     case 'key_press': return describeKeyPress(a);
     case 'key_down': return `Key Down: ${a.key ?? ''}`;
     case 'key_up': return `Key Up: ${a.key ?? ''}`;

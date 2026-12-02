@@ -1,0 +1,588 @@
+[
+  {
+    "type": "wait_for_image",
+    "image": "target.png",
+    "timeout_ms": 5000,
+    "use_found_position": true
+  },
+  {
+    "type": "mouse_move",
+    "source": "found",
+    "offset_x": 12,
+    "offset_y": 24
+  },
+  {
+    "type": "if_image",
+    "image": "target.png",
+    "then": [
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      },
+      {
+        "type": "mouse_left_click"
+      }
+    ],
+    "else": [
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      },
+      {
+        "type": "delay",
+        "ms": 100
+      }
+    ]
+  },
+  {
+    "type": "key_press",
+    "keys": [
+      {
+        "key": "A",
+        "mods": [
+          "Ctrl"
+        ]
+      },
+      {
+        "key": "B"
+      },
+      {
+        "key": "C"
+      }
+    ],
+    "key_delay_ms": 50
+  },
+  {
+    "type": "loop",
+    "count": 3
+  },
+  {
+    "type": "mouse_left_click"
+  },
+  {
+    "type": "delay",
+    "ms": 100
+  },
+  {
+    "type": "loop_end"
+  },
+  {
+    "type": "lock_keyboard"
+  },
+  {
+    "type": "unlock_keyboard"
+  }
+]

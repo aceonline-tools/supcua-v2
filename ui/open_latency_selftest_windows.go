@@ -433,7 +433,7 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 				okAll = false
 			}
 			if m, merr := s.edMetrics(); merr != nil || m.M == nil || !m.noScroll() || !m.layoutOK() {
-				step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no root scroll, equal column bottoms, one-row tools, 9–12px card/sub-column slack)", kind, i), false, fmt.Sprint(merr, " ", m))
+				step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no root scroll, flush column bottom, one-row add menus, 6–10px zone slack)", kind, i), false, fmt.Sprint(merr, " ", m))
 				okAll = false
 			}
 			if i == 0 {

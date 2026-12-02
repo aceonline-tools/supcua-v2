@@ -72,7 +72,7 @@ describe('rendered buttons all contain an svg icon', () => {
     expectIcons('licence', 1);
   });
 
-  it('editor, action dialog, raw JSON, discard and conflict dialogs', async () => {
+  it('editor, inline editing, raw JSON, discard and conflict dialogs', async () => {
     host = document.createElement('div');
     document.body.replaceChildren(host);
     const mock = new MockBackend();
@@ -81,23 +81,22 @@ describe('rendered buttons all contain an svg icon', () => {
     await settle();
     const ed = store.editor;
     expectIcons('editor', 25);
-    for (let i = 0; i < ed.script!.actions.length && !ed.actionDialog; i++) { ed.selectAction(i); ed.editSelected(); }
-    await settle();
-    expect(host.querySelector('#ad-title')).not.toBeNull();
-    expectIcons('action dialog', 25);
-    ed.closeActionDialog();
+    for (let i = 0; i < ed.script!.actions.length && !ed.actionDialog; i++) { ed.selectAction(i); await settle(); }
+    expect(host.querySelector('.ea-inline')).not.toBeNull();
+    expectIcons('inline action editor', 25);
     const at = ed.script!.actions.findIndex((a) => a.type === 'key_press');
     ed.script!.actions[at] = { type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }, { key: 'b' }], key_delay_ms: 50 };
-    ed.selectAction(at);
-    ed.editSelected();
+    ed.selectAction(at === 0 ? 1 : 0);
     await settle();
-    expect(host.querySelectorAll('.keyseq .chip').length).toBe(2);
-    expectIcons('key sequence dialog', 25);
+    ed.selectAction(at);
+    await settle();
+    expect(host.querySelector('input[aria-label="Key sequence"]')).not.toBeNull();
+    expectIcons('inline key sequence', 25);
     await ed.startKeyRecording();
     await settle();
     expect(host.querySelector('button[aria-label="Stop recording"]')).not.toBeNull();
     expectIcons('key sequence recording', 25);
-    ed.closeActionDialog();
+    await ed.cancelCapture();
     await settle();
     ed.openRaw();
     await settle();
