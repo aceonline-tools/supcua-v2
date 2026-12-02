@@ -64,6 +64,7 @@ export interface MsgParams {
   'editor.buttonStorePos': {};
   'editor.buttonUnlockKeyboard': {};
   'editor.buttonUnlockMouse': {};
+  'editor.captureHint': {};
   'editor.capturePosition': { key: string | number };
   'editor.clickKey': {};
   'editor.conflictBody': { field: string | number; hotkey: string | number; name: string | number };

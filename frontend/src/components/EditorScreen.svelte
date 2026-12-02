@@ -233,7 +233,7 @@
           <label><input type="radio" value="toggle" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeyToggle')}</label>
           <label><input type="radio" value="separate" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeySeparate')}</label>
         </div>
-        <div class="ea-keys" class:sep={sc.hotkey_mode === 'separate'} title={t('editor.hotkeyHint')}>
+        <div class="ea-keys" class:sep={sc.hotkey_mode === 'separate'} title={t('editor.captureHint')}>
           {#if sc.hotkey_mode === 'toggle'}
             <KeyCapture label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" display={hk('toggle') ? formatHotkey(hk('toggle')) : ''} capturing={ed.capturing === 'toggle'}
               onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} />
@@ -302,7 +302,7 @@
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
       {:else}
-        {@const msg = ed.actionDialog && note.text ? note.text : t('editor.hotkeyHint')}
+        {@const msg = ed.actionDialog && note.text ? note.text : t('editor.captureHint')}
         <span class="ea-note ellip" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>

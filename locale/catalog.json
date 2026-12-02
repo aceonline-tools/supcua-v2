@@ -531,7 +531,8 @@
   "vi": "Click ô hotkey rồi bấm tổ hợp phím.",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.hotkeyMode": {
   "en": "Hotkey Mode:",
@@ -2594,6 +2595,13 @@
  "editor.recordingShort": {
   "en": "Recording… Esc",
   "vi": "Đang ghi… Esc",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.captureHint": {
+  "en": "Press Capture, then your shortcut.",
+  "vi": "Bấm Lấy rồi nhấn tổ hợp phím.",
   "scope": [
    "web"
   ]
