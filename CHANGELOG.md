@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.10.1...v1.11.0) (2026-12-02)
+
+
+### Features
+
+* list-first script editor with inline editing and grouped add menus ([#69](https://github.com/aceonline-tools/supcua-v2/issues/69)) ([17d5c9a](https://github.com/aceonline-tools/supcua-v2/commit/17d5c9aa6f0311e5c8343805655d99a8eb950656))
+
 ## [1.10.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.10.0...v1.10.1) (2026-11-30)
 
 
