@@ -56,7 +56,7 @@ const edLayoutJS = `(function(){
 const edMetricsJS = `(function(){var m=window.__editorMetrics?window.__editorMetrics():null;var root=document.getElementById('editor-root');
 var cols=` + edCardSlackJS + `;
 var de=document.documentElement;
-return {m:m,blank:cols,layout:` + edLayoutJS + `,addGaps:` + edAddSlackJS + `,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
+return {m:m,body:(function(){var b=root&&root.querySelector(':scope > .ea-body');return b?[b.scrollWidth,b.clientWidth,b.scrollHeight,b.clientHeight]:null})(),blank:cols,layout:` + edLayoutJS + `,addGaps:` + edAddSlackJS + `,root:root?[root.scrollWidth,root.clientWidth,root.scrollHeight,root.clientHeight]:null,doc:[de.scrollWidth,de.clientWidth,de.scrollHeight,de.clientHeight],
 font:getComputedStyle(document.body).fontFamily,segoe:document.fonts?document.fonts.check('12px "Segoe UI"'):null}})()`
 
 // edIntrinsicJS reads the same values in the page's own measure mode (data-measure on <html>, the
@@ -143,6 +143,7 @@ type edMetrics struct {
 		CssH         float64 `json:"cssH"`
 	} `json:"m"`
 	Blank  []float64 `json:"blank"`
+	Body   []float64 `json:"body"`
 	Layout *struct {
 		Equal     bool `json:"equal"`
 		SingleRow bool `json:"singleRow"`
@@ -159,7 +160,17 @@ func (m edMetrics) noScroll() bool {
 	return in(m.Root) && in(m.Doc)
 }
 
+// bodyFits is the supported-size contract: the non-list body (settings header + add bar + list card) neither
+// scrolls nor overflows; only the action list may scroll. The 720x240 floor is the one named exception
+// (it uses noScroll alone: the body is a scrollport there by design).
+func (m edMetrics) bodyFits() bool {
+	return len(m.Body) == 4 && m.Body[0] <= m.Body[1]+1 && m.Body[2] <= m.Body[3]+1
+}
+
 func (m edMetrics) layoutOK() bool {
+	if !m.bodyFits() {
+		return false
+	}
 	if m.Layout == nil || !m.Layout.Equal || !m.Layout.SingleRow || !editorCardSlackOK(m.Blank) || len(m.AddGaps) != 4 {
 		return false
 	}
@@ -419,7 +430,7 @@ func (s *SelfTest) realEditorSuite() {
 	s.estep("intrinsic natural size: both framed zones have 6–10px content slack (measure mode)", ierr == nil && in.W > 0 && editorCardSlackOK(in.Blank),
 		fmt.Sprintf("err=%v natural=%.0fx%.0f blankPerCard=%v cardH=%v actionsListH=%.0f actionCardH=%.0f font=%q segoeAvailable=%v",
 			ierr, in.W, in.H, in.Blank, in.ColH, in.ActionsListH, in.ActionCardH, in.Font, in.Segoe != nil && *in.Segoe))
-	s.estep("shown window: the root does not scroll", m.noScroll(), m.String())
+	s.estep("shown window: the root does not scroll and the non-list body does not overflow", m.noScroll() && m.bodyFits(), m.String())
 	layoutRaw, layoutErr := s.driveEd(edLayoutJS, 5*time.Second)
 	var layout struct {
 		Equal     bool `json:"equal"`
@@ -494,7 +505,7 @@ func (s *SelfTest) realEditorSuite() {
 	win.SetWindowPos(win.HWND(h), 0, 0, 0, 200, 150, win.SWP_NOMOVE|win.SWP_NOZORDER|win.SWP_NOACTIVATE)
 	floor, _ := s.waitSettled(5 * time.Second)
 	cw, ch, dpi := clientCSS(h)
-	s.estep("smaller: clamped at the 720×240 CLIENT floor and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
+	s.estep("smaller: clamped at the 720×240 CLIENT floor (named exception: the body may scroll) and the root does not scroll", cw >= float64(bridge.MinCssW)-1 && ch >= float64(bridge.MinCssH)-1 && floor.noScroll(),
 		fmt.Sprintf("client css=%.0fx%.0f dpi=%d; %s", cw, ch, dpi, floor))
 	reachRaw, reachErr := s.driveEd(edReachJS, 5*time.Second)
 	var reach struct {
@@ -518,7 +529,7 @@ func (s *SelfTest) realEditorSuite() {
 	big, _ := s.waitSettled(5 * time.Second)
 	bw, bh, _ := clientCSS(h)
 	grew := floor.M != nil && big.M != nil && big.M.ActionsListH > floor.M.ActionsListH
-	s.estep("larger (floor → whole work area): reflows, the root does not scroll and the action list takes the extra height", big.noScroll() && grew,
+	s.estep("larger (floor → whole work area): reflows, the root does not scroll, the non-list body does not overflow and the action list takes the extra height", big.noScroll() && big.bodyFits() && grew,
 		fmt.Sprintf("client css %.0fx%.0f -> %.0fx%.0f; actionsListH %.0f -> %.0f; %s", cw, ch, bw, bh, listH(floor), listH(big), big))
 	s.shot("4-existing-larger-editor", h)
 

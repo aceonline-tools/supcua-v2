@@ -9,7 +9,6 @@
   "src/components/LicenseScreen.svelte",
   "src/components/UpdateDialog.svelte",
   "src/components/DeleteDialog.svelte",
-  "src/components/HotkeyInput.svelte",
   "src/components/HotkeyRecorder.svelte",
   "src/components/Toggle.svelte",
   "src/components/TextSetting.svelte",

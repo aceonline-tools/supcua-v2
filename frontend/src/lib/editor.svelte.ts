@@ -188,6 +188,9 @@ export class EditorStore {
   // Inline editing: `actionDialog` is the live draft of the selected row. Committed drafts are mirrored into the
   // script in place (identity stays stable) so capture plumbing that targets the row keeps working.
   private inlineFor: object | null = null;
+  // Bumped by revertInline so the inline editor drops every local draft field (typed text, delay text, errors).
+  draftRev = $state(0);
+
   syncInline(i: number): void {
     const a = this.script?.actions[i];
     if (a && this.inlineFor === a) return;
@@ -212,6 +215,7 @@ export class EditorStore {
     if (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()) void this.cancelCapture();
     const base = $state.snapshot(d.base) as Action;
     d.action = structuredClone(base);
+    this.draftRev++;
     void this.commitInline(structuredClone(base));
   }
 

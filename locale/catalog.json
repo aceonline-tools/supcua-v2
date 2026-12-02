@@ -74,7 +74,8 @@
  "common.pressKeys": {
   "en": "Press keys… (Esc to cancel)",
   "vi": "Bấm phím… (Esc để hủy)",
-  "tight": true
+  "tight": true,
+  "pending": "retired-by-list-first-editor"
  },
  "common.record": {
   "en": "Record",

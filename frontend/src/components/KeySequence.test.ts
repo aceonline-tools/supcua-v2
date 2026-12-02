@@ -139,7 +139,7 @@ describe('existing capture behaviour is unchanged', () => {
     expect(store.editor.capturing).toBeNull();
   });
 
-  it('hotkey capture (HotkeyInput) still sets the hotkey and ends', async () => {
+  it('hotkey capture still sets the hotkey and ends', async () => {
     await store.editor.startCapture('toggle');
     await settle();
     mock.push('capture.hotkey', { capture_id: mock.currentCaptureId, field: 'toggle', hotkey: { modifiers: ['ctrl'], key: 'f9' }, display: 'Ctrl + F9' });
@@ -189,5 +189,56 @@ describe('recording lifecycle and focus', () => {
     q('.action-row.selected').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     await settle();
     expect(document.activeElement).toBe(seq());
+  });
+});
+
+describe('inline draft reset, recording notes and the key limit', () => {
+  it('Esc restores a valid edited delay to the value from when the row was selected', async () => {
+    await openRow({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });
+    await set(delay(), '90');
+    expect(keyAt(3).key_delay_ms).toBe(90);
+    store.editor.revertInline(); await settle();
+    expect(keyAt(3).key_delay_ms).toBe(80);
+    expect(delay().value).toBe('80');
+  });
+
+  it('Esc restores an invalid delay text and a rejected typed sequence', async () => {
+    await openRow({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });
+    await set(delay(), '9999');
+    expect(note()).toContain('Delay must be');
+    await set(seq(), 'a, nosuchkey');
+    store.editor.revertInline(); await settle();
+    expect(delay().value).toBe('80');
+    expect(chips()).toEqual(['A', 'B']);
+    expect(seq().getAttribute('aria-invalid')).toBe('false');
+    expect(note()).not.toContain('Delay must be');
+    expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });
+  });
+
+  it('typing more than 32 strokes is rejected: nothing commits, the limit is shown, the old action stays', async () => {
+    await openRow({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });
+    await set(seq(), Array.from({ length: 33 }, () => 'a').join(', '));
+    expect(note()).toContain('Maximum keys reached.');
+    expect(seq().getAttribute('aria-invalid')).toBe('true');
+    expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });
+    await set(seq(), Array.from({ length: 32 }, () => 'a').join(', '));
+    expect(keyAt(3).keys).toHaveLength(32);
+    expect(note()).not.toContain('Maximum keys reached.');
+  });
+
+  it('a rejected recorded key shows its note visibly', async () => {
+    await openRow(null);
+    await click(q('button[aria-label="Record keys"]'));
+    mock.pushKey('f24x', []); await settle();
+    expect(note()).toMatch(/Unsupported key ignored/);
+  });
+
+  it('a key recorded past the cap is ignored, stops the recording and shows the maximum-keys note', async () => {
+    await openRow({ type: 'key_press', keys: Array.from({ length: 32 }, () => ({ key: 'a' })), key_delay_ms: 50 });
+    await store.editor.startKeyRecording(); await settle();
+    mock.pushKey('b', []); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toHaveLength(32);
+    expect(note()).toContain('Maximum keys reached.');
   });
 });

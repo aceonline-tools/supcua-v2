@@ -79,9 +79,18 @@
   let note = $state({ text: '', bad: false });
   const onnote = (text: string, bad: boolean) => { if (note.text !== text || note.bad !== bad) note = { text, bad }; };
   let listEl = $state<HTMLElement>();
+  // The selected row's description when its one-line cell cuts it: shown in full in the footer (no hover needed).
+  let cutLabel = $state('');
   let toolbarEl = $state<HTMLElement>();
 
   $effect(() => { if (sc) ed.syncInline(ed.selected); });
+  $effect(() => {
+    void ed.selected; void ed.labels; void i18n.lang; void ed.actionDialog?.action;
+    requestAnimationFrame(() => {
+      const cut = listEl?.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip, .action-row.selected .ea-seq');
+      cutLabel = cut && cut.scrollWidth > cut.clientWidth + 1 && ed.selected >= 0 ? rowLabel(ed.selected) : '';
+    });
+  });
   $effect(() => { void ed.selected; if (listEl) queueMicrotask(() => listEl?.querySelector('.action-row.selected')?.scrollIntoView?.({ block: 'nearest' })); });
 
   async function add(item: Item) {
@@ -302,8 +311,8 @@
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
       {:else}
-        {@const msg = ed.actionDialog && note.text ? note.text : t('editor.captureHint')}
-        <span class="ea-note ellip" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
+        {@const msg = ed.actionDialog && note.text && note.bad ? note.text : cutLabel || (ed.actionDialog && note.text) || t('editor.captureHint')}
+        <span class="ea-note" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>
     </div>

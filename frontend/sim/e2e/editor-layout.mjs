@@ -58,6 +58,7 @@ try {
     assert.equal(nAdd.length, 4); assert.ok(nAdd.every((g) => inRange(g, 6, 8)) && Math.max(...nAdd) - Math.min(...nAdd) <= 1, JSON.stringify(nAdd));
     const nReach = await frame().evaluate(NATIVE.edReachJS), nMetrics = await frame().evaluate(NATIVE.edMetricsJS);
     assert.ok(nReach.checked > 0 && nReach.unreachable.length === 0, JSON.stringify(nReach));
+    assert.ok(nMetrics.body && nMetrics.body[0] <= nMetrics.body[1] + 1 && nMetrics.body[2] <= nMetrics.body[3] + 1, 'non-list body overflows ' + nMetrics.body);
     assert.ok(nMetrics.layout.equal && nMetrics.layout.singleRow && nMetrics.addGaps.length === 4, JSON.stringify(nMetrics.layout));
     await shell.screenshot({ path: path.join(out, `${lang}-${screen}-${scaling}-30.png`) });
 
@@ -115,9 +116,18 @@ try {
     if (screen === 'fhd' && scaling === 100) await shell.screenshot({ path: path.join(out, `${lang}-key-press-recording.png`) });
     await page.keyboard.press('Escape'); await settle();
 
+    // a description the row cell cuts is shown in full in the footer, readable without hover; the footer never clips its text
+    const longKeys = Array.from({ length: 32 }, () => ({ key: 'a', mods: ['ctrl', 'shift'] }));
+    await s.setActions([{ type: 'key_press', keys: longKeys, key_delay_ms: 50 }, ...fixture5()]);
+    await ed.locator('.action-row').first().click({ position: { x: 150, y: 14 } }); await settle();
+    const foot = await frame().evaluate(() => { const n = document.querySelector('.ea-foot .ea-note'); return { clipped: n.scrollHeight > n.clientHeight + 1 && getComputedStyle(n).overflowY !== 'auto', text: n.textContent, h: document.querySelector('.ea-foot').getBoundingClientRect().height }; });
+    assert.ok(/ctrl\+shift\+a/i.test(foot.text), 'cut description is not shown in full in the footer: ' + foot.text.slice(0, 40));
+    assert.equal(foot.clipped, false, 'footer note clips its text (it must wrap or scroll, never hide)');
+    assert.ok(foot.h >= 30);
+
     // reopening and a New Script keep the same measured size
     await s.close(); await s.open();
-    assert.equal(await shell.getAttribute('data-outer'), outer, 'reopen changes the window');
+    assert.equal(await shell.getAttribute('data-outer'), outer, 'reopen changes the window ' + [screen, scaling].join('/'));
     assert.deepEqual(s.errors, []);
     rec.outer = outer; rec.native = { nIntrinsic, nSlack, nAdd, nLayout };
     evidence.push(rec);
