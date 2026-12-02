@@ -97,16 +97,19 @@ it.each(['en', 'vi'] as const)('retains the %s close-dialog reason after the toa
   store.editor.keepEditing(); await closing;
 });
 
-it('memoizes Vietnamese labels across per-row reads and preserves the English array', () => {
-  store.editor.script!.actions = Array.from({ length: 1000 }, () => ({ type: 'delay', ms: 1 }));
-  i18n.set('vi'); const labels = store.editor.labels;
+it('memoizes Vietnamese labels across per-row reads and preserves the English array', async () => {
+  // A store with no mounted screen: this test is about label memoization, not about rendering 1000 rows.
+  const bare = await editorStore(new MockBackend(), 's3');
+  bare.editor.script!.actions = Array.from({ length: 1000 }, () => ({ type: 'delay', ms: 1 }));
+  i18n.set('vi'); const labels = bare.editor.labels;
   expect(labels).toHaveLength(1000);
-  for (let row = 0; row < 1000; row++) expect(store.editor.labels).toBe(labels);
-  store.editor.script!.actions[0].ms = 2;
-  expect(store.editor.labels[0]).toBe('Chờ: 2ms');
-  expect(store.editor.labels).not.toBe(labels);
-  i18n.set('en'); const english = store.editor.labels;
-  for (let row = 0; row < 1000; row++) expect(store.editor.labels).toBe(english);
+  for (let row = 0; row < 1000; row++) expect(bare.editor.labels).toBe(labels);
+  bare.editor.script!.actions[0].ms = 2;
+  expect(bare.editor.labels[0]).toBe('Chờ: 2ms');
+  expect(bare.editor.labels).not.toBe(labels);
+  i18n.set('en'); const english = bare.editor.labels;
+  for (let row = 0; row < 1000; row++) expect(bare.editor.labels).toBe(english);
+  bare.dispose();
 });
 
 it('keeps the inline row title type-only as parameters change', async () => {
