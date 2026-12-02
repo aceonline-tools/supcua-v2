@@ -82,7 +82,7 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	if !step(name+": reopen", err == nil, fmt.Sprint(err)) {
 		return
 	}
-	raw, err := s.driveEd(`['start','stop'].map(l=>document.querySelector('button[data-testid="editor-hotkey-'+l+'"]').textContent)`, 5*time.Second)
+	raw, err := s.driveEd(`['start','stop'].map(l=>document.querySelector('button[data-testid="editor-hotkey-'+l+'"]').closest('.kc').querySelector('.kc-val').textContent)`, 5*time.Second)
 	var values []string
 	json.Unmarshal(raw, &values)
 	if !step(name+": UP/DOWN retained on reopen", err == nil && len(values) == 2 && strings.Contains(strings.ToUpper(values[0]), "UP") && strings.Contains(strings.ToUpper(values[1]), "DOWN"), string(raw)) {

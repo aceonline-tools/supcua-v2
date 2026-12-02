@@ -70,6 +70,7 @@ export interface MsgParams {
   'editor.conflictOverride': { name: string | number };
   'editor.createGroup': { name: string | number };
   'editor.delayRange': { max: string | number };
+  'editor.deleteRow': {};
   'editor.discardChanges': {};
   'editor.discardHint': {};
   'editor.dismissSaveError': {};
@@ -87,6 +88,10 @@ export interface MsgParams {
   'editor.hotkeyConflict': {};
   'editor.hotkeyHint': {};
   'editor.hotkeyMode': {};
+  'editor.imageIf': {};
+  'editor.imageWait': {};
+  'editor.insertAfter': { n: number };
+  'editor.insertEnd': {};
   'editor.invalidJSON': {};
   'editor.keepEditing': {};
   'editor.key': {};
@@ -98,6 +103,7 @@ export interface MsgParams {
   'editor.keyUp': {};
   'editor.keyboard': {};
   'editor.keys': {};
+  'editor.listEmpty': {};
   'editor.loading': {};
   'editor.lock': {};
   'editor.loop': {};
@@ -108,9 +114,11 @@ export interface MsgParams {
   'editor.maximumKeys': {};
   'editor.mouse': {};
   'editor.move': {};
+  'editor.moveDownRow': {};
   'editor.moveFound': {};
   'editor.moveKeyDown': { key: string | number };
   'editor.moveKeyUp': { key: string | number };
+  'editor.moveUpRow': {};
   'editor.moveXY': { x: string | number; y: string | number };
   'editor.ms': {};
   'editor.name': {};
@@ -132,6 +140,8 @@ export interface MsgParams {
   'editor.rawJSON': {};
   'editor.recordKeys': {};
   'editor.recording': {};
+  'editor.recordingHotkey': {};
+  'editor.recordingShort': {};
   'editor.removeKey': { key: string | number };
   'editor.runMode': {};
   'editor.saveBadRequest': {};
@@ -156,6 +166,7 @@ export interface MsgParams {
   'editor.script': {};
   'editor.scriptJSON': {};
   'editor.separateHint': {};
+  'editor.seqPlaceholder': {};
   'editor.start': {};
   'editor.startLoop': {};
   'editor.stop': {};

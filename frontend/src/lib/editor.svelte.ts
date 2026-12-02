@@ -23,6 +23,7 @@ export interface ActionDialogState {
   index: number;
   action: Action;
   spec: ActionSpec;
+  base?: Action;
 }
 
 export const FIELD_LABEL = { toggle_hotkey: 'editor.fieldToggle', start_hotkey: 'editor.fieldStart', stop_hotkey: 'editor.fieldStop' } as const;
@@ -184,24 +185,34 @@ export class EditorStore {
 
   selectAction(i: number): void { this.selected = i; }
 
-  editSelected(): void {
-    const a = this.script?.actions[this.selected];
+  // Inline editing: `actionDialog` is the live draft of the selected row. Committed drafts are mirrored into the
+  // script in place (identity stays stable) so capture plumbing that targets the row keeps working.
+  private inlineFor: object | null = null;
+  syncInline(i: number): void {
+    const a = this.script?.actions[i];
+    if (a && this.inlineFor === a) return;
+    if (this.actionDialog && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending())) void this.cancelCapture();
     const spec = this.catalog.find((c) => c.type === a?.type);
-    if (!a || !spec || spec.params.length === 0) return;
-    this.actionDialog = { index: this.selected, action: structuredClone($state.snapshot(a)), spec };
+    this.inlineFor = a ?? null;
+    if (!a || !spec || spec.params.length === 0 || (a.type === 'mouse_move' && a.source === 'found')) { this.actionDialog = null; return; }
+    this.actionDialog = { index: i, action: structuredClone($state.snapshot(a)), spec, base: structuredClone($state.snapshot(a)) };
   }
 
-  async applyActionDialog(action: Action): Promise<void> {
-    const d = this.actionDialog;
-    this.actionDialog = null;
-    if (!d || !this.script) return;
-    this.script.actions[d.index] = action;
+  async commitInline(next: Action): Promise<void> {
+    const t = this.inlineFor as Record<string, unknown> | null;
+    if (!t) return;
+    for (const k of Object.keys(t)) delete t[k];
+    Object.assign(t, next);
     await this.changed();
   }
 
-  closeActionDialog(): void {
-    this.actionDialog = null;
+  revertInline(): void {
+    const d = this.actionDialog;
+    if (!d?.base) return;
     if (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()) void this.cancelCapture();
+    const base = $state.snapshot(d.base) as Action;
+    d.action = structuredClone(base);
+    void this.commitInline(structuredClone(base));
   }
 
   async deleteSelected(): Promise<void> {

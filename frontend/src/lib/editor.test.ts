@@ -192,20 +192,46 @@ describe('actions', () => {
     expect(store.editor.labels[0]).toBe('Mouse Move → (640, 360)');
   });
 
-  it('inserts after the selection and edits through the dialog', async () => {
+  it('inserts after the selection and edits inline: the draft commits through to the script and its label', async () => {
     store.editor.selectAction(4);
     await store.editor.addDelay();
     expect(store.editor.script?.actions[5]).toEqual({ type: 'delay', ms: 100 });
-    store.editor.editSelected();
+    store.editor.syncInline(store.editor.selected);
     expect(store.editor.actionDialog?.spec.type).toBe('delay');
-    await store.editor.applyActionDialog({ type: 'delay', ms: 250 });
+    await store.editor.commitInline({ type: 'delay', ms: 250 });
     expect(store.editor.script?.actions[5].ms).toBe(250);
     expect(store.editor.labels[5]).toBe('Delay: 250ms');
   });
 
-  it('click actions have no parameter dialog', async () => {
+  it('syncInline alone never rewrites the action or saves (selecting a row is not an edit)', async () => {
+    const before = JSON.stringify(store.editor.script?.actions);
+    const saves = count('editor.save');
+    for (let i = 0; i < store.editor.script!.actions.length; i++) { store.editor.selectAction(i); store.editor.syncInline(i); }
+    expect(JSON.stringify(store.editor.script?.actions)).toBe(before);
+    expect(count('editor.save')).toBe(saves);
+  });
+
+  it('revertInline restores the row as it was when selected, and Esc-style revert commits the original', async () => {
+    store.editor.selectAction(4);
+    await store.editor.addDelay();
+    store.editor.syncInline(store.editor.selected);
+    await store.editor.commitInline({ type: 'delay', ms: 999 });
+    expect(store.editor.script?.actions[5].ms).toBe(999);
+    store.editor.revertInline();
+    await Promise.resolve();
+    expect(store.editor.script?.actions[5].ms).toBe(100);
+    expect(store.editor.actionDialog?.action.ms).toBe(100);
+  });
+
+  it('click actions have no inline parameters', async () => {
     store.editor.selectAction(2);
-    store.editor.editSelected();
+    store.editor.syncInline(2);
+    expect(store.editor.actionDialog).toBeNull();
+  });
+
+  it('a mouse move from a found image has no inline parameters', async () => {
+    store.editor.script!.actions[0] = { type: 'mouse_move', source: 'found' } as never;
+    store.editor.syncInline(0);
     expect(store.editor.actionDialog).toBeNull();
   });
 });

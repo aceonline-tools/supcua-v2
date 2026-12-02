@@ -130,30 +130,21 @@ strong{font-weight:400}
 .editor-main{height:100%;display:flex;flex-direction:column;overflow:hidden;padding:10px 14px 8px}
 .editor-main{scrollbar-gutter:auto}
 .editor-main>*{flex:none}
-.editor-main>.editor-grid{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
 .editor-loading{padding:14px}
 .head-text{flex:1;min-width:0;contain:inline-size}
 .editor-main .page-head{margin-bottom:8px}
 .indicator{white-space:nowrap;font-size:12px;line-height:16px;color:var(--danger)}
 .indicator.ok{color:var(--green)}
-.editor-grid{display:grid;grid-template-columns:minmax(580px,600px) minmax(250px,260px);gap:8px;overflow-x:auto;overflow-y:hidden}
-.editor-grid>*{min-width:0;min-height:0}
-.editor-left{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-y:auto}
-.script-col,.add-col{flex:none;min-width:0}
 .script-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .script-fields>.field{min-width:0;margin:3px 0}
 .script-fields>.enabled-field{display:flex;align-items:center;gap:8px}
 .script-fields>.enabled-field>label{margin:0}
-.add-col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:start;gap:4px 12px}
-.add-col>h3{grid-column:1/-1}
-.add-column{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:stretch}
 .action-section+.action-section{border-top:1px solid var(--line);padding-top:4px}
 .keyboard-section .inline{gap:4px}
 .keyboard-section .button-grid{gap:4px}
 .wait-section .inline{row-gap:4px;column-gap:4px}
 .wait-section .side{flex-basis:auto;width:auto}
 .key-column .wait-section .loop-row .input{flex:1;width:auto;min-width:36px}
-.add-col .button-grid>button:has(>.icon){padding-left:5px}
 .hotkey-pair{display:flex;gap:8px}
 .hotkey-pair>.inline{flex:1;min-width:0;gap:3px}
 .hotkey-pair .hk{min-width:0}
@@ -162,7 +153,6 @@ html[data-measure],html[data-measure] body,html[data-measure] #app{height:auto}
 html[data-measure] body{overflow:visible}
 html[data-measure] .editor-main{height:auto;width:max-content}
 html[data-measure][data-measure-fit] .editor-main{width:var(--measure-w)}
-html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 /* Actions never contributes its list length to the intrinsic grid height. */
 .action-list{contain:size}
 /* end intrinsic measurement */
@@ -177,13 +167,6 @@ html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 .hk .link{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
 .hk-field{text-align:left;display:flex;align-items:center;cursor:pointer;width:100%}
 .hk-field.capturing,.input.invalid{border-color:var(--accent)}
-.builder section{margin-bottom:6px}
-.builder h3{margin-bottom:4px}
-.builder .side{margin:0;width:44px;font-size:14px;line-height:20px}
-.builder button{padding:1px 5px;font-size:12px;line-height:18px}
-.builder .input{padding:1px 8px;width:auto}
-.builder .inline{flex-wrap:wrap}
-.builder .inline .input{flex:1;min-width:36px}
 .button-grid>button{min-width:0}
 .button-grid>button>.btn-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .button-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -193,8 +176,6 @@ html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 .action-list .list{flex:1 1 0;height:0;min-height:var(--row-h);overflow-y:auto}
 .action-row{display:flex;align-items:center;gap:10px;padding:2px 10px;min-height:var(--row-h);border-bottom:1px solid var(--line);font-size:14px;line-height:var(--lh);cursor:default}
 .num{font:12px/16px ui-monospace,Consolas,monospace;color:var(--muted);font-variant-numeric:tabular-nums}
-.action-tools{display:flex;flex-wrap:nowrap;gap:4px;padding:8px 6px;flex:none}
-.action-tools button{font-size:12px;padding:1px 4px;min-width:0;flex:1 1 auto;gap:3px}
 .editor-foot{display:flex;align-items:center;margin-top:8px}
 /* action drag reorder */
 .action-list .list{position:relative}
@@ -203,15 +184,6 @@ html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 .list.dragging,.list.dragging .grip{cursor:grabbing;user-select:none}
 .drop-line{position:absolute;left:0;right:0;height:3px;margin-top:-1px;background:var(--accent);pointer-events:none;z-index:1}
 /* end action drag reorder */
-/* insertion caret */
-.caret-line{position:absolute;left:10px;right:10px;height:2px;margin-top:-1px;background:var(--accent);pointer-events:none;z-index:1;animation:caret-blink 1s steps(1,end) infinite}
-.caret-line::before,.caret-line::after{content:"";position:absolute;top:-3px;width:2px;height:8px;background:inherit}
-.caret-line::before{left:0}
-.caret-line::after{right:0}
-@keyframes caret-blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.caret-line{animation:none}}
-.action-list .list.empty{min-height:var(--row-h)}
-/* end insertion caret */
 /* group combobox */
 .combo{position:relative}
 .combo-list{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;padding:2px 0;list-style:none;max-height:168px;overflow-y:auto;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);z-index:10}
@@ -223,7 +195,6 @@ html[data-measure] .editor-main>.editor-grid{flex:none;grid-template-rows:auto}
 /* icons */
 .icon{flex:none;vertical-align:middle}
 button:has(>.icon){display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.builder button:has(>.icon),.action-tools button:has(>.icon){gap:4px}
 .nav:has(>.icon){justify-content:flex-start;gap:10px}
 .sidebar.collapsed .nav:has(>.icon){justify-content:center;gap:0}
 .side-toggle:has(>.icon){gap:0}
@@ -261,16 +232,12 @@ button.switch:has(>.icon){display:block}
 .hk-field>.icon{flex:none}
 
 /* Block inputs avoid font-dependent inline baseline space in the Script card. */
-.script-col .field>.input,.script-col .combo>.input{display:block}
 
 /* Keep Clear visible in paired captures; only key values may ellipsize. */
 .hotkey-pair .hk-field{padding-right:52px}
 .hotkey-pair .hk:not(:has(>.link)) .hk-field{padding-right:8px}
 
 /* Let real controls end both action sub-columns at the card inset. */
-.add-column>.action-section:last-child>section:last-child{margin-bottom:0}
-.mouse-column .button-grid>button{padding:1px 3px}
-.mouse-column .button-grid>button:has(>.icon){padding-left:3px;gap:2px}
 
 /* Main page only; paint changes preserve boxes and scrollbar geometry. */
 .main-content{display:contents}
@@ -279,17 +246,9 @@ button.switch:has(>.icon){display:block}
 .script-fields>.field{margin-top:1px;margin-bottom:1px}
 .script-fields>.run-mode-field,.script-fields>.hotkey-mode-field{display:flex;align-items:center;gap:6px}
 .script-fields>.run-mode-field>.lbl,.script-fields>.hotkey-mode-field>.lbl{margin-bottom:0}
-.script-card>.small{margin-top:4px}
-.add-column{gap:2px}
-.add-col .button-grid{gap:2px 4px}
-.add-col section{margin-bottom:4px}
-.add-col .action-section+.action-section{padding-top:3px}
 
 /* Shared title convention: decorative icons align with the title line box. */
 .editor-main h1,.editor-main h3{display:flex;align-items:center;gap:6px}
 .editor-main h1>.icon,.editor-main h3>.icon{flex:none}
 
 /* Balance real Mouse controls against the taller Keyboard/Wait/Lock stack. */
-.mouse-column>.action-section{display:flex;flex:1;min-height:0}
-.mouse-column>.action-section>section{display:flex;flex-direction:column;flex:1;min-height:0}
-.mouse-column section>.button-grid{flex:1;grid-auto-rows:var(--ctl-h);align-content:space-between}

@@ -109,14 +109,14 @@ it('memoizes Vietnamese labels across per-row reads and preserves the English ar
   for (let row = 0; row < 1000; row++) expect(store.editor.labels).toBe(english);
 });
 
-it('keeps action titles type-only as parameters change', () => {
+it('keeps the inline row title type-only as parameters change', async () => {
   const ed = store.editor;
-  ed.script!.actions = [{ type: 'key_down', key: 'a' }]; ed.selectAction(0); ed.editSelected(); flushSync();
-  expect(host.querySelector('#ad-title')?.textContent).toBe('Edit: key_down');
-  i18n.set('vi'); flushSync(); const title = host.querySelector('#ad-title')?.textContent;
-  expect(title).toBe('Sửa: Giữ phím');
+  ed.script!.actions = [{ type: 'key_down', key: 'a' }]; ed.selectAction(0); flushSync(); await Promise.resolve(); flushSync();
+  expect(host.querySelector('.ea-inline .ea-type')?.textContent).toBe('Key Down');
+  i18n.set('vi'); flushSync(); const title = host.querySelector('.ea-inline .ea-type')?.textContent;
+  expect(title).toBe('Giữ phím');
   ed.actionDialog!.action.key = 'b'; flushSync();
-  expect(host.querySelector('#ad-title')?.textContent).toBe(title);
+  expect(host.querySelector('.ea-inline .ea-type')?.textContent).toBe(title);
 });
 
 it.each(['en', 'vi'] as const)('exposes Windows self-test editor hooks in %s', async lang => {

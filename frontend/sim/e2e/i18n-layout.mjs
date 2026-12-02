@@ -216,7 +216,7 @@ async function editorMatrix(ctx, vp, scaling, kind) {
         const {i18n}=await import('/src/i18n/index.ts');i18n.set(lang);
         const e=window.__store.editor;
         document.querySelector('#editor-root')?.removeAttribute('inert');
-        e.actionDialog=null;e.raw=null;e.conflicts=null;e.discardPrompt=null;e.saveError=null;e.selected=0;
+        e.actionDialog=null;e.raw=null;e.conflicts=null;e.discardPrompt=null;e.saveError=null;e.selected=-1;
         e.script.hotkey_mode=surface.separate?'separate':'toggle';
         e.script.actions=[...e.catalog.map(s=>({type:s.type,x:640,y:360,key:'a',ms:100,count:2,timeout_ms:500,use_found_position:true,then:[],else:[]})),{type:'loop_end'},{type:'loop',count:0},{type:'mouse_move',source:'found'}];
         if(surface.counts){const a=e.script.actions.find(a=>a.type==='if_image');a.then=Array.from({length:12},()=>({type:'delay',ms:100}));a.else=Array.from({length:123},()=>({type:'delay',ms:100}));}
@@ -224,7 +224,7 @@ async function editorMatrix(ctx, vp, scaling, kind) {
         // image descriptions and found-position source, and has a different loop label.
         const {describeEditorAction}=await import('/src/lib/format.ts');
         i18n.set('en');e.englishLabels=e.script.actions.map(describeEditorAction);i18n.set(lang);
-        if(surface.type){const i=e.script.actions.findIndex(a=>a.type===surface.type);e.selectAction(i);e.editSelected();}
+        if(surface.type){const i=e.script.actions.findIndex(a=>a.type===surface.type);e.selectAction(i);}
         if(surface.raw) await e.openRaw();
         if(surface.conflict)e.conflicts=[{scriptId:'s2',field:'start',name:'Shield refresh',hotkey:{modifiers:['ctrl'],key:'a'}}];
         if(surface.discard){e.discardOpen=true;e.discardFailure=null;}
@@ -233,17 +233,20 @@ async function editorMatrix(ctx, vp, scaling, kind) {
       await settle(page);
       await page.evaluate(()=>{for(const e of [document.scrollingElement,...document.querySelectorAll('*')]){e.scrollTop=0;e.scrollLeft=0;}if(document.querySelector('.modal-back'))document.querySelector('#editor-root').setAttribute('inert','');});
       const active=await page.evaluate(()=>document.querySelector('[role=dialog],[role=alertdialog]')?.getAttribute('aria-labelledby'));
-      if((surface.type && surface.type!=='loop_end')||surface.raw||surface.conflict||surface.discard) {
+      if(surface.raw||surface.conflict||surface.discard) {
         if(!active) throw new Error(`Missing driven dialog: ${surface.id}`);
       }
-      const actionRows=await page.evaluate(()=>[...document.querySelectorAll('.action-row .ellip')].map((el,i)=>{
-        const r=document.createRange();r.selectNodeContents(el);const text=r.getBoundingClientRect();
-        return {type:window.__store.editor.script.actions[i].type,text:el.textContent,textLeft:text.left,textRight:text.right,textWidth:text.width,viewportWidth:innerWidth};
+      const inlineOpen=await page.evaluate(()=>!!document.querySelector('.ea-inline'));
+      if(surface.type && surface.type!=='loop_end' && !inlineOpen) throw new Error(`Missing inline editor: ${surface.id}`);
+      const actionRows=await page.evaluate(()=>[...document.querySelectorAll('.action-row')].flatMap(row=>{
+        const el=row.querySelector('.ea-cell > .ellip');if(!el)return [];
+        const i=Number(row.dataset.index),r=document.createRange();r.selectNodeContents(el);const text=r.getBoundingClientRect();
+        return [{type:window.__store.editor.script.actions[i].type,text:el.textContent,textLeft:text.left,textRight:text.right,textWidth:text.width,viewportWidth:innerWidth}];
       }));
-      if(actionRows.length!==types.length+3)throw new Error(`Missing action rows: ${surface.id}`);
+      if(actionRows.length!==types.length+3-(inlineOpen?1:0))throw new Error(`Missing action rows: ${surface.id}`);
       const violations=await page.evaluate(async()=>{
         const {scanLayout}=await import('/src/lib/layoutScan.ts');
-        const targets=document.querySelector('.modal-back')?['.dialog-body','.dialog-footer']:['.action-row','.action-tools button','.add-col button','.script-col .field','.editor-foot'];
+        const targets=document.querySelector('.modal-back')?['.dialog-body','.dialog-footer']:['.action-row','.ea-toolbar button','.ea-menu button','.ea-head .input','.ea-head button','.ea-head .lbl','.ea-foot'];
         const out=[];
         const scan=(target,root)=>{
           const all=[...document.querySelectorAll('*')];

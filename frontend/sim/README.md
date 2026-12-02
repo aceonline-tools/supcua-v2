@@ -21,6 +21,8 @@ Requires `git`, `tar`, Node 26 and network access for the first run. Ctrl+C stop
 
 On first run, for each tag: `git archive <tag> frontend` into `sim/.cache/<tag>/`, `npm ci` with that tag's own lockfile, then the cached copy's `src/api/mock.ts` seed is rewritten (18 scripts in 4 groups, system theme, the tag as the version). Each copy runs its own Vite dev server on ports 5701-5703 (the page is on 5700; set `SIM_PORT` to move all four). The dev server keeps the MockBackend, which a production build strips. The cache is git-ignored; delete `sim/.cache` to rebuild. Tags are read from the local clone (fetched from `origin` if missing). Mock state resets when you switch versions.
 
+The working tree (`current`) is seeded the same way, plus realistic bodies for the editor: `Defense buff` carries the 30-action fixture in `sim/e2e/fixtures.json` (image waits, found-position moves, key presses, nested loops, locks) and `Shield refresh` its first 5 actions, so the list-first editor can be reviewed and fit-tested with a full list. `sim/e2e/editor-lib.mjs` is the shared headless harness of the editor e2e scripts (`editor-layout`, `editor-interactions`, `editor-shots`, `save-notice`).
+
 ## Tests
 
 `npm run sim:test` runs the sizing tests, built from the `dpisize_test.go` vectors at v1.2.3 and v1.3.0 plus the 984x661 data point. They are separate from `npm test` (whose `include` is `src/**`) and from `npm run check` (tsconfig `include` is `src/**`), so neither is affected.

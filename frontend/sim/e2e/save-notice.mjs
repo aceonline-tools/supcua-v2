@@ -40,7 +40,7 @@ try {
           await page.locator('.win[data-role="editor"][data-state="open"]').waitFor();
           const before = await editor.boundingBox();
           const footerBefore = await ed.locator('.editor-foot').boundingBox();
-          const cardsBefore = await ed.locator('.editor-grid').evaluate(e => [...e.children].map(c => c.getBoundingClientRect().toJSON()));
+          const cardsBefore = await ed.locator('.ea-body').evaluate(e => [...e.children, document.querySelector('.ea-foot')].map(c => c.getBoundingClientRect().toJSON()));
           const closeBefore = await ed.getByRole('button', { name: L('Close'), exact: true }).boundingBox();
           await ed.getByRole('button', { name: L('Close'), exact: true }).click();
           await ed.getByRole('alertdialog', { name: L('Unsaved Changes') }).waitFor();
@@ -50,16 +50,18 @@ try {
             const notice = document.querySelector('.save-toast');
             const rect = notice.getBoundingClientRect();
             const reason = notice.querySelector('.save-reason');
+            const listRect = document.querySelector('.ea .list').getBoundingClientRect();
             const overlaps = [...document.querySelectorAll('button,input,a,select,textarea,[role=button],[tabindex]')].filter(button => {
               const b = button.getBoundingClientRect();
-              return !notice.contains(button) && b.width > 0 && b.height > 0 && rect.left < b.right && rect.right > b.left && rect.top < b.bottom && rect.bottom > b.top;
+              const scrolledOut = button.closest('.list') && (b.bottom > listRect.bottom + .5 || b.top < listRect.top - .5);
+              return !scrolledOut && !notice.contains(button) && b.width > 0 && b.height > 0 && rect.left < b.right && rect.right > b.left && rect.top < b.bottom && rect.bottom > b.top;
             }).map(button => button.getAttribute('aria-label') || button.id || button.textContent.trim());
             return {
               overlaps, rect: rect.toJSON(), title: notice.title, text: reason.textContent,
               ellipsizes: getComputedStyle(reason).textOverflow === 'ellipsis' && getComputedStyle(reason).whiteSpace === 'nowrap',
               viewport: { width: innerWidth, height: innerHeight },
-              header: document.querySelector('.page-head').getBoundingClientRect().toJSON(),
-              occupiedHeader: [...document.querySelectorAll('.page-head h1,.page-head p,.page-head .indicator')].map(el => {
+              header: document.querySelector('.ea-foot').getBoundingClientRect().toJSON(),
+              occupiedHeader: [...document.querySelectorAll('.ea-foot .indicator,.ea-foot [data-testid=editor-raw-json],.ea-foot .primary')].map(el => {
                 const range = document.createRange();
                 range.selectNodeContents(el);
                 return { text: el.textContent, rect: range.getBoundingClientRect().toJSON() };
@@ -71,10 +73,9 @@ try {
           assert.equal(withDialog.title, withDialog.text, 'tooltip contains full reason');
           assert.equal(withDialog.ellipsizes, true);
           assert.ok(withDialog.rect.left >= 0 && withDialog.rect.right <= withDialog.viewport.width && withDialog.rect.top >= 0 && withDialog.rect.bottom <= withDialog.viewport.height, 'toast stays inside editor');
-          assert.ok(withDialog.rect.top >= withDialog.header.top && withDialog.rect.bottom <= withDialog.header.bottom, 'toast uses header whitespace only');
+          assert.ok(withDialog.rect.top >= withDialog.header.top && withDialog.rect.bottom <= withDialog.header.bottom, 'toast stays inside its footer slot');
           for (const { text, rect } of withDialog.occupiedHeader) {
-            // The name's block spans the header width; its text is on the second line below the toast.
-            assert.ok(!(withDialog.rect.left < rect.right && withDialog.rect.right > rect.left && withDialog.rect.top < rect.bottom && withDialog.rect.bottom > rect.top), `toast avoids header text: ${text}`);
+                        assert.ok(!(withDialog.rect.left < rect.right && withDialog.rect.right > rect.left && withDialog.rect.top < rect.bottom && withDialog.rect.bottom > rect.top), `toast avoids footer controls: ${text}`);
           }
           assert.equal(await ed.locator('.dialog-body p').first().textContent(), withDialog.text, 'dialog has same reason');
           assert.deepEqual(await editor.boundingBox(), before, 'editor bounds unchanged');
@@ -84,7 +85,7 @@ try {
           await ed.getByRole('button', { name: L('Keep editing'), exact: true }).click();
           await ed.getByRole('alertdialog').waitFor({ state: 'hidden' });
           const alone = await geometry();
-          assert.deepEqual(await ed.locator('.editor-grid').evaluate(e => [...e.children].map(c => c.getBoundingClientRect().toJSON())), cardsBefore, 'toast does not change card bounds');
+          assert.deepEqual(await ed.locator('.ea-body').evaluate(e => [...e.children, document.querySelector('.ea-foot')].map(c => c.getBoundingClientRect().toJSON())), cardsBefore, 'toast does not change zone bounds');
           assert.deepEqual(alone.overlaps, [], 'toast alone must not intersect any underlying button, input or link');
           await page.screenshot({ path: path.join(shots, `save-toast-${mode}-${clamped ? "clamped" : "fhd"}-${reason}-${scaling}.png`) });
           await ed.getByRole('button', { name: L('Dismiss save error') }).click();
@@ -99,7 +100,7 @@ try {
     }
   }
   fs.writeFileSync(path.join(shots, 'results.json'), JSON.stringify(results, null, 2));
-  console.log('PASS: 24 Toggle/Separate FHD/clamped cases; short/long floating toasts avoid controls and header text; editor/footer/Close bounds unchanged at 100%, 125% and 150%');
+  console.log('PASS: 24 Toggle/Separate FHD/clamped cases; short/long floating toasts avoid controls and footer text; editor/footer/Close bounds unchanged at 100%, 125% and 150%');
 } finally {
   await browser.close();
 }

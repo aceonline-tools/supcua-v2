@@ -1,6 +1,34 @@
 // Icon data copied from Lucide v1.82.0 (https://lucide.dev), ISC license; see icons.LICENSE.
 // Each value is the inner markup of a 24x24 stroke icon.
+const comp = (base: string, badge: string) => `<g transform="scale(.76)" stroke-width="2.6">${base}</g><g transform="translate(12.4 12.4) scale(.47)" stroke-width="4.4">${badge}</g>`;
+const MOUSE_L = '<path d="M12 7.318V10"/><path d="M5 10v5a7 7 0 0 0 14 0V9c0-3.527-2.608-6.515-6-7"/><circle cx="7" cy="4" r="2"/>';
+const MOUSE_R = '<path d="M12 7.318V10"/><path d="M19 10v5a7 7 0 0 1-14 0V9c0-3.527 2.608-6.515 6-7"/><circle cx="17" cy="4" r="2"/>';
+const MOUSE = '<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>';
+const KEYBOARD = '<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>';
+const IMAGE = '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>';
+const B_DBL = '<path d="M7 3v18"/><path d="M17 3v18"/>';
+const B_DOWN = '<path d="M12 3v17"/><path d="m5 13 7 7 7-7"/>';
+const B_UP = '<path d="M12 21V4"/><path d="m5 11 7-7 7 7"/>';
+const B_LOCK = '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+const B_OPEN = '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
+const B_CLOCK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>';
+const B_ASK = '<path d="M8.5 8.5a3.6 3.6 0 1 1 5.2 3.2c-1.2.7-1.7 1.4-1.7 2.8"/><path d="M12 20h.01"/>';
 export const icons = {
+  'mouse-left-dbl': comp(MOUSE_L, B_DBL),
+  'mouse-right-dbl': comp(MOUSE_R, B_DBL),
+  'mouse-left-down': comp(MOUSE_L, B_DOWN),
+  'mouse-right-down': comp(MOUSE_R, B_DOWN),
+  'mouse-left-up': comp(MOUSE_L, B_UP),
+  'mouse-right-up': comp(MOUSE_R, B_UP),
+  'mouse-lock': comp(MOUSE, B_LOCK),
+  'mouse-unlock': comp(MOUSE, B_OPEN),
+  'keyboard-lock': comp(KEYBOARD, B_LOCK),
+  'keyboard-unlock': comp(KEYBOARD, B_OPEN),
+  'key-down': comp(KEYBOARD, B_DOWN),
+  'key-up': comp(KEYBOARD, B_UP),
+  'image-wait': comp(IMAGE, B_CLOCK),
+  'image-if': comp(IMAGE, B_ASK),
+
   'arrow-down': '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
   'arrow-down-to-line': '<path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/>',
   'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',

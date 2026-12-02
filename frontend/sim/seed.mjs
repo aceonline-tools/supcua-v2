@@ -21,7 +21,7 @@ const ROWS = `
       s('d4','Anti-idle','Utility','Ctrl + Alt + A','infinite'),`;
 
 /** Rewrites the cached copy's mock seed only: 18 scripts in 4 groups, system theme, the tag as version. */
-export function seedMockSource(source, version, file = 'mock.ts') {
+export function seedMockSource(source, version, file = 'mock.ts', bodies = null) {
   let t = source;
   const steps = [
     [/scripts: \[\n[\s\S]*?\n    \],\n    settings/, `scripts: [${ROWS}\n    ],\n    settings`],
@@ -30,6 +30,10 @@ export function seedMockSource(source, version, file = 'mock.ts') {
     ["global_active: true, running_id: '', running_name: ''", "global_active: true, running_id: 'c1', running_name: 'Auto attack'"],
     ["version: 'v1.0.28'", `version: '${version}'`],
   ];
+  if (bodies) {
+    steps.push(["actions: structuredClone(SAMPLE_ACTIONS) };", `actions: structuredClone((SIM_BODIES as Record<string, Action[]>)[id] ?? SAMPLE_ACTIONS) };`]);
+    steps.push(["const SAMPLE_ACTIONS: Action[] = [", `const SIM_BODIES = ${JSON.stringify(bodies)};\nconst SAMPLE_ACTIONS: Action[] = [`]);
+  }
   for (const [from, to] of steps) {
     const next = t.replace(from, to);
     if (next === t) throw new Error(`mock seed: pattern not found in ${file}: ${String(from).slice(0, 40)}`);

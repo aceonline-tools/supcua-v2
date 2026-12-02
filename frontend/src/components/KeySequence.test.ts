@@ -12,24 +12,20 @@ let store: AppStore;
 let host: HTMLElement;
 const settle = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); flushSync(); };
 const q = <T extends HTMLElement>(sel: string) => host.querySelector<T>(sel)!;
-const chips = () => Array.from(host.querySelectorAll('.chip kbd')).map((e) => e.textContent);
 const click = async (el: HTMLElement) => { el.click(); await settle(); };
 const keyAt = (i: number) => store.editor.script!.actions[i] as KeyPressAction;
+const seq = () => q<HTMLInputElement>('input[aria-label="Key sequence"]');
+const delay = () => q<HTMLInputElement>('input[aria-label="Delay between keys (ms):"]');
+const note = () => q('.ea-note').textContent ?? '';
+const set = async (el: HTMLInputElement, v: string) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); await settle(); };
+const chips = () => seq().value.split(' → ').filter(Boolean);
 const cid = () => (mock as unknown as { activeCap: { id: number } }).activeCap.id;
 
-async function openDialog(action: KeyPressAction | null) {
+async function openRow(action: KeyPressAction | null) {
   if (action) store.editor.script!.actions[3] = action as never;
-  store.editor.selected = 3;
-  store.editor.editSelected();
+  store.editor.selectAction(3);
   await settle();
 }
-const ok = () => Array.from(host.querySelectorAll<HTMLButtonElement>('.dialog-footer button')).find((b) => b.textContent!.includes('OK'))!;
-const type = async (text: string) => {
-  const input = q<HTMLInputElement>('input[aria-label="Add key"]');
-  input.value = text;
-  input.dispatchEvent(new Event('input', { bubbles: true }));
-  await click(q('button[aria-label="Add typed key"]'));
-};
 
 beforeEach(async () => {
   host = document.createElement('div');
@@ -40,76 +36,70 @@ beforeEach(async () => {
   await settle();
 });
 
-describe('key sequence dialog', () => {
-  it('a legacy single key shows one chip and saves back as legacy {type,key}', async () => {
-    await openDialog(null);
+describe('inline key sequence editor', () => {
+  it('a legacy single key shows its key and selecting the row never rewrites the action', async () => {
+    await openRow(null);
     expect(chips()).toEqual(['1']);
-    await click(ok());
+    expect(keyAt(3)).toEqual({ type: 'key_press', key: '1' });
+    store.editor.selectAction(4); await settle();
+    store.editor.selectAction(3); await settle();
     expect(keyAt(3)).toEqual({ type: 'key_press', key: '1' });
   });
 
-  it('loads a multi-key action as chips and saves the exact contract payload', async () => {
-    await openDialog({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 80 });
+  it('loads a multi-key action and saves the exact contract payload when edited', async () => {
+    await openRow({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 80 });
     expect(chips()).toEqual(['Ctrl+Shift+A', 'B']);
-    expect(q('.seq-preview').textContent).toContain('Ctrl+Shift+A → B');
-    expect(q<HTMLInputElement>('#ap-key-delay').value).toBe('80');
-    await click(ok());
-    expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 80 });
+    expect(delay().value).toBe('80');
+    await set(delay(), '90');
+    expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 90 });
   });
 
-  it('adds by typing, removes and reorders', async () => {
-    await openDialog(null);
-    await type('Alt+F4');
-    await type('Enter');
-    expect(chips()).toEqual(['1', 'Alt+F4', 'Enter']);
-    await click(q('button[aria-label="Move Enter up"]'));
-    expect(chips()).toEqual(['1', 'Enter', 'Alt+F4']);
-    await click(q('button[aria-label="Remove 1"]'));
-    expect(chips()).toEqual(['Enter', 'Alt+F4']);
-    await click(ok());
+  it('edits by typing a sequence: a legacy action becomes the multi-key payload', async () => {
+    await openRow(null);
+    await set(seq(), '1 → Alt+F4 → Enter');
+    expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: '1' }, { key: 'f4', mods: ['alt'] }, { key: 'enter' }], key_delay_ms: 50 });
+    await set(seq(), 'Enter, Alt+F4');
     expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'enter' }, { key: 'f4', mods: ['alt'] }], key_delay_ms: 50 });
   });
 
-  it('flags an unknown typed key and adds nothing', async () => {
-    await openDialog(null);
-    await type('nosuchkey');
-    expect(chips()).toEqual(['1']);
-    expect(host.textContent).toContain('Unknown key');
+  it('flags an unknown typed key and leaves the action untouched', async () => {
+    await openRow(null);
+    await set(seq(), '1, nosuchkey');
+    expect(note()).toContain('Unknown key');
+    expect(seq().getAttribute('aria-invalid')).toBe('true');
+    expect(keyAt(3)).toEqual({ type: 'key_press', key: '1' });
   });
 
-  it('blocks an empty list and a bad delay inline', async () => {
-    await openDialog(null);
-    await click(q('button[aria-label="Remove 1"]'));
-    expect(host.textContent).toContain('Add at least one key.');
-    expect(ok().disabled).toBe(true);
-    await type('a');
-    expect(ok().disabled).toBe(false);
-    const d = q<HTMLInputElement>('#ap-key-delay');
+  it('blocks an empty list and a bad delay inline and does not save them', async () => {
+    await openRow(null);
+    await set(seq(), '');
+    expect(note()).toContain('Add at least one key.');
+    expect(keyAt(3)).toEqual({ type: 'key_press', key: '1' });
+    await set(seq(), 'a');
+    expect(keyAt(3)).toEqual({ type: 'key_press', key: 'a' });
+    await set(seq(), 'a, b');
+    const saved = JSON.stringify(keyAt(3));
     for (const v of ['5001', '-1', '', '1.5']) {
-      d.value = v;
-      d.dispatchEvent(new Event('input', { bubbles: true }));
-      await settle();
-      expect(ok().disabled, v).toBe(true);
-      expect(host.textContent).toContain('Delay must be');
+      await set(delay(), v);
+      expect(note(), v).toContain('Delay must be');
+      expect(JSON.stringify(keyAt(3)), v).toBe(saved);
     }
-    d.value = '0';
-    d.dispatchEvent(new Event('input', { bubbles: true }));
-    await settle();
-    expect(ok().disabled).toBe(false);
+    await set(delay(), '0');
+    expect(keyAt(3)).toMatchObject({ key_delay_ms: 0 });
   });
 
-  it('caps at 32 keys', async () => {
-    await openDialog({ type: 'key_press', keys: Array.from({ length: 32 }, () => ({ key: 'a' })), key_delay_ms: 50 });
+  it('caps at 32 keys: recording is disabled at the cap', async () => {
+    await openRow({ type: 'key_press', keys: Array.from({ length: 32 }, () => ({ key: 'a' })), key_delay_ms: 50 });
     expect(chips()).toHaveLength(32);
-    expect(q<HTMLButtonElement>('button[aria-label="Add typed key"]').disabled).toBe(true);
     expect(q<HTMLButtonElement>('button[aria-label="Record keys"]').disabled).toBe(true);
   });
 
   it('records keys in order with modifiers, and Esc stops without recording it', async () => {
-    await openDialog(null);
+    await openRow(null);
     await click(q('button[aria-label="Record keys"]'));
     await settle();
     expect(store.editor.capturing).toBe('keys');
+    expect(note()).toContain('Recording');
     expect(mock.calls.filter((c) => c.method === 'capture.key.start')).toHaveLength(1);
     for (const key of ['ctrl', 'x', 'y']) { mock.push('capture.key', { capture_id: cid(), key }); await settle(); }
     expect(chips()).toEqual(['1', 'Ctrl+X', 'Y']);
@@ -122,7 +112,7 @@ describe('key sequence dialog', () => {
   });
 
   it('records modifiers from the host flags: held across keys, released between', async () => {
-    await openDialog(null);
+    await openRow(null);
     await click(q('button[aria-label="Record keys"]'));
     mock.pushKey('ctrl', ['ctrl']); await settle();
     mock.pushKey('x', ['ctrl']); await settle();
@@ -132,7 +122,7 @@ describe('key sequence dialog', () => {
   });
 
   it('the Stop button ends recording', async () => {
-    await openDialog(null);
+    await openRow(null);
     await click(q('button[aria-label="Record keys"]'));
     await click(q('button[aria-label="Stop recording"]'));
     expect(store.editor.capturing).toBeNull();
@@ -162,30 +152,29 @@ describe('existing capture behaviour is unchanged', () => {
 describe('recording lifecycle and focus', () => {
   const calls = (m: string) => mock.calls.filter((c) => c.method === m).length;
 
-  it('a start queued behind the dialog closing never leaves a live capture', async () => {
-    await openDialog(null);
+  it('a start queued behind the row being deselected never leaves a live capture', async () => {
+    await openRow(null);
     void store.editor.startKeyRecording();
-    store.editor.closeActionDialog();
+    store.editor.selectAction(5);
     await settle();
     await settle();
     expect(store.editor.capturing).toBeNull();
     expect(calls('capture.key.start')).toBe(calls('capture.stop'));
   });
 
-  it('submitting while a start is queued also cancels it', async () => {
-    await openDialog(null);
+  it('deleting the row while a start is queued also cancels it', async () => {
+    await openRow(null);
     void store.editor.startKeyRecording();
-    await click(ok());
+    await store.editor.deleteSelected();
     await settle();
     expect(store.editor.capturing).toBeNull();
     expect(calls('capture.key.start')).toBe(calls('capture.stop'));
   });
 
-  it('Esc ends a recording even when no dialog is open', async () => {
-    await openDialog(null);
+  it('Esc ends a recording', async () => {
+    await openRow(null);
     await click(q('button[aria-label="Record keys"]'));
     expect(store.editor.capturing).toBe('keys');
-    store.editor.actionDialog = null;
     mock.pushKey('x', []);
     await settle();
     expect(store.editor.capturing).toBe('keys');
@@ -195,8 +184,10 @@ describe('recording lifecycle and focus', () => {
     expect(calls('capture.stop')).toBe(1);
   });
 
-  it('the sequence dialog focuses its first control', async () => {
-    await openDialog(null);
-    expect(document.activeElement).toBe(q('input[aria-label="Add key"]'));
+  it('Enter on the selected key-press row focuses its sequence field', async () => {
+    await openRow(null);
+    q('.action-row.selected').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await settle();
+    expect(document.activeElement).toBe(seq());
   });
 });

@@ -1,60 +1,151 @@
 <script lang="ts">
-  import { t } from '../i18n';
+  import { tick } from 'svelte';
+  import { t, i18n } from '../i18n';
   import Icon from './Icon.svelte';
   import Toggle from './Toggle.svelte';
   import type { IconName } from '../lib/icons';
   import type { AppStore } from '../lib/store.svelte';
-  import type { HotkeyField } from '../api/types';
+  import type { Action, HotkeyField } from '../api/types';
   import { gapAt, dropIndex, scrollStep } from '../lib/reorder';
   import GroupCombobox from './GroupCombobox.svelte';
-  import HotkeyInput from './HotkeyInput.svelte';
-  import ActionDialog from './ActionDialog.svelte';
+  import KeyCapture from './KeyCapture.svelte';
+  import { formatHotkey } from '../lib/format';
+  import ActionInline from './ActionInline.svelte';
   import RawEditorDialog from './RawEditorDialog.svelte';
   import ConflictDialog from './ConflictDialog.svelte';
   import DiscardDialog from './DiscardDialog.svelte';
+  import '../editor-a.css';
   let { store }: { store: AppStore } = $props();
   const ed = $derived(store.editor);
   const enabledLabel = $derived(t('editor.enabled').replace(/\s*[:：]\s*$/, ''));
+  const stripColon = (s: string) => s.replace(/\s*[:：]\s*$/, '');
   const groupNames = $derived(ed.groups);
   const sc = $derived(ed.script);
   const num = (i: number) => String(i + 1).padStart(2, '0');
-  const mouseButtons = $derived<[string, string, IconName][]>([
-    [t('editor.buttonLeftClick'), 'mouse_left_click', 'mouse-left'], [t('editor.buttonRightClick'), 'mouse_right_click', 'mouse-right'], [t('editor.buttonLeftDouble'), 'mouse_left_double', 'mouse-pointer-click'],
-    [t('editor.buttonRightDouble'), 'mouse_right_double', 'mouse-pointer-click'], [t('editor.buttonLeftDown'), 'mouse_left_down', 'arrow-down-to-line'], [t('editor.buttonRightDown'), 'mouse_right_down', 'arrow-down-to-line'],
-    [t('editor.buttonLeftUp'), 'mouse_left_up', 'arrow-up-from-line'], [t('editor.buttonRightUp'), 'mouse_right_up', 'arrow-up-from-line'], [t('editor.buttonStorePos'), 'mouse_store_pos', 'map-pin'], [t('editor.buttonMoveStored'), 'mouse_move_stored', 'locate-fixed'],
-  ]);
-  const locks = $derived<[string, string, IconName][]>([
-    [t('editor.buttonLockMouse'), 'lock_mouse', 'mouse-off'], [t('editor.buttonUnlockMouse'), 'unlock_mouse', 'mouse'], [t('editor.buttonLockKeyboard'), 'lock_keyboard', 'keyboard-off'], [t('editor.buttonUnlockKeyboard'), 'unlock_keyboard', 'keyboard'],
-  ]);
   const hk = (field: HotkeyField) => (field === 'toggle' ? sc?.toggle_hotkey : field === 'start' ? sc?.start_hotkey : sc?.stop_hotkey);
+  const captureKey = $derived(store.settings?.capture_hotkey ?? 'P');
+
+  const ICONS: Record<string, IconName> = {
+    mouse_move: 'move', mouse_left_click: 'mouse-left', mouse_right_click: 'mouse-right', mouse_left_double: 'mouse-left-dbl', mouse_right_double: 'mouse-right-dbl',
+    mouse_left_down: 'mouse-left-down', mouse_right_down: 'mouse-right-down', mouse_left_up: 'mouse-left-up', mouse_right_up: 'mouse-right-up',
+    mouse_store_pos: 'map-pin', mouse_move_stored: 'locate-fixed', key_press: 'keyboard', key_down: 'key-down', key_up: 'key-up',
+    delay: 'timer', loop: 'repeat', loop_end: 'circle-stop', wait_for_image: 'image-wait', if_image: 'image-if',
+    lock_mouse: 'mouse-lock', unlock_mouse: 'mouse-unlock', lock_keyboard: 'keyboard-lock', unlock_keyboard: 'keyboard-unlock',
+  };
+  type Item = { label: string; icon: IconName; make: () => Action };
+  const simple = (label: string, type: string): Item => ({ label, icon: ICONS[type], make: () => ({ type }) });
+  const menus = $derived<{ id: string; title: string; icon: IconName; items: Item[] }[]>([
+    { id: 'mouse', title: t('editor.mouse'), icon: 'mouse', items: [
+      { label: t('editor.move'), icon: ICONS.mouse_move, make: () => ({ type: 'mouse_move', x: ed.mouse.x, y: ed.mouse.y }) },
+      simple(t('editor.buttonLeftClick'), 'mouse_left_click'), simple(t('editor.buttonRightClick'), 'mouse_right_click'),
+      simple(t('editor.buttonLeftDouble'), 'mouse_left_double'), simple(t('editor.buttonRightDouble'), 'mouse_right_double'),
+      simple(t('editor.buttonLeftDown'), 'mouse_left_down'), simple(t('editor.buttonRightDown'), 'mouse_right_down'),
+      simple(t('editor.buttonLeftUp'), 'mouse_left_up'), simple(t('editor.buttonRightUp'), 'mouse_right_up'),
+      simple(t('editor.buttonStorePos'), 'mouse_store_pos'), simple(t('editor.buttonMoveStored'), 'mouse_move_stored'),
+    ] },
+    { id: 'keyboard', title: t('editor.keyboard'), icon: 'keyboard', items: [
+      { label: t('editor.press'), icon: ICONS.key_press, make: () => ({ type: 'key_press', keys: [], key_delay_ms: 50 }) },
+      { label: t('editor.keyDown'), icon: ICONS.key_down, make: () => ({ type: 'key_down', key: '' }) },
+      { label: t('editor.keyUp'), icon: ICONS.key_up, make: () => ({ type: 'key_up', key: '' }) },
+    ] },
+    { id: 'wait', title: t('editor.waitLoop'), icon: 'repeat', items: [
+      { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: 100 }) },
+      { label: t('editor.startLoop'), icon: ICONS.loop, make: () => ({ type: 'loop', count: 1 }) },
+      simple(t('editor.endLoop'), 'loop_end'),
+    ] },
+    { id: 'lock', title: t('editor.lock'), icon: 'key', items: [
+      simple(t('editor.buttonLockMouse'), 'lock_mouse'), simple(t('editor.buttonUnlockMouse'), 'unlock_mouse'),
+      simple(t('editor.buttonLockKeyboard'), 'lock_keyboard'), simple(t('editor.buttonUnlockKeyboard'), 'unlock_keyboard'),
+    ] },
+  ]);
+  const TYPE_LABEL = $derived<Record<string, string>>({
+    mouse_move: t('editor.move'), key_press: t('editor.press'), key_down: t('editor.keyDown'), key_up: t('editor.keyUp'), delay: t('editor.wait'), loop: t('editor.loop'),
+    wait_for_image: t('editor.imageWait'), if_image: t('editor.imageIf'),
+  });
+  const blocks = $derived.by(() => {
+    const acts = sc?.actions ?? [];
+    const out: { depth: number; blk: '' | 'start' | 'in' | 'end' }[] = acts.map(() => ({ depth: 0, blk: '' }));
+    const stack: number[] = [];
+    acts.forEach((a, i) => {
+      if (a.type === 'loop_end' && stack.length) { const st = stack.pop()!; out[i] = { depth: Math.min(stack.length, 3), blk: 'end' }; out[st].blk = 'start'; }
+      else { out[i] = { depth: Math.min(stack.length, 3), blk: stack.length ? 'in' : '' }; if (a.type === 'loop') stack.push(i); }
+    });
+    stack.forEach((st) => { out[st].blk = 'start'; });
+    return out;
+  });
+  const rowLabel = (i: number) => i18n.lang && (ed.labels[i] ?? sc?.actions[i].type ?? '');
+
+  let menuOpen = $state<string | null>(null);
+  let note = $state({ text: '', bad: false });
+  const onnote = (text: string, bad: boolean) => { if (note.text !== text || note.bad !== bad) note = { text, bad }; };
+  let listEl = $state<HTMLElement>();
+  let toolbarEl = $state<HTMLElement>();
+
+  $effect(() => { if (sc) ed.syncInline(ed.selected); });
+  $effect(() => { void ed.selected; if (listEl) queueMicrotask(() => listEl?.querySelector('.action-row.selected')?.scrollIntoView?.({ block: 'nearest' })); });
+
+  async function add(item: Item) {
+    menuOpen = null;
+    await ed.insert(item.make());
+    await tick(); await tick();
+    const first = listEl?.querySelector<HTMLElement>('.action-row.selected [data-first]');
+    if (first) first.focus(); else listEl?.querySelector<HTMLElement>('.action-row.selected')?.focus();
+  }
+  async function focusRow(i: number) { await tick(); await tick(); listEl?.querySelectorAll<HTMLElement>('.action-row')[i]?.focus(); }
+  async function moveBy(d: -1 | 1) { await ed.move(d); await focusRow(ed.selected); }
+  async function del() { await ed.deleteSelected(); await focusRow(ed.selected); }
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.key !== 'Escape') return;
-    if (drag) { e.preventDefault(); endDrag(false); return; }
-    if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.cancelCapture(); }
-    else if (ed.conflicts) ed.resolveConflict(false);
-    else if (ed.actionDialog) ed.closeActionDialog();
-    else if (ed.raw) ed.closeRaw();
+    if (e.key === 'Escape') {
+      if (drag) { e.preventDefault(); endDrag(false); return; }
+      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.cancelCapture(); return; }
+      if (ed.conflicts) { ed.resolveConflict(false); return; }
+      if (ed.raw) { ed.closeRaw(); return; }
+      if (menuOpen) { menuOpen = null; return; }
+      const el = document.activeElement as HTMLElement | null;
+      if (el && listEl?.contains(el) && el.closest('.ea-inline')) { e.preventDefault(); ed.revertInline(); void focusRow(ed.selected); }
+    }
   }
+  function onListKey(e: KeyboardEvent) {
+    const target = e.target as HTMLElement;
+    const inField = target.closest('input,textarea') !== null;
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); void moveBy(e.key === 'ArrowUp' ? -1 : 1); return; }
+    if (inField || !target.classList.contains('action-row')) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const n = Math.max(0, Math.min((sc?.actions.length ?? 1) - 1, ed.selected + (e.key === 'ArrowUp' ? -1 : 1)));
+      ed.selectAction(n); void focusRow(n);
+    } else if (e.key === 'Delete') { e.preventDefault(); void del(); }
+    else if (e.key === 'Enter') { e.preventDefault(); target.querySelector<HTMLElement>('[data-first]')?.focus(); }
+  }
+  function onMenuKey(e: KeyboardEvent) {
+    const items = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role=menuitem]'));
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(at + 1) % items.length]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(at - 1 + items.length) % items.length]?.focus(); }
+  }
+  async function openMenu(id: string) {
+    menuOpen = menuOpen === id ? null : id;
+    if (menuOpen) { await tick(); toolbarEl?.querySelector<HTMLElement>('.ea-menu [role=menuitem]')?.focus(); }
+  }
+  function onWinDown(e: PointerEvent) { if (menuOpen && !(e.target as Element).closest('.ea-menu-wrap')) menuOpen = null; }
 
-  let listEl = $state<HTMLElement>();
   let drag = $state<{ from: number; gap: number } | null>(null);
   let pointerY = 0;
   let pointerX = 0;
   let raf = 0;
-
   const rowRects = () => Array.from(listEl?.querySelectorAll('.action-row') ?? [], (r) => r.getBoundingClientRect());
   const inside = () => {
     const r = listEl?.getBoundingClientRect();
     return !!r && pointerX >= r.left && pointerX <= r.right && pointerY >= r.top && pointerY <= r.bottom;
   };
   const updateGap = () => { if (drag) drag.gap = gapAt(pointerY, rowRects()); };
-  const tick = () => {
+  const tickScroll = () => {
     if (!drag || !listEl) return;
     const r = listEl.getBoundingClientRect();
     const step = scrollStep(pointerY, r.top, r.bottom);
     if (step) { listEl.scrollTop += step; updateGap(); }
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tickScroll);
   };
   let pointerId = -1;
   let grip: HTMLElement | null = null;
@@ -85,7 +176,7 @@
     window.addEventListener('blur', onAbort);
     document.addEventListener('visibilitychange', onHidden);
     grip.addEventListener('lostpointercapture', onAbort);
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tickScroll);
   }
   function endDrag(commit: boolean) {
     const d = drag;
@@ -103,19 +194,6 @@
     }
     if (commit && d && dropIndex(d.from, d.gap) !== d.from) void ed.moveTo(d.from, d.gap);
   }
-  const caret = $derived(ed.insertAt);
-  let caretTop = $state(0);
-  let caretEl = $state<HTMLElement>();
-  $effect(() => {
-    const at = caret;
-    void sc?.actions.length;
-    if (!listEl || drag) return;
-    const rows = listEl.querySelectorAll<HTMLElement>('.action-row');
-    const last = rows[rows.length - 1];
-    const raw = at < rows.length ? rows[at].offsetTop : last ? last.offsetTop + last.offsetHeight : 0;
-    caretTop = Math.max(3, Math.min(raw, listEl.scrollHeight - 5));
-    queueMicrotask(() => caretEl?.scrollIntoView?.({ block: 'nearest' }));
-  });
   $effect(() => { void sc; return () => endDrag(false); });
   const indicatorTop = $derived.by(() => {
     if (!drag || dropIndex(drag.from, drag.gap) === drag.from || !listEl) return null;
@@ -123,147 +201,114 @@
     if (!rows.length) return null;
     return drag.gap < rows.length ? rows[drag.gap].offsetTop : rows[rows.length - 1].offsetTop + rows[rows.length - 1].offsetHeight;
   });
+  const insertText = $derived(ed.selected >= 0 && ed.selected < (sc?.actions.length ?? 0) ? t('editor.insertAfter', { n: ed.selected + 1 }) : t('editor.insertEnd'));
 </script>
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydown} onpointerdown={onWinDown} />
 
 {#if sc}
-  <main class="editor-main" id="editor-root">
-    <div class="page-head">
-      <div class="head-text">
+  <main class="editor-main ea" id="editor-root">
+    <div class="ea-body">
+    <section class="card ea-head">
+      <div class="ea-row">
         <h1><Icon name="braces" size={14} /><span>{ed.isNew ? t('editor.newScript') : t('editor.editScript')}</span></h1>
-        <p class="ellip">{sc.name}{#if sc.group}<span class="muted">&nbsp;/ {sc.group}</span>{/if}</p>
+        <label class="lbl" for="ed-name">{stripColon(t('editor.name'))}</label>
+        <input id="ed-name" class="input ea-name" aria-label={stripColon(t('editor.name'))} placeholder={stripColon(t('editor.name'))} bind:value={sc.name} oninput={() => ed.markDirty()} />
+        <label class="lbl" for="ed-group">{stripColon(t('editor.group'))}</label>
+        <div class="ea-group"><GroupCombobox id="ed-group" bind:value={sc.group} options={groupNames} onchange={() => ed.markDirty()} /></div>
       </div>
+      <div class="ea-row">
+        <span class="lbl" id="rm">{stripColon(t('editor.runMode'))}</span>
+        <div class="radio-line" role="radiogroup" aria-labelledby="rm">
+          <label><input type="radio" value="once" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runOnce')}</label>
+          <label><input type="radio" value="infinite" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runInfinite')}</label>
+        </div>
+        <span class="spacer"></span>
+        <label class="ea-en" for="ed-enabled" id="ed-enabled-label">{enabledLabel}</label>
+        <Toggle id="ed-enabled" labelledby="ed-enabled-label" checked={sc.enabled} label={enabledLabel} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} />
+      </div>
+      <div class="ea-row">
+        <span class="lbl" id="hm">{stripColon(t('editor.hotkeyMode'))}</span>
+        <div class="radio-line" role="radiogroup" aria-labelledby="hm">
+          <label><input type="radio" value="toggle" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeyToggle')}</label>
+          <label><input type="radio" value="separate" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeySeparate')}</label>
+        </div>
+        <div class="ea-keys" class:sep={sc.hotkey_mode === 'separate'} title={t('editor.hotkeyHint')}>
+          {#if sc.hotkey_mode === 'toggle'}
+            <KeyCapture label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" display={hk('toggle') ? formatHotkey(hk('toggle')) : ''} capturing={ed.capturing === 'toggle'}
+              onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} />
+          {:else}
+            <span class="lbl">{stripColon(t('editor.start'))}</span>
+            <KeyCapture short label={t('editor.saveStartHotkey')} testId="editor-hotkey-start" display={hk('start') ? formatHotkey(hk('start')) : ''} capturing={ed.capturing === 'start'}
+              onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} />
+            <span class="lbl">{stripColon(t('editor.stop'))}</span>
+            <KeyCapture short label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" display={hk('stop') ? formatHotkey(hk('stop')) : ''} capturing={ed.capturing === 'stop'}
+              onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} />
+          {/if}
+        </div>
+      </div>
+    </section>
+
+    <section class="card action-list ea-list-card">
+      <div class="ea-toolbar" bind:this={toolbarEl}>
+        <span class="ea-zone"><Icon name="plus" size={14} />{t('editor.addAction')}</span>
+        {#each menus as m, mi (m.id)}
+          {#if mi}<span class="ea-sep"></span>{/if}
+          <div class="ea-menu-wrap">
+            <button type="button" class="ea-menubtn" aria-haspopup="menu" aria-expanded={menuOpen === m.id} data-menu={m.id} onclick={() => openMenu(m.id)}><Icon name={m.icon} size={14} />{m.title}<Icon name="chevron-down" size={12} /></button>
+            {#if menuOpen === m.id}
+              <div class="ea-menu" class:two={m.items.length > 6} role="menu" tabindex="-1" aria-label={m.title} onkeydown={onMenuKey}>
+                {#each m.items as it (it.label)}<button type="button" role="menuitem" onclick={() => add(it)}><Icon name={it.icon} size={14} /><span>{it.label}</span></button>{/each}
+              </div>
+            {/if}
+          </div>
+        {/each}
+        <span class="spacer"></span>
+        <span class="muted ea-insert" aria-live="polite"><Icon name="corner-down-left" size={12} />{insertText}</span>
+      </div>
+      <div class="list" class:dragging={drag !== null} class:empty={sc.actions.length === 0} role="listbox" aria-label={t('editor.actions')} tabindex="-1" bind:this={listEl} onkeydown={onListKey}>
+        {#each sc.actions as a, i (i)}
+          {@const sel = ed.selected === i}
+          <div class="action-row" class:selected={sel} role="option" aria-selected={sel} tabindex={sel || (ed.selected < 0 && i === 0) ? 0 : -1} data-index={i} class:blk={blocks[i].blk !== ''} data-blk={blocks[i].blk} style:--depth={blocks[i].depth}
+            onclick={(e) => { if (!(e.target as Element).closest('.grip,.ea-btns')) ed.selectAction(i); }}
+            onkeydown={(e) => { if (e.key === ' ' && e.target === e.currentTarget) { e.preventDefault(); ed.selectAction(i); } }}>
+            <span class="grip" role="button" tabindex="-1" aria-label={t('editor.dragReorder')} title={t('editor.dragReorder')} onpointerdown={(e) => startDrag(e, i)}><Icon name="grip-vertical" size={14} /></span>
+            <span class="num">{num(i)}</span>
+            <Icon name={ICONS[a.type] ?? 'braces'} size={16} />
+            <span class="ea-cell">
+              {#if sel && ed.actionDialog}
+                <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} />
+              {:else}<span class="ellip" title={rowLabel(i)}>{rowLabel(i)}</span>{/if}
+            </span>
+            <span class="ea-btns">
+              <button type="button" tabindex={sel ? 0 : -1} aria-label={t('editor.up')} title={t('editor.moveUpRow')} disabled={i === 0} onclick={() => { ed.selectAction(i); void moveBy(-1); }}><Icon name="arrow-up" size={14} /></button>
+              <button type="button" tabindex={sel ? 0 : -1} aria-label={t('editor.down')} title={t('editor.moveDownRow')} disabled={i >= sc.actions.length - 1} onclick={() => { ed.selectAction(i); void moveBy(1); }}><Icon name="arrow-down" size={14} /></button>
+              <button type="button" tabindex={sel ? 0 : -1} aria-label={t('common.delete')} title={t('editor.deleteRow')} onclick={() => { ed.selectAction(i); void del(); }}><Icon name="trash-2" size={14} /></button>
+            </span>
+          </div>
+        {/each}
+        {#if sc.actions.length === 0}<div class="ea-empty muted">{t('editor.listEmpty')}</div>{/if}
+        {#if indicatorTop !== null}<div class="drop-line" style="top:{indicatorTop}px"></div>{/if}
+      </div>
+    </section>
+    </div>
+
+    <div class="editor-foot ea-foot">
+      <button data-testid="editor-raw-json" onclick={() => ed.openRaw()}><Icon name="braces" />{t('editor.rawJSON')}</button>
       <span class="indicator" class:ok={ed.indicator.saved} role="status">{ed.indicator.saved ? '✓' : '●'} {ed.indicator.text}</span>
       {#if ed.saveError}
-        <div class="save-toast" role="alert" title={ed.saveError}>
+        <div class="ea-note save-toast" role="alert" title={ed.saveError}>
           <strong>{t('editor.saveTitle')}</strong><span class="save-reason">{ed.saveError}</span>
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
+      {:else}
+        {@const msg = ed.actionDialog && note.text ? note.text : t('editor.hotkeyHint')}
+        <span class="ea-note ellip" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
+      <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>
     </div>
-
-    <div class="editor-grid">
-      <div class="editor-left">
-      <div class="script-col">
-        <div class="card editor-card script-card">
-          <h3><Icon name="braces" size={14} /><span>{t('editor.script')}</span></h3>
-          <div class="script-fields">
-          <div class="field"><label for="ed-name">{t('editor.name')}</label>
-            <input id="ed-name" class="input full" bind:value={sc.name} oninput={() => ed.markDirty()} /></div>
-          <div class="field"><label for="ed-group">{t('editor.group')}</label>
-            <GroupCombobox id="ed-group" bind:value={sc.group} options={groupNames} onchange={() => ed.markDirty()} /></div>
-          <div class="field enabled-field"><label for="ed-enabled" id="ed-enabled-label">{enabledLabel}<span aria-hidden="true">:</span></label>
-            <Toggle id="ed-enabled" labelledby="ed-enabled-label" checked={sc.enabled} label={enabledLabel} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} /></div>
-          <div class="field run-mode-field"><span class="lbl" id="rm">{t('editor.runMode')}</span>
-            <div class="radio-line" role="radiogroup" aria-labelledby="rm">
-              <label><input type="radio" value="once" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runOnce')}</label>
-              <label><input type="radio" value="infinite" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runInfinite')}</label>
-            </div></div>
-          <div class="field hotkey-mode-field"><span class="lbl" id="hm">{t('editor.hotkeyMode')}</span>
-            <div class="radio-line" role="radiogroup" aria-labelledby="hm">
-              <label><input type="radio" value="toggle" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeyToggle')}</label>
-              <label><input type="radio" value="separate" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeySeparate')}</label>
-            </div></div>
-          {#if sc.hotkey_mode === 'toggle'}
-            <div class="field"><span class="lbl">{t('editor.toggleHint')}</span>
-              <HotkeyInput label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" hotkey={hk('toggle')} capturing={ed.capturing === 'toggle'}
-                onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} /></div>
-          {:else}
-            <div class="field"><span class="lbl">{t('editor.separateHint')}</span>
-              <div class="hotkey-pair"><div class="inline"><span>{t('editor.start')}</span>
-                <HotkeyInput label={t('editor.saveStartHotkey')} testId="editor-hotkey-start" hotkey={hk('start')} capturing={ed.capturing === 'start'}
-                  onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} /></div>
-              <div class="inline"><span>{t('editor.stop')}</span>
-                <HotkeyInput label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" hotkey={hk('stop')} capturing={ed.capturing === 'stop'}
-                  onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} /></div></div></div>
-          {/if}
-          </div>
-          <div class="muted small">{t('editor.hotkeyHint')}</div>
-        </div>
-      </div>
-      <div class="add-col card editor-card builder">
-        <h3><Icon name="plus" size={14} /><span>{t('editor.addAction')}</span></h3>
-        <div class="add-column mouse-column">
-        <div class="action-section">
-        <section>
-          <h3><Icon name="mouse" size={14} /><span>{t('editor.mouse')}</span></h3>
-          <div class="inline" style:margin-bottom="8px"><span>{t('editor.paramx')} {ed.mouse.x}</span><span>{t('editor.paramy')} {ed.mouse.y}</span><span class="spacer"></span>
-            <button onclick={() => ed.addMouseMove()}><Icon name="move" size={12} />{t('editor.move')}</button></div>
-          <div class="button-grid">{#each mouseButtons as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
-          <div class="muted small tight">{t('editor.capturePosition', { key: store.settings?.capture_hotkey ?? 'P' })}</div>
-        </section>
-        </div>
-        </div>
-        <div class="add-column key-column">
-        <div class="action-section keyboard-section">
-        <section>
-          <h3><Icon name="keyboard" size={14} /><span>{t('editor.keyboard')}</span></h3>
-          <div class="inline" style:margin-bottom="6px">
-            <button type="button" class="input hk-field" class:capturing={ed.capturing === 'key'} aria-label={t('editor.key')}
-              onclick={() => ed.startKeyCapture()}><Icon name="keyboard" />{#if ed.capturing === 'key'}<span class="accent">{t('editor.pressKey')}</span>{:else if ed.builder.key}<span class="capture-text">{ed.builder.key}</span>{:else}<span class="muted">{t('editor.clickKey')}</span>{/if}</button>
-            <button onclick={() => ed.addKey('key_press')}><Icon name="corner-down-left" size={12} />{t('editor.press')}</button>
-          </div>
-          <div class="button-grid"><button title={t('editor.keyDown')} onclick={() => ed.addKey('key_down')}><Icon name="arrow-down-to-line" size={12} /><span class="btn-label">{t('editor.keyDown')}</span></button><button title={t('editor.keyUp')} onclick={() => ed.addKey('key_up')}><Icon name="arrow-up-from-line" size={12} /><span class="btn-label">{t('editor.keyUp')}</span></button></div>
-        </section>
-        </div>
-        <div class="action-section wait-section">
-          <h3><Icon name="repeat" size={14} /><span>{t('editor.waitLoop')}</span></h3>
-          <section class="inline"><span class="side">{t('editor.wait')}</span>
-            <input class="input" type="number" min="1" aria-label={t('editor.waitMs')} bind:value={ed.builder.delay} /><span class="muted">{t('editor.ms')}</span>
-            <button onclick={() => ed.addDelay()}><Icon name="timer" size={12} />{t('editor.wait')}</button></section>
-          <section class="inline loop-row"><span class="side">{t('editor.loop')}</span>
-            <input class="input" type="number" min="0" title={t('editor.zeroInfinite')} aria-label={t('editor.loopCount')} bind:value={ed.builder.loop} />
-            <button onclick={() => ed.addLoop()}><Icon name="repeat" size={12} />{t('editor.startLoop')}</button><button onclick={() => ed.addSimple('loop_end')}><Icon name="circle-stop" size={12} />{t('editor.endLoop')}</button></section>
-          </div>
-
-        <div class="action-section">
-        <section>
-          <h3><Icon name="key" size={14} /><span>{t('editor.lock')}</span></h3>
-          <div class="button-grid">{#each locks as [label, type, icon] (type)}<button title={label} onclick={() => ed.addSimple(type)}><Icon name={icon} size={12} /><span class="btn-label">{label}</span></button>{/each}</div>
-        </section>
-        </div>
-
-        </div>
-      </div>
-      </div>
-      <div class="card action-list">
-        <h3><Icon name="list" size={14} /><span>{t('editor.actions')}</span></h3>
-        <div class="list" class:dragging={drag !== null} class:empty={sc.actions.length === 0} role="listbox" aria-label={t('editor.actions')} bind:this={listEl}>
-          {#each sc.actions as a, i (i)}
-            <div class="action-row" class:selected={ed.selected === i} role="option" aria-selected={ed.selected === i} tabindex="0"
-              onclick={(e) => { if (!(e.target as Element).closest('.grip')) ed.selectAction(i); }} ondblclick={() => ed.editSelected()}
-              onkeydown={(e) => { if (e.key === 'Enter') ed.editSelected(); else if (e.key === ' ') { e.preventDefault(); ed.selectAction(i); } }}>
-              <span class="grip" role="button" tabindex="-1" aria-label={t('editor.dragReorder')} title={t('editor.dragReorder')}
-                onpointerdown={(e) => startDrag(e, i)} ondblclick={(e) => e.stopPropagation()}><Icon name="grip-vertical" size={14} /></span>
-              <span class="num">{num(i)}</span><span class="ellip">{ed.labels[i] ?? a.type}</span>
-            </div>
-          {/each}
-          {#if !drag}<div class="caret-line" data-index={caret} bind:this={caretEl} style="top:{caretTop}px"></div>{/if}
-          {#if indicatorTop !== null}<div class="drop-line" style="top:{indicatorTop}px"></div>{/if}
-        </div>
-        <div class="action-tools">
-          <button disabled={ed.selected < 0} onclick={() => ed.editSelected()}><Icon name="pencil" />{t('common.edit')}</button>
-          <button disabled={ed.selected < 0} onclick={() => ed.deleteSelected()}><Icon name="trash-2" />{t('common.delete')}</button>
-          <button disabled={ed.selected <= 0} onclick={() => ed.move(-1)}><Icon name="arrow-up" />{t('editor.up')}</button>
-          <button disabled={ed.selected < 0 || ed.selected >= sc.actions.length - 1} onclick={() => ed.move(1)}><Icon name="arrow-down" />{t('editor.down')}</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="editor-foot"><button data-testid="editor-raw-json" onclick={() => ed.openRaw()}><Icon name="braces" />{t('editor.rawJSON')}</button><span class="spacer"></span>
-      <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button></div>
   </main>
-  <ActionDialog {ed} />
   <RawEditorDialog {ed} />
   <ConflictDialog {ed} />
   <DiscardDialog {ed} />
 {/if}
-
-<style>
-  .page-head { position: relative; }
-  .save-toast { position: absolute; top: 0; left: 150px; right: 180px; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; border: 1px solid var(--danger); border-radius: 5px; background: var(--surface); color: var(--text); box-shadow: 0 2px 8px #0003; font-size: 12px; line-height: 16px; z-index: 1001; }
-  .save-toast strong { flex: none; font-weight: var(--w-title); white-space: nowrap; }
-  .save-reason { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .save-toast button { flex: none; min-height: 18px; height: 18px; padding: 0 2px; }
-</style>

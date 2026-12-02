@@ -1,7 +1,8 @@
 {
  "common.add": {
   "en": "Add",
-  "vi": "Thêm"
+  "vi": "Thêm",
+  "pending": "retired-by-list-first-editor"
  },
  "common.apply": {
   "en": "Apply",
@@ -67,7 +68,8 @@
   "en": "OK",
   "vi": "OK",
   "same": true,
-  "why": "identical in Vietnamese UI"
+  "why": "identical in Vietnamese UI",
+  "pending": "retired-by-list-first-editor"
  },
  "common.pressKeys": {
   "en": "Press keys… (Esc to cancel)",
@@ -260,14 +262,16 @@
   "vi": "Thêm phím",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.addTypedKey": {
   "en": "Add typed key",
   "vi": "Thêm phím đã nhập",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.atLeastOneKey": {
   "en": "Add at least one key.",
@@ -456,7 +460,8 @@
   "vi": "Sửa: {type}",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.editScript": {
   "en": "Edit Script",
@@ -582,7 +587,8 @@
   "vi": "ví dụ Ctrl+Shift+A",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.keySequence": {
   "en": "Key sequence",
@@ -610,7 +616,8 @@
   "vi": "Phím",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.loading": {
   "en": "Loading…",
@@ -638,7 +645,8 @@
   "vi": "Số lần lặp",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.loopInfinite": {
   "en": "Loop (infinite)",
@@ -694,14 +702,16 @@
   "vi": "Đưa {key} xuống",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.moveKeyUp": {
   "en": "Move {key} up",
   "vi": "Đưa {key} lên",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.moveXY": {
   "en": "Mouse Move -> ({x}, {y})",
@@ -752,7 +762,8 @@
   "vi": "(chưa có phím)",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.notSaved": {
   "en": "Not saved",
@@ -780,7 +791,8 @@
   "vi": "Phím:",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.paramms": {
   "en": "Delay (ms):",
@@ -833,7 +845,8 @@
   "vi": "Bấm một phím…",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.rawJSON": {
   "en": "Raw JSON",
@@ -861,7 +874,8 @@
   "vi": "Xóa {key}",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.runMode": {
   "en": "Run Mode:",
@@ -967,7 +981,8 @@
    "web"
   ],
   "same": true,
-  "why": "Gamer terminology or coordinate/unit notation retained."
+  "why": "Gamer terminology or coordinate/unit notation retained.",
+  "pending": "retired-by-list-first-editor"
  },
  "editor.scriptJSON": {
   "en": "Script JSON",
@@ -981,7 +996,8 @@
   "vi": "Hotkey bật / tắt (click và bấm phím)",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.start": {
   "en": "Start:",
@@ -1016,7 +1032,8 @@
   "vi": "Hotkey bật/tắt (click và bấm phím)",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.typeDelay": {
   "en": "delay",
@@ -1256,7 +1273,8 @@
   "vi": "Chờ ms",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-list-first-editor"
  },
  "editor.zeroInfinite": {
   "en": "0 = infinite",
@@ -2502,5 +2520,82 @@
  "update.title": {
   "en": "Update Available",
   "vi": "Có bản cập nhật"
+ },
+ "editor.insertAfter": {
+  "en": "Insert after {n}",
+  "vi": "Chèn sau dòng {n}",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.insertEnd": {
+  "en": "Insert at end",
+  "vi": "Chèn vào cuối",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.listEmpty": {
+  "en": "No actions yet. Add one from the menus above.",
+  "vi": "Chưa có thao tác. Hãy thêm từ các menu ở trên.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.imageWait": {
+  "en": "Wait for image",
+  "vi": "Chờ ảnh",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.imageIf": {
+  "en": "If image",
+  "vi": "Nếu có ảnh",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveUpRow": {
+  "en": "Move up (Alt+↑)",
+  "vi": "Lên (Alt+↑)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.moveDownRow": {
+  "en": "Move down (Alt+↓)",
+  "vi": "Xuống (Alt+↓)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.deleteRow": {
+  "en": "Delete (Del)",
+  "vi": "Xóa (Del)",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.seqPlaceholder": {
+  "en": "Keys, e.g. Ctrl+A, B",
+  "vi": "Phím, vd Ctrl+A, B",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.recordingHotkey": {
+  "en": "Recording… press keys, Esc to cancel",
+  "vi": "Đang ghi… bấm phím, Esc để hủy",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.recordingShort": {
+  "en": "Recording… Esc",
+  "vi": "Đang ghi… Esc",
+  "scope": [
+   "web"
+  ]
  }
 }

@@ -16,6 +16,7 @@ import typesSrc from '../api/types.ts?raw';
 import storeSrc from './store.svelte.ts?raw';
 import appSrc from '../App.svelte?raw';
 import cssSrc from '../app.css?raw';
+import editorCss from '../editor-a.css?raw';
 
 const settle = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); flushSync(); };
 const calls = (m: MockBackend, name: string) => m.calls.filter((c) => c.method === name);
@@ -266,13 +267,17 @@ describe('measure handshake', () => {
   });
 });
 
-describe('fixed editor tracks', () => {
-  it('keeps two bounded tracks and one shared left scrollport', () => {
-    expect(cssSrc).toMatch(/\.editor-grid\{[^}]*grid-template-columns:minmax\(580px,600px\) minmax\(250px,260px\)/);
+describe('fixed editor structure', () => {
+  it('is one column whose only scrollport is the action list, with a constant row height', () => {
+    expect(editorCss).toMatch(/\.ea-body>\.ea-list-card\{flex:1 1 0;min-height:calc\(var\(--ea-row\) \+ 41px\)/);
+    expect(editorCss).toMatch(/\.ea \.list\{[^}]*overflow-y:auto/);
+    expect(editorCss).toMatch(/\.ea \.action-row\{[^}]*height:var\(--ea-row\);min-height:var\(--ea-row\)/);
     expect(cssSrc).not.toContain('--sbw');
-    const columns = cssSrc.match(/\.editor-left\{[^}]*\}/)?.[0];
-    expect(columns).toContain('overflow-y:auto');
-    expect(columns).not.toContain('scrollbar-gutter:stable');
+    expect(cssSrc).not.toMatch(/\.editor-grid|\.editor-left|\.add-col/);
+  });
+  it('measures with the list at a fixed 17 rows so the open size is a pure computation', () => {
+    expect(editorCss).toMatch(/html\[data-measure\] \.ea \.list\{flex:none;height:calc\(var\(--ea-row\)\*17\)\}/);
+    expect(editorCss).toMatch(/html\[data-measure\] \.ea-body>\.ea-list-card\{flex:none\}/);
   });
 });
 
