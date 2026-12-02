@@ -329,11 +329,11 @@
       <span class="indicator" class:ok={ed.indicator.saved} role="status">{ed.indicator.saved ? '✓' : '●'} {ed.indicator.text}</span>
       {#if ed.saveError}
         <div class="ea-note save-toast" role="alert" title={ed.saveError}>
-          <strong>{t('editor.saveTitle')}</strong><span class="save-reason">{ed.saveError}</span>
+          <strong>{t('editor.saveTitle')}</strong><span class="save-reason" data-ellipsis>{ed.saveError}</span>
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
       {:else}
-        <span class="ea-note" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
+        <span class="ea-note" data-ellipsis class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
       <button class="ea-showall" class:off={!noteCut} disabled={!noteCut} tabindex={noteCut ? 0 : -1} aria-expanded={fullOpen} aria-controls="ea-full" onclick={() => (fullOpen = !fullOpen)}><Icon name="corner-down-left" size={12} />{t('editor.showAll')}</button>
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>
