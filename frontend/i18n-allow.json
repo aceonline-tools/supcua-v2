@@ -363,5 +363,10 @@
     "file": "src/components/EditorScreen.svelte",
     "match": ".action-row.selected .ea-cell > .ellip, .action-row.selected .ea-seq",
     "reason": "code"
+  },
+  {
+    "file": "src/components/EditorScreen.svelte",
+    "match": ".ea-note:not(.save-toast), .ea-note .save-reason",
+    "reason": "code"
   }
 ]

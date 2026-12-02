@@ -120,10 +120,20 @@ try {
     const longKeys = Array.from({ length: 32 }, () => ({ key: 'a', mods: ['ctrl', 'shift'] }));
     await s.setActions([{ type: 'key_press', keys: longKeys, key_delay_ms: 50 }, ...fixture5()]);
     await ed.locator('.action-row').first().click({ position: { x: 150, y: 14 } }); await settle();
-    const foot = await frame().evaluate(() => { const n = document.querySelector('.ea-foot .ea-note'); return { clipped: n.scrollHeight > n.clientHeight + 1 && getComputedStyle(n).overflowY !== 'auto', text: n.textContent, h: document.querySelector('.ea-foot').getBoundingClientRect().height }; });
-    assert.ok(/ctrl\+shift\+a/i.test(foot.text), 'cut description is not shown in full in the footer: ' + foot.text.slice(0, 40));
-    assert.equal(foot.clipped, false, 'footer note clips its text (it must wrap or scroll, never hide)');
-    assert.ok(foot.h >= 30);
+    const footH0 = await frame().evaluate(() => document.querySelector('.ea-foot').getBoundingClientRect().height);
+    await frame().evaluate(() => new Promise((r) => setTimeout(r, 100))); await settle();
+    const foot = await frame().evaluate(() => { const n = document.querySelector('.ea-foot .ea-note'), b = document.querySelector('.ea-showall'); return { text: n.textContent, cutBox: n.scrollWidth > n.clientWidth + 1, scrolls: getComputedStyle(n).overflowY !== 'hidden' || n.scrollHeight > n.clientHeight + 1, btnOff: b.disabled, btnVisible: getComputedStyle(b).visibility, h: document.querySelector('.ea-foot').getBoundingClientRect().height }; });
+    assert.ok(/ctrl\+shift\+a/i.test(foot.text), 'cut description is not promoted to the footer: ' + foot.text.slice(0, 40));
+    assert.equal(foot.scrolls, false, 'the footer note must not be a scroll area');
+    assert.equal(foot.cutBox, true); assert.equal(foot.btnOff, false); assert.equal(foot.btnVisible, 'visible');
+    assert.equal(foot.h, footH0, 'footer height jumps');
+    await ed.locator('.ea-showall').click(); await settle();
+    const pop = await frame().evaluate(() => { const e = document.querySelector('#ea-full').getBoundingClientRect(); return { text: document.querySelector('#ea-full').textContent, inside: e.left >= 0 && e.right <= innerWidth && e.top >= 0 && e.bottom <= innerHeight }; });
+    assert.ok(pop.inside && /ctrl\+shift\+a/i.test(pop.text) && pop.text.length > foot.text.length - 1, 'Show all popover ' + JSON.stringify(pop.inside));
+    if (screen === 'fhd' && scaling === 100) await shell.screenshot({ path: path.join(out, `${lang}-footer-show-all.png`) });
+    await page.keyboard.press('Escape'); await settle();
+    assert.equal(await ed.locator('#ea-full').count(), 0);
+    assert.equal(await frame().evaluate(() => document.querySelector('.ea-foot').getBoundingClientRect().height), footH0);
 
     // reopening and a New Script keep the same measured size
     await s.close(); await s.open();

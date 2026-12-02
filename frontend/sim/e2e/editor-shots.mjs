@@ -23,10 +23,16 @@ try {
       await s.ed.locator('.action-row.selected').getByRole('button', { name: s.L('Record'), exact: false }).first().click(); await s.settle();
       await shot(s, 'vi-key-press-recording.png');
       await s.page.keyboard.press('Escape'); await s.settle();
+      await s.ed.locator('[data-menu=keyboard]').click(); await s.ed.getByRole('menuitem', { name: s.L('Key Down'), exact: true }).click(); await s.settle();
+      await shot(s, 'vi-add-key-capture-pending.png');
+      await s.page.keyboard.press('Escape'); await s.settle();
       await s.ed.locator('[data-menu=mouse]').click(); await s.settle(); await shot(s, 'vi-add-menu-mouse.png');
       await s.page.keyboard.press('Escape');
       await s.setActions(fixture5()); await shot(s, 'vi-fhd100-5-actions.png');
     }
+    await s.setActions([{ type: 'key_press', keys: Array.from({ length: 32 }, () => ({ key: 'a', mods: ['ctrl', 'shift'] })), key_delay_ms: 50 }, ...fixture5()]);
+    await s.ed.locator('.action-row').first().click({ position: { x: 150, y: 14 } }); await s.settle(); await s.frame().evaluate(() => new Promise((r) => setTimeout(r, 100)));
+    await s.ed.locator('.ea-showall').click(); await s.settle(); await shot(s, `${lang}-footer-show-all.png`);
     await s.closePage();
   }
   const hd = await session(browser, base, { lang: 'en', scaling: 150, screen: [1366, 768] });

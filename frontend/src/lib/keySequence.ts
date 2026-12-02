@@ -20,7 +20,7 @@ export function isKnownKey(name: string): boolean {
 }
 
 // Matches model/action.go ResolveKeys: single characters keep their case, names are lowercased.
-const canonKey = (k: string) => (k.length > 1 ? k.toLowerCase() : k);
+export const canonKey = (k: string) => (k.length > 1 ? k.toLowerCase() : k);
 
 export function canonMods(mods: readonly string[] | undefined): string[] {
   const set = new Set((mods ?? []).map((m) => m.toLowerCase()));

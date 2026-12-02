@@ -2606,5 +2606,26 @@
   "scope": [
    "web"
   ]
+ },
+ "editor.addKeyPrompt": {
+  "en": "Press a key to add it. Esc cancels.",
+  "vi": "Bấm một phím để thêm. Esc để hủy.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.showAll": {
+  "en": "Show all",
+  "vi": "Xem đầy đủ",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.fullText": {
+  "en": "Full text",
+  "vi": "Nội dung đầy đủ",
+  "scope": [
+   "web"
+  ]
  }
 }

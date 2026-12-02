@@ -48,6 +48,7 @@ export interface MsgParams {
   'editor.actions': {};
   'editor.addAction': {};
   'editor.addKey': {};
+  'editor.addKeyPrompt': {};
   'editor.addTypedKey': {};
   'editor.atLeastOneKey': {};
   'editor.buttonLeftClick': {};
@@ -84,6 +85,7 @@ export interface MsgParams {
   'editor.fieldStart': {};
   'editor.fieldStop': {};
   'editor.fieldToggle': {};
+  'editor.fullText': {};
   'editor.group': {};
   'editor.groups': {};
   'editor.hotkeyConflict': {};
@@ -168,6 +170,7 @@ export interface MsgParams {
   'editor.scriptJSON': {};
   'editor.separateHint': {};
   'editor.seqPlaceholder': {};
+  'editor.showAll': {};
   'editor.start': {};
   'editor.startLoop': {};
   'editor.stop': {};

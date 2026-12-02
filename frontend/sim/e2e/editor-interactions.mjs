@@ -16,7 +16,7 @@ const CASES = [
   ['mouse', 'Left Double', { type: 'mouse_left_double' }], ['mouse', 'Right Double', { type: 'mouse_right_double' }], ['mouse', 'Left Down', { type: 'mouse_left_down' }],
   ['mouse', 'Right Down', { type: 'mouse_right_down' }], ['mouse', 'Left Up', { type: 'mouse_left_up' }], ['mouse', 'Right Up', { type: 'mouse_right_up' }],
   ['mouse', 'Store Pos', { type: 'mouse_store_pos' }], ['mouse', 'Move Stored', { type: 'mouse_move_stored' }],
-  ['keyboard', 'Press', { type: 'key_press', keys: [], key_delay_ms: 50 }], ['keyboard', 'Key Down', { type: 'key_down', key: '' }], ['keyboard', 'Key Up', { type: 'key_up', key: '' }],
+  ['keyboard', 'Press', { type: 'key_press', key: 'a' }], ['keyboard', 'Key Down', { type: 'key_down', key: 'a' }], ['keyboard', 'Key Up', { type: 'key_up', key: 'a' }],
   ['wait', 'Wait', { type: 'delay', ms: 100 }], ['wait', 'Start Loop', { type: 'loop', count: 1 }], ['wait', 'End Loop', { type: 'loop_end' }],
   ['lock', 'Lock Mouse', { type: 'lock_mouse' }], ['lock', 'Unlock Mouse', { type: 'unlock_mouse' }], ['lock', 'Lock Keyboard', { type: 'lock_keyboard' }], ['lock', 'Unlock Keyboard', { type: 'unlock_keyboard' }],
 ];
@@ -45,7 +45,17 @@ try {
       const before = (await actions()).length;
       await ed.locator(`[data-menu=${menu}]`).click();
       await ed.getByRole('menuitem', { name: L(label), exact: true }).click();
-      await store((n) => new Promise((r) => { const t = setInterval(() => { if (window.__editorTestStore.editor.script.actions.length === n) { clearInterval(t); r(); } }, 20); }), before + 1);
+      if (menu === 'keyboard') {
+        // a keyboard row exists only once its key is captured; Esc inserts nothing
+        await frame().waitForFunction(() => window.__editorTestStore.editor.capturing);
+        assert.equal((await actions()).length, before, label + ' inserted a keyless row');
+        await page.keyboard.press('Escape'); await settle();
+        assert.equal((await actions()).length, before, label + ' Esc inserted a row');
+        await ed.locator('[data-menu=keyboard]').click(); await ed.getByRole('menuitem', { name: L(label), exact: true }).click();
+        await frame().waitForFunction(() => { const e = window.__editorTestStore.editor; return e.capturing && e.curId !== null && !e.capturePending(); });
+        await store(() => { const e = window.__editorTestStore.editor; e.onCaptureEvent('key', { capture_id: e.curId, key: 'a', mods: [] }); });
+      }
+      await store((n) => new Promise((r, j) => { const t0 = Date.now(), t = setInterval(() => { if (window.__editorTestStore.editor.script.actions.length === n) { clearInterval(t); r(); } else if (Date.now() - t0 > 5000) { clearInterval(t); j(new Error('row not inserted')); } }, 20); }), before + 1);
       assert.deepEqual((await actions()).at(-1), expected, label);
       assert.equal(await store(() => window.__editorTestStore.editor.selected), before, label + ' selection');
     }

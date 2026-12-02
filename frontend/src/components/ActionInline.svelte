@@ -102,7 +102,7 @@
           <label class="ea-chk"><input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
         {:else if p.name === 'key'}
           <KeyCapture first label={t('editor.key')} display={d.action.key ?? ''} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={ed.capturing === 'key'}
-            onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} onclear={() => { d.action.key = ''; }} />
+            onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} />
         {:else}
           <span class="muted ea-lbl">{p.name === 'ms' || p.name === 'count' ? '' : t(p.name === 'x' ? 'editor.paramx' : p.name === 'y' ? 'editor.paramy' : 'editor.paramtimeoutms').replace(/\s*\(ms\)/, '')}</span>
           <input class="input ea-num" class:invalid={!Number.isInteger(Number(rec(d.action)[p.name] ?? 0)) || (p.min !== undefined && Number(rec(d.action)[p.name]) < p.min) || (p.max !== undefined && Number(rec(d.action)[p.name]) > p.max)} data-first type="number" min={p.min} max={p.max} onfocus={(e) => e.currentTarget.select()} aria-label={p.name === 'ms' ? t('editor.paramms') : p.name === 'count' ? t('editor.paramcount') : p.name}

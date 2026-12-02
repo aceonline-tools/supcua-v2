@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushSync, mount, unmount } from 'svelte';
 import { createClient } from '../api/client';
 import { MockBackend } from '../api/mock';
@@ -350,6 +350,130 @@ describe('list-first editing', () => {
       const snap = JSON.stringify(store.editor.script!.actions);
       for (const i of [0, 2, 1, 3, 1]) { store.editor.selectAction(i); await settle(); }
       expect(JSON.stringify(store.editor.script!.actions)).toBe(snap);
+    });
+  });
+
+  describe('keyboard rows are created only with a key', () => {
+    const KEYED: [string, string, string, Record<string, unknown>][] = [
+      ['Press', 'key_press', 'x', { type: 'key_press', key: 'x' }],
+      ['Key Down', 'key_down', 'x', { type: 'key_down', key: 'x' }],
+      ['Key Up', 'key_up', 'x', { type: 'key_up', key: 'x' }],
+    ];
+    const keyless = () => mock.calls.filter((c) => c.method === 'editor.save' || c.method === 'editor.checkpoint')
+      .flatMap((c) => ((c.params as { script?: { actions?: Record<string, unknown>[] } }).script?.actions ?? []))
+      .filter((a) => ['key_press', 'key_down', 'key_up'].includes(String(a.type)) && !a.key && !(Array.isArray(a.keys) && a.keys.length));
+    const choose = async (label: string) => { await click(menuBtn('keyboard')); await click(item(label)); await settle(); };
+
+    it.each(KEYED)('%s: nothing is inserted until a key is captured, then the row appears selected', async (label, type, key, expected) => {
+      const n = rows().length;
+      await choose(label);
+      expect(store.editor.capturing).not.toBeNull();
+      expect(rows()).toHaveLength(n);
+      expect(host.querySelector('.ea-note')?.textContent).toContain('Press a key to add it');
+      mock.pushKey(key, []); await settle(); await settle();
+      expect(rows()).toHaveLength(n + 1);
+      const added = store.editor.script!.actions[store.editor.selected];
+      expect(added).toMatchObject(expected);
+      expect(added.type).toBe(type);
+      expect(store.editor.capturing).toBeNull();
+    });
+
+    it.each(KEYED)('%s: Esc (page or captured) inserts nothing', async (label) => {
+      const n = rows().length;
+      await choose(label);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await settle(); await settle();
+      expect(store.editor.capturing).toBeNull();
+      expect(rows()).toHaveLength(n);
+      await choose(label);
+      mock.pushKey('escape', []); await settle(); await settle();
+      expect(store.editor.capturing).toBeNull();
+      expect(store.editor.pendingKey).toBeNull();
+      expect(rows()).toHaveLength(n);
+    });
+
+    it('Press with a modifier chord stores the chord on the first key', async () => {
+      await choose('Press');
+      mock.pushKey('a', ['ctrl']); await settle(); await settle();
+      expect(store.editor.script!.actions[store.editor.selected]).toMatchObject({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }] });
+    });
+
+    it('Key Down / Key Up rows have no clear button, so the key cannot be emptied', async () => {
+      for (const type of ['key_down', 'key_up']) {
+        store.editor.script!.actions[1] = { type, key: 'q' } as never;
+        store.editor.selectAction(1); await settle();
+        expect(host.querySelector('.action-row.selected .ea-inline .kc-x')).toBeNull();
+        store.editor.selectAction(0); await settle();
+      }
+    });
+
+    it('no keyless keyboard action ever reaches a save or checkpoint payload', async () => {
+      await choose('Key Down'); window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await settle();
+      await choose('Press'); mock.pushKey('b', []); await settle(); await settle();
+      await choose('Key Up'); mock.pushKey('escape', []); await settle(); await settle();
+      store.editor.markDirty();
+      await store.editor.guard();
+      expect(count('editor.save') + count('editor.checkpoint')).toBeGreaterThan(0);
+      expect(keyless()).toEqual([]);
+    });
+  });
+
+  describe('footer note: one fixed line, never a scroll area, full text through Show all', () => {
+    let cut = false;
+    let roCallback: (() => void) | null = null;
+    beforeEach(async () => {
+      cut = false;
+      vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('ea-note') && cut ? 500 : 0; });
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => 100);
+      vi.stubGlobal('ResizeObserver', class { constructor(cb: () => void) { roCallback = cb; } observe() {} disconnect() {} });
+      await unmount(app);
+      host.replaceChildren();
+      app = mount(EditorScreen, { target: host, props: { store } });
+      await settle(); await settle();
+    });
+    afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+    const showAll = () => host.querySelector<HTMLButtonElement>('.ea-showall')!;
+
+    it('the footer note neither scrolls nor wraps in CSS', () => {
+      expect(editorCss).toMatch(/\.ea-note\{[^}]*white-space:nowrap[^}]*overflow:hidden/);
+      expect(editorCss).not.toMatch(/\.ea-note\{[^}]*overflow-y:auto/);
+      expect(editorCss).not.toMatch(/\.ea-note\{[^}]*max-height/);
+    });
+
+    it('the Show all slot is always reserved (no jump) and enabled only when the note is cut', async () => {
+      expect(showAll()).not.toBeNull();
+      expect(showAll().disabled).toBe(true);
+      expect(editorCss).toMatch(/\.ea-showall\.off\{visibility:hidden\}/);
+      cut = true; roCallback!(); await settle(); await settle();
+      expect(showAll().disabled).toBe(false);
+      expect(showAll().classList.contains('off')).toBe(false);
+    });
+
+    it('opens the full text visibly, closes on Esc or a second click, and re-evaluates on resize', async () => {
+      const full = host.querySelector('.ea-note')!.textContent;
+      cut = true; roCallback!(); await settle(); await settle();
+      await click(showAll());
+      expect(host.querySelector('#ea-full')?.textContent).toBe(full);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await settle();
+      expect(host.querySelector('#ea-full')).toBeNull();
+      await click(showAll());
+      expect(host.querySelector('#ea-full')).not.toBeNull();
+      cut = false; roCallback!(); await settle(); await settle();
+      expect(host.querySelector('#ea-full')).toBeNull();
+      expect(showAll().disabled).toBe(true);
+    });
+
+    it('a cut selected-row description is promoted into the footer in full once the window shrinks', async () => {
+      store.editor.selectAction(2); await settle();
+      const label = store.editor.labels[2];
+      const ellip = host.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip');
+      expect(ellip).not.toBeNull();
+      vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('ellip') && cut ? 900 : 0; });
+      cut = true; roCallback!(); await settle(); await settle();
+      expect(host.querySelector('.ea-note')?.textContent).toBe(label);
+      cut = false; roCallback!(); await settle(); await settle();
+      expect(host.querySelector('.ea-note')?.textContent).not.toBe(label);
     });
   });
 

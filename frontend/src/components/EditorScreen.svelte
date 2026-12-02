@@ -32,7 +32,7 @@
     delay: 'timer', loop: 'repeat', loop_end: 'circle-stop', wait_for_image: 'image-wait', if_image: 'image-if',
     lock_mouse: 'mouse-lock', unlock_mouse: 'mouse-unlock', lock_keyboard: 'keyboard-lock', unlock_keyboard: 'keyboard-unlock',
   };
-  type Item = { label: string; icon: IconName; make: () => Action };
+  type Item = { label: string; icon: IconName; make: () => Action; keyed?: 'key_press' | 'key_down' | 'key_up' };
   const simple = (label: string, type: string): Item => ({ label, icon: ICONS[type], make: () => ({ type }) });
   const menus = $derived<{ id: string; title: string; icon: IconName; items: Item[] }[]>([
     { id: 'mouse', title: t('editor.mouse'), icon: 'mouse', items: [
@@ -44,9 +44,9 @@
       simple(t('editor.buttonStorePos'), 'mouse_store_pos'), simple(t('editor.buttonMoveStored'), 'mouse_move_stored'),
     ] },
     { id: 'keyboard', title: t('editor.keyboard'), icon: 'keyboard', items: [
-      { label: t('editor.press'), icon: ICONS.key_press, make: () => ({ type: 'key_press', keys: [], key_delay_ms: 50 }) },
-      { label: t('editor.keyDown'), icon: ICONS.key_down, make: () => ({ type: 'key_down', key: '' }) },
-      { label: t('editor.keyUp'), icon: ICONS.key_up, make: () => ({ type: 'key_up', key: '' }) },
+      { label: t('editor.press'), icon: ICONS.key_press, keyed: 'key_press', make: () => ({ type: 'key_press' }) },
+      { label: t('editor.keyDown'), icon: ICONS.key_down, keyed: 'key_down', make: () => ({ type: 'key_down' }) },
+      { label: t('editor.keyUp'), icon: ICONS.key_up, keyed: 'key_up', make: () => ({ type: 'key_up' }) },
     ] },
     { id: 'wait', title: t('editor.waitLoop'), icon: 'repeat', items: [
       { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: 100 }) },
@@ -84,17 +84,34 @@
   let toolbarEl = $state<HTMLElement>();
 
   $effect(() => { if (sc) ed.syncInline(ed.selected); });
+  const msg = $derived(ed.addingKey ? t('editor.addKeyPrompt') : ed.actionDialog && note.text && note.bad ? note.text : cutLabel || (ed.actionDialog && note.text) || t('editor.captureHint'));
+  const fullText = $derived(ed.saveError ?? msg);
+  let footEl = $state<HTMLElement>();
+  let noteCut = $state(false);
+  let fullOpen = $state(false);
+  const isCut = (e: Element | null | undefined) => !!e && e.scrollWidth > e.clientWidth + 1;
+  // What the one-line cells cut is recomputed whenever the selection, text or any size changes.
+  function measureCuts() {
+    if ('measure' in document.documentElement.dataset) return; // the host's size measurement is untouched by this bookkeeping
+    const cut = listEl?.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip, .action-row.selected .ea-seq');
+    cutLabel = isCut(cut) && ed.selected >= 0 ? rowLabel(ed.selected) : '';
+    void tick().then(() => { noteCut = isCut(footEl?.querySelector('.ea-note:not(.save-toast), .ea-note .save-reason')); if (!noteCut) fullOpen = false; });
+  }
   $effect(() => {
-    void ed.selected; void ed.labels; void i18n.lang; void ed.actionDialog?.action;
-    requestAnimationFrame(() => {
-      const cut = listEl?.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip, .action-row.selected .ea-seq');
-      cutLabel = cut && cut.scrollWidth > cut.clientWidth + 1 && ed.selected >= 0 ? rowLabel(ed.selected) : '';
-    });
+    void ed.selected; void ed.labels; void i18n.lang; void ed.actionDialog?.action; void msg; void ed.saveError;
+    void tick().then(measureCuts);
+  });
+  $effect(() => {
+    if (typeof ResizeObserver === 'undefined' || !listEl || !footEl) return;
+    const ro = new ResizeObserver(() => measureCuts());
+    ro.observe(listEl); ro.observe(footEl);
+    return () => ro.disconnect();
   });
   $effect(() => { void ed.selected; if (listEl) queueMicrotask(() => listEl?.querySelector('.action-row.selected')?.scrollIntoView?.({ block: 'nearest' })); });
 
   async function add(item: Item) {
     menuOpen = null;
+    if (item.keyed) { await ed.addKeyed(item.keyed); return; }
     await ed.insert(item.make());
     await tick(); await tick();
     const first = listEl?.querySelector<HTMLElement>('.action-row.selected [data-first]');
@@ -106,6 +123,7 @@
 
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
+      if (fullOpen) { e.preventDefault(); fullOpen = false; return; }
       if (drag) { e.preventDefault(); endDrag(false); return; }
       if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.cancelCapture(); return; }
       if (ed.conflicts) { ed.resolveConflict(false); return; }
@@ -137,7 +155,11 @@
     menuOpen = menuOpen === id ? null : id;
     if (menuOpen) { await tick(); toolbarEl?.querySelector<HTMLElement>('.ea-menu [role=menuitem]')?.focus(); }
   }
-  function onWinDown(e: PointerEvent) { if (menuOpen && !(e.target as Element).closest('.ea-menu-wrap')) menuOpen = null; }
+  function onWinDown(e: PointerEvent) {
+    const el = e.target as Element;
+    if (menuOpen && !el.closest('.ea-menu-wrap')) menuOpen = null;
+    if (fullOpen && !el.closest('.ea-pop,.ea-showall')) fullOpen = false;
+  }
 
   let drag = $state<{ from: number; gap: number } | null>(null);
   let pointerY = 0;
@@ -302,7 +324,7 @@
     </section>
     </div>
 
-    <div class="editor-foot ea-foot">
+    <div class="editor-foot ea-foot" bind:this={footEl}>
       <button data-testid="editor-raw-json" onclick={() => ed.openRaw()}><Icon name="braces" />{t('editor.rawJSON')}</button>
       <span class="indicator" class:ok={ed.indicator.saved} role="status">{ed.indicator.saved ? '✓' : '●'} {ed.indicator.text}</span>
       {#if ed.saveError}
@@ -311,10 +333,11 @@
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
       {:else}
-        {@const msg = ed.actionDialog && note.text && note.bad ? note.text : cutLabel || (ed.actionDialog && note.text) || t('editor.captureHint')}
         <span class="ea-note" class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
+      <button class="ea-showall" class:off={!noteCut} disabled={!noteCut} tabindex={noteCut ? 0 : -1} aria-expanded={fullOpen} aria-controls="ea-full" onclick={() => (fullOpen = !fullOpen)}><Icon name="corner-down-left" size={12} />{t('editor.showAll')}</button>
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>
+      {#if fullOpen && noteCut}<div class="ea-pop" id="ea-full" role="dialog" aria-label={t('editor.fullText')}>{fullText}</div>{/if}
     </div>
   </main>
   <RawEditorDialog {ed} />
