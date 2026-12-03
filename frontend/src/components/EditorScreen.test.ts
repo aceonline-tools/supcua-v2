@@ -444,6 +444,31 @@ describe('list-first editing', () => {
       expect(idx()).toEqual(before);
     });
 
+    const outsidePress = () => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+
+    it('Press: an outside press keeps the keys recorded so far and no later key is inserted', async () => {
+      const n = store.editor.script!.actions.length;
+      await choose('Press');
+      mock.pushKey('a', []); await settle(); await settle();
+      outsidePress(); await settle(); await settle();
+      mock.pushKey('b', []); await settle(); await settle();
+      expect(pendingRow()).toBeNull();
+      expect(store.editor.script!.actions).toHaveLength(n + 1);
+      expect(store.editor.script!.actions[store.editor.selected]).toMatchObject({ type: 'key_press', key: 'a' });
+    });
+
+    it('Press: an outside press while the start is still queued removes the keyless row and no later key creates one', async () => {
+      const n = store.editor.script!.actions.length;
+      await click(menuBtn('keyboard')); (item('Press') as HTMLElement).click();
+      outsidePress();
+      await settle(); await settle(); await settle();
+      mock.pushKey('z', []); await settle(); await settle();
+      expect(pendingRow()).toBeNull();
+      expect(store.editor.pendingKey).toBeNull();
+      expect(store.editor.script!.actions).toHaveLength(n);
+      expect(keyless()).toEqual([]);
+    });
+
     it('Press with a modifier chord stores the chord on the first key', async () => {
       await choose('Press');
       mock.pushKey('a', ['ctrl']); await settle(); await settle();
