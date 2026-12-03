@@ -176,7 +176,7 @@
   function onWinDown(e: PointerEvent) {
     const el = e.target as Element;
     if (menuOpen && !el.closest('.ea-menu-wrap')) menuOpen = null;
-    if (ed.pendingKey && !el.closest('.pending-row')) void ed.cancelCapture();
+    if (ed.pendingKey && ed.pendingKey !== 'key_press' && ed.capturing === 'key' && !el.closest('.pending-row')) void ed.cancelCapture();
     if (fullOpen && !el.closest('.ea-pop,.ea-showall')) fullOpen = false;
   }
 
