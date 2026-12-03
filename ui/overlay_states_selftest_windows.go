@@ -17,6 +17,7 @@ import (
 )
 
 const (
+	bgX, bgY         = 3, 2 // above the text line, clear of glyphs and the indicator
 	statesX, statesY = 260, 180
 	whiteBackdrop    = 0x00FFFFFF
 )
@@ -127,8 +128,8 @@ func (t *statesTest) look(label, wantText string, wantFG, wantBG [3]uint8, opaci
 	if len(pix) == 0 {
 		return pix, w, h
 	}
-	br, bg, bb, ba := pixAt(pix, w, 6, h/2)
-	t.check(label+": background pixel is the configured colour", [3]uint8{br, bg, bb} == wantBG && ba == 255, fmt.Sprintf("buffer=(%d,%d,%d,a%d) want=%v", br, bg, bb, ba, wantBG))
+	br, bg, bb, ba := pixAt(pix, w, bgX, bgY)
+	t.check(label+": background pixel is the configured colour", [3]uint8{br, bg, bb} == wantBG && ba == 255, fmt.Sprintf("buffer=(%d,%d,%d,a%d) at (%d,%d) want=%v", br, bg, bb, ba, bgX, bgY, wantBG))
 	gx, gy, n := -1, -1, solidGlyphPixels(o, wantFG)
 	for y := 0; y < h && gx < 0; y++ {
 		for x := 0; x < w && gx < 0; x++ {
@@ -144,7 +145,7 @@ func (t *statesTest) look(label, wantText string, wantFG, wantBG [3]uint8, opaci
 		return pix, w, h
 	}
 	scr := func(x, y int) [3]byte { i := (y*w + x) * 4; return [3]byte{shot[i+2], shot[i+1], shot[i]} }
-	t.check(label+": on-screen background = colour at overlay opacity over white", near(scr(6, h/2), overWhite(wantBG, opacity), 14), fmt.Sprintf("screen=%v want=%.0f", scr(6, h/2), overWhite(wantBG, opacity)))
+	t.check(label+": on-screen background = colour at overlay opacity over white", near(scr(bgX, bgY), overWhite(wantBG, opacity), 14), fmt.Sprintf("screen=%v want=%.0f", scr(bgX, bgY), overWhite(wantBG, opacity)))
 	t.check(label+": on-screen glyph = text colour at overlay opacity over white", near(scr(gx, gy), overWhite(wantFG, opacity), 14), fmt.Sprintf("screen=%v want=%.0f at (%d,%d)", scr(gx, gy), overWhite(wantFG, opacity), gx, gy))
 	if t.dir != "" {
 		savePNG(filepath.Join(t.dir, "states-"+label+".png"), shot, w, h, 4)
@@ -194,13 +195,16 @@ func p95(v []float64) float64 {
 	return s[min(len(s)-1, int(float64(len(s))*0.95))]
 }
 
+func ft64(f syscall.Filetime) uint64 { return uint64(f.HighDateTime)<<32 | uint64(f.LowDateTime) }
+
+// cpuMs is the process's kernel+user CPU time in ms, or -1 on error.
 func cpuMs() float64 {
 	var c, e, k, u syscall.Filetime
-	h, _ := syscall.GetCurrentProcess()
-	if syscall.GetProcessTimes(h, &c, &e, &k, &u) != nil {
+	h, err := syscall.GetCurrentProcess()
+	if err != nil || syscall.GetProcessTimes(h, &c, &e, &k, &u) != nil {
 		return -1
 	}
-	return float64(uint64(k.HighDateTime)<<32|uint64(k.LowDateTime)+uint64(u.HighDateTime)<<32|uint64(u.LowDateTime)) / 1e4
+	return float64(ft64(k)+ft64(u)) / 1e4
 }
 
 // overlayStates exercises the per-state look, the script-name toggle, the progress indicator, and
@@ -250,6 +254,7 @@ func (s *SelfTest) overlayStates(h ProductionHooks, step func(string, bool, stri
 		fmt.Sprintf("window=%dx%d text=%q glyph right edge=%d of 90", rect.Right-rect.Left, rect.Bottom-rect.Top, o.text, extNarrow))
 	t.stopAndWait()
 
+	t.ampersandText()
 	t.progressRing(runStyle)
 	t.percentMode(runStyle)
 	t.repaintBounds(runStyle)
@@ -262,6 +267,7 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 	ring.RunProgress = model.OverlayProgressRing
 	t.apply(ring)
 	fg := [3]uint8{0, 0xFF, 0xFF}
+	t.s.onUI(func() { t.s.Overlay.Window().ResetPeak() })
 	if !t.start(delayScript("fx-states-2", "Fixture Progress", 10, 300)) {
 		t.check("progress script started", false, "script did not start")
 		return
@@ -282,8 +288,10 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 				shotSaved = true
 			}
 		}
-		time.Sleep(60 * time.Millisecond)
+		time.Sleep(20 * time.Millisecond)
 	}
+	var peak float64
+	t.s.onUI(func() { _, peak = t.s.Overlay.Window().RenderedProgress() })
 	if len(samples) < 8 {
 		t.check("progress ring sampled", false, fmt.Sprintf("only %d samples", len(samples)))
 		return
@@ -295,8 +303,8 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 			mono = false
 		}
 	}
-	t.check("progress goes 0 -> 100 on the fixture script", first.f <= 0.2 && maxF >= 0.9 && mono,
-		fmt.Sprintf("samples=%d first=%.2f last=%.2f max=%.2f monotonic=%v", len(samples), first.f, last.f, maxF, mono))
+	t.check("progress goes 0 -> 100 on the fixture script", first.f <= 0.06 && peak >= 0.999 && mono,
+		fmt.Sprintf("samples=%d first=%.3f last sampled=%.3f max sampled=%.3f peak rendered=%.3f monotonic=%v (the script ends 100%% only after the pass completes)", len(samples), first.f, last.f, maxF, peak, mono))
 	lo, hi := samples[0], samples[0]
 	for _, sm := range samples {
 		if sm.f < lo.f {
@@ -319,13 +327,41 @@ func (t *statesTest) percentMode(base model.OverlayStyle) {
 		t.check("percent script started", false, "script did not start")
 		return
 	}
-	time.Sleep(1500 * time.Millisecond)
-	_, pix, w, h := t.frame()
-	right := countSolid(pix, w, h, 92, w, fg)
-	if t.dir != "" && len(pix) > 0 {
-		savePNG(filepath.Join(t.dir, "states-progress-percent.png"), pix, w, h, 4)
+	type pframe struct {
+		f    float64
+		text string
+		pix  []byte
+		w, h int
 	}
-	t.check("percent mode draws the percentage in the right zone", right >= 10, fmt.Sprintf("solid glyph pixels right of x=92: %d", right))
+	grab := func() (pf pframe) {
+		t.s.onUI(func() {
+			ow := t.s.Overlay.Window()
+			ind := ow.lastInd
+			pf.f, pf.text = ind.Fraction, ow.lastPct
+			pf.pix, pf.w, pf.h = ow.Snapshot()
+		})
+		return pf
+	}
+	time.Sleep(900 * time.Millisecond)
+	a := grab()
+	time.Sleep(2000 * time.Millisecond)
+	b := grab()
+	zone := func(pf pframe) int { return countSolid(pf.pix, pf.w, pf.h, 92, pf.w, fg) }
+	differ := false
+	for y := 0; y < a.h && len(a.pix) == len(b.pix); y++ {
+		for x := 92; x < a.w; x++ {
+			if ra, ga, ba, _ := pixAt(a.pix, a.w, x, y); true {
+				if rb, gb, bb, _ := pixAt(b.pix, b.w, x, y); ra != rb || ga != gb || ba != bb {
+					differ = true
+				}
+			}
+		}
+	}
+	if t.dir != "" && len(b.pix) > 0 {
+		savePNG(filepath.Join(t.dir, "states-progress-percent.png"), b.pix, b.w, b.h, 4)
+	}
+	t.check("percent mode displays the percentage matching the progress", a.text == percentText(a.f) && b.text == percentText(b.f) && a.text != b.text && a.text != "" && zone(a) >= 10 && zone(b) >= 10 && differ,
+		fmt.Sprintf("early label %q (fraction %.3f, %d glyph px), later label %q (fraction %.3f, %d glyph px), pixels differ=%v", a.text, a.f, zone(a), b.text, b.f, zone(b), differ))
 	t.stopAndWait()
 }
 
@@ -372,27 +408,50 @@ func (t *statesTest) timingImpact(base model.OverlayStyle) {
 	off, on := base, base
 	on.RunProgress = model.OverlayProgressRing
 	const runs = 5
-	run := func(st model.OverlayStyle, id string) float64 {
+	counters := t.s.Overlay.Controller.OverlayProgress()
+	defer t.s.Overlay.Controller.SetProgress(counters)
+	// representative mix: input-free actions, a short delay, and a stored-position move, repeated
+	mix := []model.Action{
+		{Type: model.ActionMouseStorePos}, {Type: model.ActionDelay, DelayMs: 10}, {Type: model.ActionMouseMoveStored},
+		{Type: model.ActionLoop, LoopCount: 3, Actions: []model.Action{{Type: model.ActionMouseStorePos}, {Type: model.ActionDelay, DelayMs: 5}}},
+		{Type: model.ActionMouseStorePos},
+	}
+	run := func(st model.OverlayStyle, instrumented bool, id string) float64 {
+		if instrumented {
+			t.s.Overlay.Controller.SetProgress(counters)
+		} else {
+			t.s.Overlay.Controller.SetProgress(nil)
+		}
 		t.apply(st)
 		time.Sleep(100 * time.Millisecond)
+		var acts []model.Action
+		for i := 0; i < 30; i++ {
+			acts = append(acts, mix...)
+		}
 		start := time.Now()
-		if !t.start(delayScript(id, "Fixture Timing", 40, 20, model.Action{Type: model.ActionMouseStorePos})) {
+		if !t.start(model.Script{ID: id, Name: "Fixture Timing", Enabled: true, RunMode: model.RunModeOnce, Actions: acts}) {
 			return -1
 		}
-		for t.h.RunningScriptID() == id && time.Since(start) < 10*time.Second {
+		for t.h.RunningScriptID() == id && time.Since(start) < 15*time.Second {
 			time.Sleep(time.Millisecond)
 		}
 		return float64(time.Since(start).Milliseconds())
 	}
-	var tOff, tOn []float64
+	var tNone, tCount, tAnim []float64
 	for i := 0; i < runs; i++ {
-		tOff = append(tOff, run(off, fmt.Sprintf("fx-time-off-%d", i)))
-		tOn = append(tOn, run(on, fmt.Sprintf("fx-time-on-%d", i)))
+		tNone = append(tNone, run(off, false, fmt.Sprintf("fx-time-none-%d", i)))
+		tCount = append(tCount, run(off, true, fmt.Sprintf("fx-time-count-%d", i)))
+		tAnim = append(tAnim, run(on, true, fmt.Sprintf("fx-time-anim-%d", i)))
 	}
-	mOff, mOn := median(tOff), median(tOn)
-	t.check("script timing unchanged with the overlay animating", mOff > 0 && mOn <= mOff*1.10+40,
-		fmt.Sprintf("median wall time per pass: animation off %.0f ms, on %.0f ms (delta %+.0f ms, %+.1f%%); off=%v on=%v", mOff, mOn, mOn-mOff, (mOn-mOff)/mOff*100, tOff, tOn))
+	mNone, mCount, mAnim := median(tNone), median(tCount), median(tAnim)
+	t.check("script timing: progress counters on vs off (representative action mix)", mNone > 0 && mCount <= mNone*1.05+30,
+		fmt.Sprintf("median wall time: counters off %.0f ms, on %.0f ms (delta %+.0f ms, %+.1f%%; limit 5%% + 30 ms); off=%v on=%v", mNone, mCount, mCount-mNone, (mCount-mNone)/mNone*100, tNone, tCount))
+	t.check("script timing unchanged with the overlay animating", mNone > 0 && mAnim <= mNone*1.05+30,
+		fmt.Sprintf("median wall time: counters off %.0f ms, counters on + ring animating %.0f ms (delta %+.0f ms, %+.1f%%; limit 5%% + 30 ms); animating=%v", mNone, mAnim, mAnim-mNone, (mAnim-mNone)/mNone*100, tAnim))
 
+	// Limit: the RCtrl/hotkey SendInput path is not re-driven under animation (it toggles the global
+	// state, which ends the animating script); the UI-thread dispatch latency below is the path the
+	// hotkey preview uses to reach the overlay.
 	latency := func(running bool) []float64 {
 		t.apply(map[bool]model.OverlayStyle{true: on, false: off}[running])
 		if running {
@@ -429,14 +488,17 @@ func (t *statesTest) timingImpact(base model.OverlayStyle) {
 		}
 		c0, t0 := cpuMs(), time.Now()
 		time.Sleep(4 * time.Second)
-		used := cpuMs() - c0
+		c1 := cpuMs()
 		if running {
 			t.stopAndWait()
 		}
-		return used / time.Since(t0).Seconds() / 10 // percent of one core
+		if c0 < 0 || c1 < 0 {
+			return -1
+		}
+		return (c1 - c0) / time.Since(t0).Seconds() / 10 // percent of one core
 	}
 	cOff, cOn := cpu(false), cpu(true)
-	t.check("overlay animation CPU cost is small", cOn >= 0 && cOn-cOff <= 15, fmt.Sprintf("process CPU (%% of one core): idle %.2f%%, running+animating %.2f%% (delta %+.2f pp)", cOff, cOn, cOn-cOff))
+	t.check("overlay animation CPU cost is small", cOff >= 0 && cOn >= 0 && cOn-cOff <= 15, fmt.Sprintf("process CPU (%% of one core): idle %.2f%%, running+animating %.2f%% (delta %+.2f pp)", cOff, cOn, cOn-cOff))
 }
 
 func maxF(v []float64) (m float64) {
@@ -444,4 +506,19 @@ func maxF(v []float64) (m float64) {
 		m = math.Max(m, x)
 	}
 	return m
+}
+
+// ampersandText checks that a '&' in the user's overlay text is drawn (DT_NOPREFIX) instead of being
+// swallowed as a mnemonic prefix: "A&B" must be wider than "AB" and "A&&B" must show both ampersands.
+func (t *statesTest) ampersandText() {
+	extent := func(text string) (int, string) {
+		t.apply(model.OverlayStyle{IdleText: text, IdleTextColor: "#FFFFFF", IdleBackground: "#000000"})
+		o := t.s.waitOverlay(func(o overlayObs) bool { return o.text == text })
+		return countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{255, 255, 255}), o.text
+	}
+	plain, _ := extent("AB")
+	amp, txt := extent("A&B")
+	dbl, _ := extent("A&&B")
+	t.check("an ampersand in the overlay text is drawn, not swallowed as a mnemonic", txt == "A&B" && amp > plain+8 && dbl > amp,
+		fmt.Sprintf("solid glyph pixels: AB=%d A&B=%d A&&B=%d", plain, amp, dbl))
 }

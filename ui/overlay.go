@@ -52,6 +52,8 @@ type OverlayWindow struct {
 	lastText      string
 	lastRGB       [3]uint8
 	lastInd       Indicator
+	lastPct       string
+	peakFraction  float64
 	mono          monotonic
 	timerOn       bool
 
@@ -192,6 +194,8 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	}
 	req := presentWith(snap, st, x, y, ind)
 	overlayWindow.lastInd = req.Indicator
+	overlayWindow.peakFraction = max(overlayWindow.peakFraction, req.Indicator.Fraction)
+	overlayWindow.lastPct = ""
 	defer overlayWindow.syncTimer()
 	text, rgb := req.Text, req.RGB
 	overlayWindow.lastText, overlayWindow.lastRGB = text, rgb
@@ -238,7 +242,8 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	var pctUTF16 []uint16
 	pctW := 0
 	if req.Indicator.Mode == model.OverlayProgressPercent && !req.Indicator.Indeterminate {
-		pctUTF16, _ = syscall.UTF16FromString(percentText(req.Indicator.Fraction))
+		overlayWindow.lastPct = percentText(req.Indicator.Fraction)
+		pctUTF16, _ = syscall.UTF16FromString(overlayWindow.lastPct)
 		var ext win.SIZE
 		widest, _ := syscall.UTF16FromString("100%")
 		if win.GetTextExtentPoint32(memDC, &widest[0], int32(len(widest)-1), &ext) {
@@ -500,4 +505,12 @@ func (overlayWindow *OverlayWindow) Handle() (hwnd uintptr, threadID uint32) {
 func (overlayWindow *OverlayWindow) Destroy() {
 	overlayCurrent.CompareAndSwap(overlayWindow, nil)
 	win.DestroyWindow(overlayWindow.windowHandle)
+}
+
+// ResetPeak clears the highest progress fraction rendered (self-test hook; UI thread).
+func (overlayWindow *OverlayWindow) ResetPeak() { overlayWindow.peakFraction = 0 }
+
+// RenderedProgress returns the last rendered percentage label and the peak fraction (self-test hook).
+func (overlayWindow *OverlayWindow) RenderedProgress() (string, float64) {
+	return overlayWindow.lastPct, overlayWindow.peakFraction
 }

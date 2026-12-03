@@ -42,10 +42,10 @@ type ProgressView struct {
 // View reads the progress at now. The fraction counts the weight of completed actions plus the
 // elapsed part of the current delay, clamped to 0..1.
 func (p *Progress) View(now time.Time) ProgressView {
-	if p == nil || !p.running.Load() {
+	if p == nil {
 		return ProgressView{}
 	}
-	v := ProgressView{Running: true, Indeterminate: p.indeterminate.Load(), Pass: p.pass.Load()}
+	v := ProgressView{Running: p.running.Load(), Indeterminate: p.indeterminate.Load(), Pass: p.pass.Load()}
 	total := p.total.Load()
 	if total <= 0 {
 		return v
@@ -78,10 +78,16 @@ func (p *Progress) restart(total int64) {
 	p.pass.Add(1)
 }
 
-func (p *Progress) end() {
+// end stops the pass. The pass and fraction stay readable (the controller keeps the running slot
+// for a moment after Execute returns); success credits the whole pass so the last frame is 100%,
+// a cancelled or failed pass keeps where it stopped.
+func (p *Progress) end(success bool) {
 	if p != nil {
-		p.running.Store(false)
 		p.waitStartNs.Store(0)
+		if success {
+			p.done.Store(p.total.Load())
+		}
+		p.running.Store(false)
 	}
 }
 
@@ -171,7 +177,11 @@ func (scriptExecutor *Executor) planWeight(actionList []model.Action) (total int
 		case a.Type == model.ActionIfImage:
 			th, i1 := scriptExecutor.planWeight(a.ThenActions)
 			el, i2 := scriptExecutor.planWeight(a.ElseActions)
-			total, indeterminate = satAdd(total, satAdd(imageWeight, max(th, el))), indeterminate || i1 || i2
+			w := satAdd(imageWeight, max(th, el))
+			if scriptExecutor.ifWeights != nil {
+				scriptExecutor.ifWeights[&actionList[i]] = w
+			}
+			total, indeterminate = satAdd(total, w), indeterminate || i1 || i2
 			i++
 		default:
 			total = satAdd(total, scriptExecutor.leafWeight(a))
@@ -179,6 +189,20 @@ func (scriptExecutor *Executor) planWeight(actionList []model.Action) (total int
 		}
 	}
 	return total, indeterminate
+}
+
+// ifWeight returns the reserved weight of the if_image action at a (cached by planWeight).
+func (scriptExecutor *Executor) ifWeight(a *model.Action) int64 {
+	if w, ok := scriptExecutor.ifWeights[a]; ok {
+		return w
+	}
+	th, _ := scriptExecutor.planWeight(a.ThenActions)
+	el, _ := scriptExecutor.planWeight(a.ElseActions)
+	w := satAdd(imageWeight, max(th, el))
+	if scriptExecutor.ifWeights != nil {
+		scriptExecutor.ifWeights[a] = w
+	}
+	return w
 }
 
 // SetProgress attaches the counters the overlay reads; nil (the default) disables publishing.
@@ -189,7 +213,7 @@ func (scriptExecutor *Executor) Progress() *Progress { return scriptExecutor.pro
 
 // runLeaf executes one non-loop action and publishes its progress. The only added work per action
 // is one atomic add (plus two atomic stores around a delay).
-func (scriptExecutor *Executor) runLeaf(ctx context.Context, a model.Action) error {
+func (scriptExecutor *Executor) runLeaf(ctx context.Context, a model.Action, at *model.Action) error {
 	p := scriptExecutor.progress
 	if p == nil {
 		return scriptExecutor.executeOneAction(ctx, a)
@@ -198,9 +222,7 @@ func (scriptExecutor *Executor) runLeaf(ctx context.Context, a model.Action) err
 		before := p.done.Load()
 		err := scriptExecutor.executeOneAction(ctx, a)
 		if err == nil {
-			th, _ := scriptExecutor.planWeight(a.ThenActions)
-			el, _ := scriptExecutor.planWeight(a.ElseActions)
-			p.add(satAdd(imageWeight, max(th, el)) - (p.done.Load() - before))
+			p.add(scriptExecutor.ifWeight(at) - (p.done.Load() - before))
 		}
 		return err
 	}

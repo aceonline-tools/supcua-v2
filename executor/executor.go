@@ -46,6 +46,7 @@ type Executor struct {
 	storedPositionX    int
 	storedPositionY    int
 	progress           *Progress
+	ifWeights          map[*model.Action]int64
 }
 
 // NewExecutor creates an Executor with the given input simulator, image detector, and key press duration.
@@ -58,12 +59,13 @@ func NewExecutor(inputSimulator InputSimulatorInterface, imageDetector ImageDete
 }
 
 // Execute runs a script's actions. Blocks until complete, cancelled, or error.
-func (scriptExecutor *Executor) Execute(ctx context.Context, script model.Script) error {
+func (scriptExecutor *Executor) Execute(ctx context.Context, script model.Script) (err error) {
 	defer scriptExecutor.inputSimulator.UnlockAll()
 	if scriptExecutor.progress != nil {
+		scriptExecutor.ifWeights = map[*model.Action]int64{}
 		total, indeterminate := scriptExecutor.planWeight(script.Actions)
 		scriptExecutor.progress.begin(total, indeterminate)
-		defer scriptExecutor.progress.end()
+		defer func() { scriptExecutor.progress.end(err == nil) }()
 	}
 	for {
 		if err := scriptExecutor.executeActions(ctx, script.Actions); err != nil {
@@ -165,7 +167,7 @@ func (scriptExecutor *Executor) executeActions(ctx context.Context, actionList [
 			continue
 		}
 
-		if err := scriptExecutor.runLeaf(ctx, currentAction); err != nil {
+		if err := scriptExecutor.runLeaf(ctx, currentAction, &actionList[i]); err != nil {
 			log.Printf("action error: %v", err)
 			return err
 		}

@@ -55,8 +55,8 @@ func TestProgressReachesOneOnce(t *testing.T) {
 		_ = ex.Execute(context.Background(), once(act(model.ActionMouseMove), loop))
 	}()
 	<-done
-	if p.View(time.Now()).Running {
-		t.Fatal("finished script still reports running")
+	if v := p.View(time.Now()); v.Running || v.Fraction != 1 || v.Pass == 0 {
+		t.Fatalf("a finished script must report not running with its completed pass at 100%%: %+v", v)
 	}
 	if got, want := p.done.Load(), p.total.Load(); got != want || want != 9*instantWeight {
 		t.Fatalf("done=%d total=%d, want both %d (1 move + 4x2 clicks)", got, want, 9*instantWeight)
@@ -173,7 +173,70 @@ func BenchmarkRunLeafWithProgress(b *testing.B) {
 			ctx := context.Background()
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
-				_ = ex.runLeaf(ctx, a)
+				_ = ex.runLeaf(ctx, a, &a)
+			}
+		})
+	}
+}
+
+func TestCancelledPassKeepsItsFraction(t *testing.T) {
+	ex := NewExecutor(&fakeSim{}, nil, 10)
+	p := &Progress{}
+	ex.SetProgress(p)
+	ctx, cancel := context.WithCancel(context.Background())
+	finished := make(chan struct{})
+	go func() {
+		defer close(finished)
+		_ = ex.Execute(ctx, once(act(model.ActionMouseLeftClick), model.Action{Type: model.ActionDelay, DelayMs: 5000}))
+	}()
+	time.Sleep(100 * time.Millisecond)
+	cancel()
+	<-finished
+	if v := p.View(time.Now()); v.Running || v.Fraction >= 1 || v.Pass == 0 {
+		t.Fatalf("a cancelled pass must not claim 100%%: %+v", v)
+	}
+}
+
+func ifScript(n int) model.Script {
+	branch := []model.Action{act(model.ActionMouseLeftClick), act(model.ActionMouseLeftClick), act(model.ActionMouseLeftClick)}
+	var acts []model.Action
+	for i := 0; i < n; i++ {
+		acts = append(acts, model.Action{Type: model.ActionIfImage, Image: "x", ThenActions: branch, ElseActions: branch})
+	}
+	return once(acts...)
+}
+
+func TestIfImageWeightsAreComputedOncePerRun(t *testing.T) {
+	ex := NewExecutor(&fakeSim{}, &fakeDetector{foundAfter: -1}, 10)
+	p := &Progress{}
+	ex.SetProgress(p)
+	if err := ex.Execute(context.Background(), ifScript(5)); err != nil {
+		t.Fatal(err)
+	}
+	if len(ex.ifWeights) != 5 {
+		t.Fatalf("cached %d if weights, want 5", len(ex.ifWeights))
+	}
+	if p.done.Load() != p.total.Load() {
+		t.Fatalf("done %d total %d", p.done.Load(), p.total.Load())
+	}
+}
+
+func BenchmarkConditionalHeavyScript(b *testing.B) {
+	for _, withProgress := range []bool{false, true} {
+		name := "off"
+		if withProgress {
+			name = "on"
+		}
+		b.Run(name, func(b *testing.B) {
+			ex := NewExecutor(&fakeSim{}, &fakeDetector{foundAfter: -1}, 0)
+			if withProgress {
+				ex.SetProgress(&Progress{})
+			}
+			sc := ifScript(200)
+			ctx := context.Background()
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				_ = ex.Execute(ctx, sc)
 			}
 		})
 	}
