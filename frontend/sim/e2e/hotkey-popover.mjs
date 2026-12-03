@@ -41,6 +41,10 @@ try {
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('body > .kc-pop').count(), 0, 'Escape did not close the popover');
       assert.equal(await more.evaluate((e) => document.activeElement === e), true, 'focus did not return to the chevron');
+      // a scroll of the list closes it (its row may have moved away)
+      await more.click(); await pop.waitFor();
+      await page.evaluate(() => { document.querySelector('main').scrollTop -= 24; });
+      await page.locator('body > .kc-pop').waitFor({ state: 'detached', timeout: 3000 });
       rows.push({ surface: 'list-last-row', scaling, lang, viewport: [r.w, r.h], popover: r });
     }
     await ctx.close();
@@ -60,6 +64,16 @@ try {
     const r = await frame().evaluate(() => { const b = document.querySelector('body > .kc-pop').getBoundingClientRect(); return { left: b.left, top: b.top, right: b.right, bottom: b.bottom, w: innerWidth, h: innerHeight }; });
     assert.ok(inside(r, r.w, r.h), `${scaling}/${lang} header popover outside the viewport ${JSON.stringify(r)}`);
     await ed.locator('#editor-root').screenshot({ path: path.join(shots, `header-${lang}-${scaling}.png`) });
+    // keyboard focus moving to Raw JSON closes the popup; one Escape then closes the modal it opens
+    const id = await more.getAttribute('aria-controls');
+    assert.equal(await frame().evaluate((i) => document.getElementById(i)?.classList.contains('kc-pop') ?? false, id), true, 'aria-controls does not point at the popup');
+    const raw = ed.getByRole('button', { name: L('Raw JSON'), exact: true });
+    await raw.focus();
+    assert.equal(await frame().evaluate(() => document.querySelectorAll('body > .kc-pop').length), 0, 'popup stayed open after focus moved');
+    await page.keyboard.press('Enter');
+    await ed.getByRole('dialog').waitFor();
+    await page.keyboard.press('Escape');
+    await ed.getByRole('dialog').waitFor({ state: 'detached', timeout: 3000 });
     rows.push({ surface: 'editor-stop', scaling, lang, popover: r });
     await s.closePage();
   }

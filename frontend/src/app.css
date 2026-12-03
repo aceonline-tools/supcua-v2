@@ -276,5 +276,5 @@ button.switch:has(>.icon){display:block}
 .hk-cell{position:relative;min-width:0}
 .hk-cell .kcs{display:block;overflow:hidden;text-overflow:ellipsis}
 .hk-more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:18px;min-height:18px;padding:0;border:0;border-radius:3px;background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;box-shadow:-6px 0 6px var(--surface)}
-.kc-pop{position:fixed;z-index:1000;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
+.kc-pop{position:fixed;z-index:90;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
 .hk-cellbox{position:relative;display:block;min-width:0}

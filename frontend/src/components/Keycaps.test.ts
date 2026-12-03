@@ -125,4 +125,19 @@ describe('ShowAll popover dismissal', () => {
     expect(parseFloat(el.style.left) + 180).toBeLessThanOrEqual(600 - 8 + 0.01);
     g.mockRestore(); w.mockRestore(); hh.mockRestore();
   });
+  it('links the chevron to the popup by id and closes on a scroll or on focus moving elsewhere', async () => {
+    document.body.replaceChildren();
+    const btn = await make();
+    const id = btn.getAttribute('aria-controls');
+    expect(id).toBeTruthy();
+    expect(popup()!.id).toBe(id);
+    document.body.dispatchEvent(new Event('scroll')); flushSync();
+    expect(popup()).toBeNull();
+    expect(btn.getAttribute('aria-controls')).toBeNull();
+    btn.click(); flushSync();
+    expect(popup()).not.toBeNull();
+    const other = document.createElement('button'); document.body.append(other);
+    other.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); flushSync();
+    expect(popup()).toBeNull();
+  });
 });
