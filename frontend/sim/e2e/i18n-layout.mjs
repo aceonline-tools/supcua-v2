@@ -239,7 +239,7 @@ async function editorMatrix(ctx, vp, scaling, kind) {
       const inlineOpen=await page.evaluate(()=>!!document.querySelector('.ea-inline'));
       if(surface.type && surface.type!=='loop_end' && !inlineOpen) throw new Error(`Missing inline editor: ${surface.id}`);
       const actionRows=await page.evaluate(()=>[...document.querySelectorAll('.action-row')].flatMap(row=>{
-        const el=row.querySelector('.ea-cell > .ellip');if(!el)return [];
+        const el=row.querySelector('.ea-cell > .ellip')||(row.querySelector('.ea-cell > .ea-ktype')&&row.querySelector('.ea-cell'));if(!el)return [];
         const i=Number(row.dataset.index),r=document.createRange();r.selectNodeContents(el);const text=r.getBoundingClientRect();
         return [{type:window.__store.editor.script.actions[i].type,text:el.textContent,textLeft:text.left,textRight:text.right,textWidth:text.width,viewportWidth:innerWidth}];
       }));

@@ -61,7 +61,7 @@ try {
        statusOverflow:Math.max(0,...[...status.children].map(e=>e.getBoundingClientRect().right-r.right)),
        lockText:locks.map(text), states:locks.map(e=>({title:e.title,accessibleName:e.getAttribute('aria-label'),box:rect(e.querySelector('.lock-state')??e),text:text(e.querySelector('.lock-state')??e),overflowX:getComputedStyle(e.querySelector('.lock-state')??e).overflowX,textOverflow:getComputedStyle(e.querySelector('.lock-state')??e).textOverflow})), icons, iconCenterOffsets:icons.map((b,i)=>b.y+b.height/2-(locks[i].getBoundingClientRect().y+locks[i].getBoundingClientRect().height/2)),
        header:{box:rect(heading),text:text(heading),checkbox:rect(checkbox),centerOffset:heading.getBoundingClientRect().x+heading.getBoundingClientRect().width/2-(checkbox.getBoundingClientRect().x+checkbox.getBoundingClientRect().width/2),other:rect(document.querySelector('.th > span:nth-child(2)'))},
-       rctrlChips:status.querySelectorAll('kbd').length,
+       rctrlChips:status.querySelectorAll('kbd.keycap').length,adminCount:status.querySelectorAll('[data-testid=admin-status]').length,
        statusFindings:findings.filter(v=>v.selector.includes('.lk-')||v.selector.includes('.st-text')||v.selector.includes('.hint')||v.selector.includes('.status')), allFindings:findings};
      });
      if(!locked)unlocked=metrics.boxes;
@@ -69,7 +69,7 @@ try {
      rows.push({phase,scaling,size,viewport:vp,lang,locked,layoutShift,...metrics});
      if(scaling===100)await page.screenshot({path:path.join(out,`${phase}-${lang}-${size}-${locked?'locked':'unlocked'}.png`)});
      if(!before){
-      assert.equal(metrics.rctrlChips,0);assert.ok(Math.abs(metrics.statusOverflow)<0.5);
+      assert.equal(metrics.rctrlChips,1);assert.equal(metrics.adminCount,1);assert.ok(Math.abs(metrics.statusOverflow)<0.5);
       assert.equal(metrics.main.scrollWidth,metrics.main.clientWidth);
       assert.equal(metrics.statusFindings.length,0,JSON.stringify(metrics.statusFindings));
       assert.ok(Math.abs(layoutShift)<0.5);assert.equal(metrics.icons.length,2);

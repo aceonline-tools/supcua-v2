@@ -76,6 +76,7 @@
     stack.forEach((st) => { out[st].blk = 'start'; });
     return out;
   });
+  const keyPrefix = (type: string) => i18n.lang && (type === 'key_press' ? t('editor.actionKeyPress', { keys: '' }) : type === 'key_down' ? t('editor.actionKeyDown', { key: '' }) : t('editor.actionKeyUp', { key: '' })).trim();
   const KEYED: Record<string, boolean> = { key_press: true, key_down: true, key_up: true };
   const rowLabel = (i: number) => i18n.lang && (ed.labels[i] ?? sc?.actions[i].type ?? '');
 
@@ -347,7 +348,7 @@
               {#if sel && ed.actionDialog}
                 <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} />
               {:else if KEYED[a.type]}
-                <span class="ea-ktype">{TYPE_LABEL[a.type]}</span><Keycaps strokes={a.type === 'key_press' ? strokesOfSequence(sequenceOf(a)) : strokesOfKey(a.key)} placeholder={t('common.notSet')} />{#if a.type === 'key_press' && sequenceOf(a).length > 1}<span class="ea-ksuf"> · {keyDelayText(a)}</span>{/if}
+                <span class="ea-ktype">{keyPrefix(a.type)}</span><Keycaps strokes={a.type === 'key_press' ? strokesOfSequence(sequenceOf(a)) : strokesOfKey(a.key)} placeholder={t('common.notSet')} />{#if a.type === 'key_press' && sequenceOf(a).length > 1}<span class="ea-ksuf"> · {keyDelayText(a)}</span>{/if}
               {:else}<span class="ellip" title={rowLabel(i)}>{rowLabel(i)}</span>{/if}
             </span>
             <span class="ea-btns">

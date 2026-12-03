@@ -46,14 +46,17 @@ try {
       await ed.locator(`[data-menu=${menu}]`).click();
       await ed.getByRole('menuitem', { name: L(label), exact: true }).click();
       if (menu === 'keyboard') {
-        // a keyboard row exists only once its key is captured; Esc inserts nothing
+        // a keyboard row appears at once as a pending row (outside the script) and is real only with its key; Esc removes it
         await frame().waitForFunction(() => window.__editorTestStore.editor.capturing);
+        assert.equal(await ed.locator('.action-row.pending-row.selected').count(), 1, label + ' pending row not shown at once');
         assert.equal((await actions()).length, before, label + ' inserted a keyless row');
         await page.keyboard.press('Escape'); await settle();
         assert.equal((await actions()).length, before, label + ' Esc inserted a row');
+        assert.equal(await ed.locator('.pending-row').count(), 0, label + ' Esc left the pending row');
         await ed.locator('[data-menu=keyboard]').click(); await ed.getByRole('menuitem', { name: L(label), exact: true }).click();
         await frame().waitForFunction(() => { const e = window.__editorTestStore.editor; return e.capturing && e.curId !== null && !e.capturePending(); });
         await store(() => { const e = window.__editorTestStore.editor; e.onCaptureEvent('key', { capture_id: e.curId, key: 'a', mods: [] }); });
+        if (menu === 'keyboard' && label === 'Press') await ed.locator('.pending-row .ea-rec').click();
       }
       await store((n) => new Promise((r, j) => { const t0 = Date.now(), t = setInterval(() => { if (window.__editorTestStore.editor.script.actions.length === n) { clearInterval(t); r(); } else if (Date.now() - t0 > 5000) { clearInterval(t); j(new Error('row not inserted')); } }, 20); }), before + 1);
       assert.deepEqual((await actions()).at(-1), expected, label);
