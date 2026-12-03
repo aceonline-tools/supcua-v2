@@ -49,7 +49,7 @@
       { label: t('editor.keyUp'), icon: ICONS.key_up, keyed: 'key_up', make: () => ({ type: 'key_up' }) },
     ] },
     { id: 'wait', title: t('editor.waitLoop'), icon: 'repeat', items: [
-      { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: 100 }) },
+      { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: ed.defaults.wait_ms }) },
       { label: t('editor.startLoop'), icon: ICONS.loop, make: () => ({ type: 'loop', count: 1 }) },
       simple(t('editor.endLoop'), 'loop_end'),
     ] },
@@ -125,7 +125,7 @@
     if (e.key === 'Escape') {
       if (fullOpen) { e.preventDefault(); fullOpen = false; return; }
       if (drag) { e.preventDefault(); endDrag(false); return; }
-      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.cancelCapture(); return; }
+      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void (ed.capturing === 'keys' ? ed.discardRecording() : ed.cancelCapture()); return; }
       if (ed.conflicts) { ed.resolveConflict(false); return; }
       if (ed.raw) { ed.closeRaw(); return; }
       if (menuOpen) { menuOpen = null; return; }

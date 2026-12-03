@@ -1,0 +1,136 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { flushSync, mount } from 'svelte';
+import { MockBackend } from '../api/mock';
+import type { AppStore } from '../lib/store.svelte';
+import { editorStore } from '../lib/test-editor';
+import EditorScreen from './EditorScreen.svelte';
+
+let mock: MockBackend;
+let store: AppStore;
+let host: HTMLElement;
+const settle = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); flushSync(); };
+const q = <T extends HTMLElement>(sel: string) => host.querySelector<T>(sel)!;
+const click = async (el: HTMLElement) => { el.click(); await settle(); };
+const shown = (btn: HTMLElement) => btn.querySelector('.rec-lbl > span:not(.off)')?.textContent;
+const both = (btn: HTMLElement) => [...btn.querySelectorAll('.rec-lbl > span')].map((s) => s.textContent);
+const recBtn = () => q<HTMLButtonElement>('.ea-rec');
+const stat = () => q('.ea-recstat');
+const statVisible = () => !stat().classList.contains('off');
+const chips = () => q<HTMLInputElement>('input[aria-label="Key sequence"]').value.split(' → ').filter(Boolean);
+const cid = () => mock.currentCaptureId;
+const keyBtn = () => q<HTMLButtonElement>('.ea-inline .kc .hk-rec-btn');
+const hotkeyBtn = () => q<HTMLButtonElement>('button[data-testid="editor-hotkey-toggle"]');
+async function open(action: object) { store.editor.script!.actions[3] = action as never; store.editor.selectAction(3); await settle(); }
+
+beforeEach(async () => {
+  host = document.createElement('div');
+  document.body.replaceChildren(host);
+  mock = new MockBackend();
+  store = await editorStore(mock, 's3');
+  mount(EditorScreen, { target: host, props: { store } });
+  await settle();
+});
+
+describe('key-press Record / Save / status', () => {
+  const row = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 };
+
+  it('idle: Record button, status reserved but hidden; both Record and Save labels share the button', async () => {
+    await open(row);
+    expect(both(recBtn())).toEqual(['Record', 'Save']);
+    expect(shown(recBtn())).toBe('Record');
+    expect(stat().textContent).toContain('Recording…');
+    expect(statVisible()).toBe(false);
+    expect(recBtn().getAttribute('aria-label')).toBe('Record keys');
+  });
+
+  it('recording: status visible, button becomes Save (same element, same slot)', async () => {
+    await open(row);
+    const btn = recBtn();
+    await click(btn);
+    expect(recBtn()).toBe(btn);
+    expect(shown(btn)).toBe('Save');
+    expect(statVisible()).toBe(true);
+    expect(stat().getAttribute('role')).toBe('status');
+    expect(btn.getAttribute('aria-label')).toBe('Save recorded keys');
+  });
+
+  it('Save stops recording and keeps the captured keys', async () => {
+    await open(row);
+    await click(recBtn());
+    for (const key of ['c', 'd']) { mock.push('capture.key', { capture_id: cid(), key }); await settle(); }
+    await click(recBtn());
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b', 'c', 'd']);
+    expect(shown(recBtn())).toBe('Record');
+    expect(statVisible()).toBe(false);
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('Esc discards the recording and restores the previous keys', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: cid(), key: 'c' }); await settle();
+    expect(chips()).toEqual(['a', 'b', 'c']);
+    mock.push('capture.key', { capture_id: cid(), key: 'escape' }); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b']);
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b']);
+    expect(shown(recBtn())).toBe('Record');
+    expect(statVisible()).toBe(false);
+  });
+
+  it('window Esc discards too, and restores a single legacy key row', async () => {
+    await open({ type: 'key_press', key: 'q' });
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: cid(), key: 'w' }); await settle();
+    expect(chips()).toEqual(['q', 'w']);
+    recBtn().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(store.editor.script!.actions[3]).toEqual({ type: 'key_press', key: 'q' });
+  });
+
+  it('reaching the key cap stops recording, keeps the keys and returns to idle', async () => {
+    await open({ type: 'key_press', keys: Array.from({ length: 31 }, () => ({ key: 'a' })), key_delay_ms: 50 });
+    await click(recBtn());
+    expect(shown(recBtn())).toBe('Save');
+    mock.push('capture.key', { capture_id: cid(), key: 'b' }); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toHaveLength(32);
+    expect(chips()[31]).toBe('b');
+    expect(shown(recBtn())).toBe('Record');
+    expect(statVisible()).toBe(false);
+  });
+});
+
+describe('single-key Capture keeps first-key completion; status in the value box, Esc cancels', () => {
+  it.each([
+    ['Esc', async () => { mock.pushKey('escape', []); }],
+    ['clicking Capture again', async () => { await click(keyBtn()); }],
+    ['completion (a key is captured)', async () => { mock.pushKey('q', []); }],
+  ])('row key: button label never changes; status shown while waiting; ends by %s', async (_n, stop) => {
+    await open({ type: 'key_down', key: 'a' });
+    expect(keyBtn().textContent).toContain('Capture');
+    await click(keyBtn());
+    expect(keyBtn().textContent).toContain('Capture');
+    expect(keyBtn().classList.contains('capturing')).toBe(true);
+    expect(q('.ea-inline .kc-val .rec-dot')).not.toBeNull();
+    await stop();
+    await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(q('.ea-inline .kc-val .rec-dot')).toBeNull();
+  });
+
+  it.each([
+    ['Esc', async () => { hotkeyBtn().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); }],
+    ['clicking Capture again', async () => { await click(hotkeyBtn()); }],
+    ['completion (a hotkey is captured)', async () => { mock.push('capture.hotkey', { capture_id: mock.currentCaptureId, field: 'toggle', hotkey: { modifiers: [], key: 'f9' }, display: 'f9' }); }],
+  ])('editor hotkey: status while waiting, ends by %s', async (_n, stop) => {
+    await click(hotkeyBtn());
+    expect(hotkeyBtn().closest('.kc')!.querySelector('.rec-dot')).not.toBeNull();
+    await stop();
+    await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(hotkeyBtn().closest('.kc')!.querySelector('.rec-dot')).toBeNull();
+  });
+});

@@ -89,11 +89,14 @@ export interface SettingsDTO {
   sidebar_collapsed: boolean;
   overlay_style: OverlayStyleDTO;
   language: LanguageSetting;
+  editor_defaults: EditorDefaultsDTO;
 }
+
+export interface EditorDefaultsDTO { wait_ms: number; key_delay_ms: number; other_ms: number }
 
 export type LanguageSetting = 'en' | 'vi';
 
-export type SettingsPatch = Partial<Omit<SettingsDTO, 'collapsed_groups' | 'sidebar_collapsed' | 'overlay_style'>>;
+export type SettingsPatch = Partial<Omit<SettingsDTO, 'collapsed_groups' | 'sidebar_collapsed' | 'overlay_style' | 'editor_defaults'>>;
 
 export interface ProcessRow { exe: string; title: string }
 export interface ProcessListDTO { rows: ProcessRow[]; truncated: boolean }
@@ -237,6 +240,7 @@ export interface Methods {
   'scripts.setEnabled': { params: { id: string; enabled: boolean }; result: { rev: number } };
   'scripts.setGroupEnabled': { params: { group: string; enabled: boolean }; result: { rev: number; changed: number } };
   'scripts.setGroupCollapsed': { params: { group: string; collapsed: boolean }; result: Record<string, never> };
+  'settings.setEditorDefaults': { params: Partial<EditorDefaultsDTO>; result: Record<string, never> };
   'settings.setSidebarCollapsed': { params: { collapsed: boolean }; result: Record<string, never> };
   'scripts.clone': { params: { id: string }; result: ScriptSummary };
   'scripts.delete': { params: { id: string }; result: { rev: number } };

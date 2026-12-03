@@ -98,3 +98,15 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-row>.ea-en{margin-left:auto}
 .ea-keys:not(.sep) .kc{flex:0 1 292px}
 .kc-val:not(:has(.kc-x)){padding-right:8px}
+.ea-inline .hk-rec-btn,.ea-keys .hk-rec-btn{width:auto;min-width:84px}
+.rec-lbl{display:inline-grid;justify-items:center}
+.rec-lbl>span{grid-area:1/1;white-space:nowrap}
+.rec-lbl>.off{visibility:hidden}
+.ea-dlbl{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
+.ea-keys .hk-rec-btn.capturing{border-color:var(--accent);color:var(--accent)}
+
+.ea-inline .hk-rec-btn.ea-rec{width:auto;min-width:84px}
+.ea-recstat{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;color:var(--accent);font-size:13px}
+.ea-recstat.off{visibility:hidden}
+.rec-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger);flex:none;margin-right:2px}
+.ea-recstat .rec-dot{margin:0}

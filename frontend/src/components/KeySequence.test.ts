@@ -48,7 +48,7 @@ describe('inline key sequence editor', () => {
 
   it('loads a multi-key action and saves the exact contract payload when edited', async () => {
     await openRow({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 80 });
-    expect(chips()).toEqual(['Ctrl+Shift+A', 'B']);
+    expect(chips()).toEqual(['ctrl+shift+a', 'b']);
     expect(delay().value).toBe('80');
     await set(delay(), '90');
     expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b' }], key_delay_ms: 90 });
@@ -94,20 +94,21 @@ describe('inline key sequence editor', () => {
     expect(q<HTMLButtonElement>('button[aria-label="Record keys"]').disabled).toBe(true);
   });
 
-  it('records keys in order with modifiers, and Esc stops without recording it', async () => {
+  it('records keys in order with modifiers, and Esc discards the recording', async () => {
     await openRow(null);
+    const before = chips();
     await click(q('button[aria-label="Record keys"]'));
     await settle();
     expect(store.editor.capturing).toBe('keys');
     expect(note()).toContain('Recording');
     expect(mock.calls.filter((c) => c.method === 'capture.key.start')).toHaveLength(1);
     for (const key of ['ctrl', 'x', 'y']) { mock.push('capture.key', { capture_id: cid(), key }); await settle(); }
-    expect(chips()).toEqual(['1', 'Ctrl+X', 'Y']);
+    expect(chips()).toEqual(['1', 'ctrl+x', 'y']);
     expect(store.editor.capturing).toBe('keys');
     mock.push('capture.key', { capture_id: cid(), key: 'escape' });
     await settle();
     expect(store.editor.capturing).toBeNull();
-    expect(chips()).toEqual(['1', 'Ctrl+X', 'Y']);
+    expect(chips()).toEqual(before);
     expect(mock.calls.some((c) => c.method === 'capture.stop')).toBe(true);
   });
 
@@ -118,13 +119,13 @@ describe('inline key sequence editor', () => {
     mock.pushKey('x', ['ctrl']); await settle();
     mock.pushKey('y', ['ctrl']); await settle();
     mock.pushKey('z', []); await settle();
-    expect(chips()).toEqual(['1', 'Ctrl+X', 'Ctrl+Y', 'Z']);
+    expect(chips()).toEqual(['1', 'ctrl+x', 'ctrl+y', 'z']);
   });
 
   it('the Stop button ends recording', async () => {
     await openRow(null);
     await click(q('button[aria-label="Record keys"]'));
-    await click(q('button[aria-label="Stop recording"]'));
+    await click(q('button[aria-label="Save recorded keys"]'));
     expect(store.editor.capturing).toBeNull();
   });
 });
@@ -209,7 +210,7 @@ describe('inline draft reset, recording notes and the key limit', () => {
     await set(seq(), 'a, nosuchkey');
     store.editor.revertInline(); await settle();
     expect(delay().value).toBe('80');
-    expect(chips()).toEqual(['A', 'B']);
+    expect(chips()).toEqual(['a', 'b']);
     expect(seq().getAttribute('aria-invalid')).toBe('false');
     expect(note()).not.toContain('Delay must be');
     expect(keyAt(3)).toEqual({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 });

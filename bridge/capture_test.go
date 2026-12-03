@@ -29,7 +29,7 @@ func TestCaptureManagerLifecycle(t *testing.T) {
 	old := be.sink
 	be.sink.Hotkey(model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f5"})
 	ev := em.named(EvCaptureHotkey)
-	if len(ev) != 1 || ev[0].payload.(hotkeyEvent).Display != "Ctrl + F5" || ev[0].payload.(hotkeyEvent).Field != "toggle" {
+	if len(ev) != 1 || ev[0].payload.(hotkeyEvent).Display != "ctrl + f5" || ev[0].payload.(hotkeyEvent).Field != "toggle" {
 		t.Fatalf("capture.hotkey = %v", ev)
 	}
 	be.sink.Key("a")
@@ -168,7 +168,7 @@ func TestHotkeyDisplayParseRoundTrip(t *testing.T) {
 			t.Errorf("%q should not parse", bad)
 		}
 	}
-	if DisplayHotkey(model.Hotkey{Key: "rctrl"}) != "RCtrl" {
+	if DisplayHotkey(model.Hotkey{Key: "rctrl"}) != "rctrl" {
 		t.Error("RCtrl display")
 	}
 }
@@ -215,5 +215,26 @@ func TestCaptureKeyForwardsModifierState(t *testing.T) {
 	b1, _ := json.Marshal(got[2].payload)
 	if !strings.Contains(string(b0), `"mods":[]`) || !strings.Contains(string(b1), `"mods":null`) {
 		t.Errorf("wire form: %s %s", b0, b1)
+	}
+}
+
+func TestDisplayHotkeyIsLowercaseAndStoredValuesAreUntouched(t *testing.T) {
+	hk := model.Hotkey{Modifiers: []string{"ctrl", "shift"}, Key: "F5"}
+	if got := DisplayHotkey(hk); got != "ctrl + shift + f5" {
+		t.Fatalf("display = %q", got)
+	}
+	if hk.Key != "F5" || hk.Modifiers[0] != "ctrl" {
+		t.Fatal("display must not mutate the hotkey")
+	}
+	for _, k := range []string{"rctrl", "backspace", "space", "up", "f12"} {
+		if got := DisplayHotkey(model.Hotkey{Key: k}); got != k {
+			t.Errorf("%q displayed as %q", k, got)
+		}
+		if _, ok := ParseHotkey(strings.ToUpper(k)); !ok {
+			t.Errorf("%q must parse in upper case", k)
+		}
+	}
+	if a := (model.Action{Type: model.ActionKeyDown, Key: "A"}); describeAction(a) != "Key Down: a" {
+		t.Errorf("describe = %q", describeAction(a))
 	}
 }

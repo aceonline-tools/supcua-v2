@@ -23,8 +23,9 @@ func settingsOf(c model.AppConfig) SettingsDTO {
 		KeyPressDurationMs: c.KeyPressDurationMs, ScriptsDir: c.ScriptsDir,
 		AutoActiveEnabled: c.AutoActiveEnabled, AutoActiveProcessName: c.AutoActiveProcessName,
 		CollapsedGroups: groups, SidebarCollapsed: c.SidebarCollapsed,
-		OverlayStyle: overlayStyleOf(c.OverlayStyle, c.OverlayPosition.X, c.OverlayPosition.Y),
-		Language:     string(locale.Effective(c.Language)),
+		OverlayStyle:   overlayStyleOf(c.OverlayStyle, c.OverlayPosition.X, c.OverlayPosition.Y),
+		Language:       string(locale.Effective(c.Language)),
+		EditorDefaults: EditorDefaultsDTO{WaitMs: c.EditorDefaults.Wait(), KeyDelayMs: c.EditorDefaults.KeyDelay(), OtherMs: c.EditorDefaults.Other()},
 	}
 }
 
@@ -39,6 +40,32 @@ func (b *Bridge) settingsSetSidebarCollapsed(p struct {
 		return nil, newErr(CodeSaveFailed)
 	}
 	b.emit(EvSettingsChanged, settingsChangedEvent{Fields: []string{"sidebar_collapsed"}})
+	return empty{}, nil
+}
+
+func (b *Bridge) settingsSetEditorDefaults(p struct {
+	WaitMs     *int `json:"wait_ms"`
+	KeyDelayMs *int `json:"key_delay_ms"`
+	OtherMs    *int `json:"other_ms"`
+}) (any, error) {
+	if (p.WaitMs != nil && !model.ValidWaitMs(*p.WaitMs)) || (p.KeyDelayMs != nil && !model.ValidKeyDelayMs(*p.KeyDelayMs)) ||
+		(p.OtherMs != nil && !model.ValidOtherMs(*p.OtherMs)) || (p.WaitMs == nil && p.KeyDelayMs == nil && p.OtherMs == nil) {
+		return nil, badRequest()
+	}
+	if err := b.d.Config.Update(func(c *model.AppConfig) {
+		if p.WaitMs != nil {
+			c.EditorDefaults.WaitMs = p.WaitMs
+		}
+		if p.KeyDelayMs != nil {
+			c.EditorDefaults.KeyDelayMs = p.KeyDelayMs
+		}
+		if p.OtherMs != nil {
+			c.EditorDefaults.OtherMs = p.OtherMs
+		}
+	}); err != nil {
+		log.Printf("bridge: persist editor defaults failed: %v", err)
+		return nil, newErr(CodeSaveFailed)
+	}
 	return empty{}, nil
 }
 

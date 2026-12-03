@@ -34,7 +34,7 @@ func Roles() RoleLists {
 	}
 	return RoleLists{
 		Both: []string{
-			"app.getBootState", "app.ready", "state.get", "actions.catalog", "clipboard.write", "settings.get", "app.closingReady",
+			"app.getBootState", "app.ready", "state.get", "actions.catalog", "clipboard.write", "settings.get", "settings.setEditorDefaults", "app.closingReady",
 		},
 		MainOnly: []string{
 			"main.syncEnabled", "app.setGlobalActive", "app.exit", "window.hide", "window.show", "window.reportBounds",

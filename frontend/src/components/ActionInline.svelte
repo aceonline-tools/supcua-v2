@@ -3,6 +3,7 @@
   import { t } from '../i18n';
   import Icon from './Icon.svelte';
   import KeyCapture from './KeyCapture.svelte';
+  import RecLabel from './RecLabel.svelte';
   import type { EditorStore } from '../lib/editor.svelte';
   import type { Action } from '../api/types';
   import { DEFAULT_DELAY_MS, MAX_KEYS, formatSequence, parseStroke, sequenceOf, toKeyPressPayload, validateSequence, type KeyPressAction, type KeyStroke } from '../lib/keySequence';
@@ -22,7 +23,7 @@
   $effect(() => {
     if (!d || d.action.type !== 'key_press') return;
     const rev = ed.draftRev;
-    if (seenFor !== d || seenRev !== rev) { seenFor = d; seenRev = rev; delayText = String((d.action as KeyPressAction).key_delay_ms ?? DEFAULT_DELAY_MS); seqBad = false; seqOver = false; seqText = fmt(d.action as KeyPressAction); }
+    if (seenFor !== d || seenRev !== rev) { seenFor = d; seenRev = rev; delayText = String((d.action as KeyPressAction).key_delay_ms ?? (sequenceOf(d.action as KeyPressAction).length > 1 ? DEFAULT_DELAY_MS : ed.defaults.key_delay_ms)); seqBad = false; seqOver = false; seqText = fmt(d.action as KeyPressAction); }
     const text = fmt(d.action as KeyPressAction);
     if (document.activeElement !== seqEl || ed.capturing === 'keys') { seqText = text; seqBad = false; seqOver = false; }
   });
@@ -64,7 +65,7 @@
     untrack(() => {
       if (type === 'key_press' && over) onnote(t('editor.maximumKeys'), true);
       else if (type === 'key_press' && rnote) onnote(rnote, true);
-      else if (type === 'key_press' && recKeys) onnote(t('editor.recording'), false);
+      else if (type === 'key_press' && recKeys) onnote(t('editor.recordingKeys'), false);
       else if (type === 'key_press') onnote(keyErrors.keys ?? keyErrors.delay ?? (hint ? t('editor.unknownKeyHint') : t('editor.keyCount', { n: sequenceOf(snap as KeyPressAction).length, max: MAX_KEYS })), bad);
       else if (type === 'mouse_move') onnote(t('editor.capturePosition', { key: captureKey }), false);
       else onnote('', false);
@@ -93,9 +94,10 @@
     {#if type === 'key_press' && kp}
       <input class="input ea-seq" class:invalid={seqBad || seqOver || !!keyErrors.keys} data-first bind:this={seqEl} value={seqText} title={seqText} placeholder={t('editor.seqPlaceholder')} aria-label={t('editor.keySequence')} aria-invalid={seqBad || seqOver || !!keyErrors.keys}
         oninput={(e) => onSeq(e.currentTarget.value)} onblur={() => { seqText = fmt(kp); seqBad = false; seqOver = false; }} />
-      <button type="button" class="hk-rec-btn ea-rec" class:capturing={ed.capturing === 'keys'} aria-pressed={ed.capturing === 'keys'} aria-label={ed.capturing === 'keys' ? t('editor.stopRecording') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
-        onclick={() => (ed.capturing === 'keys' ? ed.cancelCapture() : ed.startKeyRecording())}><Icon name={ed.capturing === 'keys' ? 'circle-stop' : 'keyboard'} size={14} />{t('common.record')}</button>
-      <Icon name="timer" size={14} /><input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={delayText} oninput={(e) => (delayText = e.currentTarget.value)} /><span class="muted">{t('editor.ms')}</span>
+      <button type="button" class="hk-rec-btn ea-rec" aria-label={ed.capturing === 'keys' ? t('editor.saveRecordingAria') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
+        onclick={() => (ed.capturing === 'keys' ? ed.finishRecording() : ed.startKeyRecording())}><Icon name={ed.capturing === 'keys' ? 'check' : 'keyboard'} size={14} /><RecLabel idle={t('common.record')} alt={t('editor.saveRecording')} active={ed.capturing === 'keys'} /></button>
+      <span class="ea-recstat" class:off={ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
+      <span class="muted ea-dlbl"><Icon name="timer" size={14} />{t('editor.keyDelayLabel')}</span><input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={delayText} oninput={(e) => (delayText = e.currentTarget.value)} /><span class="muted">{t('editor.ms')}</span>
     {:else}
       {#each d.spec.params as p (p.name)}
         {#if p.kind === 'bool'}

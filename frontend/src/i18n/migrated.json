@@ -22,6 +22,8 @@
   "src/components/OverlayStyle.svelte",
   "src/components/ProcessPicker.svelte",
   "src/lib/overlayStyle.ts",
+  "src/lib/editorDefaults.ts",
+  "src/components/RecLabel.svelte",
   "src/lib/saveError.ts",
   "src/components/EditorApp.svelte",
   "src/components/EditorScreen.svelte",

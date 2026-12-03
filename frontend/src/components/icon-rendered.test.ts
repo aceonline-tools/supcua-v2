@@ -94,7 +94,7 @@ describe('rendered buttons all contain an svg icon', () => {
     expectIcons('inline key sequence', 25);
     await ed.startKeyRecording();
     await settle();
-    expect(host.querySelector('button[aria-label="Stop recording"]')).not.toBeNull();
+    expect(host.querySelector('button[aria-label="Save recorded keys"]')).not.toBeNull();
     expectIcons('key sequence recording', 25);
     await ed.cancelCapture();
     await settle();

@@ -7,8 +7,8 @@ import { editorStore } from './test-editor';
 import { MockBackend } from '../api/mock';
 const script = { start_hotkey: { modifiers: [], key: 'up' }, stop_hotkey: { modifiers: [], key: 'down' } } as unknown as Script;
 it.each([
-  [{ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', conflicts: [{ scriptId: 'x', name: 'Defense', field: 'start_hotkey', hotkey: script.stop_hotkey }] }, 'Stop hotkey DOWN is already used by script “Defense”'],
-  [{ code: 'HOTKEY_INVALID', field: 'start_hotkey' }, 'Start hotkey UP cannot be used'],
+  [{ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', conflicts: [{ scriptId: 'x', name: 'Defense', field: 'start_hotkey', hotkey: script.stop_hotkey }] }, 'Stop hotkey down is already used by script “Defense”'],
+  [{ code: 'HOTKEY_INVALID', field: 'start_hotkey' }, 'Start hotkey up cannot be used'],
   [{ code: 'SAVE_FAILED', field: 'script_file' }, 'Script file could not be written. Check free disk space and folder permissions'],
   [{ code: 'NAME_EMPTY' }, 'Script name is required'],
   [{ code: 'NAME_TAKEN' }, 'Script name is already used'],
@@ -85,7 +85,7 @@ it('translates matched fields and every shared save-reason branch without backen
   i18n.set('vi');
   try {
     const cases = [
-      ['HOTKEY_INVALID', 'Hotkey bắt đầu UP không dùng được'],
+      ['HOTKEY_INVALID', 'Hotkey bắt đầu up không dùng được'],
       ['HOTKEY_CONFLICT', 'Hotkey bắt đầu đã được sử dụng'],
       ['NAME_EMPTY', 'Kịch bản phải có tên'],
       ['NAME_TAKEN', 'Tên kịch bản đã được sử dụng'],
@@ -101,7 +101,7 @@ it('translates matched fields and every shared save-reason branch without backen
       expect(saveErrorMessage(new ApiError({ code, field: 'start_hotkey', message: 'unrelated server text' }), script)).toContain(expected);
     }
     const conflict = new ApiError({ code: 'HOTKEY_CONFLICT', field: 'stop_hotkey', message: 'ignored', conflicts: [{ scriptId: 'x', name: 'Defense {name}', field: 'start_hotkey', hotkey: script.stop_hotkey! }] });
-    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng DOWN đã được kịch bản “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
+    expect(saveErrorMessage(conflict, script)).toBe('Hotkey dừng down đã được kịch bản “Defense {name}” sử dụng. Hãy chọn hotkey khác hoặc thay thế hotkey đó.');
     expect(saveErrorMessage(new Error(), script)).toBe('Không thể lưu kịch bản: ứng dụng không phản hồi. Hãy thử lại.');
   } finally {
     i18n.set('en');

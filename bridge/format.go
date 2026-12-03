@@ -82,48 +82,14 @@ func modifierSet(m string) bool {
 	return false
 }
 
-var keyDisplay = map[string]string{
-	"lctrl": "LCtrl", "rctrl": "RCtrl", "lshift": "LShift", "rshift": "RShift",
-	"lalt": "LAlt", "ralt": "RAlt",
-}
-
-// DisplayHotkey renders a hotkey as "Ctrl + O". The result round-trips through ParseHotkey.
+// DisplayHotkey renders a hotkey for display in lowercase ("ctrl + o", "rctrl", "f5"). The result
+// round-trips through ParseHotkey, which accepts any case; stored values are never lowercased by this.
 func DisplayHotkey(hk model.Hotkey) string {
 	parts := make([]string, 0, len(hk.Modifiers)+1)
 	for _, m := range hk.Modifiers {
-		parts = append(parts, titleCase(m))
+		parts = append(parts, strings.ToLower(m))
 	}
-	return strings.Join(append(parts, displayKey(hk.Key)), " + ")
-}
-
-func displayKey(key string) string {
-	k := strings.ToLower(key)
-	if d, ok := keyDisplay[k]; ok {
-		return d
-	}
-	if len(k) == 1 || (len(k) > 1 && k[0] == 'f' && isDigits(k[1:])) {
-		return strings.ToUpper(k)
-	}
-	return titleCase(k)
-}
-
-func isDigits(s string) bool {
-	if s == "" {
-		return false
-	}
-	for _, r := range s {
-		if r < '0' || r > '9' {
-			return false
-		}
-	}
-	return true
-}
-
-func titleCase(s string) string {
-	if s == "" {
-		return s
-	}
-	return strings.ToUpper(s[:1]) + strings.ToLower(s[1:])
+	return strings.Join(append(parts, strings.ToLower(hk.Key)), " + ")
 }
 
 // ParseHotkey parses a display string ("Ctrl + O", "RCtrl", "alt+f5", "Ctrl + ;") into a model
@@ -203,9 +169,9 @@ func describeAction(a model.Action) string {
 	case model.ActionKeyPress:
 		return describeKeyPress(a)
 	case model.ActionKeyDown:
-		return "Key Down: " + a.Key
+		return "Key Down: " + strings.ToLower(a.Key)
 	case model.ActionKeyUp:
-		return "Key Up: " + a.Key
+		return "Key Up: " + strings.ToLower(a.Key)
 	case model.ActionDelay:
 		return fmt.Sprintf("Delay: %dms", a.DelayMs)
 	case model.ActionLoop:
@@ -225,7 +191,7 @@ func describeKeyPress(a model.Action) string {
 	seq := a.Sequence()
 	parts := make([]string, len(seq))
 	for i, k := range seq {
-		parts[i] = strings.Join(append(append([]string(nil), k.Mods...), k.Key), "+")
+		parts[i] = strings.ToLower(strings.Join(append(append([]string(nil), k.Mods...), k.Key), "+"))
 	}
 	return "Key Press: " + strings.Join(parts, " → ")
 }

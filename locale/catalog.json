@@ -869,7 +869,8 @@
   "vi": "Đang ghi… bấm phím (Esc để dừng)",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-remember-ms"
  },
  "editor.removeKey": {
   "en": "Remove {key}",
@@ -1027,7 +1028,8 @@
   "vi": "Dừng ghi",
   "scope": [
    "web"
-  ]
+  ],
+  "pending": "retired-by-remember-ms"
  },
  "editor.toggleHint": {
   "en": "Toggle Hotkey (click & press keys)",
@@ -2624,6 +2626,41 @@
  "editor.fullText": {
   "en": "Full text",
   "vi": "Nội dung đầy đủ",
+  "scope": [
+   "web"
+  ]
+ },
+ "common.recording": {
+  "en": "Recording…",
+  "vi": "Đang ghi…",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyDelayLabel": {
+  "en": "Delay between keys",
+  "vi": "Chờ giữa các phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveRecording": {
+  "en": "Save",
+  "vi": "Lưu",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveRecordingAria": {
+  "en": "Save recorded keys",
+  "vi": "Lưu các phím đã ghi",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.recordingKeys": {
+  "en": "Recording… press keys, then Save (Esc to discard)",
+  "vi": "Đang ghi… bấm phím rồi Lưu (Esc để bỏ)",
   "scope": [
    "web"
   ]

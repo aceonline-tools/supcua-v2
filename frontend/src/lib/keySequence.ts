@@ -33,14 +33,13 @@ export function sequenceOf(a: KeyPressAction): KeyStroke[] {
   return a.key ? [{ key: a.key, mods: [] }] : [];
 }
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-export const formatStroke = (k: KeyStroke) =>
-  [...canonMods(k.mods).map(cap), k.key.length === 1 ? k.key.toUpperCase() : cap(k.key)].join('+');
+/** Display only: lowercase; the stored stroke is never changed and typed input is parsed case-insensitively. */
+export const formatStroke = (k: KeyStroke) => [...canonMods(k.mods), k.key].join('+').toLowerCase();
 export const formatSequence = (keys: readonly KeyStroke[]) => keys.map(formatStroke).join(' \u2192 ');
 
 /** Same shape as bridge/format.go describeKeyPress. */
 export function describeKeyPress(a: KeyPressAction): string {
-  const parts = sequenceOf(a).map((k) => [...canonMods(k.mods), k.key].join('+'));
+  const parts = sequenceOf(a).map((k) => [...canonMods(k.mods), k.key].join('+').toLowerCase());
   return 'Key Press: ' + parts.join(' \u2192 ');
 }
 
