@@ -2,6 +2,7 @@
   import { untrack } from 'svelte';
   import { t } from '../i18n';
   import Icon from './Icon.svelte';
+  import { strokesOfKey } from '../lib/keycaps';
   import KeyCapture from './KeyCapture.svelte';
   import RecLabel from './RecLabel.svelte';
   import type { EditorStore } from '../lib/editor.svelte';
@@ -97,13 +98,13 @@
       <button type="button" class="hk-rec-btn ea-rec" aria-label={ed.capturing === 'keys' ? t('editor.saveRecordingAria') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
         onclick={() => (ed.capturing === 'keys' ? ed.finishRecording() : ed.startKeyRecording())}><Icon name={ed.capturing === 'keys' ? 'check' : 'keyboard'} size={14} /><RecLabel idle={t('common.record')} alt={t('editor.saveRecording')} active={ed.capturing === 'keys'} /></button>
       <span class="ea-recstat" class:off={ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
-      <span class="muted ea-dlbl"><Icon name="timer" size={14} /><span class="dl-full">{t('editor.keyDelayLabel')}</span><span class="dl-short">{t('editor.keyDelayShort')}</span></span><input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={delayText} oninput={(e) => (delayText = e.currentTarget.value)} onchange={(e) => { const v = e.currentTarget.value.trim() === '' ? NaN : Number(e.currentTarget.value); if (!validateSequence([{ key: 'a', mods: [] }], v).delay) ed.rememberKeyDelay(v); }} /><span class="muted">{t('editor.ms')}</span>
+      <span class="ea-dgrp" class:off={sequenceOf(kp).length < 2}><span class="muted ea-dlbl"><Icon name="timer" size={14} /><span class="dl-full">{t('editor.keyDelayLabel')}</span><span class="dl-short">{t('editor.keyDelayShort')}</span></span><input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={delayText} oninput={(e) => (delayText = e.currentTarget.value)} onchange={(e) => { const v = e.currentTarget.value.trim() === '' ? NaN : Number(e.currentTarget.value); if (!validateSequence([{ key: 'a', mods: [] }], v).delay) ed.rememberKeyDelay(v); }} /><span class="muted">{t('editor.ms')}</span></span>
     {:else}
       {#each d.spec.params as p (p.name)}
         {#if p.kind === 'bool'}
           <label class="ea-chk"><input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
         {:else if p.name === 'key'}
-          <KeyCapture first label={t('editor.key')} display={(d.action.key ?? '').toLowerCase()} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={ed.capturing === 'key'}
+          <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={ed.capturing === 'key'}
             onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} />
         {:else}
           <span class="muted ea-lbl">{p.name === 'ms' || p.name === 'count' ? '' : t(p.name === 'x' ? 'editor.paramx' : p.name === 'y' ? 'editor.paramy' : 'editor.paramtimeoutms').replace(/\s*\(ms\)/, '')}</span>

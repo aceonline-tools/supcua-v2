@@ -4,7 +4,7 @@ import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
 import { resolveDefaults, validMs, type MsKind } from './editorDefaults';
 import type { EditorDefaultsDTO } from '../api/types';
-import { canonKey, recordEvent, sequenceOf, toKeyPressPayload, type KeyPressAction } from './keySequence';
+import { canonKey, recordEvent, sequenceOf, toKeyPressPayload, type KeyPressAction, type KeyStroke } from './keySequence';
 import type { Action, ActionSpec, CaptureEndReason, CloseDecision, HotkeyConflict, HotkeyField, Script } from '../api/types';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { dropIndex, insertIndex } from './reorder';
@@ -183,9 +183,9 @@ export class EditorStore {
 
   get insertAt(): number { return insertIndex(this.selected, this.script?.actions.length ?? 0); }
 
-  async insert(action: Action): Promise<void> {
+  async insert(action: Action, position?: number): Promise<void> {
     if (!this.script) return;
-    const at = this.insertAt;
+    const at = position === undefined ? this.insertAt : Math.max(0, Math.min(position, this.script.actions.length));
     this.script.actions.splice(at, 0, action);
     this.fresh.add(this.script.actions[at]);
     this.selected = at;
@@ -198,7 +198,10 @@ export class EditorStore {
   async addDelay(): Promise<void> { if (this.builder.delay > 0) await this.insert({ type: 'delay', ms: Math.trunc(this.builder.delay) }); }
   addLoop(): Promise<void> { return this.insert({ type: 'loop', count: Math.max(0, Math.trunc(this.builder.loop)) }); }
 
-  selectAction(i: number): void { this.selected = i; }
+  selectAction(i: number): void {
+    if (this.pendingKey) void this.cancelCapture();
+    this.selected = i;
+  }
 
   // Inline editing: `actionDialog` is the live draft of the selected row. Committed drafts are mirrored into the
   // script in place (identity stays stable) so capture plumbing that targets the row keeps working.
@@ -209,7 +212,7 @@ export class EditorStore {
   syncInline(i: number): void {
     const a = this.script?.actions[i];
     if (a && this.inlineFor === a) return;
-    if (this.actionDialog && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending())) void this.cancelCapture();
+    if (this.actionDialog && !this.pendingKey && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending())) void this.cancelCapture();
     const spec = this.catalog.find((c) => c.type === a?.type);
     this.inlineFor = a ?? null;
     if (!a || !spec || spec.params.length === 0 || (a.type === 'mouse_move' && a.source === 'found')) { this.actionDialog = null; return; }
@@ -352,50 +355,75 @@ export class EditorStore {
   }
 
   startCapture(field: HotkeyField): Promise<void> {
-    this.pendingKey = null;
+    this.dropPending();
     return this.requestStart('hotkey', field, (sessionId) => this.api.call('capture.hotkey.start', { sessionId, field }));
   }
 
-  // A keyboard row is created only once its key is captured: no keyless Press / Key Down / Key Up can exist, so none can be autosaved.
+  // A keyboard row appears at once, selected and recording, but only as a pending row: it lives outside script.actions
+  // (so no save, autosave or checkpoint can ever carry a keyless action) until it has its key.
   pendingKey = $state<'key_press' | 'key_down' | 'key_up' | null>(null);
+  pendingAt = $state(0);
+  pendingKeys = $state<KeyStroke[]>([]);
+  private pendingPrevSel = -1;
 
   addKeyed(type: 'key_press' | 'key_down' | 'key_up'): Promise<void> {
+    this.dropPending();
+    this.pendingAt = this.insertAt;
+    this.pendingPrevSel = this.selected;
+    this.pendingKeys = [];
+    this.selected = -1;
     this.pendingKey = type;
     return type === 'key_press' ? this.startKeyRecording(true) : this.startKeyCapture(true);
   }
 
   get addingKey(): boolean { return this.pendingKey !== null && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()); }
 
+  private dropPending(): void {
+    if (!this.pendingKey) return;
+    this.pendingKey = null;
+    this.pendingKeys = [];
+    if (this.selected === -1) this.selected = Math.min(this.pendingPrevSel, (this.script?.actions.length ?? 0) - 1);
+  }
+
+  private commitPending(downUpKey?: string): void {
+    const type = this.pendingKey;
+    if (!type) return;
+    let action: Action;
+    if (type === 'key_press') {
+      const keys = $state.snapshot(this.pendingKeys) as KeyStroke[];
+      if (!keys.length) { void this.cancelCapture(); return; }
+      action = toKeyPressPayload({ type: 'key_press' } as KeyPressAction, keys, this.defaults.key_delay_ms);
+    } else action = { type, key: downUpKey ?? '' };
+    const at = this.pendingAt;
+    this.pendingKey = null;
+    this.pendingKeys = [];
+    this.capturing = null;
+    this.capturingOp = null;
+    void this.stopAndResume({ id: this.curId ?? undefined });
+    void this.insert(action, at);
+  }
+
   private onPendingKey(key: string, mods?: string[] | null): void {
     const type = this.pendingKey;
     const n = canonKey(key);
     if (!type || n === 'escape' || n === 'esc') { void this.cancelCapture(); return; }
-    let action: Action;
-    if (type === 'key_press') {
-      const r = recordEvent({ keys: [], mods: this.recordMods }, key, mods);
-      if (r.ignored) { this.recordNoteRef = { id: 'editor.unsupportedKey', key }; return; }
-      this.recordMods = r.mods;
-      if (!r.keys.length) return;
-      action = toKeyPressPayload({ type: 'key_press' } as KeyPressAction, r.keys, this.defaults.key_delay_ms);
-    } else {
-      action = { type, key: n };
-    }
-    this.pendingKey = null;
-    this.capturing = null;
-    this.capturingOp = null;
-    void this.stopAndResume({ id: this.curId ?? undefined });
-    void this.insert(action);
+    if (type !== 'key_press') { this.commitPending(n); return; }
+    const r = recordEvent({ keys: this.pendingKeys, mods: this.recordMods }, key, mods);
+    this.recordNoteRef = r.ignored ? (r.stop ? { id: 'editor.maximumKeys' } : { id: 'editor.unsupportedKey', key }) : null;
+    this.pendingKeys = r.keys;
+    this.recordMods = r.mods;
+    if (r.stop) this.commitPending();
   }
 
   startKeyCapture(pending = false): Promise<void> {
-    if (!pending) this.pendingKey = null;
+    if (!pending) this.dropPending();
     return this.requestStart('key', 'key', (sessionId) => this.api.call('capture.key.start', { sessionId }));
   }
 
   // Records a key sequence into the open key_press dialog; the host keeps streaming key-downs
   // until Esc / Stop, and global hotkeys stay suspended for the whole capture.
   startKeyRecording(pending = false): Promise<void> {
-    if (!pending) this.pendingKey = null;
+    if (!pending) this.dropPending();
     this.recordMods = [];
     this.recordNoteRef = null;
     const a = this.actionDialog?.action as KeyPressAction | undefined;
@@ -420,8 +448,21 @@ export class EditorStore {
       this.capturing = null;
       this.capturingOp = null;
     }
-    if (target !== null) { this.pendingKey = null; this.recordBackup = null; }
+    if (target !== null) this.recordBackup = null;
     return target;
+  }
+
+  // A pending row follows the recording that was just fenced: it keeps the keys recorded so far, or is removed (keyless, or discarded by Esc).
+  private settlePending(keep: boolean): void {
+    const type = this.pendingKey;
+    if (!type) return;
+    const keys = $state.snapshot(this.pendingKeys) as KeyStroke[];
+    const at = this.pendingAt;
+    if (keep && type === 'key_press' && keys.length) {
+      this.pendingKey = null;
+      this.pendingKeys = [];
+      void this.insert(toKeyPressPayload({ type: 'key_press' } as KeyPressAction, keys, this.defaults.key_delay_ms), at);
+    } else this.dropPending();
   }
 
   private stopFenced(op: number): Promise<void> {
@@ -435,12 +476,14 @@ export class EditorStore {
   // Outside press: keeps the keys captured so far; unrelated pending captures are left untouched.
   stopRecordingNow(): Promise<void> {
     const op = this.fenceRecording();
+    if (op !== null) this.settlePending(true);
     return op === null ? Promise.resolve() : this.stopFenced(op);
   }
 
   // Save: stops the recording and keeps the keys captured so far.
   finishRecording(): Promise<void> {
     const op = this.fenceRecording();
+    if (op !== null) this.settlePending(true);
     return op === null ? Promise.resolve() : this.stopFenced(op);
   }
 
@@ -450,6 +493,7 @@ export class EditorStore {
     const backup = this.recordBackup;
     const op = this.fenceRecording();
     if (op === null) return this.cancelCapture();
+    this.settlePending(false);
     if (a && backup) {
       if (backup.keys) { a.keys = backup.keys; delete a.key; } else { delete a.keys; if (backup.key !== undefined) a.key = backup.key; }
       this.recordMods = [];
@@ -464,7 +508,7 @@ export class EditorStore {
 
   // Cancels the most recent capture request (queued or active); later requests are unaffected.
   cancelCapture(): Promise<void> {
-    this.pendingKey = null;
+    this.dropPending();
     if (!this.capturing && this.pendingStarts === 0) return Promise.resolve();
     const sid = this.sessionId;
     const target = this.pendingStarts > 0 ? this.lastReqOp : this.capturingOp ?? this.curOp;
@@ -483,7 +527,7 @@ export class EditorStore {
   // After a close attempt leaves the editor open the host-side capture may have ended unnoticed.
   private reconcile(): void {
     if (!this.sessionId) return;
-    if (this.capturing && this.curId === null && !this.starting && this.pendingStarts === 0) { this.capturing = null; this.capturingOp = null; }
+    if (this.capturing && this.curId === null && !this.starting && this.pendingStarts === 0) { this.capturing = null; this.capturingOp = null; this.dropPending(); }
     void this.enqueue(() => this.doResume());
   }
 
@@ -506,6 +550,7 @@ export class EditorStore {
   }
 
   private onCaptureEnded(reason: CaptureEndReason): void {
+    this.dropPending();
     if (this.capturingOp !== null && this.capturingOp === this.curOp) { this.capturing = null; this.capturingOp = null; }
     this.curId = null;
     this.curKind = null;

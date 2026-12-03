@@ -59,6 +59,7 @@ export interface BootState {
   version: string;
   macs: string[];
   runtimeVersion: string;
+  elevated: boolean;
 }
 
 // Overlay look; x/y are the top-left in virtual-screen pixels. text_color "" = status colours.

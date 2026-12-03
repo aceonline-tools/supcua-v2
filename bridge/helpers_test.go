@@ -255,6 +255,7 @@ type fakeHost struct {
 	clip      string
 	hidden    int
 	exited    int
+	elevated  bool
 	updateErr error
 	progress  []int
 	release   chan struct{}
@@ -271,7 +272,7 @@ func (h *fakeHost) WriteClipboard(t string) error {
 	return nil
 }
 func (h *fakeHost) BootInfo() BootState {
-	return BootState{Mode: "main", Version: "v1", RuntimeVersion: "130"}
+	return BootState{Mode: "main", Version: "v1", RuntimeVersion: "130", Elevated: h.elevated}
 }
 func (h *fakeHost) RebindHotkey(kind string, hk model.Hotkey) error {
 	h.mu.Lock()

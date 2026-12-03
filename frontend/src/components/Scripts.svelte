@@ -3,6 +3,8 @@
   import type { AppStore } from '../lib/store.svelte';
   import { runModeLabel } from '../lib/format';
   import Toggle from './Toggle.svelte';
+  import Keycaps from './Keycaps.svelte';
+  import { strokesOfLabel } from '../lib/keycaps';
   import { errorMessage, t } from '../i18n';
   let { store }: { store: AppStore } = $props();
 
@@ -10,6 +12,8 @@
   const sub = $derived(
     !active ? t('main.statusInactive') : store.state?.running_name ? t('main.statusRunning', { name: store.state.running_name }) : t('main.statusReady'),
   );
+  const elevated = $derived(store.boot?.elevated === true);
+  const globalKey = $derived(strokesOfLabel(store.settings?.global_hotkey, t('common.none')));
   const failed = $derived(Object.keys(store.unsaved).length);
 </script>
 
@@ -22,6 +26,7 @@
   <span class="dot" class:on={active}></span>
   <div class="st-text"><strong>{t('main.globalActive')}</strong><div class="muted hint ellip" title={sub}>{sub}</div></div>
   <Toggle checked={active} label={t('main.globalActive')} onchange={(v) => store.setGlobalActive(v)} />
+  <span class="muted gk" data-testid="global-hotkey">{t('main.globalToggle')} <Keycaps strokes={globalKey} placeholder={t('common.notSet')} /></span>
   <span class="spacer"></span>
   <span class="muted lk-m" role="img" title={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')} aria-label={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')}>
     <Icon name="mouse" /><span class="lock-state">{store.state?.mouse_locked ? t('main.locked') : t('main.unlocked')}</span>
@@ -29,6 +34,10 @@
   <span class="muted lk-k" role="img" title={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')} aria-label={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')}>
     <Icon name="keyboard" /><span class="lock-state">{store.state?.keyboard_locked ? t('main.locked') : t('main.unlocked')}</span>
   </span>
+  <span class="muted lk-a" class:warn={!elevated} data-testid="admin-status" data-elevated={elevated} role="img" aria-label={elevated ? t('main.adminOnLabel') : t('main.adminOffLabel')}>
+    <Icon name={elevated ? 'shield-check' : 'shield-alert'} /><span class="admin-state">{elevated ? t('main.adminOn') : t('main.adminOff')}</span>
+  </span>
+  <span class="muted hint ellip admin-hint" data-testid="admin-hint" title={elevated ? t('main.adminHintOn') : t('main.adminHintOff')}>{elevated ? t('main.adminHintOn') : t('main.adminHintOff')}</span>
 </div>
 
 <div class="toolbar">
@@ -78,7 +87,7 @@
               <button class="link" onclick={(e) => { e.stopPropagation(); store.retrySave(sc.id); }}><Icon name="refresh-cw" size={12} />{t('common.retry')}</button>
             {/if}
           </span>
-          <span><kbd>{sc.hotkey_label}</kbd></span>
+          <span><Keycaps strokes={strokesOfLabel(sc.hotkey_label, t('common.none'))} placeholder={t('common.notSet')} /></span>
           <span class="muted">{runModeLabel(sc.run_mode)}</span>
         </div>
       {/if}

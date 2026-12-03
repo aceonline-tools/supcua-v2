@@ -359,43 +359,106 @@ describe('list-first editing', () => {
       ['Key Down', 'key_down', 'x', { type: 'key_down', key: 'x' }],
       ['Key Up', 'key_up', 'x', { type: 'key_up', key: 'x' }],
     ];
+    const $snap = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
     const keyless = () => mock.calls.filter((c) => c.method === 'editor.save' || c.method === 'editor.checkpoint')
       .flatMap((c) => ((c.params as { script?: { actions?: Record<string, unknown>[] } }).script?.actions ?? []))
       .filter((a) => ['key_press', 'key_down', 'key_up'].includes(String(a.type)) && !a.key && !(Array.isArray(a.keys) && a.keys.length));
     const choose = async (label: string) => { await click(menuBtn('keyboard')); await click(item(label)); await settle(); };
 
-    it.each(KEYED)('%s: nothing is inserted until a key is captured, then the row appears selected', async (label, type, key, expected) => {
-      const n = rows().length;
+    const pendingRow = () => host.querySelector<HTMLElement>('.pending-row');
+    const savedActions = () => mock.calls.filter((c) => c.method === 'editor.save' || c.method === 'editor.checkpoint')
+      .flatMap((c) => ((c.params as { script?: { actions?: unknown[] } }).script?.actions ?? []));
+
+    it.each(KEYED)('%s: the row appears at once, selected and recording, but is not part of the script', async (label, type, key, expected) => {
+      const n = store.editor.script!.actions.length;
       await choose(label);
       expect(store.editor.capturing).not.toBeNull();
-      expect(rows()).toHaveLength(n);
-      expect(host.querySelector('.ea-note')?.textContent).toContain('Press a key to add it');
+      expect(pendingRow()).not.toBeNull();
+      expect(pendingRow()!.getAttribute('aria-selected')).toBe('true');
+      expect(pendingRow()!.textContent).toContain('Recording');
+      expect(host.querySelectorAll('.action-row.selected')).toHaveLength(1);
+      expect(store.editor.script!.actions).toHaveLength(n);
+      if (type === 'key_press') expect(pendingRow()!.textContent).toContain('Save');
       mock.pushKey(key, []); await settle(); await settle();
-      expect(rows()).toHaveLength(n + 1);
+      if (type === 'key_press') {
+        expect(pendingRow()).not.toBeNull();
+        await click(pendingRow()!.querySelector('.ea-rec')!); await settle();
+      }
+      expect(pendingRow()).toBeNull();
+      expect(store.editor.script!.actions).toHaveLength(n + 1);
       const added = store.editor.script!.actions[store.editor.selected];
       expect(added).toMatchObject(expected);
       expect(added.type).toBe(type);
       expect(store.editor.capturing).toBeNull();
     });
 
-    it.each(KEYED)('%s: Esc (page or captured) inserts nothing', async (label) => {
-      const n = rows().length;
+    it.each(KEYED)('%s: Esc (page or captured) removes the pending row and restores the selection', async (label) => {
+      const n = store.editor.script!.actions.length;
+      const sel = store.editor.selected;
       await choose(label);
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       await settle(); await settle();
       expect(store.editor.capturing).toBeNull();
+      expect(pendingRow()).toBeNull();
       expect(rows()).toHaveLength(n);
+      expect(store.editor.selected).toBe(sel);
       await choose(label);
       mock.pushKey('escape', []); await settle(); await settle();
       expect(store.editor.capturing).toBeNull();
       expect(store.editor.pendingKey).toBeNull();
+      expect(pendingRow()).toBeNull();
       expect(rows()).toHaveLength(n);
+    });
+
+    it.each(KEYED)('%s: clicking another row or away removes the pending row', async (label) => {
+      await choose(label);
+      expect(pendingRow()).not.toBeNull();
+      await click(rows()[0]); await settle();
+      expect(pendingRow()).toBeNull();
+      expect(store.editor.pendingKey).toBeNull();
+      await choose(label);
+      document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      await settle(); await settle();
+      expect(pendingRow()).toBeNull();
+    });
+
+    it('Press: Save with no key removes the row; with keys it keeps them and the others keep their indices', async () => {
+      const before = $snap(store.editor.script!.actions);
+      await choose('Press');
+      expect(pendingRow()!.querySelector<HTMLButtonElement>('.ea-rec')!.disabled).toBe(true);
+      mock.pushKey('a', []); mock.pushKey('b', []); await settle(); await settle();
+      expect(store.editor.script!.actions).toHaveLength(before.length);
+      await click(pendingRow()!.querySelector('.ea-rec')!); await settle(); await settle();
+      const at = store.editor.selected;
+      const acts = $snap(store.editor.script!.actions);
+      expect(acts[at]).toMatchObject({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }] });
+      expect([...acts.slice(0, at), ...acts.slice(at + 1)]).toEqual(before);
+    });
+
+    it('a pending row never shifts the data-index of the other rows, and removing it changes nothing', async () => {
+      const idx = () => rows().filter((r) => !r.classList.contains('pending-row')).map((r) => r.dataset.index);
+      const before = idx();
+      await choose('Key Down');
+      expect(idx()).toEqual(before);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await settle(); await settle();
+      expect(idx()).toEqual(before);
     });
 
     it('Press with a modifier chord stores the chord on the first key', async () => {
       await choose('Press');
       mock.pushKey('a', ['ctrl']); await settle(); await settle();
+      await click(pendingRow()!.querySelector('.ea-rec')!); await settle(); await settle();
       expect(store.editor.script!.actions[store.editor.selected]).toMatchObject({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }] });
+    });
+
+    it('no keyless keyboard action ever reaches a save, autosave or checkpoint while a row is pending', async () => {
+      await choose('Key Down');
+      expect(pendingRow()).not.toBeNull();
+      store.editor.markDirty();
+      await store.editor.guard();
+      expect(count('editor.save') + count('editor.checkpoint')).toBeGreaterThan(0);
+      expect(keyless()).toEqual([]);
+      expect(savedActions().some((a) => (a as { type?: string }).type === 'key_down')).toBe(false);
     });
 
     it('Key Down / Key Up rows have no clear button, so the key cannot be emptied', async () => {

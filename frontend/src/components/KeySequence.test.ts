@@ -243,3 +243,24 @@ describe('inline draft reset, recording notes and the key limit', () => {
     expect(note()).toContain('Maximum keys reached.');
   });
 });
+
+describe('delay field with one key (part 5)', () => {
+  it('is reserved but hidden for a single key and shown from the second key; the value is kept', async () => {
+    await openRow({ type: 'key_press', keys: [{ key: 'a' }], key_delay_ms: 80 });
+    const grp = () => q('.action-row.selected .ea-dgrp');
+    expect(grp().classList.contains('off')).toBe(true);
+    expect(delay().value).toBe('80');
+    await set(seq(), 'a → b');
+    expect(grp().classList.contains('off')).toBe(false);
+    expect(delay().value).toBe('80');
+  });
+
+  it('a multi-key row shows its delay in the row text, even 0, and a single key shows none', async () => {
+    store.editor.script!.actions[3] = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 0 } as never;
+    store.editor.script!.actions[4] = { type: 'key_press', keys: [{ key: 'a' }], key_delay_ms: 70 } as never;
+    store.editor.selectAction(0); await settle();
+    const rows = host.querySelectorAll('.action-row');
+    expect(rows[3].querySelector('.ea-ksuf')!.textContent).toContain('0 ms');
+    expect(rows[4].querySelector('.ea-ksuf')).toBeNull();
+  });
+});

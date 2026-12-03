@@ -13,7 +13,7 @@ let cmp: ReturnType<typeof mount> | undefined;
 const settle = async () => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 0)); flushSync(); } };
 const row = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`)!.closest('.field-wrap') as HTMLElement;
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label="Capture ${label}"]`)!;
-const value = (label: string) => row(label).querySelector('.hk-rec-value')!.textContent!.replace(/\s+/g, ' ').trim();
+const value = (label: string) => row(label).querySelector('.hk-rec-value')!.querySelector('[data-keycaps]')?.getAttribute('data-keycaps') ?? row(label).querySelector('.hk-rec-value')!.textContent!.replace(/\s+/g, ' ').trim();
 const key = (type: 'keydown' | 'keyup', code: string, k = code, init: KeyboardEventInit = {}) =>
   window.dispatchEvent(new KeyboardEvent(type, { code, key: k, bubbles: true, cancelable: true, ...init }));
 const tap = (code: string) => { key('keydown', code); key('keyup', code); };
@@ -75,7 +75,7 @@ describe('Settings hotkey recorder', () => {
     key('keydown', 'AltLeft', 'Alt', { ctrlKey: true, altKey: true });
     key('keydown', 'F8', 'F8', { ctrlKey: true, altKey: true });
     await settle();
-    expect(value('Global hotkey')).toBe('Ctrl + Alt + F8');
+    expect(value('Global hotkey')).toBe('ctrl + alt + f8');
     expect(store.settings?.global_hotkey).toBe('Ctrl + Alt + F8');
     expect(mock.hotkeysMuted).toBe(false);
     key('keyup', 'F8'); key('keyup', 'AltLeft'); key('keyup', 'ControlLeft');

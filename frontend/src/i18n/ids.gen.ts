@@ -17,6 +17,7 @@ export interface MsgParams {
   'common.new': {};
   'common.no': {};
   'common.none': {};
+  'common.notSet': {};
   'common.ok': {};
   'common.pressKeys': {};
   'common.record': {};
@@ -101,6 +102,7 @@ export interface MsgParams {
   'editor.key': {};
   'editor.keyCount': { max: string | number; n: number };
   'editor.keyDelay': {};
+  'editor.keyDelayApart': { ms: string | number };
   'editor.keyDelayLabel': {};
   'editor.keyDelayShort': {};
   'editor.keyDown': {};
@@ -265,6 +267,12 @@ export interface MsgParams {
   'loader.scriptsFailed': { error: string | number };
   'loader.starting': {};
   'loader.stillLoading': {};
+  'main.adminHintOff': {};
+  'main.adminHintOn': {};
+  'main.adminOff': {};
+  'main.adminOffLabel': {};
+  'main.adminOn': {};
+  'main.adminOnLabel': {};
   'main.changesNotSaved': { n: number };
   'main.cloneScript': {};
   'main.colEnabled': {};

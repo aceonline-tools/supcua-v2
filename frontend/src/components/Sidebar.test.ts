@@ -29,11 +29,11 @@ beforeEach(async () => {
 });
 
 describe('sidebar', () => {
-  it('starts expanded with brand, labels and the global toggle info', () => {
+  it('starts expanded with brand, labels and no global hotkey line (it moved to the global card)', () => {
     expect(toggle().getAttribute('aria-expanded')).toBe('true');
     expect(toggle().getAttribute('aria-label')).toBe('Collapse sidebar');
     expect(host.querySelector('.brand')).not.toBeNull();
-    expect(host.textContent).toContain('Global toggle');
+    expect(host.textContent).not.toContain('Global toggle');
     expect(host.textContent).toContain('Settings');
   });
 
@@ -57,7 +57,7 @@ describe('sidebar', () => {
     toggle().click();
     await Promise.resolve();
     flushSync();
-    expect(host.querySelector('footer')!.textContent).toContain('Global toggle');
+    expect(host.querySelector('footer')!.textContent).toContain('supcua-v2');
     expect((await createClient(mock).call('settings.get')).sidebar_collapsed).toBe(false);
   });
 

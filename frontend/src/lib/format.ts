@@ -1,5 +1,6 @@
 import type { Action, Hotkey, HotkeyMode, RunMode } from '../api/types';
 import { t, type MsgId } from '../i18n';
+import { DEFAULT_DELAY_MS } from './keySequence';
 
 export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? t('main.runInfinite') : t('main.runOnce'));
 export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t('main.hotkeySeparate') : t('main.hotkeyToggle'));
@@ -15,6 +16,9 @@ export function parseHotkey(text: string): Hotkey | null {
   const key = parts[parts.length - 1].toLowerCase().replace(/^arrow(up|down|left|right)$/, '$1');
   return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key };
 }
+
+/** The delay between keys a multi-key press really uses: its own value, else the action-level default (never the remembered editor default). */
+export const keyDelayText = (a: Action): string => t('editor.keyDelayApart', { ms: a.key_delay_ms ?? DEFAULT_DELAY_MS });
 
 // Presentation only: the bridge's English diagnostics and wire types remain unchanged.
 export function describeEditorAction(a: Action): string {
@@ -35,7 +39,11 @@ export function describeEditorAction(a: Action): string {
     case 'unlock_keyboard': return t('editor.actionUnlockKeyboard');
     case 'loop_end': return t('editor.actionLoopEnd');
     case 'mouse_move': return a.source === 'found' ? t('editor.moveFound') : t('editor.moveXY', { x: a.x ?? 0, y: a.y ?? 0 });
-    case 'key_press': return t('editor.actionKeyPress', { keys: (a.keys?.length ? a.keys : a.key ? [{ key: a.key }] : []).map(k => [...(k.mods ?? []), k.key].join('+').toLowerCase()).join(' → ') });
+    case 'key_press': {
+      const keys = a.keys?.length ? a.keys : a.key ? [{ key: a.key }] : [];
+      const base = t('editor.actionKeyPress', { keys: keys.map(k => [...(k.mods ?? []), k.key].join('+').toLowerCase()).join(' → ') });
+      return keys.length > 1 ? `${base} · ${keyDelayText(a)}` : base;
+    }
     case 'key_down': return t('editor.actionKeyDown', { key: (a.key ?? '').toLowerCase() });
     case 'key_up': return t('editor.actionKeyUp', { key: (a.key ?? '').toLowerCase() });
     case 'delay': return t('editor.actionDelay', { ms: a.ms ?? 0 });

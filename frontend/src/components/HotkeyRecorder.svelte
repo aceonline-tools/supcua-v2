@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Icon from './Icon.svelte';
+  import Keycaps from './Keycaps.svelte';
+  import { strokesOfLabel } from '../lib/keycaps';
   import { HotkeyRecorder } from '../lib/hotkeyRecorder.svelte';
   import { t } from '../i18n';
   import type { Client } from '../api/client';
@@ -16,11 +18,11 @@
 
 <div class="field-wrap">
   <div class="ctl hk-rec">
-    <span class="input hk-rec-value" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
+    <span class="hk-rec-value kc-badge" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
       role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? t(rec.error.full) : undefined}>
       {#if rec.recording}<span class="accent">{t('settings.hotkeyRecording')}</span>
       {:else if rec.error}<span class="err hk-rec-err">{t(rec.error.short)}</span>
-      {:else}<kbd>{value}</kbd>{/if}
+      {:else}<Keycaps strokes={strokesOfLabel(value, t('common.none'))} placeholder={t('common.notSet')} />{/if}
     </span>
     <button type="button" class="hk-rec-btn" data-testid={`capture-${field}`} aria-label={t('settings.captureLabel', { label })} aria-pressed={rec.recording}
       onclick={() => (rec.recording ? rec.cancel() : rec.start())} onblur={() => rec.recording && rec.cancel()}>
