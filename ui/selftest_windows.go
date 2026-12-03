@@ -384,6 +384,7 @@ await __st.sleep(100)}return null})()`, h.ExpectRow)
 		}{{"status colours", ""}, {"custom colour", "#FF00FF"}} {
 			s.overlayStatusE2E(res, h, oc.name, oc.colour, fire)
 		}
+		s.overlayStates(h, step)
 		if fire(h.ProbeHotkey, "script toggle hotkey (SendInput) starts the script", func() bool { return h.RunningScriptID() == h.ProbeID }) {
 			fire(h.ProbeHotkey, "script toggle hotkey (SendInput) stops the script", func() bool { return h.RunningScriptID() == "" })
 		}

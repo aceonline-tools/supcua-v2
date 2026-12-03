@@ -8,6 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"github.com/lxn/win"
@@ -29,6 +30,8 @@ const (
 	acSrcOver      = 0x00
 	acSrcAlpha     = 0x01
 	wmExitSizeMove = 0x0232
+
+	overlayTimerID = 1
 )
 
 type blendFunction struct{ BlendOp, BlendFlags, SourceConstantAlpha, AlphaFormat byte }
@@ -48,6 +51,9 @@ type OverlayWindow struct {
 	lastPix       []byte
 	lastText      string
 	lastRGB       [3]uint8
+	lastInd       Indicator
+	mono          monotonic
+	timerOn       bool
 
 	// OnMoved is called on the UI thread when a drag ends.
 	OnMoved func(x, y int)
@@ -68,6 +74,11 @@ func overlayWindowProc(hwnd win.HWND, message uint32, wParam, lParam uintptr) ui
 		case win.WM_PAINT:
 			ow.paint()
 			return 0
+		case win.WM_TIMER:
+			if wParam == overlayTimerID {
+				ow.tick()
+				return 0
+			}
 		case win.WM_RBUTTONUP:
 			return 0 // context menu is handled via the tray
 		case win.WM_NCHITTEST:
@@ -163,7 +174,7 @@ func (overlayWindow *OverlayWindow) paint() {
 }
 
 func (overlayWindow *OverlayWindow) statusText() (text string, rgb [3]uint8) {
-	return overlayStatus(overlayWindow.appController.OverlaySnapshot())
+	return overlayStatus(overlayWindow.appController.OverlaySnapshot(), overlayWindow.style)
 }
 
 // render draws the overlay into a 32-bit premultiplied DIB and pushes it with UpdateLayeredWindow.
@@ -172,7 +183,16 @@ func (overlayWindow *OverlayWindow) statusText() (text string, rgb [3]uint8) {
 func (overlayWindow *OverlayWindow) render(x, y int) error {
 	st := overlayWindow.style
 	w, h := st.Width, st.Height
-	req := presentFor(overlayWindow.appController.OverlaySnapshot(), st, x, y)
+	snap := overlayWindow.appController.OverlaySnapshot()
+	var ind Indicator
+	if snap.GlobalActive && snap.RunningScriptName != "" && st.RunProgress != "" {
+		now := time.Now()
+		v := overlayWindow.appController.OverlayProgress().View(now)
+		ind = Indicator{Fraction: overlayWindow.mono.next(v.Pass, v.Fraction), Indeterminate: v.Indeterminate, Phase: indicatorPhase(now.UnixMilli())}
+	}
+	req := presentWith(snap, st, x, y, ind)
+	overlayWindow.lastInd = req.Indicator
+	defer overlayWindow.syncTimer()
 	text, rgb := req.Text, req.RGB
 	overlayWindow.lastText, overlayWindow.lastRGB = text, rgb
 	overlayLog.Shown(text, rgb, overlayWindow.appController.IsGlobalActive())
@@ -215,10 +235,25 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 		overlayLog.Failure("text-fallback", "status text %q is not representable as UTF-16, drawing \"?\" instead", text)
 		textUTF16, _ = syscall.UTF16FromString("?")
 	}
-	textRect := win.RECT{Left: 0, Top: 0, Right: int32(w), Bottom: int32(h)}
+	var pctUTF16 []uint16
+	pctW := 0
+	if req.Indicator.Mode == model.OverlayProgressPercent && !req.Indicator.Indeterminate {
+		pctUTF16, _ = syscall.UTF16FromString(percentText(req.Indicator.Fraction))
+		var ext win.SIZE
+		widest, _ := syscall.UTF16FromString("100%")
+		if win.GetTextExtentPoint32(memDC, &widest[0], int32(len(widest)-1), &ext) {
+			pctW = int(ext.CX)
+		}
+	}
+	layout := layoutOverlay(w, h, req.Indicator.Mode, pctW)
+	textRect := win.RECT{Left: int32(layout.Text.Min.X), Top: 0, Right: int32(layout.Text.Max.X), Bottom: int32(h)}
 	if win.DrawTextEx(memDC, &textUTF16[0], int32(len(textUTF16)-1), &textRect,
-		win.DT_CENTER|win.DT_VCENTER|win.DT_SINGLELINE, nil) == 0 {
+		win.DT_CENTER|win.DT_VCENTER|win.DT_SINGLELINE|win.DT_END_ELLIPSIS|win.DT_NOPREFIX, nil) == 0 {
 		overlayLog.Failure("draw", "DrawTextEx failed: %v", syscall.GetLastError())
+	}
+	if len(pctUTF16) > 1 {
+		pctRect := win.RECT{Left: int32(layout.Pct.Min.X), Top: 0, Right: int32(layout.Pct.Max.X), Bottom: int32(h)}
+		win.DrawTextEx(memDC, &pctUTF16[0], int32(len(pctUTF16)-1), &pctRect, win.DT_RIGHT|win.DT_VCENTER|win.DT_SINGLELINE|win.DT_NOPREFIX, nil)
 	}
 	// GDI batches drawing; the DIB bits are only valid to read after this
 	if ok, _, ferr := procGdiFlush.Call(); ok == 0 {
@@ -228,7 +263,10 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	for i := range mask {
 		mask[i] = max(pix[4*i], pix[4*i+1], pix[4*i+2])
 	}
-	composeOverlay(pix, w, h, st, rgb[0], rgb[1], rgb[2], mask)
+	drawIndicator(mask, w, h, layout, req.Indicator)
+	frame := st
+	frame.Background = req.Background
+	composeOverlay(pix, w, h, frame, rgb[0], rgb[1], rgb[2], mask)
 	overlayWindow.lastPix = append(overlayWindow.lastPix[:0], pix...)
 
 	blend := blendFunction{BlendOp: acSrcOver, SourceConstantAlpha: byte(st.Opacity*255 + 0.5), AlphaFormat: acSrcAlpha}
@@ -238,6 +276,33 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	err = updateLayered(overlayWindow.windowHandle, memDC, &dst, &size, &origin, &blend)
 	latency.Mark(latency.Present)
 	return err
+}
+
+// animating reports whether the overlay needs timed repaints: only a visible overlay with a running
+// script and progress on. Idle, disabled, hidden or progress-off overlays have no timer at all.
+func (overlayWindow *OverlayWindow) animating() bool {
+	return overlayWindow.isVisible && overlayWindow.lastInd.Mode != ""
+}
+
+// syncTimer starts or stops the animation timer to match animating(); it is idempotent.
+func (overlayWindow *OverlayWindow) syncTimer() {
+	want := overlayWindow.animating()
+	switch {
+	case want && !overlayWindow.timerOn:
+		overlayWindow.timerOn = win.SetTimer(overlayWindow.windowHandle, overlayTimerID, 1000/IndicatorFPS, 0) != 0
+	case !want && overlayWindow.timerOn:
+		win.KillTimer(overlayWindow.windowHandle, overlayTimerID)
+		overlayWindow.timerOn = false
+	}
+}
+
+// tick is one animation frame (WM_TIMER, UI thread).
+func (overlayWindow *OverlayWindow) tick() {
+	if !overlayWindow.animating() {
+		overlayWindow.syncTimer()
+		return
+	}
+	overlayWindow.Refresh()
 }
 
 // updateLayered is the single UpdateLayeredWindow call site; tests replace it to see exactly what
@@ -383,6 +448,7 @@ func (overlayWindow *OverlayWindow) ToggleVisibility() {
 // SetVisible shows or hides the overlay.
 func (overlayWindow *OverlayWindow) SetVisible(visible bool) {
 	overlayWindow.isVisible = visible
+	overlayWindow.syncTimer()
 	if visible {
 		win.ShowWindow(overlayWindow.windowHandle, win.SW_SHOWNOACTIVATE)
 	} else {

@@ -4,6 +4,8 @@ import (
 	"math"
 	"regexp"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // Overlay style defaults reproduce the pre-customisation overlay exactly.
@@ -18,6 +20,14 @@ const (
 	OverlayMaxWidth   = 1024
 	OverlayMaxHeight  = 256
 	OverlayMinOpacity = 0.2
+
+	OverlayDefaultIdleText = "IDLE"
+	OverlayDefaultRunText  = "RUN"
+	OverlayMaxTextRunes    = 24
+
+	OverlayProgressOff     = ""
+	OverlayProgressRing    = "ring"
+	OverlayProgressPercent = "percent"
 
 	overlayMinVisibleX = 40
 	overlayMinVisibleY = 16
@@ -40,6 +50,19 @@ type OverlayStyle struct {
 	BackgroundOpacity *float64 `json:"background_opacity,omitempty"`
 	// Opacity is the whole-window opacity, floor 0.2; 0 = 200/255.
 	Opacity float64 `json:"opacity,omitempty"`
+
+	// Per-state look. Empty text/colours mean the defaults ("IDLE"/"RUN", the global colours, then
+	// the status colours); a per-state colour wins over the global one. DISABLED has no overrides.
+	IdleText       string `json:"idle_text,omitempty"`
+	IdleTextColor  string `json:"idle_text_color,omitempty"`
+	IdleBackground string `json:"idle_background,omitempty"`
+	RunText        string `json:"run_text,omitempty"`
+	RunTextColor   string `json:"run_text_color,omitempty"`
+	RunBackground  string `json:"run_background,omitempty"`
+	// RunHideName hides the running script's name (nil/false = shown, as before).
+	RunHideName bool `json:"run_hide_name,omitempty"`
+	// RunProgress is "" (off), "ring" or "percent".
+	RunProgress string `json:"run_progress,omitempty"`
 }
 
 // ResolvedOverlayStyle is OverlayStyle with defaults filled and every value clamped.
@@ -50,6 +73,61 @@ type ResolvedOverlayStyle struct {
 	TextColor         string
 	BackgroundOpacity float64
 	Opacity           float64
+
+	IdleText, IdleTextColor, IdleBackground string
+	RunText, RunTextColor, RunBackground    string
+	RunShowName                             bool
+	RunProgress                             string
+}
+
+// StateLook is the text and colours the overlay uses for one state; empty colours fall back to the
+// global style and then the status colour.
+type StateLook struct {
+	Text       string
+	TextColor  string
+	Background string
+}
+
+// Idle returns the look of the idle state.
+func (r ResolvedOverlayStyle) Idle() StateLook {
+	return StateLook{Text: r.IdleText, TextColor: firstNonEmpty(r.IdleTextColor, r.TextColor), Background: firstNonEmpty(r.IdleBackground, r.Background)}
+}
+
+// Running returns the look of the running state.
+func (r ResolvedOverlayStyle) Running() StateLook {
+	return StateLook{Text: r.RunText, TextColor: firstNonEmpty(r.RunTextColor, r.TextColor), Background: firstNonEmpty(r.RunBackground, r.Background)}
+}
+
+func firstNonEmpty(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
+}
+
+// cleanOverlayText drops control characters, trims, cuts to OverlayMaxTextRunes and falls back to def.
+func cleanOverlayText(s, def string) string {
+	s = strings.TrimSpace(strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) || r == utf8.RuneError {
+			return -1
+		}
+		return r
+	}, s))
+	if rs := []rune(s); len(rs) > OverlayMaxTextRunes {
+		s = strings.TrimSpace(string(rs[:OverlayMaxTextRunes]))
+	}
+	if s == "" {
+		return def
+	}
+	return s
+}
+
+func cleanOverlayColor(s string) string {
+	s = strings.ToUpper(s)
+	if ValidHexColor(s) {
+		return s
+	}
+	return ""
 }
 
 // ValidHexColor reports whether s is #RRGGBB.
@@ -91,6 +169,14 @@ func (s OverlayStyle) Resolve() ResolvedOverlayStyle {
 	if !ValidHexColor(r.TextColor) {
 		r.TextColor = ""
 	}
+	r.IdleText = cleanOverlayText(s.IdleText, OverlayDefaultIdleText)
+	r.RunText = cleanOverlayText(s.RunText, OverlayDefaultRunText)
+	r.IdleTextColor, r.IdleBackground = cleanOverlayColor(s.IdleTextColor), cleanOverlayColor(s.IdleBackground)
+	r.RunTextColor, r.RunBackground = cleanOverlayColor(s.RunTextColor), cleanOverlayColor(s.RunBackground)
+	r.RunShowName = !s.RunHideName
+	if s.RunProgress == OverlayProgressRing || s.RunProgress == OverlayProgressPercent {
+		r.RunProgress = s.RunProgress
+	}
 	if s.BackgroundOpacity != nil {
 		r.BackgroundOpacity = clampFloat(*s.BackgroundOpacity, 0, 1)
 	}
@@ -123,6 +209,16 @@ func (s OverlayStyle) Normalize() OverlayStyle {
 	if math.Abs(r.Opacity-OverlayDefaultOpacity) > 0.0005 {
 		out.Opacity = r.Opacity
 	}
+	if r.IdleText != OverlayDefaultIdleText {
+		out.IdleText = r.IdleText
+	}
+	if r.RunText != OverlayDefaultRunText {
+		out.RunText = r.RunText
+	}
+	out.IdleTextColor, out.IdleBackground = r.IdleTextColor, r.IdleBackground
+	out.RunTextColor, out.RunBackground = r.RunTextColor, r.RunBackground
+	out.RunHideName = !r.RunShowName
+	out.RunProgress = r.RunProgress
 	return out
 }
 

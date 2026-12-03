@@ -2163,6 +2163,20 @@
   "tight": true,
   "ctx": "Compact Settings row or control; verified in C4 layout matrix"
  },
+ "settings.overlayStates": {
+  "en": "Status text and colours",
+  "vi": "Văn bản và màu theo trạng thái",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.overlayStatesDesc": {
+  "en": "Customise how the overlay looks when idle and while a script runs. Empty = default.",
+  "vi": "Tuỳ chỉnh lớp phủ khi chờ và khi kịch bản đang chạy. Để trống = mặc định.",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.overlayVisible": {
   "en": "Overlay visible",
   "vi": "Hiện overlay",
@@ -2191,6 +2205,20 @@
  "settings.positionDesc": {
   "en": "Screen coordinates: 0,0 is the primary monitor's top-left (the virtual desktop can be negative). Dragging updates these.",
   "vi": "Tọa độ 0,0 là góc trên trái màn hình chính (tọa độ màn hình ảo có thể âm). Kéo overlay sẽ cập nhật các giá trị này.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.preview": {
+  "en": "Preview",
+  "vi": "Xem trước",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.previewScriptName": {
+  "en": "sample_script",
+  "vi": "kich_ban_mau",
   "scope": [
    "web"
   ]
@@ -2260,6 +2288,27 @@
    "web"
   ]
  },
+ "settings.progressOff": {
+  "en": "Off",
+  "vi": "Tắt",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.progressPercent": {
+  "en": "Percent",
+  "vi": "Phần trăm",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.progressRing": {
+  "en": "Ring",
+  "vi": "Vòng",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.radius": {
   "en": "Corner radius",
   "vi": "Bo góc",
@@ -2297,6 +2346,20 @@
    "web"
   ]
  },
+ "settings.runProgress": {
+  "en": "Spinner and progress",
+  "vi": "Vòng quay và tiến độ",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.runProgressDesc": {
+  "en": "While running: a progress ring, or a spinner with the percentage. Repaints about 12 times a second only while a script runs.",
+  "vi": "Khi đang chạy: vòng tiến độ, hoặc vòng quay kèm phần trăm. Chỉ vẽ lại khoảng 12 lần/giây khi kịch bản đang chạy.",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.runningProcesses": {
   "en": "Running processes",
   "vi": "Tiến trình đang chạy",
@@ -2313,6 +2376,20 @@
   "tight": true,
   "ctx": "Compact Settings row or control; verified in C4 layout matrix"
  },
+ "settings.showScriptName": {
+  "en": "Show script name",
+  "vi": "Hiện tên kịch bản",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.showScriptNameDesc": {
+  "en": "Shown after the running text and cut with … to fit; the overlay never resizes.",
+  "vi": "Hiện sau văn bản đang chạy, cắt bằng … cho vừa; lớp phủ không đổi kích thước.",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.size": {
   "en": "Size (px)",
   "vi": "Kích thước (px)",
@@ -2325,6 +2402,48 @@
  "settings.sizeLimits": {
   "en": "Width {minW}–{maxW} · height {minH}–{maxH}",
   "vi": "Rộng {minW}–{maxW} · cao {minH}–{maxH}",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateBackground": {
+  "en": "Background / accent colour",
+  "vi": "Màu nền / điểm nhấn",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateColourDesc": {
+  "en": "Empty = the general colour.",
+  "vi": "Để trống = màu chung.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateIdle": {
+  "en": "Idle",
+  "vi": "Chờ",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateRunning": {
+  "en": "Running",
+  "vi": "Đang chạy",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateText": {
+  "en": "Text",
+  "vi": "Văn bản",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.stateTextDesc": {
+  "en": "Empty = default. Up to {max} characters.",
+  "vi": "Để trống = mặc định. Tối đa {max} ký tự.",
   "scope": [
    "web"
   ]

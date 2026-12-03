@@ -4,7 +4,12 @@ import type { OverlayStyleDTO } from '../api/types';
 export const OVERLAY_DEFAULTS: OverlayStyleDTO = {
   radius: 0, background: '#404040', text_color: '', background_opacity: 1, opacity: 200 / 255,
   width: 136, height: 32, x: 10, y: 10,
+  idle_text: 'IDLE', idle_text_color: '', idle_background: '', run_text: 'RUN', run_text_color: '', run_background: '',
+  run_show_name: true, run_progress: '',
 };
+export const OVERLAY_MAX_TEXT = 24;
+export const OVERLAY_DISABLED_TEXT = 'DISABLE';
+export const PROGRESS_MODES = ['', 'ring', 'percent'] as const;
 export const OVERLAY_LIMITS = { minWidth: 80, maxWidth: 1024, minHeight: 24, maxHeight: 256, minOpacity: 0.2, minPos: -32768, maxPos: 32767 };
 export const STATUS_TEXT_FALLBACK = '#00FF00';
 
@@ -24,9 +29,21 @@ export function validateOverlayStyle(s: OverlayStyleDTO): string {
   if (!int(s.radius) || s.radius < 0) return 'radius';
   if (!int(s.width) || s.width < 1 || s.width > 4096) return 'width';
   if (!int(s.height) || s.height < 1 || s.height > 4096) return 'height';
+  for (const f of ['idle_text_color', 'idle_background', 'run_text_color', 'run_background'] as const) {
+    if (s[f] !== '' && !isHex(s[f])) return f;
+  }
+  if (!PROGRESS_MODES.includes(s.run_progress)) return 'run_progress';
+  for (const f of ['idle_text', 'run_text'] as const) if ([...s[f]].length > OVERLAY_MAX_TEXT) return f;
   if (!int(s.x) || s.x < OVERLAY_LIMITS.minPos || s.x > OVERLAY_LIMITS.maxPos) return 'x';
   if (!int(s.y) || s.y < OVERLAY_LIMITS.minPos || s.y > OVERLAY_LIMITS.maxPos) return 'y';
   return '';
+}
+
+/** Mirrors model.cleanOverlayText: control characters dropped, trimmed, cut to 24 characters, empty = default. */
+export function cleanOverlayText(raw: string, def: string): string {
+  // eslint-disable-next-line no-control-regex
+  const t = [...raw.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim()].slice(0, OVERLAY_MAX_TEXT).join('').trim();
+  return t === '' ? def : t;
 }
 
 /** Applies the floors the backend applies (size, radius, overall opacity). */
@@ -35,6 +52,9 @@ export function clampOverlayStyle(s: OverlayStyleDTO): OverlayStyleDTO {
   const height = clamp(s.height, OVERLAY_LIMITS.minHeight, OVERLAY_LIMITS.maxHeight);
   return {
     ...s, background: s.background.toUpperCase(), text_color: s.text_color.toUpperCase(), width, height,
+    idle_text: cleanOverlayText(s.idle_text, OVERLAY_DEFAULTS.idle_text), run_text: cleanOverlayText(s.run_text, OVERLAY_DEFAULTS.run_text),
+    idle_text_color: s.idle_text_color.toUpperCase(), idle_background: s.idle_background.toUpperCase(),
+    run_text_color: s.run_text_color.toUpperCase(), run_background: s.run_background.toUpperCase(),
     radius: clamp(s.radius, 0, maxRadius(width, height)),
     background_opacity: clamp(s.background_opacity, 0, 1), opacity: clamp(s.opacity, OVERLAY_LIMITS.minOpacity, 1),
     x: clamp(s.x, -1920 + 40 - width, 1920 - 40), y: clamp(s.y, -1080 + 16 - height, 1080 - 16),

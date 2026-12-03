@@ -1,0 +1,38 @@
+import type { OverlayStyleDTO } from '../api/types';
+import { OVERLAY_DISABLED_TEXT } from './overlayStyle';
+
+export type PreviewState = 'idle' | 'running' | 'disabled';
+
+// Mirrors ui/overlay_present.go (status colours) and ui/overlay_indicator.go (layout).
+export const STATUS_COLOURS: Record<PreviewState, string> = { idle: '#808080', running: '#00FF00', disabled: '#FF0000' };
+const PAD = 6;
+const GAP = 4;
+
+export interface PreviewLook { text: string; colour: string; background: string; progress: '' | 'ring' | 'percent'; }
+
+/** The text, colours and indicator the native overlay would use for a state; mirrors presentWith. */
+export function previewLook(st: OverlayStyleDTO, state: PreviewState, scriptName: string): PreviewLook {
+  if (state === 'disabled') return { text: OVERLAY_DISABLED_TEXT, colour: st.text_color || STATUS_COLOURS.disabled, background: st.background, progress: '' };
+  if (state === 'running') {
+    return {
+      text: st.run_show_name && scriptName !== '' ? `${st.run_text}: ${scriptName}` : st.run_text,
+      colour: st.run_text_color || st.text_color || STATUS_COLOURS.running,
+      background: st.run_background || st.background, progress: st.run_progress,
+    };
+  }
+  return { text: st.idle_text, colour: st.idle_text_color || st.text_color || STATUS_COLOURS.idle, background: st.idle_background || st.background, progress: '' };
+}
+
+export interface PreviewLayout { d: number; cx: number; cy: number; textLeft: number; textRight: number; pctWidth: number; }
+
+/** Mirrors layoutOverlay: with no indicator the text box is the whole window. */
+export function previewLayout(w: number, h: number, progress: '' | 'ring' | 'percent', pctWidth: number): PreviewLayout {
+  const none = { d: 0, cx: 0, cy: 0, textLeft: 0, textRight: w, pctWidth: 0 };
+  const d = Math.min(h - 8, 24);
+  if (progress === '' || d < 8) return none;
+  let right = w - PAD;
+  const pct = progress === 'percent' ? pctWidth : 0;
+  if (pct > 0) right = w - PAD - pct - GAP;
+  const left = PAD + d + GAP;
+  return { d, cx: PAD + d / 2, cy: h / 2, textLeft: left, textRight: Math.max(right, left), pctWidth: pct };
+}

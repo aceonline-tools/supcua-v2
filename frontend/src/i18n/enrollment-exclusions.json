@@ -50,5 +50,13 @@
   {
     "file": "src/lib/test-editor.ts",
     "reason": "Test-only editor-store fixture; no product UI prose."
+  },
+  {
+    "file": "src/components/OverlayPreview.svelte",
+    "reason": "Native overlay mirror: text comes from the user-set overlay text, no UI strings of its own."
+  },
+  {
+    "file": "src/lib/overlayPreview.ts",
+    "reason": "Native overlay mirror: status colours and layout maths; the overlay texts are user data."
   }
 ]

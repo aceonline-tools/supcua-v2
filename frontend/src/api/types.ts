@@ -73,7 +73,17 @@ export interface OverlayStyleDTO {
   height: number;
   x: number;
   y: number;
+  // Per-state look: texts are resolved ("IDLE"/"RUN" by default); colours "" = default.
+  idle_text: string;
+  idle_text_color: string;
+  idle_background: string;
+  run_text: string;
+  run_text_color: string;
+  run_background: string;
+  run_show_name: boolean;
+  run_progress: OverlayProgressMode;
 }
+export type OverlayProgressMode = '' | 'ring' | 'percent';
 
 // §9.4 config field names. Hotkeys are display strings on this surface.
 export interface SettingsDTO {

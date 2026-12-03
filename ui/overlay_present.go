@@ -11,32 +11,75 @@ var (
 	colorGrayIdle    = [3]uint8{0x80, 0x80, 0x80}
 )
 
-// overlayStatus is the overlay text and status colour for a published snapshot (v1.1.x texts and colours).
-func overlayStatus(snap status.Snapshot) (string, [3]uint8) {
+// overlayStatus is the overlay text and status colour for a published snapshot. The disabled text is
+// fixed; the idle and running texts, the script-name suffix and per-state colours come from the style.
+func overlayStatus(snap status.Snapshot, st model.ResolvedOverlayStyle) (string, [3]uint8) {
 	if !snap.GlobalActive {
 		return "DISABLE", colorRedInactive
 	}
 	if snap.RunningScriptName != "" {
-		return "RUN: " + sanitizeStatusText(snap.RunningScriptName), colorGreenActive
+		text := st.RunText
+		if st.RunShowName {
+			text += ": " + sanitizeStatusText(snap.RunningScriptName)
+		}
+		return text, colorGreenActive
 	}
-	return "IDLE", colorGrayIdle
+	return st.IdleText, colorGrayIdle
+}
+
+// Indicator is the running spinner / progress ring state of one frame.
+type Indicator struct {
+	Mode          string
+	Fraction      float64
+	Phase         float64
+	Indeterminate bool
 }
 
 // layeredPresent is what one repaint hands to UpdateLayeredWindow.
 type layeredPresent struct {
-	Text string
-	RGB  [3]uint8
-	Dst  [2]int32
-	Size [2]int32
+	Text       string
+	RGB        [3]uint8
+	Background string
+	Indicator  Indicator
+	Dst        [2]int32
+	Size       [2]int32
 }
 
-// presentFor builds the repaint request for snap. Every repaint carries the position and size:
+// presentFor builds the repaint request for snap without an indicator.
+func presentFor(snap status.Snapshot, st model.ResolvedOverlayStyle, x, y int) layeredPresent {
+	return presentWith(snap, st, x, y, Indicator{})
+}
+
+// presentWith builds the repaint request for snap. Every repaint carries the position and size:
 // in the tested environment (Windows runner, CI before/after evidence) a status repaint that passed
 // NULL pptDst/psize to UpdateLayeredWindow returned success while the screen kept the previous frame.
-func presentFor(snap status.Snapshot, st model.ResolvedOverlayStyle, x, y int) layeredPresent {
-	text, rgb := overlayStatus(snap)
-	if st.TextColor != "" {
-		rgb[0], rgb[1], rgb[2] = parseHex(st.TextColor)
+// ind is only honoured while a script runs and the style asks for progress.
+func presentWith(snap status.Snapshot, st model.ResolvedOverlayStyle, x, y int, ind Indicator) layeredPresent {
+	text, rgb := overlayStatus(snap, st)
+	bg := st.Background
+	running := snap.GlobalActive && snap.RunningScriptName != ""
+	switch {
+	case !snap.GlobalActive:
+		if st.TextColor != "" {
+			rgb[0], rgb[1], rgb[2] = parseHex(st.TextColor)
+		}
+	case running:
+		look := st.Running()
+		if look.TextColor != "" {
+			rgb[0], rgb[1], rgb[2] = parseHex(look.TextColor)
+		}
+		bg = look.Background
+	default:
+		look := st.Idle()
+		if look.TextColor != "" {
+			rgb[0], rgb[1], rgb[2] = parseHex(look.TextColor)
+		}
+		bg = look.Background
 	}
-	return layeredPresent{Text: text, RGB: rgb, Dst: [2]int32{int32(x), int32(y)}, Size: [2]int32{int32(st.Width), int32(st.Height)}}
+	if !running || st.RunProgress == "" {
+		ind = Indicator{}
+	} else {
+		ind.Mode = st.RunProgress
+	}
+	return layeredPresent{Text: text, RGB: rgb, Background: bg, Indicator: ind, Dst: [2]int32{int32(x), int32(y)}, Size: [2]int32{int32(st.Width), int32(st.Height)}}
 }

@@ -123,3 +123,66 @@ func visibleOn(x, y, w, h int, ms []Rect) bool {
 	}
 	return false
 }
+
+func TestOverlayStateDefaultsAreTodaysOverlay(t *testing.T) {
+	r := OverlayStyle{}.Resolve()
+	if r.IdleText != "IDLE" || r.RunText != "RUN" || !r.RunShowName || r.RunProgress != "" {
+		t.Fatalf("defaults changed: %+v", r)
+	}
+	if r.IdleTextColor != "" || r.IdleBackground != "" || r.RunTextColor != "" || r.RunBackground != "" {
+		t.Fatalf("per-state colours must default empty: %+v", r)
+	}
+	if b, _ := json.Marshal(OverlayStyle{}.Normalize()); string(b) != "{}" {
+		t.Fatalf("a default style must serialise to nothing, got %s", b)
+	}
+}
+
+func TestOverlayOldConfigLoadsUnchanged(t *testing.T) {
+	var c AppConfig
+	old := `{"overlay_style":{"radius":8,"width":200,"background":"#102030","text_color":"#ff0000","opacity":0.9}}`
+	if err := json.Unmarshal([]byte(old), &c); err != nil {
+		t.Fatal(err)
+	}
+	r := c.OverlayStyle.Resolve()
+	if r.Radius != 8 || r.Width != 200 || r.Background != "#102030" || r.TextColor != "#FF0000" || r.Opacity != 0.9 {
+		t.Fatalf("existing options changed: %+v", r)
+	}
+	if r.IdleText != "IDLE" || r.RunText != "RUN" || !r.RunShowName || r.RunProgress != "" {
+		t.Fatalf("new options not defaulted: %+v", r)
+	}
+	if got := c.OverlayStyle.Normalize(); got != c.OverlayStyle.Normalize().Normalize() {
+		t.Fatal("normalize is not idempotent")
+	}
+}
+
+func TestOverlayStateValidationFallsBack(t *testing.T) {
+	r := OverlayStyle{IdleTextColor: "red", IdleBackground: "#12", RunTextColor: "#GGGGGG", RunBackground: "", RunProgress: "bar", IdleText: "  \x00\n ", RunText: strings.Repeat("é", 40)}.Resolve()
+	if r.IdleTextColor != "" || r.IdleBackground != "" || r.RunTextColor != "" || r.RunProgress != "" {
+		t.Fatalf("invalid values must fall back: %+v", r)
+	}
+	if r.IdleText != "IDLE" {
+		t.Fatalf("blank text must be the default, got %q", r.IdleText)
+	}
+	if n := len([]rune(r.RunText)); n != OverlayMaxTextRunes {
+		t.Fatalf("text cut to %d runes, got %d", OverlayMaxTextRunes, n)
+	}
+}
+
+func TestOverlayStateRoundTripAndPrecedence(t *testing.T) {
+	in := OverlayStyle{TextColor: "#111111", Background: "#222222", IdleText: "WAIT", IdleTextColor: "#aabbcc", RunText: "GO", RunBackground: "#00ff00", RunHideName: true, RunProgress: OverlayProgressPercent}
+	raw, _ := json.Marshal(in.Normalize())
+	var back OverlayStyle
+	if err := json.Unmarshal(raw, &back); err != nil {
+		t.Fatal(err)
+	}
+	r := back.Resolve()
+	if r.IdleText != "WAIT" || r.RunText != "GO" || r.RunShowName || r.RunProgress != OverlayProgressPercent {
+		t.Fatalf("round trip lost values: %+v", r)
+	}
+	if l := r.Idle(); l.TextColor != "#AABBCC" || l.Background != "#222222" {
+		t.Fatalf("idle look: %+v (state colour wins over global, background falls back to global)", l)
+	}
+	if l := r.Running(); l.TextColor != "#111111" || l.Background != "#00FF00" {
+		t.Fatalf("running look: %+v", l)
+	}
+}
