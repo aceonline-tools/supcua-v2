@@ -104,12 +104,17 @@ func (p *Progress) beginWait(w int64) {
 	}
 }
 
-// endWait clears the wait before the caller adds its weight: a reader may briefly see neither (the
+// endWait clears the wait and returns how long it ran, so a cancelled delay can keep its elapsed credit.
+// It clears before the caller adds any weight: a reader may briefly see neither (the
 // overlay holds the value monotonic within a pass) but never both.
-func (p *Progress) endWait() {
-	if p != nil {
-		p.waitStartNs.Store(0)
+func (p *Progress) endWait() (elapsedMs int64) {
+	if p == nil {
+		return 0
 	}
+	if start := p.waitStartNs.Swap(0); start != 0 {
+		elapsedMs = max((time.Now().UnixNano()-start)/int64(time.Millisecond), 0)
+	}
+	return elapsedMs
 }
 
 func satAdd(a, b int64) int64 { return min(a+b, maxWeight) }
@@ -230,9 +235,11 @@ func (scriptExecutor *Executor) runLeaf(ctx context.Context, a model.Action, at 
 	if a.Type == model.ActionDelay {
 		p.beginWait(w)
 		err := scriptExecutor.executeOneAction(ctx, a)
-		p.endWait()
+		elapsed := p.endWait()
 		if err == nil {
 			p.add(w)
+		} else {
+			p.add(min(elapsed, w)) // freeze what the interrupted delay had already contributed
 		}
 		return err
 	}

@@ -435,6 +435,10 @@ func (t *statesTest) timingImpact(base model.OverlayStyle) {
 		for t.h.RunningScriptID() == id && time.Since(start) < 15*time.Second {
 			time.Sleep(time.Millisecond)
 		}
+		if t.h.RunningScriptID() == id {
+			t.s.Overlay.Controller.StopRunningScript()
+			return -1 // never finished within 15 s
+		}
 		return float64(time.Since(start).Milliseconds())
 	}
 	var tNone, tCount, tAnim []float64
@@ -442,6 +446,19 @@ func (t *statesTest) timingImpact(base model.OverlayStyle) {
 		tNone = append(tNone, run(off, false, fmt.Sprintf("fx-time-none-%d", i)))
 		tCount = append(tCount, run(off, true, fmt.Sprintf("fx-time-count-%d", i)))
 		tAnim = append(tAnim, run(on, true, fmt.Sprintf("fx-time-anim-%d", i)))
+	}
+	allOK := func(v []float64) bool {
+		for _, x := range v {
+			if x <= 0 {
+				return false
+			}
+		}
+		return len(v) == runs
+	}
+	if !allOK(tNone) || !allOK(tCount) || !allOK(tAnim) {
+		t.check("script timing: every run in all three configurations completed", false,
+			fmt.Sprintf("a run failed to start or finish (-1): counters off=%v on=%v animating=%v", tNone, tCount, tAnim))
+		return
 	}
 	mNone, mCount, mAnim := median(tNone), median(tCount), median(tAnim)
 	t.check("script timing: progress counters on vs off (representative action mix)", mNone > 0 && mCount <= mNone*1.05+30,

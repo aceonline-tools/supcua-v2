@@ -192,8 +192,16 @@ func TestCancelledPassKeepsItsFraction(t *testing.T) {
 	time.Sleep(100 * time.Millisecond)
 	cancel()
 	<-finished
-	if v := p.View(time.Now()); v.Running || v.Fraction >= 1 || v.Pass == 0 {
+	v := p.View(time.Now())
+	if v.Running || v.Fraction >= 1 || v.Pass == 0 {
 		t.Fatalf("a cancelled pass must not claim 100%%: %+v", v)
+	}
+	// the interrupted 5 s delay had run ~100 ms; View itself must keep that credit, not fall back to the click
+	if floor := float64(instantWeight+60) / float64(instantWeight+5000); v.Fraction < floor {
+		t.Fatalf("View lost the interrupted delay's elapsed credit: %.4f < %.4f", v.Fraction, floor)
+	}
+	if v2 := p.View(time.Now().Add(time.Second)); v2.Fraction != v.Fraction {
+		t.Fatalf("a finished pass must be frozen: %.4f then %.4f", v.Fraction, v2.Fraction)
 	}
 }
 
