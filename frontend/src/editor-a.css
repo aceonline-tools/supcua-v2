@@ -132,3 +132,4 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-pseq{flex:1 1 150px;min-width:60px;display:flex}
 .ea-dgrp{display:inline-flex;align-items:center;gap:6px;flex:none}
 .ea-dgrp.off{visibility:hidden}
+.pending-row .ea-btns{width:74px;height:22px}

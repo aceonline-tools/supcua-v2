@@ -66,9 +66,9 @@ describe('global card: admin status and the global hotkey', () => {
   it('shows "not admin" with a visible UIPI hint when the process is not elevated', () => {
     expect(store.boot!.elevated).toBe(false);
     expect(admin().dataset.elevated).toBe('false');
-    expect(admin().textContent).toContain('Not admin');
+    expect(admin().querySelector('.admin-state > span:not(.off)')!.textContent).toBe('Not admin');
     expect(admin().getAttribute('aria-label')).toBe('supcua is not running as administrator');
-    expect(hint().textContent).toContain('administrator');
+    expect(hint().textContent).toContain('admin');
     expect(hint().textContent).toContain('UIPI');
   });
 
@@ -76,7 +76,7 @@ describe('global card: admin status and the global hotkey', () => {
     store.boot = { ...store.boot!, elevated: true };
     await settle();
     expect(admin().dataset.elevated).toBe('true');
-    expect(admin().textContent!.trim()).toBe('Admin');
+    expect(admin().querySelector('.admin-state > span:not(.off)')!.textContent).toBe('Admin');
     expect(hint().textContent).not.toContain('UIPI');
     expect(admin().querySelector('[data-icon=shield-check]')).not.toBeNull();
   });

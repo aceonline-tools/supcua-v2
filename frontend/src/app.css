@@ -51,7 +51,9 @@ strong{font-weight:400}
 .status .gk{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;white-space:nowrap;font-size:12px}
 .status .lk-a{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap}
 .status .admin-state{font-size:12px;white-space:nowrap}
-.status .lk-a.warn{color:var(--danger)}
+.status .admin-state{display:inline-grid}
+.status .admin-state>span{grid-area:1/1;white-space:nowrap}
+.status .admin-state>.off{visibility:hidden}
 .status .admin-hint{flex:0 0 100%;min-width:0;padding-left:14px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .dot.on{background:var(--green)}

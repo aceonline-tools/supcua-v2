@@ -13,12 +13,13 @@ export const TASKBAR = { 100: 48, 125: 60, 150: 72 };
 export const SCREENS = [['fhd', 1920, 1080], ['hd', 1366, 768]];
 export const SCALES = [100, 125, 150];
 
-export async function session(browser, base, { lang = 'vi', scaling = 100, screen = [1920, 1080], isNew = false } = {}) {
+export async function session(browser, base, { lang = 'vi', scaling = 100, screen = [1920, 1080], isNew = false, setup = null, skipOpen = false } = {}) {
   const { text: L, expose, initialize } = languageHarness(lang);
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await expose(page);
+  if (setup) await setup(page);
   await page.goto(`${base}/?s=${scaling}&workw=${screen[0]}&workh=${screen[1] - TASKBAR[scaling]}`);
   await initialize(page);
   const main = page.frameLocator('iframe[data-role=main]'), ed = page.frameLocator('iframe[data-role=editor]'), shell = page.locator('.win[data-role=editor]');
@@ -42,7 +43,7 @@ export async function session(browser, base, { lang = 'vi', scaling = 100, scree
     await settle();
   }
   const actions = () => frame().evaluate(() => JSON.parse(JSON.stringify(window.__editorTestStore.editor.script.actions)));
-  await open();
+  if (!skipOpen) await open();
   return { page, ed, main, shell, frame, settle, L, lang, scaling, errors, open, close, setActions, actions, closePage: () => page.close() };
 }
 

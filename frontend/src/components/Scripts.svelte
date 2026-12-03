@@ -34,8 +34,8 @@
   <span class="muted lk-k" role="img" title={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')} aria-label={store.state?.keyboard_locked ? t('main.keyboardLocked') : t('main.keyboardUnlocked')}>
     <Icon name="keyboard" /><span class="lock-state">{store.state?.keyboard_locked ? t('main.locked') : t('main.unlocked')}</span>
   </span>
-  <span class="muted lk-a" class:warn={!elevated} data-testid="admin-status" data-elevated={elevated} role="img" aria-label={elevated ? t('main.adminOnLabel') : t('main.adminOffLabel')}>
-    <Icon name={elevated ? 'shield-check' : 'shield-alert'} /><span class="admin-state">{elevated ? t('main.adminOn') : t('main.adminOff')}</span>
+  <span class="muted lk-a" data-testid="admin-status" data-elevated={elevated} role="img" aria-label={elevated ? t('main.adminOnLabel') : t('main.adminOffLabel')}>
+    <Icon name={elevated ? 'shield-check' : 'shield-alert'} /><span class="admin-state"><span class:off={!elevated}>{t('main.adminOn')}</span><span class:off={elevated}>{t('main.adminOff')}</span></span>
   </span>
   <span class="muted hint ellip admin-hint" data-testid="admin-hint" title={elevated ? t('main.adminHintOn') : t('main.adminHintOff')}>{elevated ? t('main.adminHintOn') : t('main.adminHintOff')}</span>
 </div>
