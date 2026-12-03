@@ -409,11 +409,9 @@ export class EditorStore {
   private keysOps = new Set<number>();
   private abortedOps = new Set<number>();
 
-  // Outside press: ends a key recording (queued, starting or active) synchronously. Keys captured so far are kept and
-  // none arriving afterwards is applied; the host stop/resume stays serialized on the capture queue.
-  stopRecordingNow(): Promise<void> {
-    this.recordBackup = null;
-    this.pendingKey = null;
+  // Ends the most recent key recording (queued, starting or active) synchronously: nothing arriving afterwards is
+  // applied. Returns its op id, or null (touching nothing) when no key recording is the target.
+  private fenceRecording(): number | null {
     let target: number | null = null;
     if (this.pendingStarts > 0 && this.keysOps.has(this.lastReqOp)) { target = this.lastReqOp; this.abortedOps.add(target); }
     else if (this.capturing === 'keys' && this.capturingOp !== null) {
@@ -422,8 +420,11 @@ export class EditorStore {
       this.capturing = null;
       this.capturingOp = null;
     }
-    if (target === null) return Promise.resolve();
-    const op = target;
+    if (target !== null) { this.pendingKey = null; this.recordBackup = null; }
+    return target;
+  }
+
+  private stopFenced(op: number): Promise<void> {
     const sid = this.sessionId;
     return this.enqueue(async () => {
       await this.doStop(sid, { op });
@@ -431,23 +432,30 @@ export class EditorStore {
     });
   }
 
-  // Save: stops the recording and keeps the keys captured so far.
-  finishRecording(): Promise<void> {
-    this.recordBackup = null;
-    return this.cancelCapture();
+  // Outside press: keeps the keys captured so far; unrelated pending captures are left untouched.
+  stopRecordingNow(): Promise<void> {
+    const op = this.fenceRecording();
+    return op === null ? Promise.resolve() : this.stopFenced(op);
   }
 
-  // Esc: stops the recording and restores the keys the row had when recording started.
+  // Save: stops the recording and keeps the keys captured so far.
+  finishRecording(): Promise<void> {
+    const op = this.fenceRecording();
+    return op === null ? Promise.resolve() : this.stopFenced(op);
+  }
+
+  // Esc: restores the keys the row had when recording started, then stops. Other captures are cancelled as before.
   discardRecording(): Promise<void> {
     const a = this.actionDialog?.action as KeyPressAction | undefined;
     const backup = this.recordBackup;
-    this.recordBackup = null;
-    if (a && backup && this.capturing === 'keys') {
+    const op = this.fenceRecording();
+    if (op === null) return this.cancelCapture();
+    if (a && backup) {
       if (backup.keys) { a.keys = backup.keys; delete a.key; } else { delete a.keys; if (backup.key !== undefined) a.key = backup.key; }
       this.recordMods = [];
       this.recordNoteRef = null;
     }
-    return this.cancelCapture();
+    return this.stopFenced(op);
   }
 
   capturePending(): boolean {

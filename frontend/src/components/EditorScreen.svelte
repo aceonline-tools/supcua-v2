@@ -137,7 +137,7 @@
     if (e.key === 'Escape') {
       if (fullOpen) { e.preventDefault(); fullOpen = false; return; }
       if (drag) { e.preventDefault(); endDrag(false); return; }
-      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void (ed.capturing === 'keys' ? ed.discardRecording() : ed.cancelCapture()); return; }
+      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.discardRecording(); return; }
       if (ed.conflicts) { ed.resolveConflict(false); return; }
       if (ed.raw) { ed.closeRaw(); return; }
       if (menuOpen) { menuOpen = null; return; }

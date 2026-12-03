@@ -200,6 +200,93 @@ describe('outside press during capture start races', () => {
   });
 });
 
+describe('fence regressions', () => {
+  const row = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 };
+  const press = (el: Element) => el.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  const chips = () => q<HTMLInputElement>('input[aria-label="Key sequence"]').value.split(' → ').filter(Boolean);
+  let gates: Map<string, Promise<void>>;
+  beforeEach(() => {
+    gates = new Map();
+    const call = mock.call.bind(mock);
+    mock.call = async (m: string, p: unknown) => { const r = await call(m, p); await gates.get(m); return r; };
+  });
+  const hold = (m: string) => { let release!: () => void; gates.set(m, new Promise<void>((r) => (release = r))); return release; };
+  const button = (text: string) => [...host.querySelectorAll('button')].find((b) => b.textContent?.trim() === text)!;
+
+  it('an outside press leaves a queued single-key add untouched: the next key still inserts the requested action', async () => {
+    await open(row);
+    const release = hold('capture.hotkey.start');
+    void store.editor.startCapture('toggle');
+    await settle();
+    void store.editor.addKeyed('key_down');
+    await settle();
+    expect(store.editor.pendingKey).toBe('key_down');
+    const before = store.editor.script!.actions.length;
+    press(q('.ea-head'));
+    expect(store.editor.pendingKey).toBe('key_down');
+    release();
+    await settle(); await settle(); await settle();
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'q' }); await settle();
+    const actions = store.editor.script!.actions;
+    expect(actions.length).toBe(before + 1);
+    expect(actions.some((a) => a.type === 'key_down' && a.key === 'q')).toBe(true);
+    expect((actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b']);
+  });
+
+  it('Save while the start is in flight: keys buffered afterwards are not applied', async () => {
+    await open(row);
+    const release = hold('capture.key.start');
+    void click(recBtn());
+    await settle();
+    expect(shown(recBtn())).toBe('Save');
+    const id = mock.currentCaptureId;
+    mock.push('capture.key', { capture_id: id, key: 'c' });
+    recBtn().click();
+    mock.push('capture.key', { capture_id: id, key: 'd' });
+    release();
+    await settle(); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b']);
+    expect(mock.calls.filter((c) => c.method === 'capture.stop').length).toBeGreaterThan(0);
+  });
+
+  it('Esc while the start is in flight restores the backup and later keys do not modify it', async () => {
+    await open(row);
+    const release = hold('capture.key.start');
+    void click(recBtn());
+    await settle();
+    const id = mock.currentCaptureId;
+    recBtn().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    mock.push('capture.key', { capture_id: id, key: 'c' });
+    release();
+    await settle(); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b']);
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b']);
+  });
+
+  it('clicking Raw JSON while recording stops, keeps the captured keys and opens the dialog', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'c' }); await settle();
+    const raw = button('Raw JSON');
+    press(raw); raw.click(); await settle(); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(store.editor.raw).not.toBeNull();
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('clicking Close while recording stops the recording and keeps the captured keys', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'c' }); await settle();
+    const close = button('Close');
+    press(close); close.click(); await settle(); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b', 'c']);
+  });
+});
+
 describe('single-key Capture keeps first-key completion; status in the value box, Esc cancels', () => {
   it.each([
     ['Esc', async () => { mock.pushKey('escape', []); }],
