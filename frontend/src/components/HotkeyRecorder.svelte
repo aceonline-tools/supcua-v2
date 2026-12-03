@@ -22,7 +22,7 @@
       role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? t(rec.error.full) : undefined}>
       {#if rec.recording}<span class="accent">{t('settings.hotkeyRecording')}</span>
       {:else if rec.error}<span class="err hk-rec-err">{t(rec.error.short)}</span>
-      {:else}<Keycaps strokes={strokesOfLabel(value, t('common.none'))} placeholder={t('common.notSet')} />{/if}
+      {:else}<Keycaps fit strokes={strokesOfLabel(value, t('common.none'))} placeholder={t('common.notSet')} />{/if}
     </span>
     <button type="button" class="hk-rec-btn" data-testid={`capture-${field}`} aria-label={t('settings.captureLabel', { label })} aria-pressed={rec.recording}
       onclick={() => (rec.recording ? rec.cancel() : rec.start())} onblur={() => rec.recording && rec.cancel()}>

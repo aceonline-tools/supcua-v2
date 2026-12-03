@@ -12,7 +12,7 @@ export const strokesOfHotkey = (h: Hotkey | null | undefined): Strokes => (h && 
 export function strokesOfLabel(label: string | null | undefined, none = ''): Strokes {
   const v = (label ?? '').trim();
   if (!v || v === none || v === '(none)') return [];
-  return [v.split(/\s*\+\s+/).filter(Boolean).map(lower)];
+  return v.split(/\s*(?:\u2192|->)\s*/).filter(Boolean).map((part) => part.split(/\s*\+\s+/).filter(Boolean).map(lower));
 }
 
 export const strokesOfSequence = (keys: readonly KeyStroke[]): Strokes => keys.map((k) => [...canonMods(k.mods), k.key].map(lower));

@@ -627,7 +627,7 @@ func (s *SelfTest) captureTargeting(h uintptr) {
 	}
 	var text string
 	ok := waitFor(4*time.Second, func() bool {
-		raw, e := s.driveEd(`document.querySelector('button[data-testid="editor-hotkey-toggle"]').closest('.kc').querySelector('.kc-val').textContent`, 3*time.Second)
+		raw, e := s.driveEd(`(function(e){var k=e.querySelector('[data-keycaps]');return k?k.getAttribute('data-keycaps'):e.textContent})(document.querySelector('button[data-testid="editor-hotkey-toggle"]').closest('.kc').querySelector('.kc-val'))`, 3*time.Second)
 		if e != nil || json.Unmarshal(raw, &text) != nil {
 			return false
 		}

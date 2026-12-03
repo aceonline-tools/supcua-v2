@@ -31,5 +31,27 @@ describe('Keycaps', () => {
     expect(strokesOfLabel('Ctrl + Shift + F')).toEqual([['ctrl', 'shift', 'f']]);
     expect(strokesOfLabel('(none)')).toEqual([]);
     expect(strokesText([['a'], ['b', 'c']])).toBe('a → b + c');
+    expect(strokesOfLabel('F6 → ctrl + F7')).toEqual([['f6'], ['ctrl', 'f7']]);
+  });
+});
+
+describe('KeyCapture show all', () => {
+  it('a cut combo gets a keyboard-reachable show-all control with the full text; an uncut one does not', async () => {
+    const { default: KeyCapture } = await import('./KeyCapture.svelte');
+    const mk = (cut: boolean) => {
+      const orig = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+      Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, get() { return this.classList.contains('kcs') && cut ? 300 : 0; } });
+      const host = document.createElement('div'); document.body.append(host);
+      mount(KeyCapture, { target: host, props: { label: 'Start hotkey', short: true, capturing: false, strokes: [['ctrl', 'alt', 'shift', 'pagedown']], onstart() {}, oncancel() {} } });
+      flushSync();
+      if (orig) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', orig);
+      return host;
+    };
+    expect(mk(false).querySelector('.kc-more')).toBeNull();
+    const h = mk(true);
+    const more = h.querySelector<HTMLButtonElement>('.kc-more')!;
+    expect(more.getAttribute('aria-label')).toBe('Show all');
+    more.click(); flushSync();
+    expect(h.querySelector('.kc-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + shift + pagedown');
   });
 });

@@ -133,3 +133,13 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-dgrp{display:inline-flex;align-items:center;gap:6px;flex:none}
 .ea-dgrp.off{visibility:hidden}
 .pending-row .ea-btns{width:74px;height:22px}
+.kc-val{position:relative}
+.kc-more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:18px;min-height:18px;padding:0;border:0;border-radius:3px;background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;box-shadow:-6px 0 6px var(--surface)}
+.kc-pop{position:absolute;left:0;top:calc(100% + 4px);z-index:30;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
+.ea-keys:not(.sep) .kc-val{flex:0 0 auto}
+.ea-keys.sep .kc-val>.kcs{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.ea-keys:not(.sep) .kc{flex:0 0 auto}
+.ea-opts{column-gap:10px}
+.ea-keys.sep{gap:4px}
+.ea-keys.sep .kc{gap:4px}
+.ea-keys.sep .hk-rec-btn{min-width:0;padding:0 8px}

@@ -26,7 +26,7 @@
   <span class="dot" class:on={active}></span>
   <div class="st-text"><strong>{t('main.globalActive')}</strong><div class="muted hint ellip" title={sub}>{sub}</div></div>
   <Toggle checked={active} label={t('main.globalActive')} onchange={(v) => store.setGlobalActive(v)} />
-  <span class="muted gk" data-testid="global-hotkey">{t('main.globalToggle')} <Keycaps strokes={globalKey} placeholder={t('common.notSet')} /></span>
+  <span class="muted gk" data-testid="global-hotkey">{t('main.globalToggle')} <Keycaps fit strokes={globalKey} placeholder={t('common.notSet')} /></span>
   <span class="spacer"></span>
   <span class="muted lk-m" role="img" title={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')} aria-label={store.state?.mouse_locked ? t('main.mouseLocked') : t('main.mouseUnlocked')}>
     <Icon name="mouse" /><span class="lock-state">{store.state?.mouse_locked ? t('main.locked') : t('main.unlocked')}</span>
@@ -35,7 +35,7 @@
     <Icon name="keyboard" /><span class="lock-state">{store.state?.keyboard_locked ? t('main.locked') : t('main.unlocked')}</span>
   </span>
   <span class="muted lk-a" data-testid="admin-status" data-elevated={elevated} role="img" aria-label={elevated ? t('main.adminOnLabel') : t('main.adminOffLabel')}>
-    <Icon name={elevated ? 'shield-check' : 'shield-alert'} /><span class="admin-state"><span class:off={!elevated}>{t('main.adminOn')}</span><span class:off={elevated}>{t('main.adminOff')}</span></span>
+    <Icon name={elevated ? 'shield-check' : 'shield-alert'} /><span class="admin-state"><span class:off={!elevated} aria-hidden={!elevated}>{t('main.adminOn')}</span><span class:off={elevated} aria-hidden={elevated}>{t('main.adminOff')}</span></span>
   </span>
   <span class="muted hint ellip admin-hint" data-testid="admin-hint" title={elevated ? t('main.adminHintOn') : t('main.adminHintOff')}>{elevated ? t('main.adminHintOn') : t('main.adminHintOff')}</span>
 </div>
@@ -97,6 +97,7 @@
     <span>{t('main.summary', { n: store.scripts.length, enabled: store.enabledCount })}</span>
     <span class="spacer"></span>
     <span class="sel ellip" title={store.selected ? t('main.selected', { name: store.selected.name }) : undefined}>{#if store.selected}{t('main.selected', { name: store.selected.name })}{/if}</span>
+    {#if store.selected}<Keycaps fit strokes={strokesOfLabel(store.selected.hotkey_label, t('common.none'))} placeholder={t('common.notSet')} />{/if}
     <span>{t('main.dblclickEdit')}</span>
   </div>
 {/if}

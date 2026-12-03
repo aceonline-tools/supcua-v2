@@ -68,6 +68,7 @@ describe('global card: admin status and the global hotkey', () => {
     expect(admin().dataset.elevated).toBe('false');
     expect(admin().querySelector('.admin-state > span:not(.off)')!.textContent).toBe('Not admin');
     expect(admin().getAttribute('aria-label')).toBe('supcua is not running as administrator');
+    expect([...admin().querySelectorAll('.admin-state > span')].filter((n) => n.getAttribute('aria-hidden') !== 'true').map((n) => n.textContent)).toEqual(['Not admin']);
     expect(hint().textContent).toContain('admin');
     expect(hint().textContent).toContain('UIPI');
   });

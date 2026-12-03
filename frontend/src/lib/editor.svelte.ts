@@ -303,6 +303,7 @@ export class EditorStore {
       this.starting = false;
       this.buffered = [];
       if (this.capturingOp === op) { this.capturing = null; this.capturingOp = null; }
+      if (this.pendingOp === op) this.dropPending();
       return false;
     }
     this.starting = false;
@@ -347,7 +348,7 @@ export class EditorStore {
       this.pendingStarts--;
       this.keysOps.delete(op);
       if (this.abortedOps.delete(op)) return;
-      if (this.sessionId !== sid) return;
+      if (this.sessionId !== sid) { if (this.pendingOp === op) this.dropPending(); return; }
       this.capturing = intent;
       this.capturingOp = op;
       if (!(await this.doStart(kind, () => call(sid), op))) await this.doResume();
@@ -365,6 +366,8 @@ export class EditorStore {
   pendingAt = $state(0);
   pendingKeys = $state<KeyStroke[]>([]);
   private pendingPrevSel = -1;
+  // The capture request that owns the pending row: only a fence, failure or event of that very op may settle it.
+  private pendingOp: number | null = null;
 
   addKeyed(type: 'key_press' | 'key_down' | 'key_up'): Promise<void> {
     this.dropPending();
@@ -373,7 +376,10 @@ export class EditorStore {
     this.pendingKeys = [];
     this.selected = -1;
     this.pendingKey = type;
-    return type === 'key_press' ? this.startKeyRecording(true) : this.startKeyCapture(true);
+    const before = this.opSeq;
+    const started = type === 'key_press' ? this.startKeyRecording(true) : this.startKeyCapture(true);
+    if (this.opSeq > before) this.pendingOp = this.opSeq; else this.dropPending();
+    return started;
   }
 
   get addingKey(): boolean { return this.pendingKey !== null && (this.capturing === 'key' || this.capturing === 'keys' || this.capturePending()); }
@@ -382,6 +388,7 @@ export class EditorStore {
     if (!this.pendingKey) return;
     this.pendingKey = null;
     this.pendingKeys = [];
+    this.pendingOp = null;
     if (this.selected === -1) this.selected = Math.min(this.pendingPrevSel, (this.script?.actions.length ?? 0) - 1);
   }
 
@@ -397,6 +404,7 @@ export class EditorStore {
     const at = this.pendingAt;
     this.pendingKey = null;
     this.pendingKeys = [];
+    this.pendingOp = null;
     this.capturing = null;
     this.capturingOp = null;
     void this.stopAndResume({ id: this.curId ?? undefined });
@@ -453,14 +461,15 @@ export class EditorStore {
   }
 
   // A pending row follows the recording that was just fenced: it keeps the keys recorded so far, or is removed (keyless, or discarded by Esc).
-  private settlePending(keep: boolean): void {
+  private settlePending(keep: boolean, op: number): void {
     const type = this.pendingKey;
-    if (!type) return;
+    if (!type || this.pendingOp !== op) return;
     const keys = $state.snapshot(this.pendingKeys) as KeyStroke[];
     const at = this.pendingAt;
     if (keep && type === 'key_press' && keys.length) {
       this.pendingKey = null;
       this.pendingKeys = [];
+      this.pendingOp = null;
       void this.insert(toKeyPressPayload({ type: 'key_press' } as KeyPressAction, keys, this.defaults.key_delay_ms), at);
     } else this.dropPending();
   }
@@ -476,14 +485,14 @@ export class EditorStore {
   // Outside press: keeps the keys captured so far; unrelated pending captures are left untouched.
   stopRecordingNow(): Promise<void> {
     const op = this.fenceRecording();
-    if (op !== null) this.settlePending(true);
+    if (op !== null) this.settlePending(true, op);
     return op === null ? Promise.resolve() : this.stopFenced(op);
   }
 
   // Save: stops the recording and keeps the keys captured so far.
   finishRecording(): Promise<void> {
     const op = this.fenceRecording();
-    if (op !== null) this.settlePending(true);
+    if (op !== null) this.settlePending(true, op);
     return op === null ? Promise.resolve() : this.stopFenced(op);
   }
 
@@ -493,7 +502,7 @@ export class EditorStore {
     const backup = this.recordBackup;
     const op = this.fenceRecording();
     if (op === null) return this.cancelCapture();
-    this.settlePending(false);
+    this.settlePending(false, op);
     if (a && backup) {
       if (backup.keys) { a.keys = backup.keys; delete a.key; } else { delete a.keys; if (backup.key !== undefined) a.key = backup.key; }
       this.recordMods = [];
@@ -583,7 +592,7 @@ export class EditorStore {
   }
 
   private onCaptureKey(key: string, mods?: string[] | null): void {
-    if (this.pendingKey && this.curKind === 'key' && (this.capturing === 'key' || this.capturing === 'keys') && this.capturingOp === this.curOp) { this.onPendingKey(key, mods); return; }
+    if (this.pendingKey && this.pendingOp === this.capturingOp && this.curKind === 'key' && (this.capturing === 'key' || this.capturing === 'keys') && this.capturingOp === this.curOp) { this.onPendingKey(key, mods); return; }
     if (this.curKind === 'key' && this.capturing === 'keys' && this.capturingOp === this.curOp) { this.onRecordKey(key, mods); return; }
     if (this.curKind !== 'key' || this.capturing !== 'key' || this.capturingOp !== this.curOp) return;
     if (this.actionDialog) this.actionDialog.action.key = key;
@@ -799,6 +808,9 @@ export class EditorStore {
     this.saveError = null;
     this.builder = { key: '', delay: 100, loop: 1 };
     this.capturing = null;
+    this.pendingKey = null;
+    this.pendingKeys = [];
+    this.pendingOp = null;
     this.curId = null;
     this.curKind = null;
     this.curOp = null;
