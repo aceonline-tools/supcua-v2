@@ -36,3 +36,13 @@ export function previewLayout(w: number, h: number, progress: '' | 'ring' | 'per
   const left = PAD + d + GAP;
   return { d, cx: PAD + d / 2, cy: h / 2, textLeft: left, textRight: Math.max(right, left), pctWidth: pct };
 }
+
+/**
+ * The native overlay never selects a font, so GDI draws with the memory DC's default: the stock
+ * SYSTEM_FONT ("System", bold, 16 px cell, 8 px digits at 96 DPI). A browser cannot load that raster
+ * font, so the preview approximates it with a bold 13 px sans stack, and reserves the width of "100%"
+ * from the System font's metrics (3 digits x 8 px + the 15 px bold percent sign) like the native
+ * GetTextExtentPoint32 measurement does.
+ */
+export const NATIVE_FONT_CSS = "700 13px/1 'MS Shell Dlg 2', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif";
+export const NATIVE_PCT_WIDTH = 3 * 8 + 15;

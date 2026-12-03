@@ -58,3 +58,11 @@ describe('overlay text and colour validation', () => {
     expect(clampOverlayStyle(st({ run_text: ' ', idle_background: '#aabbcc' }))).toMatchObject({ run_text: 'RUN', idle_background: '#AABBCC' });
   });
 });
+
+describe('native font approximation', () => {
+  it('reserves the System font width of "100%"', async () => {
+    const m = await import('./overlayPreview');
+    expect(m.NATIVE_PCT_WIDTH).toBe(39);
+    expect(m.NATIVE_FONT_CSS).toContain('700 13px');
+  });
+});

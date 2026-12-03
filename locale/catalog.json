@@ -2348,7 +2348,7 @@
  },
  "settings.runProgress": {
   "en": "Spinner and progress",
-  "vi": "Vòng quay và tiến độ",
+  "vi": "Vòng quay, tiến độ",
   "scope": [
    "web"
   ]
