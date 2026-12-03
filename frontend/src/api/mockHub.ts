@@ -5,11 +5,11 @@ export type HubRole = 'main' | 'editor';
 type Target = 'both' | 'main' | 'editor';
 
 // Mirrors bridge/roles.go Roles(): main = Both + MainOnly, editor = Both + EditorOnly, anything else denied for the editor.
-const BOTH = ['app.getBootState', 'app.ready', 'state.get', 'actions.catalog', 'clipboard.write', 'settings.get', 'app.closingReady'];
+const BOTH = ['app.getBootState', 'app.ready', 'state.get', 'actions.catalog', 'clipboard.write', 'settings.get', 'settings.setEditorDefaults', 'app.closingReady'];
 const MAIN_ONLY = [
   'main.syncEnabled', 'app.setGlobalActive', 'app.exit', 'window.hide', 'window.show', 'window.reportBounds',
   'scripts.list', 'scripts.get', 'scripts.setEnabled', 'scripts.setGroupEnabled', 'scripts.setGroupCollapsed',
-  'scripts.clone', 'scripts.delete', 'scripts.retrySave', 'settings.update', 'settings.setSidebarCollapsed', 'settings.setEditorDefaults',
+  'scripts.clone', 'scripts.delete', 'scripts.retrySave', 'settings.update', 'settings.setSidebarCollapsed',
   'overlay.set', 'overlay.setStyle', 'overlay.resetStyle', 'autoactive.set', 'update.apply', 'update.skip', 'update.check',
   'editor.openWindow', 'settings.capture.start', 'settings.capture.stop', 'processes.list',
 ];
