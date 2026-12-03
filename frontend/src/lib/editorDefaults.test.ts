@@ -99,6 +99,14 @@ describe('remembered editor ms values', () => {
     warn.mockRestore();
   });
 
+  it('the mock host ignores null fields like production', async () => {
+    const mock = new MockBackend();
+    await mock.call('settings.setEditorDefaults', { wait_ms: 120, key_delay_ms: null });
+    const st = (await mock.call('settings.get', {})) as { editor_defaults: Record<string, number> };
+    expect(st.editor_defaults).toEqual({ wait_ms: 120, key_delay_ms: 50, other_ms: 5000 });
+    await expect(mock.call('settings.setEditorDefaults', { key_delay_ms: null })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+  });
+
   it('the mock host validates like production', async () => {
     const mock = new MockBackend();
     for (const bad of [{}, { wait_ms: 0 }, { key_delay_ms: 5001 }, { other_ms: 600001 }]) {

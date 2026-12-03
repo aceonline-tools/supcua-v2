@@ -148,6 +148,58 @@ describe('a pointer press outside Save stops recording and keeps the keys', () =
   });
 });
 
+describe('outside press during capture start races', () => {
+  const row = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 };
+  const press = (el: Element) => el.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  const chips = () => q<HTMLInputElement>('input[aria-label="Key sequence"]').value.split(' → ').filter(Boolean);
+  const calls = (m: string) => mock.calls.filter((c) => c.method === m).length;
+  let gates: Map<string, Promise<void>>;
+  beforeEach(() => {
+    gates = new Map();
+    const call = mock.call.bind(mock);
+    mock.call = async (m: string, p: unknown) => { const r = await call(m, p); await gates.get(m); return r; };
+  });
+  const hold = (m: string) => { let release!: () => void; gates.set(m, new Promise<void>((r) => (release = r))); return release; };
+  const targets: [string, () => Element][] = [
+    ['empty space', () => q('.ea-head')],
+    ['Raw JSON', () => [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Raw JSON'))!],
+    ['Close', () => [...host.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Close')!],
+  ];
+
+  it.each(targets)('start RPC pending + press on %s: no later key is accepted, existing keys kept', async (_n, target) => {
+    await open(row);
+    const release = hold('capture.key.start');
+    void click(recBtn());
+    await settle();
+    const id = mock.currentCaptureId;
+    mock.push('capture.key', { capture_id: id, key: 'c' });
+    press(target());
+    expect(store.editor.capturing).toBeNull();
+    release();
+    await settle(); await settle();
+    mock.push('capture.key', { capture_id: id, key: 'd' }); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b']);
+    expect(calls('capture.stop')).toBeGreaterThan(0);
+  });
+
+  it.each(targets)('start queued behind another capture + press on %s: recording never starts', async (_n, target) => {
+    await open(row);
+    const release = hold('capture.hotkey.start');
+    void store.editor.startCapture('toggle');
+    await settle();
+    void click(recBtn());
+    await settle();
+    expect(store.editor.capturePending()).toBe(true);
+    press(target());
+    release();
+    await settle(); await settle(); await settle();
+    expect(calls('capture.key.start')).toBe(0);
+    expect(store.editor.capturing).not.toBe('keys');
+    expect(chips()).toEqual(['a', 'b']);
+  });
+});
+
 describe('single-key Capture keeps first-key completion; status in the value box, Esc cancels', () => {
   it.each([
     ['Esc', async () => { mock.pushKey('escape', []); }],

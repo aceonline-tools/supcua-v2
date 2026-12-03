@@ -289,7 +289,14 @@ export class EditorStore {
       this.curKind = kind;
       this.curOp = op;
       this.lastId = Math.max(this.lastId, r.capture_id);
+      if (this.abortedOps.delete(op)) {
+        // Aborted while the start was in flight: nothing buffered or arriving later is applied; the queued stop ends the host capture.
+        this.starting = false;
+        this.buffered = [];
+        return true;
+      }
     } catch {
+      this.abortedOps.delete(op);
       this.starting = false;
       this.buffered = [];
       if (this.capturingOp === op) { this.capturing = null; this.capturingOp = null; }
@@ -335,6 +342,8 @@ export class EditorStore {
     this.pendingStarts++;
     return this.enqueue(async () => {
       this.pendingStarts--;
+      this.keysOps.delete(op);
+      if (this.abortedOps.delete(op)) return;
       if (this.sessionId !== sid) return;
       this.capturing = intent;
       this.capturingOp = op;
@@ -390,11 +399,37 @@ export class EditorStore {
     this.recordMods = [];
     this.recordNoteRef = null;
     const a = this.actionDialog?.action as KeyPressAction | undefined;
+    this.keysOps.add(this.opSeq + 1);
     this.recordBackup = !pending && a?.type === 'key_press' ? { keys: a.keys ? structuredClone($state.snapshot(a.keys)) : undefined, key: a.key } : null;
     return this.requestStart('key', 'keys', (sessionId) => this.api.call('capture.key.start', { sessionId }));
   }
 
   private recordBackup: { keys?: KeyPressAction['keys']; key?: string } | null = null;
+
+  private keysOps = new Set<number>();
+  private abortedOps = new Set<number>();
+
+  // Outside press: ends a key recording (queued, starting or active) synchronously. Keys captured so far are kept and
+  // none arriving afterwards is applied; the host stop/resume stays serialized on the capture queue.
+  stopRecordingNow(): Promise<void> {
+    this.recordBackup = null;
+    this.pendingKey = null;
+    let target: number | null = null;
+    if (this.pendingStarts > 0 && this.keysOps.has(this.lastReqOp)) { target = this.lastReqOp; this.abortedOps.add(target); }
+    else if (this.capturing === 'keys' && this.capturingOp !== null) {
+      target = this.capturingOp;
+      if (this.starting) this.abortedOps.add(target);
+      this.capturing = null;
+      this.capturingOp = null;
+    }
+    if (target === null) return Promise.resolve();
+    const op = target;
+    const sid = this.sessionId;
+    return this.enqueue(async () => {
+      await this.doStop(sid, { op });
+      await this.doResume();
+    });
+  }
 
   // Save: stops the recording and keeps the keys captured so far.
   finishRecording(): Promise<void> {

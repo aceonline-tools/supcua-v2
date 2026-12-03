@@ -345,11 +345,11 @@ export class MockBackend implements Transport {
       case 'settings.setEditorDefaults': {
         const d = st.settings.editor_defaults;
         const kinds = ['wait_ms', 'key_delay_ms', 'other_ms'] as const;
-        const given = kinds.filter((k) => p[k] !== undefined);
+        const given = kinds.filter((k) => p[k] !== undefined && p[k] !== null);
         if (given.length === 0 || given.some((k) => !validMs(k, p[k]))) throw new ApiError({ code: 'BAD_REQUEST', message: 'Invalid request' });
-        if (p.wait_ms !== undefined) d.wait_ms = p.wait_ms;
-        if (p.key_delay_ms !== undefined) d.key_delay_ms = p.key_delay_ms;
-        if (p.other_ms !== undefined) d.other_ms = p.other_ms;
+        if (p.wait_ms != null) d.wait_ms = p.wait_ms;
+        if (p.key_delay_ms != null) d.key_delay_ms = p.key_delay_ms;
+        if (p.other_ms != null) d.other_ms = p.other_ms;
         return {};
       }
       case 'scripts.clone': {

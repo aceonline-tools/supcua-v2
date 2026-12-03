@@ -105,10 +105,10 @@
     if (typeof document === 'undefined') return;
     // A pointer press anywhere but the Save button stops a key recording and keeps its keys; the press itself is not swallowed.
     const stopOnOutsidePress = (e: Event) => {
-      if (ed.capturing !== 'keys') return;
+      if (ed.capturing !== 'keys' && !ed.capturePending()) return;
       const target = e.target as Element | null;
       if (target?.closest?.('.ea-rec')) return;
-      void ed.finishRecording();
+      void ed.stopRecordingNow();
     };
     document.addEventListener('pointerdown', stopOnOutsidePress, true);
     return () => document.removeEventListener('pointerdown', stopOnOutsidePress, true);
