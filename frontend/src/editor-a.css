@@ -41,12 +41,12 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea .action-row .grip{margin:0 -2px 0 -4px}
 .ea-cell{flex:1;min-width:0;display:flex;align-items:center;contain:inline-size}
 .ea-cell>.ellip{min-width:0}
-.ea-inline{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.ea-inline{display:flex;align-items:center;gap:6px;width:100%;min-width:0;container-type:inline-size}
 .ea-type{flex:none;width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ea-inline .input{height:22px;min-height:22px;width:auto;padding:0 6px;line-height:18px}
 .ea-inline .input.invalid{border-color:var(--danger)}
 .ea-num{width:84px;flex:none}
-.ea-seq{flex:1 1 150px;min-width:100px}
+.ea-seq{flex:1 1 150px;min-width:56px}
 .ea-lbl:empty{display:none}
 .ea-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 .ea-btns{display:flex;gap:2px;flex:none}
@@ -110,3 +110,11 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-recstat.off{visibility:hidden}
 .rec-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--danger);flex:none;margin-right:2px}
 .ea-recstat .rec-dot{margin:0}
+
+.dl-short{display:none}
+@container (max-width:640px){
+  .dl-full{display:none}.dl-short{display:inline}
+  .ea-inline .hk-rec-btn.ea-rec{min-width:64px}
+  .ea-inline .ea-num{width:64px}
+  .ea-seq{min-width:40px}
+}

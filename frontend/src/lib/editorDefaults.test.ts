@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MockBackend } from '../api/mock';
 import { createClient } from '../api/client';
 import { AppStore } from './store.svelte';
@@ -66,7 +66,8 @@ describe('remembered editor ms values', () => {
   it('key delay: remembered, seeds new sequences, reopen and restart', async () => {
     const mock = new MockBackend();
     const store = await withRows(mock, [{ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 }]);
-    await edit(store, 0, { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 0 });
+    store.editor.rememberKeyDelay(0);
+    await flush();
     expect(saved(mock)).toEqual([{ key_delay_ms: 0 }]);
     expect((await reopen(mock)).defaults.key_delay_ms).toBe(0);
     const restarted = new AppStore(createClient(mock), 'editor');
@@ -74,11 +75,35 @@ describe('remembered editor ms values', () => {
     expect(restarted.editor.defaults.key_delay_ms).toBe(0);
   });
 
-  it('editing only the keys does not re-remember an unchanged delay', async () => {
+  it('commitInline never remembers the key delay; only the explicit delay commit does', async () => {
     const mock = new MockBackend();
     const store = await withRows(mock, [{ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 80 }]);
-    await edit(store, 0, { type: 'key_press', keys: [{ key: 'a' }, { key: 'c' }], key_delay_ms: 80 });
+    await edit(store, 0, { type: 'key_press', keys: [{ key: 'a' }, { key: 'c' }], key_delay_ms: 90 });
     expect(saved(mock)).toEqual([]);
+    store.editor.rememberKeyDelay(99999);
+    store.editor.rememberKeyDelay(1.5);
+    await flush();
+    expect(saved(mock)).toEqual([]);
+  });
+
+  it('a failed save keeps the optimistic value for the session but logs it', async () => {
+    const mock = new MockBackend();
+    const store = await editorStore(mock);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const call = mock.call.bind(mock);
+    mock.call = async (m: string, p: unknown) => { if (m === 'settings.setEditorDefaults') throw new Error('disk full'); return call(m, p); };
+    store.editor.rememberKeyDelay(70);
+    await flush();
+    expect(store.editor.defaults.key_delay_ms).toBe(70);
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('the mock host validates like production', async () => {
+    const mock = new MockBackend();
+    for (const bad of [{}, { wait_ms: 0 }, { key_delay_ms: 5001 }, { other_ms: 600001 }]) {
+      await expect(mock.call('settings.setEditorDefaults', bad)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    }
   });
 
   it('other ms (image timeout): remembered, reopen and restart', async () => {

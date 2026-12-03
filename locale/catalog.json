@@ -2664,5 +2664,12 @@
   "scope": [
    "web"
   ]
+ },
+ "editor.keyDelayShort": {
+  "en": "Key delay",
+  "vi": "Chờ phím",
+  "scope": [
+   "web"
+  ]
  }
 }

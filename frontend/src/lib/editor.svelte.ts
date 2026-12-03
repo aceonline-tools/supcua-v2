@@ -49,8 +49,12 @@ export class EditorStore {
   private remember(kind: MsKind, value: unknown): void {
     if (!validMs(kind, value) || this.defaults[kind] === value) return;
     this.remembered[kind] = value;
-    void this.api.call('settings.setEditorDefaults', { [kind]: value }).catch(() => {});
+    void this.api.call('settings.setEditorDefaults', { [kind]: value }).catch((e) => console.warn(`editor: remembering ${kind}=${value} was not persisted`, e));
   }
+  rememberKeyDelay(value: unknown): void { this.remember('key_delay_ms', value); }
+  private fresh = new WeakSet<object>();
+  /** True for rows added in this editor session: only those start from the remembered defaults. */
+  isFresh(i: number): boolean { const a = this.script?.actions[i]; return !!a && this.fresh.has(a); }
   builder = $state({ key: '', delay: 100, loop: 1 });
   capturing = $state<Capturing>(null);
   recordMods = $state<string[]>([]);
@@ -183,6 +187,7 @@ export class EditorStore {
     if (!this.script) return;
     const at = this.insertAt;
     this.script.actions.splice(at, 0, action);
+    this.fresh.add(this.script.actions[at]);
     this.selected = at;
     await this.changed();
   }
@@ -217,7 +222,6 @@ export class EditorStore {
     if (remember) {
       const n = next as unknown as Record<string, unknown>;
       if (next.type === 'delay' && n.ms !== t.ms) this.remember('wait_ms', n.ms);
-      else if (next.type === 'key_press' && n.key_delay_ms !== undefined && n.key_delay_ms !== t.key_delay_ms) this.remember('key_delay_ms', n.key_delay_ms);
       else if (next.type === 'wait_for_image' && n.timeout_ms !== t.timeout_ms) this.remember('other_ms', n.timeout_ms);
     }
     for (const k of Object.keys(t)) delete t[k];

@@ -102,6 +102,7 @@ export interface MsgParams {
   'editor.keyCount': { max: string | number; n: number };
   'editor.keyDelay': {};
   'editor.keyDelayLabel': {};
+  'editor.keyDelayShort': {};
   'editor.keyDown': {};
   'editor.keyExample': {};
   'editor.keySequence': {};

@@ -103,6 +103,51 @@ describe('key-press Record / Save / status', () => {
   });
 });
 
+describe('a pointer press outside Save stops recording and keeps the keys', () => {
+  const row = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 };
+  const press = (el: Element) => el.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  const chips = () => q<HTMLInputElement>('input[aria-label="Key sequence"]').value.split(' → ').filter(Boolean);
+
+  it('keeps the captured keys when pressing empty space or the header', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'c' }); await settle();
+    press(q('.ea-head')); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b', 'c']);
+    expect(shown(recBtn())).toBe('Record');
+  });
+
+  it('the pressed control still works: pressing another row stops, keeps and selects it', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'c' }); await settle();
+    const rows = host.querySelectorAll<HTMLElement>('.action-row');
+    press(rows[5]); rows[5].click(); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(store.editor.selected).toBe(5);
+    expect((store.editor.script!.actions[3] as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('with nothing captured the row keeps its previous keys', async () => {
+    await open(row);
+    await click(recBtn());
+    press(q('.ea-toolbar')); await settle();
+    expect(store.editor.capturing).toBeNull();
+    expect(chips()).toEqual(['a', 'b']);
+  });
+
+  it('pressing Save itself is not treated as an outside press, and Esc still discards', async () => {
+    await open(row);
+    await click(recBtn());
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'c' }); await settle();
+    press(recBtn());
+    expect(store.editor.capturing).toBe('keys');
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'escape' }); await settle();
+    expect(chips()).toEqual(['a', 'b']);
+  });
+});
+
 describe('single-key Capture keeps first-key completion; status in the value box, Esc cancels', () => {
   it.each([
     ['Esc', async () => { mock.pushKey('escape', []); }],

@@ -42,11 +42,11 @@ func (e *EditorDefaults) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 	read := func(key string, ok func(int) bool) *int {
-		var v int
-		if json.Unmarshal(raw[key], &v) != nil || !ok(v) {
+		var v *int
+		if json.Unmarshal(raw[key], &v) != nil || v == nil || !ok(*v) {
 			return nil
 		}
-		return &v
+		return v
 	}
 	e.WaitMs = read("wait_ms", ValidWaitMs)
 	e.KeyDelayMs = read("key_delay_ms", ValidKeyDelayMs)

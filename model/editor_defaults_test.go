@@ -17,6 +17,19 @@ func TestEditorDefaultsFallBackWhenAbsent(t *testing.T) {
 	}
 }
 
+func TestEditorDefaultsNullFieldsAreMissing(t *testing.T) {
+	var c AppConfig
+	if err := json.Unmarshal([]byte(`{"editor_defaults":{"wait_ms":null,"key_delay_ms":null,"other_ms":null}}`), &c); err != nil {
+		t.Fatal(err)
+	}
+	if c.EditorDefaults.Wait() != 100 || c.EditorDefaults.KeyDelay() != 50 || c.EditorDefaults.Other() != 5000 {
+		t.Fatalf("null must mean missing, got %d %d %d", c.EditorDefaults.Wait(), c.EditorDefaults.KeyDelay(), c.EditorDefaults.Other())
+	}
+	if err := json.Unmarshal([]byte(`{"editor_defaults":{"key_delay_ms":0,"other_ms":null}}`), &c); err != nil || c.EditorDefaults.KeyDelay() != 0 || c.EditorDefaults.Other() != 5000 {
+		t.Fatal("an explicit 0 key delay must survive next to a null field")
+	}
+}
+
 func TestEditorDefaultsRoundTrip(t *testing.T) {
 	in := AppConfig{EditorDefaults: EditorDefaults{WaitMs: ip(250), KeyDelayMs: ip(0), OtherMs: ip(1200)}}
 	b, _ := json.Marshal(in)

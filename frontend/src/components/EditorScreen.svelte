@@ -102,6 +102,18 @@
     void tick().then(measureCuts);
   });
   $effect(() => {
+    if (typeof document === 'undefined') return;
+    // A pointer press anywhere but the Save button stops a key recording and keeps its keys; the press itself is not swallowed.
+    const stopOnOutsidePress = (e: Event) => {
+      if (ed.capturing !== 'keys') return;
+      const target = e.target as Element | null;
+      if (target?.closest?.('.ea-rec')) return;
+      void ed.finishRecording();
+    };
+    document.addEventListener('pointerdown', stopOnOutsidePress, true);
+    return () => document.removeEventListener('pointerdown', stopOnOutsidePress, true);
+  });
+  $effect(() => {
     if (typeof ResizeObserver === 'undefined' || !listEl || !footEl) return;
     const ro = new ResizeObserver(() => measureCuts());
     ro.observe(listEl); ro.observe(footEl);
