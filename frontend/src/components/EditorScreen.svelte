@@ -124,6 +124,7 @@
     ro.observe(listEl); ro.observe(footEl);
     return () => ro.disconnect();
   });
+  $effect(() => { if (ed.pendingKey && listEl) queueMicrotask(() => listEl?.querySelector('.pending-row')?.scrollIntoView?.({ block: 'nearest' })); });
   $effect(() => { void ed.selected; if (listEl) queueMicrotask(() => listEl?.querySelector('.action-row.selected')?.scrollIntoView?.({ block: 'nearest' })); });
 
   async function add(item: Item) {
