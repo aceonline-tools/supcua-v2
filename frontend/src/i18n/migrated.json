@@ -46,5 +46,6 @@
   "src/lib/reorder.ts",
   "src/lib/role.ts",
   "src/components/Keycaps.svelte",
-  "src/lib/keycaps.ts"
+  "src/lib/keycaps.ts",
+  "src/components/HotkeyCell.svelte"
 ]

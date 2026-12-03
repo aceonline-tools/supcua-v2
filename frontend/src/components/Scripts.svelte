@@ -4,6 +4,7 @@
   import { runModeLabel } from '../lib/format';
   import Toggle from './Toggle.svelte';
   import Keycaps from './Keycaps.svelte';
+  import HotkeyCell from './HotkeyCell.svelte';
   import { strokesOfLabel } from '../lib/keycaps';
   import { errorMessage, t } from '../i18n';
   let { store }: { store: AppStore } = $props();
@@ -87,7 +88,7 @@
               <button class="link" onclick={(e) => { e.stopPropagation(); store.retrySave(sc.id); }}><Icon name="refresh-cw" size={12} />{t('common.retry')}</button>
             {/if}
           </span>
-          <span><Keycaps strokes={strokesOfLabel(sc.hotkey_label, t('common.none'))} placeholder={t('common.notSet')} /></span>
+          <span class="hk-cell"><HotkeyCell strokes={strokesOfLabel(sc.hotkey_label, t('common.none'))} placeholder={t('common.notSet')} /></span>
           <span class="muted">{runModeLabel(sc.run_mode)}</span>
         </div>
       {/if}
@@ -97,7 +98,6 @@
     <span>{t('main.summary', { n: store.scripts.length, enabled: store.enabledCount })}</span>
     <span class="spacer"></span>
     <span class="sel ellip" title={store.selected ? t('main.selected', { name: store.selected.name }) : undefined}>{#if store.selected}{t('main.selected', { name: store.selected.name })}{/if}</span>
-    {#if store.selected}<Keycaps fit strokes={strokesOfLabel(store.selected.hotkey_label, t('common.none'))} placeholder={t('common.notSet')} />{/if}
     <span>{t('main.dblclickEdit')}</span>
   </div>
 {/if}

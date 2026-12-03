@@ -273,4 +273,8 @@ button.switch:has(>.icon){display:block}
 .kc-badge{flex:0 0 auto;min-width:0}
 .hk-rec-value:has(>.kcs.fit){overflow:visible}
 .kc-val>.kcs.fit,.hk-rec-value>.kcs.fit{overflow:visible;text-overflow:clip;flex:none}
-.table-foot{min-height:18px;align-items:center}
+.hk-cell{position:relative;min-width:0}
+.hk-cell .kcs{display:block;overflow:hidden;text-overflow:ellipsis}
+.hk-more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:18px;min-height:18px;padding:0;border:0;border-radius:3px;background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;box-shadow:-6px 0 6px var(--surface)}
+.hk-pop{position:absolute;right:0;top:calc(100% + 2px);z-index:30;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
+.hk-cellbox{position:relative;display:block;min-width:0}

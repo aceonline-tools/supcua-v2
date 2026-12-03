@@ -55,3 +55,22 @@ describe('KeyCapture show all', () => {
     expect(h.querySelector('.kc-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + shift + pagedown');
   });
 });
+
+describe('HotkeyCell show all', () => {
+  it('shows a focusable show-all control only when the hotkey is cut by its column', async () => {
+    const { default: HotkeyCell } = await import('./HotkeyCell.svelte');
+    const mk = (cut: boolean) => {
+      const orig = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+      Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, get() { return this.classList.contains('kcs') && cut ? 300 : 0; } });
+      const host = document.createElement('div'); document.body.append(host);
+      mount(HotkeyCell, { target: host, props: { strokes: [['ctrl', 'alt', 'f6'], ['ctrl', 'alt', 'f7']] } });
+      flushSync();
+      if (orig) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', orig);
+      return host;
+    };
+    expect(mk(false).querySelector('.hk-more')).toBeNull();
+    const h = mk(true);
+    h.querySelector<HTMLButtonElement>('.hk-more')!.click(); flushSync();
+    expect(h.querySelector('.hk-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + f6 → ctrl + alt + f7');
+  });
+});
