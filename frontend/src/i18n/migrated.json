@@ -47,5 +47,6 @@
   "src/lib/role.ts",
   "src/components/Keycaps.svelte",
   "src/lib/keycaps.ts",
-  "src/components/HotkeyCell.svelte"
+  "src/components/HotkeyCell.svelte",
+  "src/components/ShowAll.svelte"
 ]

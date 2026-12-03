@@ -358,6 +358,20 @@ describe('pending row ownership', () => {
     expect(host.querySelector('.pending-row')).toBeNull();
   });
 
+  it('an obsolete queued start (the session changed) drops its own pending row', async () => {
+    const release = hold('capture.hotkey.start');
+    void store.editor.startCapture('toggle');
+    await settle();
+    void store.editor.addKeyed('key_up');
+    await settle();
+    expect(store.editor.pendingKey).toBe('key_up');
+    (store.editor as unknown as { sessionId: string }).sessionId = 'another-session';
+    gates.delete('capture.hotkey.start'); release();
+    await settle(); await settle(); await settle();
+    expect(store.editor.pendingKey).toBeNull();
+    expect(host.querySelector('.pending-row')).toBeNull();
+  });
+
   it('a failed capture start removes the pending row that owned it', async () => {
     const call = mock.call.bind(mock);
     mock.call = async (m: string, p: unknown) => { if (m === 'capture.key.start') throw new Error('start failed'); return call(m, p); };

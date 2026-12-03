@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { flushSync, mount } from 'svelte';
 import Keycaps from './Keycaps.svelte';
 import { strokesOfLabel, strokesText } from '../lib/keycaps';
@@ -52,12 +52,13 @@ describe('KeyCapture show all', () => {
     const more = h.querySelector<HTMLButtonElement>('.kc-more')!;
     expect(more.getAttribute('aria-label')).toBe('Show all');
     more.click(); flushSync();
-    expect(h.querySelector('.kc-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + shift + pagedown');
+    expect(document.body.querySelector(':scope > .kc-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + shift + pagedown');
   });
 });
 
 describe('HotkeyCell show all', () => {
   it('shows a focusable show-all control only when the hotkey is cut by its column', async () => {
+    document.body.replaceChildren();
     const { default: HotkeyCell } = await import('./HotkeyCell.svelte');
     const mk = (cut: boolean) => {
       const orig = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
@@ -71,6 +72,57 @@ describe('HotkeyCell show all', () => {
     expect(mk(false).querySelector('.hk-more')).toBeNull();
     const h = mk(true);
     h.querySelector<HTMLButtonElement>('.hk-more')!.click(); flushSync();
-    expect(h.querySelector('.hk-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + f6 → ctrl + alt + f7');
+    expect(document.body.querySelector(':scope > .kc-pop [data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + f6 → ctrl + alt + f7');
+  });
+});
+
+describe('ShowAll popover dismissal', () => {
+  const popup = () => document.body.querySelector(':scope > .kc-pop');
+  const make = async () => {
+    const { default: ShowAll } = await import('./ShowAll.svelte');
+    const host = document.createElement('div'); document.body.append(host);
+    mount(ShowAll, { target: host, props: { strokes: [['ctrl', 'alt', 'f6']], cls: 'hk-more' } });
+    flushSync();
+    const btn = host.querySelector<HTMLButtonElement>('button')!;
+    btn.focus(); btn.click(); flushSync();
+    return btn;
+  };
+  it('Escape closes it, returns focus to the chevron and is not seen by the editor', async () => {
+    document.body.replaceChildren();
+    const btn = await make();
+    expect(popup()).not.toBeNull();
+    let seen = false;
+    const spy = () => { seen = true; };
+    window.addEventListener('keydown', spy);
+    document.body.focus();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); flushSync();
+    window.removeEventListener('keydown', spy);
+    expect(popup()).toBeNull();
+    expect(document.activeElement).toBe(btn);
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    expect(seen).toBe(false);
+  });
+  it('an outside press closes it; a press inside it does not', async () => {
+    document.body.replaceChildren();
+    await make();
+    popup()!.dispatchEvent(new Event('pointerdown', { bubbles: true })); flushSync();
+    expect(popup()).not.toBeNull();
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true })); flushSync();
+    expect(popup()).toBeNull();
+  });
+  it('is positioned inside the viewport, flipping above when there is no room below', async () => {
+    document.body.replaceChildren();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 600 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 400 });
+    const rect = (r: Partial<DOMRect>) => ({ ...{ left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0, toJSON() {} }, ...r });
+    const g = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) { return this.tagName === 'BUTTON' ? (rect({ left: 560, right: 576, top: 380, bottom: 398 }) as DOMRect) : (rect({}) as DOMRect); });
+    const w = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(180);
+    const hh = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(30);
+    await make(); await new Promise((r) => setTimeout(r, 0)); flushSync();
+    const el = popup() as HTMLElement;
+    expect(parseFloat(el.style.top)).toBeLessThan(380);
+    expect(parseFloat(el.style.top) + 30).toBeLessThanOrEqual(380);
+    expect(parseFloat(el.style.left) + 180).toBeLessThanOrEqual(600 - 8 + 0.01);
+    g.mockRestore(); w.mockRestore(); hh.mockRestore();
   });
 });
