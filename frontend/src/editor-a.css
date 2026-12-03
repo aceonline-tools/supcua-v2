@@ -112,9 +112,9 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-recstat .rec-dot{margin:0}
 
 .dl-short{display:none}
-@container (max-width:640px){
+@container (max-width:700px){
   .dl-full{display:none}.dl-short{display:inline}
   .ea-inline .hk-rec-btn.ea-rec{min-width:64px}
   .ea-inline .ea-num{width:64px}
-  .ea-seq{min-width:40px}
+  .ea-seq{min-width:40px;max-width:120px}
 }
