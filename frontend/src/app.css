@@ -264,8 +264,8 @@ button.switch:has(>.icon){display:block}
 /* Keycaps: display-only (never a button): outlined rounded square with a thicker lower edge. */
 .kcs{display:inline-block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;cursor:default;line-height:1.4em}
 .kcs-empty{font-size:.92em}
-.keycap{display:inline-block;box-sizing:border-box;min-width:1.5em;height:1.4em;line-height:calc(1.4em - 4px);padding:0 .3em;margin:0;text-align:center;vertical-align:middle;font:inherit;font-size:.92em;color:var(--keycap-fg);background:var(--keycap-bg);border:1px solid var(--keycap-edge);border-bottom-width:3px;border-radius:.35em}
-.kcs-plus,.kcs-arrow{color:var(--muted);padding:0 3px;font-size:.92em;vertical-align:middle}
+.keycap{display:inline-block;box-sizing:border-box;min-width:1.5em;height:1.4em;padding:0 .3em;margin:0;text-align:center;vertical-align:middle;font:inherit;line-height:calc(1.4em - 4px);font-size:.92em;color:var(--keycap-fg);background:var(--keycap-bg);border:1px solid var(--keycap-edge);border-bottom-width:3px;border-radius:.35em}
+.kcs-plus,.kcs-arrow{color:var(--muted);padding:0 .15em;font-size:.92em;vertical-align:middle}
 .kcs-plus::before{content:'+'}
 .kcs-arrow::before{content:'\2192'}
 .x-danger,.x-danger:hover{color:var(--danger)}
@@ -277,6 +277,7 @@ button.switch:has(>.icon){display:block}
 .kc-val>.kcs.fit,.hk-rec-value>.kcs.fit{overflow:visible;text-overflow:clip;flex:none}
 .hk-cell{position:relative;min-width:0}
 .hk-cell .kcs{display:block;overflow:hidden;text-overflow:ellipsis;height:20px;line-height:20px}
+.hk-cell .kcs-plus,.hk-cell .kcs-arrow,.ea-keys .kcs-plus,.ea-keys .kcs-arrow{padding:0 3px}
 .hk-cell .keycap{height:20px;line-height:16px;font-size:12px;padding:0 5px}
 .hk-more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:18px;min-height:18px;padding:0;border:0;border-radius:3px;background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;box-shadow:-6px 0 6px var(--surface)}
 .kc-pop{position:fixed;z-index:90;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
