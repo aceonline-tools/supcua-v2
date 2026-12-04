@@ -46,7 +46,7 @@
     {@const bgKey = `${s}_background` as Colour}
     <div class="state" data-testid={`state-${s}`}>
       <div class="state-head"><strong>{stateLabel(s)}</strong>
-        <OverlayPreview style={st} phase={s === 'idle' ? 'idle' : 'running'} name={sample} label={lbl(s, t('settings.preview'))} testid={`preview-${s}`} />
+        <OverlayPreview style={st} phase={s === 'idle' ? 'idle' : 'running'} animate name={sample} label={lbl(s, t('settings.preview'))} testid={`preview-${s}`} />
       </div>
       <div class="setting-row">
         <div><strong>{t('settings.stateText')}</strong><p>{t('settings.stateTextDesc', { max: OVERLAY_MAX_TEXT })}</p></div>

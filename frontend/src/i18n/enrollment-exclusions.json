@@ -58,5 +58,9 @@
   {
     "file": "src/lib/overlayPreview.ts",
     "reason": "Native overlay mirror: status colours and layout maths; the overlay texts are user data."
+  },
+  {
+    "file": "src/lib/progressDisplay.ts",
+    "reason": "Native overlay progress model mirror: numeric easing only; no rendered strings."
   }
 ]

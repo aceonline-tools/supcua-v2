@@ -279,10 +279,19 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 	}
 	var samples []sample
 	var shotSaved bool
+	var sawIdle bool
+	var peakAt, idleAt time.Time
 	deadline := time.Now().Add(6 * time.Second)
-	for t.h.RunningScriptID() != "" && time.Now().Before(deadline) {
+	for time.Now().Before(deadline) {
 		ind, pix, w, h := t.frame()
+		if t.h.RunningScriptID() == "" && ind.Mode == "" {
+			sawIdle, idleAt = true, time.Now()
+			break // the run ended and the ring finished its sweep and hold
+		}
 		if len(pix) > 0 && ind.Mode == model.OverlayProgressRing {
+			if peakAt.IsZero() && ind.Fraction >= 0.999 {
+				peakAt = time.Now()
+			}
 			samples = append(samples, sample{ind.Fraction, countSolid(pix, w, h, 0, 34, fg)})
 			if !shotSaved && ind.Fraction > 0.5 && t.dir != "" {
 				savePNG(filepath.Join(t.dir, "states-progress-ring.png"), pix, w, h, 4)
@@ -305,7 +314,7 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 		}
 	}
 	t.check("progress goes 0 -> 100 on the fixture script", first.f <= 0.06 && peak >= 0.999 && mono,
-		fmt.Sprintf("samples=%d first=%.3f last sampled=%.3f max sampled=%.3f peak rendered=%.3f monotonic=%v (the script ends 100%% only after the pass completes)", len(samples), first.f, last.f, maxF, peak, mono))
+		fmt.Sprintf("samples=%d first=%.3f last sampled=%.3f max sampled=%.3f peak rendered=%.3f monotonic=%v (displayed value is eased: 100%% only after the pass completes and the sweep finishes)", len(samples), first.f, last.f, maxF, peak, mono))
 	lo, hi := samples[0], samples[0]
 	for _, sm := range samples {
 		if sm.f < lo.f {
@@ -315,6 +324,18 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 			hi = sm
 		}
 	}
+	// The fixture's real progress is smooth (10 delays of 300 ms, no jump), so the sweep must show several
+	// distinct values strictly between the start and 100%.
+	mids := map[int]bool{}
+	for _, sm := range samples {
+		if sm.f > first.f+0.02 && sm.f < 0.98 {
+			mids[int(sm.f*100)] = true
+		}
+	}
+	t.check("ring shows intermediate values", len(mids) >= 2, fmt.Sprintf("%d distinct intermediate percentages between %.2f and 1.0", len(mids), first.f))
+	// Generous margin: the sweep and hold are 0.7 s at most after the run ends; CI runners can stall.
+	holdOK := sawIdle && !peakAt.IsZero() && idleAt.Sub(peakAt) <= progressSweep+progressHold+2*time.Second
+	t.check("ring holds at 100% then the overlay goes idle", holdOK, fmt.Sprintf("idle observed=%v peak->idle=%v", sawIdle, idleAt.Sub(peakAt)))
 	t.check("ring pixels fill with progress (pixel count grows)", hi.arc >= lo.arc*3/2+4, fmt.Sprintf("solid ring pixels at %.2f=%d, at %.2f=%d", lo.f, lo.arc, hi.f, hi.arc))
 	t.stopAndWait()
 }
