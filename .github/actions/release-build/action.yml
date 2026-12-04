@@ -1,5 +1,5 @@
 name: release-build
-description: Build supcua-v2.exe exactly as release.sh does (frontend + rsrc + garble -literals, Go 1.25.0) via scripts/build.sh.
+description: Build supcua-v2.exe exactly as release.sh does (frontend + go-winres + plain go build, Go 1.25.0) via scripts/build.sh.
 inputs:
   version:
     description: Version embedded via ldflags, without leading "v".
@@ -24,16 +24,15 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{ runner.temp }}/release-tools
-        key: release-tools-${{ runner.os }}-go1.25.0-garble0.15.0-rsrc0.10.2
-    - name: Install garble and rsrc
+        key: release-tools-${{ runner.os }}-go1.25.0-gowinres0.3.3
+    - name: Install go-winres
       shell: bash
       run: |
         set -euo pipefail
         export GOBIN="$RUNNER_TEMP/release-tools"
-        [ -x "$GOBIN/garble.exe" ] || go install mvdan.cc/garble@v0.15.0
-        [ -x "$GOBIN/rsrc.exe" ] || go install github.com/akavel/rsrc@v0.10.2
+        [ -x "$GOBIN/go-winres.exe" ] || go install github.com/tc-hib/go-winres@v0.3.3
         echo "$GOBIN" >> "$GITHUB_PATH"
-    - name: Build supcua-v2.exe (frontend, rsrc, garble -literals)
+    - name: Build supcua-v2.exe (frontend, go-winres, plain go build)
       shell: bash
       env:
         VERSION: ${{ inputs.version }}

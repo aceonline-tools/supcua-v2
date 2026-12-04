@@ -1,7 +1,8 @@
 *.exe
 *.exe~
 *.log
-rsrc.syso
+rsrc*.syso
+winres/winres.gen.json
 config.json
 .env
 ui/webview/assets/dist/*

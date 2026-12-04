@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Local build-only helper. Releases are made by release-please (see CONTRIBUTING.md):
 # merge the release PR and CI builds and attaches supcua-v2.exe to the GitHub Release.
-# Usage: ./release.sh [version] [--plain] [--out DIR]   (version without leading v; default "dev")
+# Usage: ./release.sh [version] [--out DIR]   (version without leading v; default "dev")
 # Never tags, pushes or uploads; the build itself lives in scripts/build.sh.
 set -e
 
