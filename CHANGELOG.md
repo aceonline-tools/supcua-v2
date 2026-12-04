@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.12.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.0...v1.12.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* an empty overlay text field shows no text ([639dd31](https://github.com/aceonline-tools/supcua-v2/commit/639dd31465b78284a5f7696e4d6868a2ffd9c479))
+* drop the overlay spinner centre dot and align keycaps with the Lấy button ([ee1bbbb](https://github.com/aceonline-tools/supcua-v2/commit/ee1bbbb048c043140612a82438299db1324acfad))
+* keep a 0 ms between-keys delay instead of falling back to the default ([e989c13](https://github.com/aceonline-tools/supcua-v2/commit/e989c138a9012dbe83edb8789be6830066e5545e))
+
 ## [1.12.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.11.0...v1.12.0) (2026-12-04)
 
 
