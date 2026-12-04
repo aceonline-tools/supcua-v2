@@ -9,7 +9,7 @@
 #   --out DIR    output directory (default: repository root)
 # Env: BUILD_ROOT overrides the repository root (used by the composite action).
 #
-# VERSIONINFO (winres/winres.json carries the static fields): FileVersion and
+# VERSIONINFO (winres/winres.tmpl.json carries the static fields): FileVersion and
 # ProductVersion strings are the full --version value. The numeric fixed
 # FILEVERSION/PRODUCTVERSION is X.Y.Z.0 from the leading numeric X.Y.Z of the
 # version (1.12.3 -> 1.12.3.0, 0.0.0-ci.abc -> 0.0.0.0, 1.2.3-rc.1 -> 1.2.3.0)
@@ -54,16 +54,17 @@ DIST="ui/webview/assets/dist"
 BACKUP="$(mktemp -d)"
 SYSO=rsrc_windows_amd64.syso
 WINRES_JSON=winres/winres.gen.json
-SYSO_CREATED=0
-[ -e "$SYSO" ] || SYSO_CREATED=1
+shopt -s nullglob
+SYSOS=(*.syso)
+shopt -u nullglob
+[ ${#SYSOS[@]} -eq 0 ] || die "pre-existing .syso would be linked into the exe: ${SYSOS[*]} - remove it and rerun"
 cp -Rp "$DIST/." "$BACKUP/"
 cleanup() {
   rm -rf "$DIST"
   mkdir -p "$DIST"
   cp -Rp "$BACKUP/." "$DIST/"
   rm -rf "$BACKUP"
-  rm -f "$WINRES_JSON"
-  [ "$SYSO_CREATED" = 0 ] || rm -f "$SYSO"
+  rm -f "$WINRES_JSON" "$SYSO"
 }
 trap cleanup EXIT
 
