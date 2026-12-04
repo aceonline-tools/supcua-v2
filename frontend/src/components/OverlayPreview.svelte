@@ -23,7 +23,6 @@
           <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-opacity="0.31" stroke-width={th} />
           <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-width={th} stroke-dasharray="{circ * fraction} {circ}"
             transform="rotate(-90 {r} {r})" data-testid="preview-arc" />
-          <circle class="dot" cx={r} cy={r - r * 0.35} r="1.6" fill="currentColor" style:--o={r} />
         {:else}
           <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width={th} />
           <circle class="spin" cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-width={th} stroke-dasharray="{circ * 0.75} {circ}"
@@ -43,8 +42,8 @@
   .txt { left: calc(var(--l) * 1px); right: calc(var(--rt) * 1px); line-height: calc(var(--h) * 1px); position: absolute; top: 0; display: block; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pct { width: calc(var(--pw) * 1px); position: absolute; right: 6px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; }
   .ind { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); }
-  .spin, .dot { transform-origin: calc(var(--o) * 1px) calc(var(--o) * 1px); }
-  .spin, .dot { animation: ov-spin 0.9s linear infinite; }
+  .spin { transform-origin: calc(var(--o) * 1px) calc(var(--o) * 1px); }
+  .spin { animation: ov-spin 0.9s linear infinite; }
   @keyframes ov-spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .spin, .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 </style>
