@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/yanmad27/supcua-v2/locale"
 	"github.com/yanmad27/supcua-v2/model"
@@ -414,6 +415,9 @@ func overlayStyleOf(s model.OverlayStyle, x, y int) OverlayStyleDTO {
 	return OverlayStyleDTO{
 		Radius: r.Radius, Background: r.Background, TextColor: r.TextColor, BackgroundOpacity: r.BackgroundOpacity,
 		Opacity: r.Opacity, Width: r.Width, Height: r.Height, X: x, Y: y,
+		IdleText: r.IdleText, IdleTextColor: r.IdleTextColor, IdleBackground: r.IdleBackground,
+		RunText: r.RunText, RunTextColor: r.RunTextColor, RunBackground: r.RunBackground,
+		RunShowName: r.RunShowName, RunProgress: r.RunProgress,
 	}
 }
 
@@ -427,6 +431,14 @@ type overlayStyleParams struct {
 	Height            int     `json:"height"`
 	X                 int     `json:"x"`
 	Y                 int     `json:"y"`
+	IdleText          string  `json:"idle_text"`
+	IdleTextColor     string  `json:"idle_text_color"`
+	IdleBackground    string  `json:"idle_background"`
+	RunText           string  `json:"run_text"`
+	RunTextColor      string  `json:"run_text_color"`
+	RunBackground     string  `json:"run_background"`
+	RunShowName       *bool   `json:"run_show_name"`
+	RunProgress       string  `json:"run_progress"`
 }
 
 // overlaySetStyle validates (malformed or absurd values are rejected; in-range values are clamped to
@@ -451,11 +463,28 @@ func (b *Bridge) overlaySetStyle(p overlayStyleParams) (any, error) {
 		return nil, invalidSetting("overlay_x")
 	case p.Y < -32768 || p.Y > 32767:
 		return nil, invalidSetting("overlay_y")
+	case p.IdleTextColor != "" && !model.ValidHexColor(p.IdleTextColor):
+		return nil, invalidSetting("overlay_idle_text_color")
+	case p.IdleBackground != "" && !model.ValidHexColor(p.IdleBackground):
+		return nil, invalidSetting("overlay_idle_background")
+	case p.RunTextColor != "" && !model.ValidHexColor(p.RunTextColor):
+		return nil, invalidSetting("overlay_run_text_color")
+	case p.RunBackground != "" && !model.ValidHexColor(p.RunBackground):
+		return nil, invalidSetting("overlay_run_background")
+	case p.RunProgress != model.OverlayProgressOff && p.RunProgress != model.OverlayProgressRing && p.RunProgress != model.OverlayProgressPercent:
+		return nil, invalidSetting("overlay_run_progress")
+	case utf8.RuneCountInString(p.IdleText) > model.OverlayMaxTextRunes:
+		return nil, invalidSetting("overlay_idle_text")
+	case utf8.RuneCountInString(p.RunText) > model.OverlayMaxTextRunes:
+		return nil, invalidSetting("overlay_run_text")
 	}
 	bgOpacity := p.BackgroundOpacity
 	return b.applyOverlayStyle(model.OverlayStyle{
 		Radius: p.Radius, Width: p.Width, Height: p.Height, Background: p.Background, TextColor: p.TextColor,
 		BackgroundOpacity: &bgOpacity, Opacity: p.Opacity,
+		IdleText: p.IdleText, IdleTextColor: p.IdleTextColor, IdleBackground: p.IdleBackground,
+		RunText: p.RunText, RunTextColor: p.RunTextColor, RunBackground: p.RunBackground,
+		RunHideName: p.RunShowName != nil && !*p.RunShowName, RunProgress: p.RunProgress,
 	}, p.X, p.Y)
 }
 

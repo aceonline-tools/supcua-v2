@@ -24,6 +24,16 @@ type OverlayStyleDTO struct {
 	Height            int     `json:"height"`
 	X                 int     `json:"x"`
 	Y                 int     `json:"y"`
+	// Per-state look: texts are always resolved ("IDLE"/"RUN" by default); colours "" = default.
+	IdleText       string `json:"idle_text"`
+	IdleTextColor  string `json:"idle_text_color"`
+	IdleBackground string `json:"idle_background"`
+	RunText        string `json:"run_text"`
+	RunTextColor   string `json:"run_text_color"`
+	RunBackground  string `json:"run_background"`
+	RunShowName    bool   `json:"run_show_name"`
+	// RunProgress is "", "ring" or "percent".
+	RunProgress string `json:"run_progress"`
 }
 
 type AutoActiveDTO struct {

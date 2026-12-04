@@ -125,6 +125,20 @@ func (appController *Controller) snapshotLocked() status.Snapshot {
 	return snap
 }
 
+// OverlayProgress returns the executor's progress counters (nil-safe to read).
+func (appController *Controller) OverlayProgress() *executor.Progress {
+	if appController.scriptExecutor == nil {
+		return nil
+	}
+	return appController.scriptExecutor.Progress()
+}
+
+// SetProgress swaps the executor's progress counters (nil = no instrumentation). Call only while no
+// script runs (self-test measurement).
+func (appController *Controller) SetProgress(p *executor.Progress) {
+	appController.scriptExecutor.SetProgress(p)
+}
+
 // Subscribe registers a status subscriber; the latest snapshot is replayed. fn must not block.
 func (appController *Controller) Subscribe(fn func(status.Snapshot)) {
 	appController.hub.Subscribe(fn)

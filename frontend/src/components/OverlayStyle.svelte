@@ -4,6 +4,7 @@
   import type { OverlayStyleDTO } from '../api/types';
   import Icon from './Icon.svelte';
   import TextSetting from './TextSetting.svelte';
+  import OverlayStates from './OverlayStates.svelte';
   import { OVERLAY_LIMITS, STATUS_TEXT_FALLBACK, isHex, maxRadius, parseOverlayNumber } from '../lib/overlayStyle';
   let { store }: { store: AppStore } = $props();
 
@@ -86,6 +87,7 @@
         <span class="ov-num"><TextSetting label="Y" numeric value={st.y} commit={(v) => commitNumber('y', v)} /></span>
       </div>
     </div>
+    <OverlayStates {store} {st} />
   </div>
 {/if}
 

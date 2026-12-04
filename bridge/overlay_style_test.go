@@ -138,3 +138,50 @@ func TestOverlaySetStyleRenderErrorRollsBackAndDoesNotPersist(t *testing.T) {
 		t.Fatal("no settings.changed after a failed apply")
 	}
 }
+
+const stateStyle = `{"radius":0,"background":"#404040","text_color":"","background_opacity":1,"opacity":0.8,"width":136,"height":32,"x":10,"y":10,` +
+	`"idle_text":"WAIT","idle_text_color":"#aabbcc","idle_background":"#102030","run_text":"GO","run_text_color":"#00ffff","run_background":"#220044","run_show_name":false,"run_progress":"percent"}`
+
+func TestOverlaySetStylePersistsPerStateOptions(t *testing.T) {
+	r := newRig(t)
+	res := r.mustCall(t, "overlay.setStyle", stateStyle)
+	if res["idle_text"] != "WAIT" || res["run_show_name"] != false || res["run_progress"] != "percent" || res["run_background"] != "#220044" {
+		t.Fatalf("response: %v", res)
+	}
+	s := r.cfg.Get().OverlayStyle
+	if s.IdleText != "WAIT" || s.IdleTextColor != "#AABBCC" || s.RunText != "GO" || !s.RunHideName || s.RunProgress != "percent" {
+		t.Fatalf("not persisted: %+v", s)
+	}
+	if got := r.ov.style; got.RunProgress != "percent" || got.IdleBackground != "#102030" {
+		t.Fatalf("host not applied: %+v", got)
+	}
+}
+
+func TestOverlaySetStyleOmittedStateFieldsMeanDefaults(t *testing.T) {
+	r := newRig(t)
+	res := r.mustCall(t, "overlay.setStyle", validStyle)
+	if res["idle_text"] != "IDLE" || res["run_text"] != "RUN" || res["run_show_name"] != true || res["run_progress"] != "" {
+		t.Fatalf("defaults: %v", res)
+	}
+}
+
+func TestOverlaySetStyleRejectsInvalidStateOptions(t *testing.T) {
+	r := newRig(t)
+	for name, p := range map[string]string{
+		"idle colour":     strings.Replace(stateStyle, `"#aabbcc"`, `"red"`, 1),
+		"idle background": strings.Replace(stateStyle, `"#102030"`, `"#12"`, 1),
+		"run colour":      strings.Replace(stateStyle, `"#00ffff"`, `"cyan"`, 1),
+		"run background":  strings.Replace(stateStyle, `"#220044"`, `"#GGGGGG"`, 1),
+		"progress mode":   strings.Replace(stateStyle, `"percent"`, `"bar"`, 1),
+		"long text":       strings.Replace(stateStyle, `"WAIT"`, `"`+strings.Repeat("x", 25)+`"`, 1),
+	} {
+		before := r.ov.applied
+		var e *Error
+		if _, err := r.call(t, "overlay.setStyle", p); !errors.As(err, &e) || e.Code != CodeInvalidSetting {
+			t.Errorf("%s: want invalid setting, got %v", name, err)
+		}
+		if r.ov.applied != before {
+			t.Errorf("%s: invalid style reached the host", name)
+		}
+	}
+}

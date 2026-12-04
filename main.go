@@ -443,6 +443,7 @@ func main() {
 	})
 	imageDetectorInstance := imagedetector.NewDetector(10)
 	scriptExecutor := executor.NewExecutor(lockTracker, imageDetectorInstance, appConfig.KeyPressDurationMs)
+	scriptExecutor.SetProgress(&executor.Progress{})
 	hotkeyManager := hotkey.NewManager()
 	appController := app.NewController(scriptExecutor, hotkeyManager, scriptStore, configStore)
 	hotkeyManager.SetEpochSource(appController.HotkeyEpoch)

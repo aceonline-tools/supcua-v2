@@ -48,5 +48,6 @@
   "src/components/Keycaps.svelte",
   "src/lib/keycaps.ts",
   "src/components/HotkeyCell.svelte",
-  "src/components/ShowAll.svelte"
+  "src/components/ShowAll.svelte",
+  "src/components/OverlayStates.svelte"
 ]

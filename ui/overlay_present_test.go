@@ -105,3 +105,13 @@ func TestOverlayFollowsControllerPublish(t *testing.T) {
 		})
 	}
 }
+
+func TestPresentKeepsAmpersandsInUserText(t *testing.T) {
+	st := model.OverlayStyle{IdleText: "R&D", RunText: "A&&B"}.Resolve()
+	if p := presentFor(status.Snapshot{GlobalActive: true}, st, 0, 0); p.Text != "R&D" {
+		t.Fatalf("idle text %q", p.Text)
+	}
+	if p := presentFor(status.Snapshot{GlobalActive: true, RunningScriptName: "x_y"}, st, 0, 0); p.Text != "A&&B: x_y" {
+		t.Fatalf("running text %q", p.Text)
+	}
+}
