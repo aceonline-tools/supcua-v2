@@ -156,12 +156,12 @@ func TestOverlayOldConfigLoadsUnchanged(t *testing.T) {
 }
 
 func TestOverlayStateValidationFallsBack(t *testing.T) {
-	r := OverlayStyle{IdleTextColor: "red", IdleBackground: "#12", RunTextColor: "#GGGGGG", RunBackground: "", RunProgress: "bar", IdleText: "  \x00\n ", RunText: strings.Repeat("é", 40)}.Resolve()
+	r := OverlayStyle{IdleTextColor: "red", IdleBackground: "#12", RunTextColor: "#GGGGGG", RunBackground: "", RunProgress: "bar", IdleText: StrPtr("  \x00\n "), RunText: StrPtr(strings.Repeat("é", 40))}.Resolve()
 	if r.IdleTextColor != "" || r.IdleBackground != "" || r.RunTextColor != "" || r.RunProgress != "" {
 		t.Fatalf("invalid values must fall back: %+v", r)
 	}
-	if r.IdleText != "IDLE" {
-		t.Fatalf("blank text must be the default, got %q", r.IdleText)
+	if r.IdleText != "" {
+		t.Fatalf("a present blank text is no text, got %q", r.IdleText)
 	}
 	if n := len([]rune(r.RunText)); n != OverlayMaxTextRunes {
 		t.Fatalf("text cut to %d runes, got %d", OverlayMaxTextRunes, n)
@@ -169,7 +169,7 @@ func TestOverlayStateValidationFallsBack(t *testing.T) {
 }
 
 func TestOverlayStateRoundTripAndPrecedence(t *testing.T) {
-	in := OverlayStyle{TextColor: "#111111", Background: "#222222", IdleText: "WAIT", IdleTextColor: "#aabbcc", RunText: "GO", RunBackground: "#00ff00", RunHideName: true, RunProgress: OverlayProgressPercent}
+	in := OverlayStyle{TextColor: "#111111", Background: "#222222", IdleText: StrPtr("WAIT"), IdleTextColor: "#aabbcc", RunText: StrPtr("GO"), RunBackground: "#00ff00", RunHideName: true, RunProgress: OverlayProgressPercent}
 	raw, _ := json.Marshal(in.Normalize())
 	var back OverlayStyle
 	if err := json.Unmarshal(raw, &back); err != nil {
@@ -184,5 +184,57 @@ func TestOverlayStateRoundTripAndPrecedence(t *testing.T) {
 	}
 	if l := r.Running(); l.TextColor != "#111111" || l.Background != "#00FF00" {
 		t.Fatalf("running look: %+v", l)
+	}
+}
+
+func loadOverlayJSON(t *testing.T, raw string) OverlayStyle {
+	t.Helper()
+	var s OverlayStyle
+	if err := json.Unmarshal([]byte(raw), &s); err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+func TestOverlayTextAbsentKeyIsDefaultAndStaysAbsent(t *testing.T) {
+	s := loadOverlayJSON(t, `{"radius":4,"idle_text_color":"#AABBCC"}`)
+	if r := s.Resolve(); r.IdleText != "IDLE" || r.RunText != "RUN" {
+		t.Fatalf("absent keys must resolve to the defaults, got %q/%q", r.IdleText, r.RunText)
+	}
+	b, _ := json.Marshal(s.Normalize())
+	if strings.Contains(string(b), "idle_text\"") || strings.Contains(string(b), "run_text\"") {
+		t.Fatalf("absent keys must stay absent: %s", b)
+	}
+}
+
+func TestOverlayTextEmptyStringIsKeptAndPersisted(t *testing.T) {
+	s := loadOverlayJSON(t, `{"idle_text":"","run_text":""}`)
+	if r := s.Resolve(); r.IdleText != "" || r.RunText != "" {
+		t.Fatalf("explicit empty must resolve to no text, got %q/%q", r.IdleText, r.RunText)
+	}
+	b, _ := json.Marshal(s.Normalize())
+	if !strings.Contains(string(b), `"idle_text":""`) || !strings.Contains(string(b), `"run_text":""`) {
+		t.Fatalf("explicit empty must be written: %s", b)
+	}
+	back := loadOverlayJSON(t, string(b)).Resolve()
+	if back.IdleText != "" || back.RunText != "" {
+		t.Fatalf("empty must survive a save/load round trip, got %q/%q", back.IdleText, back.RunText)
+	}
+}
+
+func TestOverlayTextCustomAndDefaultValuesRoundTrip(t *testing.T) {
+	s := loadOverlayJSON(t, `{"idle_text":"WAIT","run_text":"RUN"}`)
+	b, _ := json.Marshal(s.Normalize())
+	if !strings.Contains(string(b), `"idle_text":"WAIT"`) || strings.Contains(string(b), "run_text\"") {
+		t.Fatalf("custom kept, explicit default folded to absent: %s", b)
+	}
+	if r := loadOverlayJSON(t, string(b)).Resolve(); r.IdleText != "WAIT" || r.RunText != "RUN" {
+		t.Fatalf("got %q/%q", r.IdleText, r.RunText)
+	}
+}
+
+func TestOverlayTextWhitespaceOnlyCountsAsEmpty(t *testing.T) {
+	if r := loadOverlayJSON(t, `{"idle_text":"  \u0000 "}`).Resolve(); r.IdleText != "" {
+		t.Fatalf("blank explicit text is empty, got %q", r.IdleText)
 	}
 }

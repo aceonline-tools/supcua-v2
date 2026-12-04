@@ -2,7 +2,7 @@
   import { t } from '../i18n';
   import type { AppStore, SettingResult } from '../lib/store.svelte';
   import type { OverlayProgressMode, OverlayStyleDTO } from '../api/types';
-  import { OVERLAY_DEFAULTS, OVERLAY_MAX_TEXT, STATUS_TEXT_FALLBACK, cleanOverlayText, isHex } from '../lib/overlayStyle';
+  import { OVERLAY_MAX_TEXT, STATUS_TEXT_FALLBACK, cleanOverlayText, isHex } from '../lib/overlayStyle';
   import { STATUS_COLOURS } from '../lib/overlayPreview';
   import OverlayPreview from './OverlayPreview.svelte';
   import TextSetting from './TextSetting.svelte';
@@ -14,7 +14,7 @@
   async function commitText(field: 'idle_text' | 'run_text', raw: string | number): Promise<SettingResult> {
     const v = String(raw);
     if ([...v].length > OVERLAY_MAX_TEXT) return { ok: false, field };
-    await store.setOverlayStyle({ [field]: cleanOverlayText(v, OVERLAY_DEFAULTS[field]) });
+    await store.setOverlayStyle({ [field]: cleanOverlayText(v) });
     return { ok: true };
   }
   async function commitHex(field: Colour, raw: string | number): Promise<SettingResult> {

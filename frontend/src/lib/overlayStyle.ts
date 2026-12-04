@@ -39,11 +39,11 @@ export function validateOverlayStyle(s: OverlayStyleDTO): string {
   return '';
 }
 
-/** Mirrors model.cleanOverlayText: control characters dropped, trimmed, cut to 24 characters, empty = default. */
-export function cleanOverlayText(raw: string, def: string): string {
+/** Mirrors model.cleanOverlayText: control characters dropped, trimmed, cut to 24 characters, empty = no text (the default applies only when the setting was never set). */
+export function cleanOverlayText(raw: string): string {
   // eslint-disable-next-line no-control-regex
   const t = [...raw.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim()].slice(0, OVERLAY_MAX_TEXT).join('').trim();
-  return t === '' ? def : t;
+  return t;
 }
 
 /** Applies the floors the backend applies (size, radius, overall opacity). */
@@ -52,7 +52,7 @@ export function clampOverlayStyle(s: OverlayStyleDTO): OverlayStyleDTO {
   const height = clamp(s.height, OVERLAY_LIMITS.minHeight, OVERLAY_LIMITS.maxHeight);
   return {
     ...s, background: s.background.toUpperCase(), text_color: s.text_color.toUpperCase(), width, height,
-    idle_text: cleanOverlayText(s.idle_text, OVERLAY_DEFAULTS.idle_text), run_text: cleanOverlayText(s.run_text, OVERLAY_DEFAULTS.run_text),
+    idle_text: cleanOverlayText(s.idle_text), run_text: cleanOverlayText(s.run_text),
     idle_text_color: s.idle_text_color.toUpperCase(), idle_background: s.idle_background.toUpperCase(),
     run_text_color: s.run_text_color.toUpperCase(), run_background: s.run_background.toUpperCase(),
     radius: clamp(s.radius, 0, maxRadius(width, height)),

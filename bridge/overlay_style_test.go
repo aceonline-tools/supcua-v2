@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
@@ -149,7 +150,7 @@ func TestOverlaySetStylePersistsPerStateOptions(t *testing.T) {
 		t.Fatalf("response: %v", res)
 	}
 	s := r.cfg.Get().OverlayStyle
-	if s.IdleText != "WAIT" || s.IdleTextColor != "#AABBCC" || s.RunText != "GO" || !s.RunHideName || s.RunProgress != "percent" {
+	if s.IdleText == nil || *s.IdleText != "WAIT" || s.IdleTextColor != "#AABBCC" || s.RunText == nil || *s.RunText != "GO" || !s.RunHideName || s.RunProgress != "percent" {
 		t.Fatalf("not persisted: %+v", s)
 	}
 	if got := r.ov.style; got.RunProgress != "percent" || got.IdleBackground != "#102030" {
@@ -183,5 +184,30 @@ func TestOverlaySetStyleRejectsInvalidStateOptions(t *testing.T) {
 		if r.ov.applied != before {
 			t.Errorf("%s: invalid style reached the host", name)
 		}
+	}
+}
+
+func TestOverlaySetStyleEmptyTextIsPersistedAndReturnedAsEmpty(t *testing.T) {
+	r := newRig(t)
+	p := strings.Replace(strings.Replace(stateStyle, `"WAIT"`, `""`, 1), `"GO"`, `""`, 1)
+	res := r.mustCall(t, "overlay.setStyle", p)
+	if res["idle_text"] != "" || res["run_text"] != "" {
+		t.Fatalf("empty text must come back empty, got %v/%v", res["idle_text"], res["run_text"])
+	}
+	b, _ := json.Marshal(r.cfg.Get().OverlayStyle)
+	if !strings.Contains(string(b), `"idle_text":""`) || !strings.Contains(string(b), `"run_text":""`) {
+		t.Fatalf("empty text must be written to disk: %s", b)
+	}
+	if r.ov.style.IdleText == nil || *r.ov.style.IdleText != "" || r.ov.style.RunText == nil || *r.ov.style.RunText != "" {
+		t.Fatalf("host got %v/%v", r.ov.style.IdleText, r.ov.style.RunText)
+	}
+}
+
+func TestOverlayResetStyleRestoresDefaultText(t *testing.T) {
+	r := newRig(t)
+	r.mustCall(t, "overlay.setStyle", strings.Replace(stateStyle, `"WAIT"`, `""`, 1))
+	res := r.mustCall(t, "overlay.resetStyle", `{}`)
+	if res["idle_text"] != "IDLE" {
+		t.Fatalf("reset must restore the default text, got %v", res["idle_text"])
 	}
 }

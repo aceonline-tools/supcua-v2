@@ -2171,8 +2171,8 @@
   ]
  },
  "settings.overlayStatesDesc": {
-  "en": "Customise how the overlay looks when idle and while a script runs. Empty = default.",
-  "vi": "Tuỳ chỉnh lớp phủ khi chờ và khi kịch bản đang chạy. Để trống = mặc định.",
+  "en": "Customise how the overlay looks when idle and while a script runs. An empty colour = default.",
+  "vi": "Tuỳ chỉnh lớp phủ khi chờ và khi kịch bản đang chạy. Màu để trống = mặc định.",
   "scope": [
    "web"
   ]
@@ -2442,8 +2442,8 @@
   ]
  },
  "settings.stateTextDesc": {
-  "en": "Empty = default. Up to {max} characters.",
-  "vi": "Để trống = mặc định. Tối đa {max} ký tự.",
+  "en": "Leave empty for no text. Max {max} characters.",
+  "vi": "Để trống = không hiện chữ. Tối đa {max} ký tự.",
   "scope": [
    "web"
   ]

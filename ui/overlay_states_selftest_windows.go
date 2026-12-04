@@ -219,8 +219,8 @@ func (s *SelfTest) overlayStates(h ProductionHooks, step func(string, bool, stri
 		_ = os.MkdirAll(t.dir, 0o755)
 	}
 	opacity := model.OverlayDefaultOpacity
-	idleStyle := model.OverlayStyle{IdleText: "WAIT", IdleTextColor: "#FFCC00", IdleBackground: "#003366"}
-	runStyle := model.OverlayStyle{RunText: "GO", RunTextColor: "#00FFFF", RunBackground: "#660033"}
+	idleStyle := model.OverlayStyle{IdleText: model.StrPtr("WAIT"), IdleTextColor: "#FFCC00", IdleBackground: "#003366"}
+	runStyle := model.OverlayStyle{RunText: model.StrPtr("GO"), RunTextColor: "#00FFFF", RunBackground: "#660033"}
 
 	t.apply(idleStyle)
 	t.look("idle custom", "WAIT", [3]uint8{0xFF, 0xCC, 0}, [3]uint8{0, 0x33, 0x66}, opacity)
@@ -529,7 +529,7 @@ func maxF(v []float64) (m float64) {
 // swallowed as a mnemonic prefix: "A&B" must be wider than "AB" and "A&&B" must show both ampersands.
 func (t *statesTest) ampersandText() {
 	extent := func(text string) (int, string) {
-		t.apply(model.OverlayStyle{IdleText: text, IdleTextColor: "#FFFFFF", IdleBackground: "#000000"})
+		t.apply(model.OverlayStyle{IdleText: model.StrPtr(text), IdleTextColor: "#FFFFFF", IdleBackground: "#000000"})
 		o := t.s.waitOverlay(func(o overlayObs) bool { return o.text == text })
 		return countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{255, 255, 255}), o.text
 	}
