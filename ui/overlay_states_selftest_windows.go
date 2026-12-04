@@ -255,6 +255,7 @@ func (s *SelfTest) overlayStates(h ProductionHooks, step func(string, bool, stri
 	t.stopAndWait()
 
 	t.ampersandText()
+	t.emptyText()
 	t.progressRing(runStyle)
 	t.percentMode(runStyle)
 	t.repaintBounds(runStyle)
@@ -538,4 +539,18 @@ func (t *statesTest) ampersandText() {
 	dbl, _ := extent("A&&B")
 	t.check("an ampersand in the overlay text is drawn, not swallowed as a mnemonic", txt == "A&B" && amp > plain+8 && dbl > amp,
 		fmt.Sprintf("solid glyph pixels: AB=%d A&B=%d A&&B=%d", plain, amp, dbl))
+}
+
+// emptyText: a deliberately empty idle text draws no label at all (no "?" fallback). lastText records
+// the request before any fallback, so the proof is pixels: with white text on a black background the
+// frame must contain no white pixel and be fully background.
+func (t *statesTest) emptyText() {
+	t.apply(model.OverlayStyle{IdleText: model.StrPtr(""), IdleTextColor: "#FFFFFF", IdleBackground: "#000000"})
+	o := t.s.waitOverlay(func(o overlayObs) bool {
+		return o.text == "" && o.w > 0 && countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{0, 0, 0}) > 0
+	})
+	white := countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{255, 255, 255})
+	bg := countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{0, 0, 0})
+	t.check("an empty idle text draws no glyph (no \"?\" fallback)", white == 0 && bg > 0,
+		fmt.Sprintf("white pixels=%d background pixels=%d of %d", white, bg, o.w*o.h))
 }

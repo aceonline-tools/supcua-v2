@@ -140,3 +140,15 @@ func TestPresentEmptyIdleTextShowsNoTextButAbsentShowsDefault(t *testing.T) {
 		t.Fatalf("absent run text must render the default, got %q", p.Text)
 	}
 }
+
+func TestOverlayTextUTF16EmptyIsValidAndNotAFallback(t *testing.T) {
+	if u, fb := overlayTextUTF16(""); fb || len(u) != 1 || u[0] != 0 {
+		t.Fatalf("empty text: %v fallback=%v", u, fb)
+	}
+	if u, fb := overlayTextUTF16("IDLE"); fb || len(u) != 5 {
+		t.Fatalf("plain text: %v fallback=%v", u, fb)
+	}
+	if u, fb := overlayTextUTF16("a\x00b"); !fb || len(u) != 2 || u[0] != '?' {
+		t.Fatalf("embedded NUL must fall back to ?: %v fallback=%v", u, fb)
+	}
+}

@@ -1,6 +1,9 @@
 package ui
 
 import (
+	"strings"
+	"unicode/utf16"
+
 	"github.com/yanmad27/supcua-v2/app/status"
 	"github.com/yanmad27/supcua-v2/model"
 )
@@ -25,6 +28,15 @@ func overlayStatus(snap status.Snapshot, st model.ResolvedOverlayStyle) (string,
 		return text, colorGreenActive
 	}
 	return st.IdleText, colorGrayIdle
+}
+
+// overlayTextUTF16 converts the label to a NUL-terminated UTF-16 buffer. A valid empty text yields just
+// the terminator (nothing is drawn); only text that cannot be converted falls back to "?".
+func overlayTextUTF16(text string) (u []uint16, fallback bool) {
+	if strings.IndexByte(text, 0) >= 0 {
+		return []uint16{'?', 0}, true
+	}
+	return append(utf16.Encode([]rune(text)), 0), false
 }
 
 // Indicator is the running spinner / progress ring state of one frame.

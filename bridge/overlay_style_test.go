@@ -3,10 +3,12 @@ package bridge
 import (
 	"encoding/json"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/yanmad27/supcua-v2/model"
+	"github.com/yanmad27/supcua-v2/storage"
 )
 
 const validStyle = `{"radius":16,"background":"#112233","text_color":"#ffeedd","background_opacity":0.5,"opacity":0.8,"width":220,"height":48,"x":300,"y":200}`
@@ -209,5 +211,27 @@ func TestOverlayResetStyleRestoresDefaultText(t *testing.T) {
 	res := r.mustCall(t, "overlay.resetStyle", `{}`)
 	if res["idle_text"] != "IDLE" {
 		t.Fatalf("reset must restore the default text, got %v", res["idle_text"])
+	}
+}
+
+func TestConfigServiceCopiesDoNotAliasOverlayText(t *testing.T) {
+	cfg, err := NewConfigService(storage.NewConfigStore(filepath.Join(t.TempDir(), "c.json")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := cfg.Update(func(c *model.AppConfig) {
+		c.OverlayStyle.IdleText, c.OverlayStyle.RunText = model.StrPtr("WAIT"), model.StrPtr("")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	got := cfg.Get()
+	*got.OverlayStyle.IdleText, *got.OverlayStyle.RunText = "MUTATED", "MUTATED"
+	again := cfg.Get().OverlayStyle
+	if *again.IdleText != "WAIT" || *again.RunText != "" {
+		t.Fatalf("a Get() copy aliases the stored config: %q/%q", *again.IdleText, *again.RunText)
+	}
+	_ = cfg.Update(func(c *model.AppConfig) { *c.OverlayStyle.IdleText = "X"; c.OverlayStyle.RunText = nil })
+	if cfg.Get().OverlayStyle.IdleText == nil || *cfg.Get().OverlayStyle.IdleText != "X" || cfg.Get().OverlayStyle.RunText != nil {
+		t.Fatal("update did not persist")
 	}
 }

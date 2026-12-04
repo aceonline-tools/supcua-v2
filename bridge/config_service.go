@@ -50,5 +50,11 @@ func (c *ConfigService) Update(fn func(*model.AppConfig)) error {
 
 func cloneConfig(cfg model.AppConfig) model.AppConfig {
 	cfg.CollapsedGroups = append([]string(nil), cfg.CollapsedGroups...)
+	if p := cfg.OverlayStyle.IdleText; p != nil {
+		cfg.OverlayStyle.IdleText = model.StrPtr(*p)
+	}
+	if p := cfg.OverlayStyle.RunText; p != nil {
+		cfg.OverlayStyle.RunText = model.StrPtr(*p)
+	}
 	return cfg
 }
