@@ -8,19 +8,26 @@
 
   // With `animate`, the ring replays a very fast script through the same eased model as the native overlay.
   let demoFraction = $state(0);
-  const running = $derived(animate && phase === 'running' && style.run_progress !== '');
+  let demoShow = $state(true);
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const running = $derived(animate && !reduced && phase === 'running' && style.run_progress !== '');
+  const shownPhase = $derived<PreviewState>(running && !demoShow ? 'idle' : phase);
   $effect(() => {
     if (!running) return;
     const model = newProgressDisplay();
-    const t0 = Date.now();
-    const tick = () => { const t = Date.now() - t0; demoFraction = stepProgress(model, t, demoInput(t)).fraction; };
+    const t0 = performance.now();
+    const tick = () => {
+      const t = performance.now() - t0;
+      const r = stepProgress(model, t, demoInput(t));
+      demoFraction = r.fraction; demoShow = r.show;
+    };
     tick();
     const id = setInterval(tick, 40);
     return () => clearInterval(id);
   });
   const fraction = $derived(running ? demoFraction : staticFraction);
 
-  const look = $derived(previewLook(style, phase, name));
+  const look = $derived(previewLook(style, shownPhase, name));
   const pct = $derived(`${Math.floor(fraction * 100)}%`);
   const lay = $derived(previewLayout(style.width, style.height, look.progress, look.progress === 'percent' ? NATIVE_PCT_WIDTH : 0));
   const r = $derived(lay.d / 2);
@@ -29,7 +36,7 @@
 </script>
 
 <div class="stage" role="img" aria-label={label} data-testid={testid}>
-  <div class="ov" data-state={phase} data-text={look.text} data-bg={look.background} data-colour={look.colour} data-progress={look.progress}
+  <div class="ov" data-state={shownPhase} data-text={look.text} data-bg={look.background} data-colour={look.colour} data-progress={look.progress}
     style:--native-font={NATIVE_FONT_CSS} style:--w={style.width} style:--h={style.height} style:--r={style.radius} style:opacity={style.opacity} style:color={look.colour}>
     <div class="bg" style:background={look.background} style:opacity={style.background_opacity}></div>
     {#if lay.d > 0}

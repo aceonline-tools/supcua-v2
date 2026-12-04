@@ -11,6 +11,9 @@ import "time"
 const (
 	progressSweep = 400 * time.Millisecond
 	progressHold  = 300 * time.Millisecond
+	// maxFrameStep caps the time one frame may advance the sweep, so a stall or a hidden window never
+	// turns a jump into a single-frame leap.
+	maxFrameStep = 100 * time.Millisecond
 )
 
 // progressInput is one sample of the overlay's inputs.
@@ -51,8 +54,16 @@ func (d *progressDisplay) clear() {
 
 // step returns the displayed fraction and whether the overlay is still in its running (ring) state.
 func (d *progressDisplay) step(now time.Time, in progressInput) (float64, bool) {
-	defer func() { d.lastPass = max(d.lastPass, in.Pass) }()
+	defer func() {
+		if in.Allowed || !in.Slot { // a live run seen while disabled is not a baseline for the next run start
+			d.lastPass = max(d.lastPass, in.Pass)
+		}
+	}()
 	if !in.Allowed {
+		if in.Slot && d.tracking && in.ID == d.runID {
+			d.last = now // paused: keep the live pass and resume it when re-enabled
+			return 0, false
+		}
 		d.clear()
 		d.suppressed = false
 		return 0, false
@@ -91,7 +102,7 @@ func (d *progressDisplay) step(now time.Time, in progressInput) (float64, bool) 
 			return 0, false
 		}
 	}
-	dt := max(now.Sub(d.last), 0)
+	dt := min(max(now.Sub(d.last), 0), maxFrameStep)
 	d.last = now
 	d.shown = min(d.target, d.shown+float64(dt)/float64(progressSweep))
 	if d.completed && d.shown >= 1 {

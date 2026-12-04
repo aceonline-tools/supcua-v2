@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOLD_MS, SWEEP_MS, demoInput, newProgressDisplay, stepProgress, type ProgressInput } from './progressDisplay';
+import { HOLD_MS, MAX_FRAME_STEP_MS, SWEEP_MS, demoInput, newProgressDisplay, stepProgress, type ProgressInput } from './progressDisplay';
 
 const TICK = 1000 / 12;
 const inp = (pass: number, fraction: number, ended = false, over: Partial<ProgressInput> = {}): ProgressInput =>
@@ -76,5 +76,42 @@ describe('progress display model (mirrors ui/progress_display_test.go)', () => {
     expect(demoInput(0)).toMatchObject({ pass: 1, fraction: 0.1, ended: false });
     expect(demoInput(500)).toMatchObject({ pass: 1, fraction: 1, ended: true, slot: false });
     expect(demoInput(2700)).toMatchObject({ pass: 2, fraction: 0.1 });
+  });
+});
+
+describe('re-enable and stalls (mirrors the Go tests)', () => {
+  it('resumes the live pass when progress is re-enabled mid-run', () => {
+    const d = newProgressDisplay();
+    stepProgress(d, 0, inp(1, 0.3));
+    expect(stepProgress(d, TICK, inp(1, 0.4, false, { allowed: false })).show).toBe(false);
+    stepProgress(d, 2 * TICK, inp(1, 0.45, false, { allowed: false }));
+    let prev = 0;
+    for (let i = 3; i < 6; i++) {
+      const r = stepProgress(d, i * TICK, inp(1, 0.5));
+      expect(r.show).toBe(true); expect(r.fraction).toBeGreaterThanOrEqual(prev - 1e-9); expect(r.fraction).toBeLessThanOrEqual(0.5 + 1e-9); prev = r.fraction;
+    }
+    let reached = -1; let idleAt = -1;
+    for (let i = 6; i < 40; i++) {
+      const r = stepProgress(d, i * TICK, inp(1, 1, true));
+      if (r.fraction >= 1 && reached < 0) reached = i * TICK;
+      if (!r.show) { idleAt = i * TICK; break; }
+    }
+    expect(reached).toBeGreaterThan(0); expect(idleAt - reached).toBeGreaterThanOrEqual(HOLD_MS);
+  });
+
+  it('a stale pass is still ignored after a disabled period between runs', () => {
+    const d = newProgressDisplay();
+    stepProgress(d, 0, inp(4, 1, true));
+    stepProgress(d, TICK, inp(4, 1, true, { allowed: false }));
+    stepProgress(d, 2 * TICK, inp(4, 1, true, { allowed: false, slot: false }));
+    stepProgress(d, 3 * TICK, inp(4, 1, true, { slot: false }));
+    expect(stepProgress(d, 4 * TICK, inp(4, 1, true, { id: 'n' }))).toEqual({ fraction: 0, show: true });
+  });
+
+  it('a large time gap advances at most one capped step', () => {
+    const d = newProgressDisplay();
+    stepProgress(d, 0, inp(1, 0.1));
+    const r = stepProgress(d, 5000, inp(1, 1));
+    expect(r.fraction).toBeLessThanOrEqual(0.1 + MAX_FRAME_STEP_MS / SWEEP_MS + 1e-9); expect(r.fraction).toBeLessThan(1);
   });
 });

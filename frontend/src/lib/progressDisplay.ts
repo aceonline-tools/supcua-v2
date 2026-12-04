@@ -2,6 +2,7 @@
 // real progress, rate limited to a full ring per SWEEP_MS, and holds HOLD_MS at 100% after a completed run.
 export const SWEEP_MS = 400;
 export const HOLD_MS = 300;
+export const MAX_FRAME_STEP_MS = 100;
 
 export interface ProgressInput { allowed: boolean; slot: boolean; id: string; pass: number; fraction: number; ended: boolean; }
 
@@ -23,13 +24,16 @@ function clear(d: ProgressDisplay): void {
 /** One sample at `now` (ms): returns the displayed fraction and whether the ring state is still shown. */
 export function stepProgress(d: ProgressDisplay, now: number, inp: ProgressInput): { fraction: number; show: boolean } {
   const out = stepInner(d, now, inp);
-  d.lastPass = Math.max(d.lastPass, inp.pass);
+  if (inp.allowed || !inp.slot) d.lastPass = Math.max(d.lastPass, inp.pass);
   return out;
 }
 
 function stepInner(d: ProgressDisplay, now: number, inp: ProgressInput): { fraction: number; show: boolean } {
   const off = { fraction: 0, show: false };
-  if (!inp.allowed) { clear(d); d.suppressed = false; return off; }
+  if (!inp.allowed) {
+    if (inp.slot && d.tracking && inp.id === d.runId) { d.last = now; return off; }
+    clear(d); d.suppressed = false; return off;
+  }
   if (!inp.slot) {
     d.suppressed = false;
     if (!d.tracking || !d.completed) { clear(d); return off; }
@@ -53,7 +57,7 @@ function stepInner(d: ProgressDisplay, now: number, inp: ProgressInput): { fract
       return off;
     }
   }
-  const dt = Math.max(now - d.last, 0);
+  const dt = Math.min(Math.max(now - d.last, 0), MAX_FRAME_STEP_MS);
   d.last = now;
   d.shown = Math.min(d.target, d.shown + dt / SWEEP_MS);
   if (d.completed && d.shown >= 1) {

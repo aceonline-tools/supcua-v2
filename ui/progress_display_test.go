@@ -223,3 +223,58 @@ func TestPrintFrames(t *testing.T) {
 	}
 	t.Log("\n" + b.String())
 }
+
+func TestReEnablingMidRunResumesTheLivePass(t *testing.T) {
+	var d progressDisplay
+	t0 := time.Unix(100, 0)
+	at := func(i int) time.Time { return t0.Add(time.Duration(i) * tick) }
+	d.step(at(0), in(1, 0.3, false))
+	if _, show := d.step(at(1), progressInput{Allowed: false, Slot: true, ID: "s", Pass: 1, Fraction: 0.4}); show {
+		t.Fatal("disabled must not show")
+	}
+	d.step(at(2), progressInput{Allowed: false, Slot: true, ID: "s", Pass: 1, Fraction: 0.45})
+	var prev float64
+	for i := 3; i < 6; i++ {
+		got, show := d.step(at(i), in(1, 0.5, false))
+		if !show || got+1e-9 < prev || got > 0.5+1e-9 {
+			t.Fatalf("resume step %d: %.3f show=%v prev=%.3f", i, got, show, prev)
+		}
+		prev = got
+	}
+	var reached, idleAt time.Time
+	for i := 6; i < 40; i++ {
+		got, show := d.step(at(i), in(1, 1, true))
+		if got >= 1 && reached.IsZero() {
+			reached = at(i)
+		}
+		if !show {
+			idleAt = at(i)
+			break
+		}
+	}
+	if reached.IsZero() || idleAt.Sub(reached) < progressHold {
+		t.Fatalf("after re-enable the run must complete and hold: reached=%v idle=%v", reached, idleAt)
+	}
+}
+
+func TestDisabledThenIdleThenNewRunStillIgnoresStalePass(t *testing.T) {
+	var d progressDisplay
+	t0 := time.Unix(100, 0)
+	d.step(t0, in(4, 1, true))
+	d.step(t0.Add(tick), progressInput{Allowed: false, Slot: true, ID: "s", Pass: 4, Fraction: 1, Ended: true})
+	d.step(t0.Add(2*tick), progressInput{Allowed: false, Pass: 4, Fraction: 1, Ended: true})
+	d.step(t0.Add(3*tick), progressInput{Allowed: true, Pass: 4, Fraction: 1, Ended: true})
+	if got, show := d.step(t0.Add(4*tick), progressInput{Allowed: true, Slot: true, ID: "n", Pass: 4, Fraction: 1, Ended: true}); !show || got != 0 {
+		t.Fatalf("stale pass leaked: %.3f %v", got, show)
+	}
+}
+
+func TestLargeTimeGapStillSweeps(t *testing.T) {
+	var d progressDisplay
+	t0 := time.Unix(100, 0)
+	d.step(t0, in(1, 0.1, false))
+	got, show := d.step(t0.Add(5*time.Second), in(1, 1, false))
+	if !show || got > 0.1+float64(100*time.Millisecond)/float64(progressSweep)+1e-9 || got >= 1 {
+		t.Fatalf("a stalled frame must advance by at most one capped step, got %.3f", got)
+	}
+}
