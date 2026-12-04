@@ -2,6 +2,7 @@ package ui
 
 import (
 	"image"
+	"math"
 	"testing"
 
 	"github.com/yanmad27/supcua-v2/app/status"
@@ -149,5 +150,23 @@ func TestPresentDefaultsEqualTodaysOverlay(t *testing.T) {
 	}
 	if p := presentFor(status.Snapshot{GlobalActive: true}, st, 10, 10); p.Text != "IDLE" || p.RGB != colorGrayIdle {
 		t.Fatalf("%+v", p)
+	}
+}
+
+func TestRingIndicatorHasNoCentreDot(t *testing.T) {
+	const w, h = 136, 32
+	l := layoutOverlay(w, h, model.OverlayProgressRing, 0)
+	inner := l.R - math.Max(2, l.R/4) - 2
+	in := int(inner)
+	for _, phase := range []float64{0, 0.25, 0.5, 0.75} {
+		m := make([]uint8, w*h)
+		drawIndicator(m, w, h, l, Indicator{Mode: model.OverlayProgressRing, Fraction: 0.5, Phase: phase})
+		for y := l.Ind.Y - in; y <= l.Ind.Y+in; y++ {
+			for x := l.Ind.X - in; x <= l.Ind.X+in; x++ {
+				if math.Hypot(float64(x-l.Ind.X), float64(y-l.Ind.Y)) <= inner && m[y*w+x] != 0 {
+					t.Fatalf("phase %.2f: ring interior pixel %d,%d is drawn, want empty", phase, x, y)
+				}
+			}
+		}
 	}
 }

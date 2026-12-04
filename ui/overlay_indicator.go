@@ -81,7 +81,7 @@ func maxMask(mask []uint8, w, x, y int, cov float64, level uint8) {
 }
 
 // drawIndicator paints the spinner / ring into the coverage mask (text colour, level 255 solid,
-// ~30% for the ring track). ring: track + arc filled to Fraction + a small dot orbiting the centre;
+// ~30% for the ring track). ring: track + arc filled to Fraction;
 // percent: a rotating 270 degree arc. Indeterminate drops the fill and shows the rotating arc only.
 func drawIndicator(mask []uint8, w, h int, l overlayLayout, ind Indicator) {
 	if l.R == 0 {
@@ -97,9 +97,6 @@ func drawIndicator(mask []uint8, w, h int, l overlayLayout, ind Indicator) {
 			case ind.Mode == model.OverlayProgressRing && !ind.Indeterminate:
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi), 80)
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi*math.Min(math.Max(ind.Fraction, 0), 1)), 255)
-				dot := l.R*0.35 + 0
-				dx, dy := cx+dot*math.Sin(rot), cy-dot*math.Cos(rot)
-				maxMask(mask, w, x, y, math.Min(math.Max(1.6-math.Hypot(px-dx, py-dy)+0.5, 0), 1), 255)
 			default:
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi), 60)
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, rot, 1.5*math.Pi), 255)
