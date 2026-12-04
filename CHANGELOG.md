@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.12.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.11.0...v1.12.0) (2026-12-04)
+
+
+### Features
+
+* keycaps, admin status and editor polish ([e615468](https://github.com/aceonline-tools/supcua-v2/commit/e61546825b2f4995d5604e87bcc38bdf85f8089f))
+* per-state overlay text and colours, running script name and progress ([7868ca9](https://github.com/aceonline-tools/supcua-v2/commit/7868ca90a01b6e4701d4d933053c0bf2fb64f0d2))
+
+
+### Bug Fixes
+
+* remember the last wait and delay values in the script editor ([c621b89](https://github.com/aceonline-tools/supcua-v2/commit/c621b899abd2bd4c56da042fede301d08464e8a4))
+
 ## [1.11.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.10.1...v1.11.0) (2026-12-02)
 
 
