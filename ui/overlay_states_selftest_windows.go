@@ -280,8 +280,11 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 	var samples []sample
 	var shotSaved bool
 	deadline := time.Now().Add(6 * time.Second)
-	for t.h.RunningScriptID() != "" && time.Now().Before(deadline) {
+	for time.Now().Before(deadline) {
 		ind, pix, w, h := t.frame()
+		if t.h.RunningScriptID() == "" && ind.Mode == "" {
+			break // the run ended and the ring finished its sweep and hold
+		}
 		if len(pix) > 0 && ind.Mode == model.OverlayProgressRing {
 			samples = append(samples, sample{ind.Fraction, countSolid(pix, w, h, 0, 34, fg)})
 			if !shotSaved && ind.Fraction > 0.5 && t.dir != "" {
@@ -305,7 +308,7 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 		}
 	}
 	t.check("progress goes 0 -> 100 on the fixture script", first.f <= 0.06 && peak >= 0.999 && mono,
-		fmt.Sprintf("samples=%d first=%.3f last sampled=%.3f max sampled=%.3f peak rendered=%.3f monotonic=%v (the script ends 100%% only after the pass completes)", len(samples), first.f, last.f, maxF, peak, mono))
+		fmt.Sprintf("samples=%d first=%.3f last sampled=%.3f max sampled=%.3f peak rendered=%.3f monotonic=%v (displayed value is eased: 100%% only after the pass completes and the sweep finishes)", len(samples), first.f, last.f, maxF, peak, mono))
 	lo, hi := samples[0], samples[0]
 	for _, sm := range samples {
 		if sm.f < lo.f {

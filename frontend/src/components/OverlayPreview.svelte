@@ -1,9 +1,24 @@
 <script lang="ts">
   import type { OverlayStyleDTO } from '../api/types';
   import { NATIVE_FONT_CSS, NATIVE_PCT_WIDTH, previewLayout, previewLook, type PreviewState } from '../lib/overlayPreview';
-  let { style, phase, name, label, fraction = 0.62, testid }: {
-    style: OverlayStyleDTO; phase: PreviewState; name: string; label: string; fraction?: number; testid?: string;
+  import { demoInput, newProgressDisplay, stepProgress } from '../lib/progressDisplay';
+  let { style, phase, name, label, fraction: staticFraction = 0.62, animate = false, testid }: {
+    style: OverlayStyleDTO; phase: PreviewState; name: string; label: string; fraction?: number; animate?: boolean; testid?: string;
   } = $props();
+
+  // With `animate`, the ring replays a very fast script through the same eased model as the native overlay.
+  let demoFraction = $state(0);
+  const running = $derived(animate && phase === 'running' && style.run_progress !== '');
+  $effect(() => {
+    if (!running) return;
+    const model = newProgressDisplay();
+    const t0 = Date.now();
+    const tick = () => { const t = Date.now() - t0; demoFraction = stepProgress(model, t, demoInput(t)).fraction; };
+    tick();
+    const id = setInterval(tick, 40);
+    return () => clearInterval(id);
+  });
+  const fraction = $derived(running ? demoFraction : staticFraction);
 
   const look = $derived(previewLook(style, phase, name));
   const pct = $derived(`${Math.floor(fraction * 100)}%`);

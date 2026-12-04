@@ -129,20 +129,3 @@ func itoa(n int) string {
 	}
 	return string(b[i:])
 }
-
-// monotonic keeps the shown progress from stepping back inside one pass (the executor clears a wait
-// before crediting it, so a reader can briefly see less); a new pass restarts it.
-type monotonic struct {
-	pass int64
-	last float64
-}
-
-func (m *monotonic) next(pass int64, f float64) float64 {
-	if pass != m.pass {
-		m.pass, m.last = pass, 0
-	}
-	if f > m.last {
-		m.last = f
-	}
-	return m.last
-}

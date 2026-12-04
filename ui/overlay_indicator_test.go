@@ -95,7 +95,7 @@ func TestDrawIndicatorSpinnerRotatesAndIndeterminateHasNoFill(t *testing.T) {
 	}
 }
 
-func TestPercentTextAndPhaseAndMonotonic(t *testing.T) {
+func TestPercentTextAndPhase(t *testing.T) {
 	for f, want := range map[float64]string{-1: "0%", 0: "0%", 0.376: "37%", 0.999: "99%", 1: "100%", 7: "100%"} {
 		if got := percentText(f); got != want {
 			t.Errorf("percentText(%v) = %q, want %q", f, got, want)
@@ -103,13 +103,6 @@ func TestPercentTextAndPhaseAndMonotonic(t *testing.T) {
 	}
 	if indicatorPhase(0) != 0 || indicatorPhase(450) != 0.5 || indicatorPhase(900) != 0 {
 		t.Fatal("phase period")
-	}
-	var m monotonic
-	if m.next(1, 0.5) != 0.5 || m.next(1, 0.3) != 0.5 || m.next(1, 0.7) != 0.7 {
-		t.Fatal("must not step back inside a pass")
-	}
-	if m.next(2, 0.1) != 0.1 {
-		t.Fatal("a new pass restarts at its own value")
 	}
 }
 

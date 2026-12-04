@@ -14,6 +14,8 @@ import (
 	"github.com/lxn/win"
 
 	"github.com/yanmad27/supcua-v2/app"
+	"github.com/yanmad27/supcua-v2/app/status"
+	"github.com/yanmad27/supcua-v2/executor"
 	"github.com/yanmad27/supcua-v2/latency"
 	"github.com/yanmad27/supcua-v2/model"
 	"github.com/yanmad27/supcua-v2/ui/webview"
@@ -54,7 +56,9 @@ type OverlayWindow struct {
 	lastInd       Indicator
 	lastPct       string
 	peakFraction  float64
-	mono          monotonic
+	disp          progressDisplay
+	progPtr       *executor.Progress
+	heldSnap      status.Snapshot
 	timerOn       bool
 
 	// OnMoved is called on the UI thread when a drag ends.
@@ -187,10 +191,26 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	w, h := st.Width, st.Height
 	snap := overlayWindow.appController.OverlaySnapshot()
 	var ind Indicator
-	if snap.GlobalActive && snap.RunningScriptName != "" && st.RunProgress != "" {
-		now := time.Now()
-		v := overlayWindow.appController.OverlayProgress().View(now)
-		ind = Indicator{Fraction: overlayWindow.mono.next(v.Pass, v.Fraction), Indeterminate: v.Indeterminate, Phase: indicatorPhase(now.UnixMilli())}
+	prog := overlayWindow.appController.OverlayProgress()
+	if prog != overlayWindow.progPtr {
+		overlayWindow.progPtr = prog
+		overlayWindow.disp.reset()
+	}
+	now := time.Now()
+	slot := snap.GlobalActive && snap.RunningScriptName != ""
+	v := prog.View(now)
+	frac, show := overlayWindow.disp.step(now, progressInput{
+		Allowed: snap.GlobalActive && st.RunProgress != "", Slot: slot, ID: snap.RunningScriptID,
+		Pass: v.Pass, Fraction: v.Fraction, Ended: !v.Running,
+	})
+	if slot {
+		overlayWindow.heldSnap = snap
+	} else if show {
+		// the controller already released the slot: keep the running look while the ring finishes and holds
+		snap = overlayWindow.heldSnap
+	}
+	if show {
+		ind = Indicator{Fraction: frac, Indeterminate: v.Indeterminate, Phase: indicatorPhase(now.UnixMilli())}
 	}
 	req := presentWith(snap, st, x, y, ind)
 	overlayWindow.lastInd = req.Indicator
