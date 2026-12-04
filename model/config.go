@@ -45,7 +45,8 @@ type AppConfig struct {
 	Language        string   `json:"language,omitempty"`
 	CollapsedGroups []string `json:"collapsed_groups,omitempty"`
 
-	SidebarCollapsed bool `json:"sidebar_collapsed,omitempty"`
+	SidebarCollapsed bool           `json:"sidebar_collapsed,omitempty"`
+	EditorDefaults   EditorDefaults `json:"editor_defaults,omitempty"`
 	// WindowLayout is the window-size layout version MainWindowPos was saved under (0 = before it existed).
 	WindowLayout int `json:"window_layout,omitempty"`
 }

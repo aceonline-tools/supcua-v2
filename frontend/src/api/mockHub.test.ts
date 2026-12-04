@@ -128,3 +128,13 @@ describe('MockHub scripts.changed fan-out', () => {
     expect(list.scripts.map((s) => s.name)).toContain('Renamed');
   });
 });
+
+describe('editor defaults persistence role', () => {
+  it('the editor window can save remembered ms values and the main window sees them', async () => {
+    const { main, open } = setup();
+    const { ed } = await open();
+    expect(await code(ed.call('settings.setEditorDefaults', { wait_ms: 250 }))).toBe('ok');
+    const s = (await main.call('settings.get', {})) as { editor_defaults: { wait_ms: number } };
+    expect(s.editor_defaults.wait_ms).toBe(250);
+  });
+});

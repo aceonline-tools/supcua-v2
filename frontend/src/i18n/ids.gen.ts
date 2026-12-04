@@ -20,6 +20,7 @@ export interface MsgParams {
   'common.ok': {};
   'common.pressKeys': {};
   'common.record': {};
+  'common.recording': {};
   'common.retry': {};
   'common.skip': {};
   'common.update': {};
@@ -100,6 +101,8 @@ export interface MsgParams {
   'editor.key': {};
   'editor.keyCount': { max: string | number; n: number };
   'editor.keyDelay': {};
+  'editor.keyDelayLabel': {};
+  'editor.keyDelayShort': {};
   'editor.keyDown': {};
   'editor.keyExample': {};
   'editor.keySequence': {};
@@ -144,6 +147,7 @@ export interface MsgParams {
   'editor.recordKeys': {};
   'editor.recording': {};
   'editor.recordingHotkey': {};
+  'editor.recordingKeys': {};
   'editor.recordingShort': {};
   'editor.removeKey': { key: string | number };
   'editor.runMode': {};
@@ -158,6 +162,8 @@ export interface MsgParams {
   'editor.saveNameEmpty': {};
   'editor.saveNameTaken': {};
   'editor.saveNoReply': {};
+  'editor.saveRecording': {};
+  'editor.saveRecordingAria': {};
   'editor.saveSessionClosed': {};
   'editor.saveShuttingDown': {};
   'editor.saveStartHotkey': {};

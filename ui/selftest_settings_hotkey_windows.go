@@ -74,15 +74,15 @@ func (s *SelfTest) settingsHotkeySuite() {
 		return got, true
 	}
 
-	if got, sent := record("Global hotkey", "Ctrl + Alt + F8", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}); sent {
+	if got, sent := record("Global hotkey", "ctrl + alt + f8", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}); sent {
 		cfg := saved("global_hotkey")
-		s.hkstep(`Ctrl+Alt+F8 via SendInput is recorded as "Ctrl + Alt + F8"`, got == "Ctrl + Alt + F8" && cfg == "Ctrl + Alt + F8",
+		s.hkstep(`Ctrl+Alt+F8 via SendInput is recorded as "ctrl + alt + f8"`, got == "ctrl + alt + f8" && cfg == "ctrl + alt + f8",
 			fmt.Sprintf("field=%q saved global_hotkey=%q", got, cfg))
 	}
 	// Global is no longer RCtrl, so RCtrl is a valid, distinct value for the Capture hotkey (default "P").
-	if got, sent := record("Capture hotkey", "RCtrl", model.Hotkey{Key: "rctrl"}); sent {
+	if got, sent := record("Capture hotkey", "rctrl", model.Hotkey{Key: "rctrl"}); sent {
 		cfg := saved("capture_hotkey")
-		s.hkstep(`RCtrl tapped alone via SendInput is recorded as "RCtrl" (with its side)`, got == "RCtrl" && cfg == "RCtrl",
+		s.hkstep(`RCtrl tapped alone via SendInput is recorded as "rctrl" (with its side)`, got == "rctrl" && cfg == "rctrl",
 			fmt.Sprintf("field=%q saved capture_hotkey=%q", got, cfg))
 	}
 	if begin("Overlay hotkey") {

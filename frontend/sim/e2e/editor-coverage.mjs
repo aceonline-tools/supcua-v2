@@ -31,14 +31,14 @@ try {
   await ed.locator('[data-testid=editor-hotkey-toggle]').click();
   await frame.waitForFunction(()=>{const e=window.__editorTestStore.editor;return e.capturing==='toggle' && !e.capturePending() && e.curKind==='hotkey' && e.curId!==null;});
   const captureId=await frame.evaluate(()=>window.__editorTestStore.editor.curId);
-  await page.evaluate(captureId => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:captureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'Up' }); }, captureId);
-  await ed.locator('.kc-val kbd').getByText('UP', {exact:true}).waitFor();
+  await page.evaluate(captureId => { const b=window.__coverageBackend; b.push('capture.hotkey', { capture_id:captureId, field:'toggle', hotkey:{modifiers:[],key:'up'}, display:'up' }); }, captureId);
+  await ed.locator('.kc-val kbd').getByText('up', {exact:true}).waitFor();
   await ed.getByRole('button', { name:L('Close'), exact:true }).click();
   await page.locator('.win[data-role=editor]').waitFor({state:'detached'});
   await main.getByRole('button', { name:L('Edit'), exact:true }).click();
   await page.locator('.win[data-role=editor][data-state=open]').waitFor();
   const ef = page.frames().find(f => f.url().includes('window=editor'));
-  assert.equal(await ed.getByLabel(L('Toggle hotkey'), {exact:true}).locator('kbd').textContent(),'UP');
+  assert.equal(await ed.getByLabel(L('Toggle hotkey'), {exact:true}).locator('kbd').textContent(),'up');
   // Event delivery while main is disabled: no Settings interaction. Check actual browser focus/selection.
   await ed.locator('#ed-name').fill('Draft Tiếng Việt'); await ed.locator('#ed-name').focus();
   await ed.locator('#ed-name').evaluate(e => e.setSelectionRange(6,11));

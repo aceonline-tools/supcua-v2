@@ -603,7 +603,7 @@ func TestSettingsValidationAndRollback(t *testing.T) {
 	r.host.mu.Lock()
 	rb := strings.Join(r.host.rebinds, ",")
 	r.host.mu.Unlock()
-	if !strings.Contains(rb, "global=Ctrl + G") || !strings.HasSuffix(rb, "global=RCtrl") {
+	if !strings.Contains(rb, "global=ctrl + g") || !strings.HasSuffix(rb, "global=rctrl") {
 		t.Errorf("applied hotkey must be rolled back, rebinds = %s", rb)
 	}
 
@@ -692,7 +692,7 @@ func TestListSortCloneDeleteAndLabels(t *testing.T) {
 	if !reflect.DeepEqual(names, []string{"alpha", "zeta", "Alpha"}) {
 		t.Errorf("order = %v", names)
 	}
-	if lbl := list["scripts"].([]any)[0].(map[string]any)["hotkey_label"]; lbl != "Ctrl + F1 / F2" {
+	if lbl := list["scripts"].([]any)[0].(map[string]any)["hotkey_label"]; lbl != "ctrl + f1 / f2" {
 		t.Errorf("label = %v", lbl)
 	}
 
@@ -858,5 +858,30 @@ func TestEditorOpenReportsIsNewAndSortedGroups(t *testing.T) {
 	res = r.mustCall(t, "editor.open", `{"id":null}`)
 	if res["isNew"] != true {
 		t.Errorf("new session isNew = %v", res["isNew"])
+	}
+}
+
+func TestEditorDefaultsPersistValidateAndRoundTrip(t *testing.T) {
+	r := newRig(t)
+	ed := func() map[string]any { return r.mustCall(t, "settings.get", "")["editor_defaults"].(map[string]any) }
+	if got := ed(); got["wait_ms"] != float64(100) || got["key_delay_ms"] != float64(50) || got["other_ms"] != float64(5000) {
+		t.Fatalf("defaults = %v", got)
+	}
+	r.mustCall(t, "settings.setEditorDefaults", `{"wait_ms":250}`)
+	r.mustCall(t, "settings.setEditorDefaults", `{"key_delay_ms":0,"other_ms":1200}`)
+	if got := ed(); got["wait_ms"] != float64(250) || got["key_delay_ms"] != float64(0) || got["other_ms"] != float64(1200) {
+		t.Fatalf("saved = %v", got)
+	}
+	d := r.cfg.Get().EditorDefaults
+	if d.Wait() != 250 || d.KeyDelay() != 0 || d.Other() != 1200 {
+		t.Fatalf("config = %+v", d)
+	}
+	for _, bad := range []string{`{}`, `{"wait_ms":0}`, `{"wait_ms":600001}`, `{"key_delay_ms":5001}`, `{"key_delay_ms":-1}`, `{"other_ms":600001}`} {
+		if _, err := r.call(t, "settings.setEditorDefaults", bad); err == nil {
+			t.Errorf("%s accepted", bad)
+		}
+	}
+	if got := ed(); got["wait_ms"] != float64(250) {
+		t.Fatalf("invalid input changed state: %v", got)
 	}
 }

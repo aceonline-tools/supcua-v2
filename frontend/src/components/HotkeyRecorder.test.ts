@@ -60,8 +60,8 @@ describe('cancel while the start RPC is pending', () => {
 
 describe('Settings hotkey recorder', () => {
   it('idle row shows the current hotkey and a Capture button with an icon', () => {
-    expect(value('Global hotkey')).toBe('RCtrl');
-    expect(value('Overlay hotkey')).toBe('Ctrl + O');
+    expect(value('Global hotkey')).toBe('rctrl');
+    expect(value('Overlay hotkey')).toBe('ctrl + o');
     expect(btn('Global hotkey').textContent).toContain('Capture');
     expect(btn('Global hotkey').querySelector('svg')).toBeTruthy();
     expect(host.querySelector('input[aria-label="Global hotkey"]')).toBeNull();
@@ -84,7 +84,7 @@ describe('Settings hotkey recorder', () => {
   });
 
   it.each([
-    ['ControlRight', 'RCtrl'], ['ShiftLeft', 'LShift'], ['AltRight', 'RAlt'], ['ControlLeft', 'LCtrl'], ['ShiftRight', 'RShift'], ['AltLeft', 'LAlt'],
+    ['ControlRight', 'rctrl'], ['ShiftLeft', 'lshift'], ['AltRight', 'ralt'], ['ControlLeft', 'lctrl'], ['ShiftRight', 'rshift'], ['AltLeft', 'lalt'],
   ])('a modifier tapped alone is recorded with its side: %s -> %s', async (code, want) => {
     await store.updateSettings({ global_hotkey: 'F9' }); // free RCtrl (the default) so it is not a duplicate
     await settle();
@@ -103,8 +103,8 @@ describe('Settings hotkey recorder', () => {
     await start('Overlay hotkey');
     tap('Escape');
     await settle();
-    expect(value('Overlay hotkey')).toBe('Ctrl + O');
-    expect(store.settings?.overlay_hotkey).toBe('Ctrl + O');
+    expect(value('Overlay hotkey')).toBe('ctrl + o');
+    expect(store.settings?.overlay_hotkey).toBe('ctrl + o');
     expect(mock.hotkeysMuted).toBe(false);
     expect(mock.calls.filter((c) => c.method === 'settings.update')).toHaveLength(0);
   });
@@ -114,7 +114,7 @@ describe('Settings hotkey recorder', () => {
     key('keydown', 'KeyO', 'o', { ctrlKey: true });
     await settle();
     expect(row('Global hotkey').querySelector('[role="alert"]')?.textContent).toMatch(/already used/);
-    expect(store.settings?.global_hotkey).toBe('RCtrl');
+    expect(store.settings?.global_hotkey).toBe('rctrl');
     expect(mock.hotkeysMuted).toBe(false);
     await start('Global hotkey'); // retrying clears the message
     expect(row('Global hotkey').querySelector('[role="alert"]')).toBeNull();
@@ -125,7 +125,7 @@ describe('Settings hotkey recorder', () => {
     key('keydown', 'F12', 'F12', { ctrlKey: true, altKey: true });
     await settle();
     expect(row('Global hotkey').querySelector('[role="alert"]')?.textContent).toMatch(/another app/i);
-    expect(store.settings?.global_hotkey).toBe('RCtrl');
+    expect(store.settings?.global_hotkey).toBe('rctrl');
     expect(store.error).toBeNull();
     expect(mock.hotkeysMuted).toBe(false);
   });
@@ -135,7 +135,7 @@ describe('Settings hotkey recorder', () => {
     btn('Global hotkey').dispatchEvent(new FocusEvent('blur'));
     await settle();
     expect(mock.hotkeysMuted).toBe(false);
-    expect(value('Global hotkey')).toBe('RCtrl');
+    expect(value('Global hotkey')).toBe('rctrl');
 
     await start('Global hotkey');
     mock.push('settings.capture.ended', { capture_id: mock.calls.length, reason: 'blur' });

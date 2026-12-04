@@ -6,8 +6,7 @@ export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t(
 
 export function formatHotkey(h: Hotkey | null | undefined): string {
   if (!h) return t('common.none');
-  const mods = h.modifiers.map((m) => m.charAt(0).toUpperCase() + m.slice(1));
-  return [...mods, h.key.toUpperCase()].join(' + ');
+  return [...h.modifiers, h.key].join(' + ').toLowerCase();
 }
 
 export function parseHotkey(text: string): Hotkey | null {
@@ -36,9 +35,9 @@ export function describeEditorAction(a: Action): string {
     case 'unlock_keyboard': return t('editor.actionUnlockKeyboard');
     case 'loop_end': return t('editor.actionLoopEnd');
     case 'mouse_move': return a.source === 'found' ? t('editor.moveFound') : t('editor.moveXY', { x: a.x ?? 0, y: a.y ?? 0 });
-    case 'key_press': return t('editor.actionKeyPress', { keys: (a.keys?.length ? a.keys : a.key ? [{ key: a.key }] : []).map(k => [...(k.mods ?? []), k.key].join('+')).join(' → ') });
-    case 'key_down': return t('editor.actionKeyDown', { key: a.key ?? '' });
-    case 'key_up': return t('editor.actionKeyUp', { key: a.key ?? '' });
+    case 'key_press': return t('editor.actionKeyPress', { keys: (a.keys?.length ? a.keys : a.key ? [{ key: a.key }] : []).map(k => [...(k.mods ?? []), k.key].join('+').toLowerCase()).join(' → ') });
+    case 'key_down': return t('editor.actionKeyDown', { key: (a.key ?? '').toLowerCase() });
+    case 'key_up': return t('editor.actionKeyUp', { key: (a.key ?? '').toLowerCase() });
     case 'delay': return t('editor.actionDelay', { ms: a.ms ?? 0 });
     case 'wait_for_image': return t('editor.actionWaitImage', { ms: a.timeout_ms ?? 0 });
     case 'if_image': return t('editor.actionIfImage', { yes: a.then?.length ?? 0, no: a.else?.length ?? 0 });

@@ -291,7 +291,7 @@ func TestHotkeyVocabularyNormalizationAndPunctuation(t *testing.T) {
 		}
 	}
 	hk, _ := ParseHotkey("Shift + Ctrl + A")
-	if DisplayHotkey(hk) != "Ctrl + Shift + A" {
+	if DisplayHotkey(hk) != "ctrl + shift + a" {
 		t.Errorf("modifiers must be ordered: %v", hk)
 	}
 

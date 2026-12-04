@@ -20,7 +20,7 @@ describe('recording', () => {
   it('keeps order and attaches held modifiers to the next key only', () => {
     const r = fold(['ctrl', 'shift', 'a', 'b', 'alt', 'c']);
     expect(r.keys).toEqual([{ key: 'a', mods: ['ctrl', 'shift'] }, { key: 'b', mods: [] }, { key: 'c', mods: ['alt'] }]);
-    expect(formatSequence(r.keys)).toBe('Ctrl+Shift+A → B → Alt+C');
+    expect(formatSequence(r.keys)).toBe('ctrl+shift+a → b → alt+c');
   });
   it('Esc stops and is not recorded', () => {
     const r = fold(['a', 'escape', 'b']);
@@ -44,12 +44,12 @@ describe('recording with host-reported modifier flags', () => {
     return s.keys.map((k) => formatStroke(k));
   };
   it('a modifier held across keys applies to each; released between keys applies to none', () => {
-    expect(run([['ctrl', ['ctrl']], ['a', ['ctrl']], ['b', ['ctrl']], ['c', []]])).toEqual(['Ctrl+A', 'Ctrl+B', 'C']);
-    expect(run([['shift', ['shift']], ['a', ['shift']], ['shift', ['shift']], ['b', ['shift', 'ctrl']]])).toEqual(['Shift+A', 'Ctrl+Shift+B']);
+    expect(run([['ctrl', ['ctrl']], ['a', ['ctrl']], ['b', ['ctrl']], ['c', []]])).toEqual(['ctrl+a', 'ctrl+b', 'c']);
+    expect(run([['shift', ['shift']], ['a', ['shift']], ['shift', ['shift']], ['b', ['shift', 'ctrl']]])).toEqual(['shift+a', 'ctrl+shift+b']);
   });
   it('reported flags beat the fallback state; no flags keeps the pressed-since-last-key fallback', () => {
-    expect(run([['a', []], ['ctrl', null], ['b', null], ['c', null]])).toEqual(['A', 'Ctrl+B', 'C']);
-    expect(run([['ctrl', null], ['x', []]])).toEqual(['X']);
+    expect(run([['a', []], ['ctrl', null], ['b', null], ['c', null]])).toEqual(['a', 'ctrl+b', 'c']);
+    expect(run([['ctrl', null], ['x', []]])).toEqual(['x']);
   });
 });
 
@@ -111,5 +111,22 @@ describe('wire payload (frozen contract, PR #24)', () => {
     expect(sequenceOf(a).map((k) => k.key)).toEqual(['a', 'b']);
     expect(describeKeyPress(a)).toBe('Key Press: ctrl+shift+a → b');
     expect(describeKeyPress({ type: 'key_press', key: '7' })).toBe('Key Press: 7');
+  });
+});
+
+describe('lowercase key display', () => {
+  it('formats display in lowercase without touching the stored stroke, and typed input parses in any case', async () => {
+    const { formatSequence, parseStroke, toKeyPressPayload } = await import('./keySequence');
+    const keys = [{ key: 'Y', mods: [] }, { key: 'Backspace', mods: ['ctrl'] }, { key: 'F5', mods: [] }];
+    const before = JSON.stringify(keys);
+    expect(formatSequence(keys)).toBe('y → ctrl+backspace → f5');
+    expect(JSON.stringify(keys)).toBe(before);
+    expect(parseStroke('CTRL+Backspace')).toEqual(parseStroke('ctrl+backspace'));
+    expect(toKeyPressPayload({ type: 'key_press' }, keys, 50).keys).toEqual([{ key: 'Y' }, { key: 'backspace', mods: ['ctrl'] }, { key: 'f5' }]);
+  });
+  it('formatHotkey is lowercase', async () => {
+    const { formatHotkey } = await import('./format');
+    expect(formatHotkey({ modifiers: ['ctrl', 'alt'], key: 'f5' })).toBe('ctrl + alt + f5');
+    expect(formatHotkey({ modifiers: [], key: 'rctrl' })).toBe('rctrl');
   });
 });

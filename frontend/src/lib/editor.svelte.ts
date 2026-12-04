@@ -2,7 +2,9 @@ import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
 import { describeEditorAction } from './format';
 import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
-import { DEFAULT_DELAY_MS, canonKey, recordEvent, sequenceOf, toKeyPressPayload, type KeyPressAction } from './keySequence';
+import { resolveDefaults, validMs, type MsKind } from './editorDefaults';
+import type { EditorDefaultsDTO } from '../api/types';
+import { canonKey, recordEvent, sequenceOf, toKeyPressPayload, type KeyPressAction } from './keySequence';
 import type { Action, ActionSpec, CaptureEndReason, CloseDecision, HotkeyConflict, HotkeyField, Script } from '../api/types';
 import { CheckpointSender, draftBytes, MAX_DRAFT_BYTES } from './checkpoint';
 import { dropIndex, insertIndex } from './reorder';
@@ -11,6 +13,7 @@ import { pageGen } from './role';
 export interface EditorHost {
   error: ErrorRef | null;
   scripts: { id: string; name: string }[];
+  editorDefaults?: Partial<EditorDefaultsDTO> | null;
 }
 
 type SaveResult = 'ok' | 'stale' | 'conflict' | 'name' | 'failed';
@@ -41,6 +44,17 @@ export class EditorStore {
   get saveError(): string | null { return this.saveFailure ? saveErrorMessage(this.saveFailure.error, this.saveFailure.script) : null; }
   set saveError(value: null) { this.saveFailure = value; }
   mouse = $state({ x: 0, y: 0 });
+  private remembered = $state<Partial<EditorDefaultsDTO>>({});
+  get defaults(): EditorDefaultsDTO { return resolveDefaults(this.app.editorDefaults, this.remembered); }
+  private remember(kind: MsKind, value: unknown): void {
+    if (!validMs(kind, value) || this.defaults[kind] === value) return;
+    this.remembered[kind] = value;
+    void this.api.call('settings.setEditorDefaults', { [kind]: value }).catch((e) => console.warn(`editor: remembering ${kind}=${value} was not persisted`, e));
+  }
+  rememberKeyDelay(value: unknown): void { this.remember('key_delay_ms', value); }
+  private fresh = new WeakSet<object>();
+  /** True for rows added in this editor session: only those start from the remembered defaults. */
+  isFresh(i: number): boolean { const a = this.script?.actions[i]; return !!a && this.fresh.has(a); }
   builder = $state({ key: '', delay: 100, loop: 1 });
   capturing = $state<Capturing>(null);
   recordMods = $state<string[]>([]);
@@ -173,6 +187,7 @@ export class EditorStore {
     if (!this.script) return;
     const at = this.insertAt;
     this.script.actions.splice(at, 0, action);
+    this.fresh.add(this.script.actions[at]);
     this.selected = at;
     await this.changed();
   }
@@ -201,9 +216,14 @@ export class EditorStore {
     this.actionDialog = { index: i, action: structuredClone($state.snapshot(a)), spec, base: structuredClone($state.snapshot(a)) };
   }
 
-  async commitInline(next: Action): Promise<void> {
+  async commitInline(next: Action, remember = true): Promise<void> {
     const t = this.inlineFor as Record<string, unknown> | null;
     if (!t) return;
+    if (remember) {
+      const n = next as unknown as Record<string, unknown>;
+      if (next.type === 'delay' && n.ms !== t.ms) this.remember('wait_ms', n.ms);
+      else if (next.type === 'wait_for_image' && n.timeout_ms !== t.timeout_ms) this.remember('other_ms', n.timeout_ms);
+    }
     for (const k of Object.keys(t)) delete t[k];
     Object.assign(t, next);
     await this.changed();
@@ -216,7 +236,7 @@ export class EditorStore {
     const base = $state.snapshot(d.base) as Action;
     d.action = structuredClone(base);
     this.draftRev++;
-    void this.commitInline(structuredClone(base));
+    void this.commitInline(structuredClone(base), false);
   }
 
   async deleteSelected(): Promise<void> {
@@ -269,7 +289,14 @@ export class EditorStore {
       this.curKind = kind;
       this.curOp = op;
       this.lastId = Math.max(this.lastId, r.capture_id);
+      if (this.abortedOps.delete(op)) {
+        // Aborted while the start was in flight: nothing buffered or arriving later is applied; the queued stop ends the host capture.
+        this.starting = false;
+        this.buffered = [];
+        return true;
+      }
     } catch {
+      this.abortedOps.delete(op);
       this.starting = false;
       this.buffered = [];
       if (this.capturingOp === op) { this.capturing = null; this.capturingOp = null; }
@@ -315,6 +342,8 @@ export class EditorStore {
     this.pendingStarts++;
     return this.enqueue(async () => {
       this.pendingStarts--;
+      this.keysOps.delete(op);
+      if (this.abortedOps.delete(op)) return;
       if (this.sessionId !== sid) return;
       this.capturing = intent;
       this.capturingOp = op;
@@ -347,7 +376,7 @@ export class EditorStore {
       if (r.ignored) { this.recordNoteRef = { id: 'editor.unsupportedKey', key }; return; }
       this.recordMods = r.mods;
       if (!r.keys.length) return;
-      action = toKeyPressPayload({ type: 'key_press' } as KeyPressAction, r.keys, DEFAULT_DELAY_MS);
+      action = toKeyPressPayload({ type: 'key_press' } as KeyPressAction, r.keys, this.defaults.key_delay_ms);
     } else {
       action = { type, key: n };
     }
@@ -369,7 +398,64 @@ export class EditorStore {
     if (!pending) this.pendingKey = null;
     this.recordMods = [];
     this.recordNoteRef = null;
+    const a = this.actionDialog?.action as KeyPressAction | undefined;
+    this.keysOps.add(this.opSeq + 1);
+    this.recordBackup = !pending && a?.type === 'key_press' ? { keys: a.keys ? structuredClone($state.snapshot(a.keys)) : undefined, key: a.key } : null;
     return this.requestStart('key', 'keys', (sessionId) => this.api.call('capture.key.start', { sessionId }));
+  }
+
+  private recordBackup: { keys?: KeyPressAction['keys']; key?: string } | null = null;
+
+  private keysOps = new Set<number>();
+  private abortedOps = new Set<number>();
+
+  // Ends the most recent key recording (queued, starting or active) synchronously: nothing arriving afterwards is
+  // applied. Returns its op id, or null (touching nothing) when no key recording is the target.
+  private fenceRecording(): number | null {
+    let target: number | null = null;
+    if (this.pendingStarts > 0 && this.keysOps.has(this.lastReqOp)) { target = this.lastReqOp; this.abortedOps.add(target); }
+    else if (this.capturing === 'keys' && this.capturingOp !== null) {
+      target = this.capturingOp;
+      if (this.starting) this.abortedOps.add(target);
+      this.capturing = null;
+      this.capturingOp = null;
+    }
+    if (target !== null) { this.pendingKey = null; this.recordBackup = null; }
+    return target;
+  }
+
+  private stopFenced(op: number): Promise<void> {
+    const sid = this.sessionId;
+    return this.enqueue(async () => {
+      await this.doStop(sid, { op });
+      await this.doResume();
+    });
+  }
+
+  // Outside press: keeps the keys captured so far; unrelated pending captures are left untouched.
+  stopRecordingNow(): Promise<void> {
+    const op = this.fenceRecording();
+    return op === null ? Promise.resolve() : this.stopFenced(op);
+  }
+
+  // Save: stops the recording and keeps the keys captured so far.
+  finishRecording(): Promise<void> {
+    const op = this.fenceRecording();
+    return op === null ? Promise.resolve() : this.stopFenced(op);
+  }
+
+  // Esc: restores the keys the row had when recording started, then stops. Other captures are cancelled as before.
+  discardRecording(): Promise<void> {
+    const a = this.actionDialog?.action as KeyPressAction | undefined;
+    const backup = this.recordBackup;
+    const op = this.fenceRecording();
+    if (op === null) return this.cancelCapture();
+    if (a && backup) {
+      if (backup.keys) { a.keys = backup.keys; delete a.key; } else { delete a.keys; if (backup.key !== undefined) a.key = backup.key; }
+      this.recordMods = [];
+      this.recordNoteRef = null;
+    }
+    return this.stopFenced(op);
   }
 
   capturePending(): boolean {
@@ -464,6 +550,8 @@ export class EditorStore {
 
   private onRecordKey(key: string, mods?: string[] | null): void {
     const a = this.actionDialog?.action as KeyPressAction | undefined;
+    const esc = canonKey(key);
+    if (esc === 'escape' || esc === 'esc') { void this.discardRecording(); return; }
     const r = recordEvent({ keys: a ? sequenceOf(a) : [], mods: this.recordMods }, key, mods);
     if (a) {
       this.recordNoteRef = r.ignored ? (r.stop ? { id: 'editor.maximumKeys' } : { id: 'editor.unsupportedKey', key }) : null;
@@ -472,6 +560,7 @@ export class EditorStore {
       this.recordMods = r.mods;
     }
     if (r.stop) {
+      this.recordBackup = null;
       this.capturing = null;
       this.capturingOp = null;
       void this.stopAndResume({ id: this.curId ?? undefined });

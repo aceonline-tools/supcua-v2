@@ -35,10 +35,10 @@ func TestSettingsCaptureRecordsComboAndSingleModifiersWithSide(t *testing.T) {
 		hk   model.Hotkey
 		want string
 	}{
-		{model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}, "Ctrl + Alt + F8"},
-		{model.Hotkey{Key: "rctrl"}, "RCtrl"},
-		{model.Hotkey{Key: "lshift"}, "LShift"},
-		{model.Hotkey{Key: "ralt"}, "RAlt"},
+		{model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}, "ctrl + alt + f8"},
+		{model.Hotkey{Key: "rctrl"}, "rctrl"},
+		{model.Hotkey{Key: "lshift"}, "lshift"},
+		{model.Hotkey{Key: "ralt"}, "ralt"},
 	}
 	for _, c := range cases {
 		r, _ := newCaptureRig(t)
@@ -149,7 +149,7 @@ func TestSettingsSaveKeepsOldValueOnConflictOrRegisterFailure(t *testing.T) {
 	}
 	// registration failure (another app owns it)
 	r.host.failKind = HotkeyGlobal
-	_, err = r.call(t, "settings.update", `{"patch":{"global_hotkey":"Ctrl + Alt + F8"}}`)
+	_, err = r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + alt + f8"}}`)
 	if !errors.As(err, &be) || be.Code != CodeHotkeyRegisterFail {
 		t.Fatalf("register failure: %v", err)
 	}
@@ -178,7 +178,7 @@ func (h *restoreFailHost) RebindHotkey(kind string, hk model.Hotkey) error {
 func TestFailedRestoreOfThePreviousHotkeyIsReportedNotSilent(t *testing.T) {
 	r, _ := newCaptureRig(t)
 	r.b.d.Host = &restoreFailHost{fakeHost: r.host}
-	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"Ctrl + Alt + F8","overlay_hotkey":"F12"}}`)
+	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + alt + f8","overlay_hotkey":"F12"}}`)
 	var be *Error
 	if !errors.As(err, &be) || be.Code != CodeHotkeyRestoreFail {
 		t.Fatalf("want HOTKEY_RESTORE_FAILED, got %v", err)

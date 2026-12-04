@@ -49,7 +49,7 @@
       { label: t('editor.keyUp'), icon: ICONS.key_up, keyed: 'key_up', make: () => ({ type: 'key_up' }) },
     ] },
     { id: 'wait', title: t('editor.waitLoop'), icon: 'repeat', items: [
-      { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: 100 }) },
+      { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: ed.defaults.wait_ms }) },
       { label: t('editor.startLoop'), icon: ICONS.loop, make: () => ({ type: 'loop', count: 1 }) },
       simple(t('editor.endLoop'), 'loop_end'),
     ] },
@@ -102,6 +102,18 @@
     void tick().then(measureCuts);
   });
   $effect(() => {
+    if (typeof document === 'undefined') return;
+    // A pointer press anywhere but the Save button stops a key recording and keeps its keys; the press itself is not swallowed.
+    const stopOnOutsidePress = (e: Event) => {
+      if (ed.capturing !== 'keys' && !ed.capturePending()) return;
+      const target = e.target as Element | null;
+      if (target?.closest?.('.ea-rec')) return;
+      void ed.stopRecordingNow();
+    };
+    document.addEventListener('pointerdown', stopOnOutsidePress, true);
+    return () => document.removeEventListener('pointerdown', stopOnOutsidePress, true);
+  });
+  $effect(() => {
     if (typeof ResizeObserver === 'undefined' || !listEl || !footEl) return;
     const ro = new ResizeObserver(() => measureCuts());
     ro.observe(listEl); ro.observe(footEl);
@@ -125,7 +137,7 @@
     if (e.key === 'Escape') {
       if (fullOpen) { e.preventDefault(); fullOpen = false; return; }
       if (drag) { e.preventDefault(); endDrag(false); return; }
-      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.cancelCapture(); return; }
+      if (ed.capturing || ed.capturePending()) { e.preventDefault(); void ed.discardRecording(); return; }
       if (ed.conflicts) { ed.resolveConflict(false); return; }
       if (ed.raw) { ed.closeRaw(); return; }
       if (menuOpen) { menuOpen = null; return; }

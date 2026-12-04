@@ -29,16 +29,17 @@ const s = (id: string, name: string, group: string, hotkey: string, run: RunMode
 export function defaultSeed(): MockSeed {
   return {
     scripts: [
-      s('s1', 'Defense buff', 'Buffs', 'F5', 'once'),
-      s('s2', 'Shield refresh', 'Buffs', 'F6 → F7', 'infinite'),
-      s('s3', 'Auto attack', 'Farming', 'F1', 'infinite'),
-      s('s4', 'Collect loot', 'Farming', 'Ctrl + Shift + 1', 'once'),
-      s('s5', 'Repair cycle', 'Farming', 'F3', 'once', false),
+      s('s1', 'Defense buff', 'Buffs', 'f5', 'once'),
+      s('s2', 'Shield refresh', 'Buffs', 'f6 → f7', 'infinite'),
+      s('s3', 'Auto attack', 'Farming', 'f1', 'infinite'),
+      s('s4', 'Collect loot', 'Farming', 'ctrl + shift + 1', 'once'),
+      s('s5', 'Repair cycle', 'Farming', 'f3', 'once', false),
     ],
     settings: {
-      theme: 'dark', global_hotkey: 'RCtrl', capture_hotkey: 'P', overlay_hotkey: 'Ctrl + O',
+      theme: 'dark', global_hotkey: 'rctrl', capture_hotkey: 'p', overlay_hotkey: 'ctrl + o',
       overlay_enabled: true, key_press_duration_ms: 10, scripts_dir: './scripts',
       auto_active_enabled: true, auto_active_process_name: 'game.exe', collapsed_groups: [], sidebar_collapsed: false, language: 'en',
+      editor_defaults: { wait_ms: 100, key_delay_ms: 50, other_ms: 5000 },
       overlay_style: { ...OVERLAY_DEFAULTS },
     },
     state: {
@@ -99,6 +100,7 @@ const LABELS: Record<string, string> = {
 };
 
 import { describeKeyPress } from '../lib/keySequence';
+import { validMs } from '../lib/editorDefaults';
 
 function describe(a: Action): string {
   switch (a.type) {
@@ -106,8 +108,8 @@ function describe(a: Action): string {
     case 'wait_for_image': return `Wait For Image (timeout: ${a.timeout_ms ?? 0}ms)`;
     case 'if_image': return `If Image (then: ${a.then?.length ?? 0}, else: ${a.else?.length ?? 0})`;
     case 'key_press': return describeKeyPress(a);
-    case 'key_down': return `Key Down: ${a.key ?? ''}`;
-    case 'key_up': return `Key Up: ${a.key ?? ''}`;
+    case 'key_down': return `Key Down: ${(a.key ?? '').toLowerCase()}`;
+    case 'key_up': return `Key Up: ${(a.key ?? '').toLowerCase()}`;
     case 'delay': return `Delay: ${a.ms ?? 0}ms`;
     case 'loop': return `Loop ×${a.count || '∞'} (${a.actions?.length ?? 0} actions)`;
     default: return LABELS[a.type] ?? a.type;
@@ -218,7 +220,7 @@ export class MockBackend implements Transport {
       this.tapHeld.delete(code);
       if (this.tapPending === code) {
         this.tapPending = null;
-        this.push('settings.capture.hotkey', { capture_id: cap.id, field: cap.field, hotkey: { modifiers: [], key: sided.toLowerCase() }, display: sided });
+        this.push('settings.capture.hotkey', { capture_id: cap.id, field: cap.field, hotkey: { modifiers: [], key: sided.toLowerCase() }, display: sided.toLowerCase() });
       }
       return;
     }
@@ -338,6 +340,16 @@ export class MockBackend implements Transport {
       }
       case 'settings.setSidebarCollapsed': {
         st.settings.sidebar_collapsed = !!p.collapsed;
+        return {};
+      }
+      case 'settings.setEditorDefaults': {
+        const d = st.settings.editor_defaults;
+        const kinds = ['wait_ms', 'key_delay_ms', 'other_ms'] as const;
+        const given = kinds.filter((k) => p[k] !== undefined && p[k] !== null);
+        if (given.length === 0 || given.some((k) => !validMs(k, p[k]))) throw new ApiError({ code: 'BAD_REQUEST', message: 'Invalid request' });
+        if (p.wait_ms != null) d.wait_ms = p.wait_ms;
+        if (p.key_delay_ms != null) d.key_delay_ms = p.key_delay_ms;
+        if (p.other_ms != null) d.other_ms = p.other_ms;
         return {};
       }
       case 'scripts.clone': {

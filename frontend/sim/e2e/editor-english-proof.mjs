@@ -60,8 +60,8 @@ for (const file of files) {
  // the dynamic suffix with a placeholder. The source expression is recorded.
  const compositions = [
   [/return "Key Press: " \+ strings\.Join\(parts, " → "\)/g, 'Key Press: {}'],
-  [/return "Key Down: " \+ a\.Key/g, 'Key Down: {}'],
-  [/return "Key Up: " \+ a\.Key/g, 'Key Up: {}'],
+  [/return "Key Down: " \+ strings\.ToLower\(a\.Key\)/g, 'Key Down: {}'],
+  [/return "Key Up: " \+ strings\.ToLower\(a\.Key\)/g, 'Key Up: {}'],
  ];
  for (const [pattern,text] of compositions) for (const match of source.matchAll(pattern)) add(text,match.index,'Go concatenation',match[0]);
 }

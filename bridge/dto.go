@@ -75,19 +75,26 @@ type BootState struct {
 }
 
 type SettingsDTO struct {
-	Theme                 string          `json:"theme"`
-	GlobalHotkey          string          `json:"global_hotkey"`
-	CaptureHotkey         string          `json:"capture_hotkey"`
-	OverlayHotkey         string          `json:"overlay_hotkey"`
-	OverlayEnabled        bool            `json:"overlay_enabled"`
-	KeyPressDurationMs    int             `json:"key_press_duration_ms"`
-	ScriptsDir            string          `json:"scripts_dir"`
-	AutoActiveEnabled     bool            `json:"auto_active_enabled"`
-	AutoActiveProcessName string          `json:"auto_active_process_name"`
-	CollapsedGroups       []string        `json:"collapsed_groups"`
-	SidebarCollapsed      bool            `json:"sidebar_collapsed"`
-	OverlayStyle          OverlayStyleDTO `json:"overlay_style"`
-	Language              string          `json:"language"`
+	Theme                 string            `json:"theme"`
+	GlobalHotkey          string            `json:"global_hotkey"`
+	CaptureHotkey         string            `json:"capture_hotkey"`
+	OverlayHotkey         string            `json:"overlay_hotkey"`
+	OverlayEnabled        bool              `json:"overlay_enabled"`
+	KeyPressDurationMs    int               `json:"key_press_duration_ms"`
+	ScriptsDir            string            `json:"scripts_dir"`
+	AutoActiveEnabled     bool              `json:"auto_active_enabled"`
+	AutoActiveProcessName string            `json:"auto_active_process_name"`
+	CollapsedGroups       []string          `json:"collapsed_groups"`
+	SidebarCollapsed      bool              `json:"sidebar_collapsed"`
+	OverlayStyle          OverlayStyleDTO   `json:"overlay_style"`
+	Language              string            `json:"language"`
+	EditorDefaults        EditorDefaultsDTO `json:"editor_defaults"`
+}
+
+type EditorDefaultsDTO struct {
+	WaitMs     int `json:"wait_ms"`
+	KeyDelayMs int `json:"key_delay_ms"`
+	OtherMs    int `json:"other_ms"`
 }
 
 type SettingsPatch struct {

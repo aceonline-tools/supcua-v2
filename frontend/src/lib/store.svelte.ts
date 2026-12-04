@@ -96,6 +96,7 @@ export class AppStore {
       get error() { return app.error; },
       set error(ref: ErrorRef | null) { app.error = ref; },
       get scripts() { return app.scripts; },
+      get editorDefaults() { return app.settings?.editor_defaults; },
     };
   }
 
