@@ -142,3 +142,9 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-keys.sep{gap:4px}
 .ea-keys.sep .kc{gap:4px}
 .ea-keys.sep .hk-rec-btn{min-width:0;padding:0 8px}
+.ea-inline .hk-rec{--kc-h:22px}
+.ea-keys .kc{gap:4px}
+.ea-keys .kc-val{height:var(--ctl-h)}
+.ea-keys.sep .kc{flex:0 1 auto}
+.ea-keys.sep .kc-val{flex:0 1 auto;min-width:0}
+.ea-keys.sep>.kc+.lbl{margin-left:12px}

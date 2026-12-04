@@ -271,6 +271,8 @@ button.switch:has(>.icon){display:block}
 .x-danger,.x-danger:hover{color:var(--danger)}
 .kcs.fit{overflow:visible;text-overflow:clip;max-width:none;flex:none}
 .kc-badge{flex:0 0 auto;min-width:0}
+.hk-rec{--kc-h:var(--ctl-h);gap:4px}
+.hk-rec .keycap{height:var(--kc-h);line-height:calc(var(--kc-h) - 4px);font-size:13px;padding:0 6px}
 .hk-rec-value:has(>.kcs.fit){overflow:visible}
 .kc-val>.kcs.fit,.hk-rec-value>.kcs.fit{overflow:visible;text-overflow:clip;flex:none}
 .hk-cell{position:relative;min-width:0}
