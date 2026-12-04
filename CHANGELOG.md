@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.3](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.2...v1.12.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **build:** ship a plain (non-garbled) release exe with full VERSIONINFO ([#81](https://github.com/aceonline-tools/supcua-v2/issues/81)) ([33758f5](https://github.com/aceonline-tools/supcua-v2/commit/33758f54399b234365fdb41ffb4bfb6b9bd97bc5))
+
 ## [1.12.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.1...v1.12.2) (2026-12-04)
 
 
