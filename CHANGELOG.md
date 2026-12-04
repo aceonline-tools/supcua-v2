@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.1...v1.12.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* sweep the overlay progress ring smoothly on fast scripts ([9fcc959](https://github.com/aceonline-tools/supcua-v2/commit/9fcc9593c88c29ba5e28ae3cc5674094679e6890))
+
 ## [1.12.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.0...v1.12.1) (2026-12-04)
 
 
