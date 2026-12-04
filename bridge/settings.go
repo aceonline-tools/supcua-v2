@@ -431,10 +431,10 @@ type overlayStyleParams struct {
 	Height            int     `json:"height"`
 	X                 int     `json:"x"`
 	Y                 int     `json:"y"`
-	IdleText          string  `json:"idle_text"`
+	IdleText          *string `json:"idle_text"`
 	IdleTextColor     string  `json:"idle_text_color"`
 	IdleBackground    string  `json:"idle_background"`
-	RunText           string  `json:"run_text"`
+	RunText           *string `json:"run_text"`
 	RunTextColor      string  `json:"run_text_color"`
 	RunBackground     string  `json:"run_background"`
 	RunShowName       *bool   `json:"run_show_name"`
@@ -473,9 +473,9 @@ func (b *Bridge) overlaySetStyle(p overlayStyleParams) (any, error) {
 		return nil, invalidSetting("overlay_run_background")
 	case p.RunProgress != model.OverlayProgressOff && p.RunProgress != model.OverlayProgressRing && p.RunProgress != model.OverlayProgressPercent:
 		return nil, invalidSetting("overlay_run_progress")
-	case utf8.RuneCountInString(p.IdleText) > model.OverlayMaxTextRunes:
+	case runeCount(p.IdleText) > model.OverlayMaxTextRunes:
 		return nil, invalidSetting("overlay_idle_text")
-	case utf8.RuneCountInString(p.RunText) > model.OverlayMaxTextRunes:
+	case runeCount(p.RunText) > model.OverlayMaxTextRunes:
 		return nil, invalidSetting("overlay_run_text")
 	}
 	bgOpacity := p.BackgroundOpacity
@@ -486,6 +486,13 @@ func (b *Bridge) overlaySetStyle(p overlayStyleParams) (any, error) {
 		RunText: p.RunText, RunTextColor: p.RunTextColor, RunBackground: p.RunBackground,
 		RunHideName: p.RunShowName != nil && !*p.RunShowName, RunProgress: p.RunProgress,
 	}, p.X, p.Y)
+}
+
+func runeCount(p *string) int {
+	if p == nil {
+		return 0
+	}
+	return utf8.RuneCountInString(*p)
 }
 
 func (b *Bridge) overlayResetStyle() (any, error) {

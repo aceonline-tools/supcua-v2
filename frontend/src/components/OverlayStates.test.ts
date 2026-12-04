@@ -54,13 +54,13 @@ describe('per-state overlay settings', () => {
     expect(preview('run').dataset.bg).toBe('#404040');
   });
 
-  it('custom running text and colours; an emptied text returns to the default', async () => {
+  it('custom running text and colours; an emptied text shows no text', async () => {
     await typeAndCommit('Running – Text', 'GO');
     await typeAndCommit('Running – Text colour (hex)', '#00FFFF');
     await typeAndCommit('Running – Background / accent colour (hex)', '#220044');
     expect(preview('run').dataset).toMatchObject({ text: 'GO: sample_script', colour: '#00FFFF', bg: '#220044' });
     await typeAndCommit('Running – Text', '');
-    expect(preview('run').dataset.text).toBe('RUN: sample_script');
+    expect(preview('run').dataset.text).toBe('sample_script');
   });
 
   it('rejects an invalid colour without sending it', async () => {

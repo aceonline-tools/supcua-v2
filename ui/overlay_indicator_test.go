@@ -113,7 +113,7 @@ func TestPercentTextAndPhaseAndMonotonic(t *testing.T) {
 }
 
 func TestPresentPerStateLook(t *testing.T) {
-	st := model.OverlayStyle{Background: "#222222", TextColor: "#111111", IdleText: "WAIT", IdleTextColor: "#AABBCC", RunText: "GO", RunBackground: "#00FF00", RunProgress: model.OverlayProgressRing}.Resolve()
+	st := model.OverlayStyle{Background: "#222222", TextColor: "#111111", IdleText: model.StrPtr("WAIT"), IdleTextColor: "#AABBCC", RunText: model.StrPtr("GO"), RunBackground: "#00FF00", RunProgress: model.OverlayProgressRing}.Resolve()
 	run := status.Snapshot{GlobalActive: true, RunningScriptName: "my_script"}
 	ind := Indicator{Fraction: 0.5, Phase: 0.25}
 

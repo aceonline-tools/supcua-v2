@@ -234,10 +234,9 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	if win.SetTextColor(memDC, win.COLORREF(0x00FFFFFF)) == win.CLR_INVALID {
 		overlayLog.Failure("draw", "SetTextColor failed: %v", syscall.GetLastError())
 	}
-	textUTF16, err := syscall.UTF16FromString(text)
-	if err != nil || len(textUTF16) < 2 {
+	textUTF16, fallback := overlayTextUTF16(text)
+	if fallback {
 		overlayLog.Failure("text-fallback", "status text %q is not representable as UTF-16, drawing \"?\" instead", text)
-		textUTF16, _ = syscall.UTF16FromString("?")
 	}
 	var pctUTF16 []uint16
 	pctW := 0
@@ -252,7 +251,7 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	}
 	layout := layoutOverlay(w, h, req.Indicator.Mode, pctW)
 	textRect := win.RECT{Left: int32(layout.Text.Min.X), Top: 0, Right: int32(layout.Text.Max.X), Bottom: int32(h)}
-	if win.DrawTextEx(memDC, &textUTF16[0], int32(len(textUTF16)-1), &textRect,
+	if len(textUTF16) > 1 && win.DrawTextEx(memDC, &textUTF16[0], int32(len(textUTF16)-1), &textRect,
 		win.DT_CENTER|win.DT_VCENTER|win.DT_SINGLELINE|win.DT_END_ELLIPSIS|win.DT_NOPREFIX, nil) == 0 {
 		overlayLog.Failure("draw", "DrawTextEx failed: %v", syscall.GetLastError())
 	}
@@ -278,7 +277,7 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 	origin := win.POINT{}
 	size := win.SIZE{CX: int32(req.Size[0]), CY: int32(req.Size[1])}
 	dst := win.POINT{X: int32(req.Dst[0]), Y: int32(req.Dst[1])}
-	err = updateLayered(overlayWindow.windowHandle, memDC, &dst, &size, &origin, &blend)
+	err := updateLayered(overlayWindow.windowHandle, memDC, &dst, &size, &origin, &blend)
 	latency.Mark(latency.Present)
 	return err
 }

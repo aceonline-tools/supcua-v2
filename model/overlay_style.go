@@ -51,14 +51,15 @@ type OverlayStyle struct {
 	// Opacity is the whole-window opacity, floor 0.2; 0 = 200/255.
 	Opacity float64 `json:"opacity,omitempty"`
 
-	// Per-state look. Empty text/colours mean the defaults ("IDLE"/"RUN", the global colours, then
-	// the status colours); a per-state colour wins over the global one. DISABLED has no overrides.
-	IdleText       string `json:"idle_text,omitempty"`
-	IdleTextColor  string `json:"idle_text_color,omitempty"`
-	IdleBackground string `json:"idle_background,omitempty"`
-	RunText        string `json:"run_text,omitempty"`
-	RunTextColor   string `json:"run_text_color,omitempty"`
-	RunBackground  string `json:"run_background,omitempty"`
+	// Per-state look. An absent text key (nil) means the default ("IDLE"/"RUN"); a present empty
+	// string means no text. Empty colours mean the global colours, then the status colours; a
+	// per-state colour wins over the global one. DISABLED has no overrides.
+	IdleText       *string `json:"idle_text,omitempty"`
+	IdleTextColor  string  `json:"idle_text_color,omitempty"`
+	IdleBackground string  `json:"idle_background,omitempty"`
+	RunText        *string `json:"run_text,omitempty"`
+	RunTextColor   string  `json:"run_text_color,omitempty"`
+	RunBackground  string  `json:"run_background,omitempty"`
 	// RunHideName hides the running script's name (nil/false = shown, as before).
 	RunHideName bool `json:"run_hide_name,omitempty"`
 	// RunProgress is "" (off), "ring" or "percent".
@@ -103,6 +104,17 @@ func firstNonEmpty(a, b string) string {
 		return a
 	}
 	return b
+}
+
+// StrPtr returns a pointer to a copy of s, for the presence-carrying text fields.
+func StrPtr(s string) *string { return &s }
+
+// resolveOverlayText: nil (absent key) is the default, a present value is cleaned and may be empty.
+func resolveOverlayText(p *string, def string) string {
+	if p == nil {
+		return def
+	}
+	return cleanOverlayText(*p, "")
 }
 
 // cleanOverlayText drops control characters, trims, cuts to OverlayMaxTextRunes and falls back to def.
@@ -169,8 +181,8 @@ func (s OverlayStyle) Resolve() ResolvedOverlayStyle {
 	if !ValidHexColor(r.TextColor) {
 		r.TextColor = ""
 	}
-	r.IdleText = cleanOverlayText(s.IdleText, OverlayDefaultIdleText)
-	r.RunText = cleanOverlayText(s.RunText, OverlayDefaultRunText)
+	r.IdleText = resolveOverlayText(s.IdleText, OverlayDefaultIdleText)
+	r.RunText = resolveOverlayText(s.RunText, OverlayDefaultRunText)
 	r.IdleTextColor, r.IdleBackground = cleanOverlayColor(s.IdleTextColor), cleanOverlayColor(s.IdleBackground)
 	r.RunTextColor, r.RunBackground = cleanOverlayColor(s.RunTextColor), cleanOverlayColor(s.RunBackground)
 	r.RunShowName = !s.RunHideName
@@ -210,10 +222,10 @@ func (s OverlayStyle) Normalize() OverlayStyle {
 		out.Opacity = r.Opacity
 	}
 	if r.IdleText != OverlayDefaultIdleText {
-		out.IdleText = r.IdleText
+		out.IdleText = StrPtr(r.IdleText)
 	}
 	if r.RunText != OverlayDefaultRunText {
-		out.RunText = r.RunText
+		out.RunText = StrPtr(r.RunText)
 	}
 	out.IdleTextColor, out.IdleBackground = r.IdleTextColor, r.IdleBackground
 	out.RunTextColor, out.RunBackground = r.RunTextColor, r.RunBackground

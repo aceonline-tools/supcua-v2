@@ -15,7 +15,7 @@ export function previewLook(st: OverlayStyleDTO, state: PreviewState, scriptName
   if (state === 'disabled') return { text: OVERLAY_DISABLED_TEXT, colour: st.text_color || STATUS_COLOURS.disabled, background: st.background, progress: '' };
   if (state === 'running') {
     return {
-      text: st.run_show_name && scriptName !== '' ? `${st.run_text}: ${scriptName}` : st.run_text,
+      text: st.run_show_name && scriptName !== '' ? (st.run_text === '' ? scriptName : `${st.run_text}: ${scriptName}`) : st.run_text,
       colour: st.run_text_color || st.text_color || STATUS_COLOURS.running,
       background: st.run_background || st.background, progress: st.run_progress,
     };

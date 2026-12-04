@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"encoding/json"
 	"sync"
 	"testing"
 	"time"
@@ -107,11 +108,59 @@ func TestOverlayFollowsControllerPublish(t *testing.T) {
 }
 
 func TestPresentKeepsAmpersandsInUserText(t *testing.T) {
-	st := model.OverlayStyle{IdleText: "R&D", RunText: "A&&B"}.Resolve()
+	st := model.OverlayStyle{IdleText: model.StrPtr("R&D"), RunText: model.StrPtr("A&&B")}.Resolve()
 	if p := presentFor(status.Snapshot{GlobalActive: true}, st, 0, 0); p.Text != "R&D" {
 		t.Fatalf("idle text %q", p.Text)
 	}
 	if p := presentFor(status.Snapshot{GlobalActive: true, RunningScriptName: "x_y"}, st, 0, 0); p.Text != "A&&B: x_y" {
 		t.Fatalf("running text %q", p.Text)
+	}
+}
+
+func TestPresentEmptyIdleTextShowsNoTextButAbsentShowsDefault(t *testing.T) {
+	load := func(raw string) model.ResolvedOverlayStyle {
+		var s model.OverlayStyle
+		if err := json.Unmarshal([]byte(raw), &s); err != nil {
+			t.Fatal(err)
+		}
+		return s.Resolve()
+	}
+	idle := status.Snapshot{GlobalActive: true}
+	if p := presentFor(idle, load(`{"idle_text":""}`), 0, 0); p.Text != "" {
+		t.Fatalf("empty idle text must render nothing, got %q", p.Text)
+	}
+	if p := presentFor(idle, load(`{}`), 0, 0); p.Text != "IDLE" {
+		t.Fatalf("absent idle text must render the default, got %q", p.Text)
+	}
+	run := status.Snapshot{GlobalActive: true, RunningScriptName: "x_y"}
+	if p := presentFor(run, load(`{"run_text":"","run_hide_name":true}`), 0, 0); p.Text != "" {
+		t.Fatalf("empty run text must render nothing, got %q", p.Text)
+	}
+	if p := presentFor(run, load(`{"run_hide_name":true}`), 0, 0); p.Text != "RUN" {
+		t.Fatalf("absent run text must render the default, got %q", p.Text)
+	}
+}
+
+func TestOverlayTextUTF16EmptyIsValidAndNotAFallback(t *testing.T) {
+	if u, fb := overlayTextUTF16(""); fb || len(u) != 1 || u[0] != 0 {
+		t.Fatalf("empty text: %v fallback=%v", u, fb)
+	}
+	if u, fb := overlayTextUTF16("IDLE"); fb || len(u) != 5 {
+		t.Fatalf("plain text: %v fallback=%v", u, fb)
+	}
+	if u, fb := overlayTextUTF16("a\x00b"); !fb || len(u) != 2 || u[0] != '?' {
+		t.Fatalf("embedded NUL must fall back to ?: %v fallback=%v", u, fb)
+	}
+}
+
+func TestPresentEmptyRunTextWithNameShowsOnlyTheName(t *testing.T) {
+	st := model.OverlayStyle{RunText: model.StrPtr("")}.Resolve()
+	run := status.Snapshot{GlobalActive: true, RunningScriptName: "my_script"}
+	if p := presentFor(run, st, 0, 0); p.Text != "my_script" {
+		t.Fatalf("empty run text + name must be the bare name, got %q", p.Text)
+	}
+	st = model.OverlayStyle{}.Resolve()
+	if p := presentFor(run, st, 0, 0); p.Text != "RUN: my_script" {
+		t.Fatalf("default keeps the separator, got %q", p.Text)
 	}
 }

@@ -43,9 +43,9 @@ describe('previewLayout mirrors layoutOverlay (Go ui/overlay_indicator_test.go v
 
 describe('overlay text and colour validation', () => {
   it('cleans text like the backend', () => {
-    expect(cleanOverlayText('  ', 'RUN')).toBe('RUN');
-    expect(cleanOverlayText('a\u0000b\n', 'RUN')).toBe('ab');
-    expect([...cleanOverlayText('x'.repeat(40), 'RUN')]).toHaveLength(24);
+    expect(cleanOverlayText('  ')).toBe('');
+    expect(cleanOverlayText('a\u0000b\n')).toBe('ab');
+    expect([...cleanOverlayText('x'.repeat(40))]).toHaveLength(24);
   });
   it('rejects a malformed per-state colour or progress mode', () => {
     expect(validateOverlayStyle(st({ run_background: 'red' }))).toBe('run_background');
@@ -55,7 +55,7 @@ describe('overlay text and colour validation', () => {
     expect(validateOverlayStyle(st({ run_background: '#AABBCC', run_progress: 'percent' }))).toBe('');
   });
   it('clamps like the backend: blank text back to default, colours upper-cased', () => {
-    expect(clampOverlayStyle(st({ run_text: ' ', idle_background: '#aabbcc' }))).toMatchObject({ run_text: 'RUN', idle_background: '#AABBCC' });
+    expect(clampOverlayStyle(st({ run_text: ' ', idle_background: '#aabbcc' }))).toMatchObject({ run_text: '', idle_background: '#AABBCC' });
   });
 });
 
@@ -64,5 +64,21 @@ describe('native font approximation', () => {
     const m = await import('./overlayPreview');
     expect(m.NATIVE_PCT_WIDTH).toBe(39);
     expect(m.NATIVE_FONT_CSS).toContain('700 13px');
+  });
+});
+
+describe('an empty text field shows no text', () => {
+  it('cleanOverlayText keeps empty and blank as empty', () => {
+    expect(cleanOverlayText('')).toBe('');
+    expect(cleanOverlayText('  ')).toBe('');
+    expect(cleanOverlayText(' WAIT ')).toBe('WAIT');
+  });
+  it('clampOverlayStyle and the preview keep empty text empty, never-set keeps the default', () => {
+    const e = clampOverlayStyle(st({ idle_text: '', run_text: '', run_show_name: false }));
+    expect(e).toMatchObject({ idle_text: '', run_text: '' });
+    expect(previewLook(e, 'idle', 'x').text).toBe('');
+    expect(previewLook(e, 'running', 'x').text).toBe('');
+    expect(previewLook({ ...e, run_show_name: true }, 'running', 'x').text).toBe('x');
+    expect(previewLook(clampOverlayStyle(st()), 'idle', 'x').text).toBe('IDLE');
   });
 });
