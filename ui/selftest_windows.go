@@ -154,6 +154,7 @@ func (s *SelfTest) Run() {
 	}
 	_ = json.Unmarshal(r.V, &boot)
 	res.Step("JS->Go call returns value (getBootState)", boot.Mode == "main", "mode="+boot.Mode)
+	s.assertAdminIndicator()
 
 	paintsBefore := int64(0)
 	if w := s.Overlay.Window(); w != nil {

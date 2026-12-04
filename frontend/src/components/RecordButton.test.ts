@@ -318,3 +318,65 @@ describe('single-key Capture keeps first-key completion; status in the value box
     expect(hotkeyBtn().closest('.kc')!.querySelector('.rec-dot')).toBeNull();
   });
 });
+
+describe('pending row ownership', () => {
+  const row = { type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 50 };
+  const press = (el: Element) => el.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  let gates: Map<string, Promise<void>>;
+  beforeEach(() => {
+    gates = new Map();
+    const call = mock.call.bind(mock);
+    mock.call = async (m: string, p: unknown) => { const r = await call(m, p); await gates.get(m); return r; };
+  });
+  const hold = (m: string) => { let release!: () => void; gates.set(m, new Promise<void>((r) => (release = r))); return release; };
+
+  it('a fence for an older sequence start leaves a newer queued pending Key Down row alone', async () => {
+    await open(row);
+    const release = hold('capture.key.start');
+    await click(recBtn());
+    void store.editor.addKeyed('key_down');
+    await settle();
+    expect(store.editor.pendingKey).toBe('key_down');
+    press(q('.ea-head'));
+    await settle();
+    expect(store.editor.pendingKey).toBe('key_down');
+    expect(host.querySelector('.pending-row')).not.toBeNull();
+    gates.delete('capture.key.start'); release();
+    await settle(); await settle(); await settle();
+    mock.push('capture.key', { capture_id: mock.currentCaptureId, key: 'q' }); await settle(); await settle();
+    const actions = store.editor.script!.actions;
+    expect(actions.some((a) => a.type === 'key_down' && a.key === 'q')).toBe(true);
+    expect((actions.find((a) => a.type === 'key_press' && a.keys?.length === 2) as { keys: { key: string }[] }).keys.map((k) => k.key)).toEqual(['a', 'b']);
+  });
+
+  it('an editor reset drops the pending row so a later session cannot render it', async () => {
+    await store.editor.addKeyed('key_down'); await settle();
+    expect(host.querySelector('.pending-row')).not.toBeNull();
+    (store.editor as unknown as { onReset(id: string): void }).onReset(store.editor.sessionId!); await settle(); await settle();
+    expect(store.editor.pendingKey).toBeNull();
+    expect(store.editor.pendingKeys).toEqual([]);
+    expect(host.querySelector('.pending-row')).toBeNull();
+  });
+
+  it('an obsolete queued start (the session changed) drops its own pending row', async () => {
+    const release = hold('capture.hotkey.start');
+    void store.editor.startCapture('toggle');
+    await settle();
+    void store.editor.addKeyed('key_up');
+    await settle();
+    expect(store.editor.pendingKey).toBe('key_up');
+    (store.editor as unknown as { sessionId: string }).sessionId = 'another-session';
+    gates.delete('capture.hotkey.start'); release();
+    await settle(); await settle(); await settle();
+    expect(store.editor.pendingKey).toBeNull();
+    expect(host.querySelector('.pending-row')).toBeNull();
+  });
+
+  it('a failed capture start removes the pending row that owned it', async () => {
+    const call = mock.call.bind(mock);
+    mock.call = async (m: string, p: unknown) => { if (m === 'capture.key.start') throw new Error('start failed'); return call(m, p); };
+    await store.editor.addKeyed('key_up'); await settle(); await settle();
+    expect(store.editor.pendingKey).toBeNull();
+    expect(host.querySelector('.pending-row')).toBeNull();
+  });
+});

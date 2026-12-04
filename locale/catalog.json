@@ -2671,5 +2671,63 @@
   "scope": [
    "web"
   ]
+ },
+ "common.notSet": {
+  "en": "not set",
+  "vi": "chưa đặt",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.adminOn": {
+  "en": "Admin",
+  "vi": "Admin",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Admin is the same word in Vietnamese UI"
+ },
+ "main.adminOff": {
+  "en": "Not admin",
+  "vi": "Không có quyền admin",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.adminOnLabel": {
+  "en": "supcua is running as administrator",
+  "vi": "supcua đang chạy với quyền quản trị",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.adminOffLabel": {
+  "en": "supcua is not running as administrator",
+  "vi": "supcua không chạy với quyền quản trị",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.adminHintOn": {
+  "en": "Input also reaches games running as admin.",
+  "vi": "Gửi được cả vào game chạy bằng quyền admin.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.adminHintOff": {
+  "en": "Can't send input to a game running as admin (UIPI).",
+  "vi": "Không gửi được phím/chuột vào game chạy admin (UIPI).",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.keyDelayApart": {
+  "en": "{ms} ms apart",
+  "vi": "cách {ms} ms",
+  "scope": [
+   "web"
+  ]
  }
 }

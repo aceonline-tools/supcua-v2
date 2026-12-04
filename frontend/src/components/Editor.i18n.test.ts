@@ -62,7 +62,9 @@ it('covers every action, loop end, found-position, sequences and validation bran
   }
   i18n.set('vi');
   expect(describeEditorAction({ type: 'mouse_move', source: 'found' })).toContain('tìm được');
-  expect(describeEditorAction({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }, { key: 'b' }] })).toBe('Nhấn phím: ctrl+a → b');
+  expect(describeEditorAction({ type: 'key_press', keys: [{ key: 'a', mods: ['ctrl'] }, { key: 'b' }] })).toBe('Nhấn phím: ctrl+a → b · cách 50 ms');
+  expect(describeEditorAction({ type: 'key_press', keys: [{ key: 'a' }, { key: 'b' }], key_delay_ms: 0 })).toBe('Nhấn phím: a → b · cách 0 ms');
+  expect(describeEditorAction({ type: 'key_press', keys: [{ key: 'a' }], key_delay_ms: 70 })).toBe('Nhấn phím: a');
   expect(describeEditorAction({ type: 'key_down', key: 'a' })).toBe('Giữ phím: a');
   expect(describeEditorAction({ type: 'key_up', key: 'a' })).toBe('Nhả phím: a');
   expect(catalog['editor.keyDown'].vi).toBe('Giữ phím');

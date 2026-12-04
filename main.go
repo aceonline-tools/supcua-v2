@@ -21,6 +21,7 @@ import (
 	"github.com/yanmad27/supcua-v2/app"
 	"github.com/yanmad27/supcua-v2/app/status"
 	"github.com/yanmad27/supcua-v2/autoactive"
+	"github.com/yanmad27/supcua-v2/elevation"
 	"github.com/yanmad27/supcua-v2/bridge"
 	"github.com/yanmad27/supcua-v2/executor"
 	"github.com/yanmad27/supcua-v2/hotkey"
@@ -320,7 +321,7 @@ func main() {
 			return updater.CheckKind(cur)
 		}
 	}
-	host := &ui.Host{Offers: offers, Mode: "main", Macs: macs, Version: version.Version, RuntimeVersion: runtimeVersion, ExePath: executablePath}
+	host := &ui.Host{Offers: offers, Mode: "main", Macs: macs, Version: version.Version, RuntimeVersion: runtimeVersion, Elevated: elevation.Process(), ExePath: executablePath}
 
 	if !licensed {
 		host.Mode = "notLicensed"

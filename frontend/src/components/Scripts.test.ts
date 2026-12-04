@@ -58,3 +58,43 @@ describe('checkbox hit target', () => {
     expect(count('scripts.setEnabled')).toBe(0);
   });
 });
+
+describe('global card: admin status and the global hotkey', () => {
+  const admin = () => host.querySelector<HTMLElement>('[data-testid=admin-status]')!;
+  const hint = () => host.querySelector<HTMLElement>('[data-testid=admin-hint]')!;
+
+  it('shows "not admin" with a visible UIPI hint when the process is not elevated', () => {
+    expect(store.boot!.elevated).toBe(false);
+    expect(admin().dataset.elevated).toBe('false');
+    expect(admin().querySelector('.admin-state > span:not(.off)')!.textContent).toBe('Not admin');
+    expect(admin().getAttribute('aria-label')).toBe('supcua is not running as administrator');
+    expect([...admin().querySelectorAll('.admin-state > span')].filter((n) => n.getAttribute('aria-hidden') !== 'true').map((n) => n.textContent)).toEqual(['Not admin']);
+    expect(hint().textContent).toContain('admin');
+    expect(hint().textContent).toContain('UIPI');
+  });
+
+  it('shows "Admin" when the host reports elevation', async () => {
+    store.boot = { ...store.boot!, elevated: true };
+    await settle();
+    expect(admin().dataset.elevated).toBe('true');
+    expect(admin().querySelector('.admin-state > span:not(.off)')!.textContent).toBe('Admin');
+    expect(hint().textContent).not.toContain('UIPI');
+    expect(admin().querySelector('[data-icon=shield-check]')).not.toBeNull();
+  });
+
+  it('shows the global hotkey as keycaps next to the switch and follows Settings changes', async () => {
+    const gk = () => host.querySelector<HTMLElement>('[data-testid=global-hotkey]')!;
+    expect(gk().textContent).toContain('Global toggle');
+    expect(gk().querySelector('[data-keycaps]')!.getAttribute('data-keycaps')).toBe('rctrl');
+    expect(await store.updateSettings({ global_hotkey: 'Ctrl + Alt + F8' })).toEqual({ ok: true });
+    await settle();
+    expect(gk().querySelector('[data-keycaps]')!.getAttribute('data-keycaps')).toBe('ctrl + alt + f8');
+    expect(gk().querySelectorAll('kbd.keycap')).toHaveLength(3);
+  });
+
+  it('script hotkeys render as display-only keycaps, not buttons', () => {
+    const cell = host.querySelector('.tr.row kbd.keycap');
+    expect(cell).not.toBeNull();
+    expect(cell!.closest('button')).toBeNull();
+  });
+});

@@ -21,7 +21,6 @@
   <div class="spacer"></div>
   {#if !collapsed}
     <footer>
-      {t('main.globalToggle')} &nbsp; <kbd>{store.settings?.global_hotkey ?? ''}</kbd><br />
       supcua-v2 · {store.boot?.version ?? ''}
     </footer>
   {/if}

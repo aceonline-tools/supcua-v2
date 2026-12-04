@@ -47,7 +47,7 @@ export function defaultSeed(): MockSeed {
       overlay: { enabled: true, visible: true, draggable: false, x: 40, y: 40 },
       theme: 'dark', mouse_locked: false, keyboard_locked: false, auto_active: { enabled: true, process_name: 'game.exe' },
     },
-    boot: { mode: 'main', version: 'v1.0.28', macs: ['02:00:00:00:00:01'], runtimeVersion: '130.0.2849.80' },
+    boot: { mode: 'main', version: 'v1.0.28', macs: ['02:00:00:00:00:01'], runtimeVersion: '130.0.2849.80', elevated: false },
     collapsed: [],
   };
 }

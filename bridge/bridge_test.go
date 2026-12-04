@@ -717,6 +717,13 @@ func TestMiscHandlers(t *testing.T) {
 	if got := r.mustCall(t, "app.getBootState", ""); got["mode"] != "main" || got["macs"] == nil {
 		t.Errorf("boot = %v", got)
 	}
+	if got := r.mustCall(t, "app.getBootState", ""); got["elevated"] != false {
+		t.Errorf("elevated must default to false and always be present: %v", got)
+	}
+	r.host.elevated = true
+	if got := r.mustCall(t, "app.getBootState", ""); got["elevated"] != true {
+		t.Errorf("elevated = %v, want true", got["elevated"])
+	}
 	r.mustCall(t, "app.ready", "")
 	r.mustCall(t, "window.hide", "")
 	r.mustCall(t, "app.exit", "")

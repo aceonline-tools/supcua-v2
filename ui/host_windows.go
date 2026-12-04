@@ -21,6 +21,8 @@ type Host struct {
 	Macs           []string
 	Version        string
 	RuntimeVersion string
+	// Elevated is read once at startup (process token); the main window shows it, nothing acts on it.
+	Elevated bool
 	ExePath        string
 	// OnExit runs the ordered application shutdown on the UI thread.
 	OnExit func()
@@ -56,7 +58,7 @@ func (h *Host) BootInfo() bridge.BootState {
 	if macs == nil {
 		macs = []string{}
 	}
-	return bridge.BootState{Mode: h.Mode, Version: h.Version, Macs: macs, RuntimeVersion: h.RuntimeVersion}
+	return bridge.BootState{Mode: h.Mode, Version: h.Version, Macs: macs, RuntimeVersion: h.RuntimeVersion, Elevated: h.Elevated}
 }
 
 func (h *Host) RebindHotkey(kind string, hk model.Hotkey) error {

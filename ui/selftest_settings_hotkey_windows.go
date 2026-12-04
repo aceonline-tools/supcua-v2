@@ -42,7 +42,7 @@ func (s *SelfTest) settingsHotkeySuite() {
 	}
 	fieldID := map[string]string{"Global hotkey": "global_hotkey", "Capture hotkey": "capture_hotkey", "Overlay hotkey": "overlay_hotkey"}
 	field := func(label string) string {
-		return strings.TrimSpace(str("hk-field", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');if(!b)return "";return b.closest('.hk-rec').querySelector('.hk-rec-value').textContent})()`))
+		return strings.TrimSpace(str("hk-field", `(function(){var b=document.querySelector('button[data-testid="capture-`+fieldID[label]+`"]');if(!b)return "";return (function(e){var k=e.querySelector('[data-keycaps]');return k?k.getAttribute('data-keycaps'):e.textContent})(b.closest('.hk-rec').querySelector('.hk-rec-value'))})()`))
 	}
 	saved := func(key string) string {
 		return str("hk-saved", `(async function(){return (await __st.call('settings.get')).`+key+`})()`)

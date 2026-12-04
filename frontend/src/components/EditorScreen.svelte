@@ -9,7 +9,10 @@
   import { gapAt, dropIndex, scrollStep } from '../lib/reorder';
   import GroupCombobox from './GroupCombobox.svelte';
   import KeyCapture from './KeyCapture.svelte';
-  import { formatHotkey } from '../lib/format';
+  import { strokesOfHotkey, strokesOfKey, strokesOfSequence } from '../lib/keycaps';
+  import { keyDelayText } from '../lib/format';
+  import { sequenceOf } from '../lib/keySequence';
+  import Keycaps from './Keycaps.svelte';
   import ActionInline from './ActionInline.svelte';
   import RawEditorDialog from './RawEditorDialog.svelte';
   import ConflictDialog from './ConflictDialog.svelte';
@@ -73,6 +76,8 @@
     stack.forEach((st) => { out[st].blk = 'start'; });
     return out;
   });
+  const keyPrefix = (type: string) => i18n.lang && (type === 'key_press' ? t('editor.actionKeyPress', { keys: '' }) : type === 'key_down' ? t('editor.actionKeyDown', { key: '' }) : t('editor.actionKeyUp', { key: '' })).trim();
+  const KEYED: Record<string, boolean> = { key_press: true, key_down: true, key_up: true };
   const rowLabel = (i: number) => i18n.lang && (ed.labels[i] ?? sc?.actions[i].type ?? '');
 
   let menuOpen = $state<string | null>(null);
@@ -93,7 +98,7 @@
   // What the one-line cells cut is recomputed whenever the selection, text or any size changes.
   function measureCuts() {
     if ('measure' in document.documentElement.dataset) return; // the host's size measurement is untouched by this bookkeeping
-    const cut = listEl?.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip, .action-row.selected .ea-seq');
+    const cut = listEl?.querySelector<HTMLElement>('.action-row.selected .ea-cell > .ellip, .action-row.selected .ea-cell .kcs, .action-row.selected .ea-seq');
     cutLabel = isCut(cut) && ed.selected >= 0 ? rowLabel(ed.selected) : '';
     void tick().then(() => { noteCut = isCut(footEl?.querySelector('.ea-note:not(.save-toast), .ea-note .save-reason')); if (!noteCut) fullOpen = false; });
   }
@@ -119,6 +124,7 @@
     ro.observe(listEl); ro.observe(footEl);
     return () => ro.disconnect();
   });
+  $effect(() => { if (ed.pendingKey && listEl) queueMicrotask(() => listEl?.querySelector('.pending-row')?.scrollIntoView?.({ block: 'nearest' })); });
   $effect(() => { void ed.selected; if (listEl) queueMicrotask(() => listEl?.querySelector('.action-row.selected')?.scrollIntoView?.({ block: 'nearest' })); });
 
   async function add(item: Item) {
@@ -170,6 +176,7 @@
   function onWinDown(e: PointerEvent) {
     const el = e.target as Element;
     if (menuOpen && !el.closest('.ea-menu-wrap')) menuOpen = null;
+    if (ed.pendingKey && ed.pendingKey !== 'key_press' && ed.capturing === 'key' && !el.closest('.pending-row')) void ed.cancelCapture();
     if (fullOpen && !el.closest('.ea-pop,.ea-showall')) fullOpen = false;
   }
 
@@ -249,6 +256,27 @@
 
 <svelte:window {onkeydown} onpointerdown={onWinDown} />
 
+{#snippet pendingRow()}
+  {@const ptype = ed.pendingKey!}
+  {@const recording = ed.capturing === 'keys' || ed.capturing === 'key'}
+  <div class="action-row selected pending-row" role="option" aria-selected="true" tabindex="-1" data-pending={ptype}>
+    <span class="grip" aria-hidden="true"><Icon name="grip-vertical" size={14} /></span>
+    <span class="num">{num(ed.pendingAt)}</span>
+    <Icon name={ICONS[ptype]} size={16} />
+    <span class="ea-cell">
+      <div class="ea-inline" role="group" aria-label={TYPE_LABEL[ptype]}>
+        <span class="ea-type">{TYPE_LABEL[ptype]}</span>
+        {#if ptype === 'key_press'}
+          <span class="ea-pseq"><Keycaps strokes={strokesOfSequence(ed.pendingKeys)} placeholder={t('common.notSet')} /></span>
+          <button type="button" class="hk-rec-btn ea-rec" aria-label={t('editor.saveRecordingAria')} disabled={!ed.pendingKeys.length} onclick={() => void ed.finishRecording()}><Icon name="check" size={14} />{t('editor.saveRecording')}</button>
+        {/if}
+        <span class="ea-recstat" class:off={!recording} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
+      </div>
+    </span>
+    <span class="ea-btns"></span>
+  </div>
+{/snippet}
+
 {#if sc}
   <main class="editor-main ea" id="editor-root">
     <div class="ea-body">
@@ -259,18 +287,16 @@
         <input id="ed-name" class="input ea-name" aria-label={stripColon(t('editor.name'))} placeholder={stripColon(t('editor.name'))} bind:value={sc.name} oninput={() => ed.markDirty()} />
         <label class="lbl" for="ed-group">{stripColon(t('editor.group'))}</label>
         <div class="ea-group"><GroupCombobox id="ed-group" bind:value={sc.group} options={groupNames} onchange={() => ed.markDirty()} /></div>
+        <label class="ea-en" for="ed-enabled" id="ed-enabled-label">{enabledLabel}</label>
+        <Toggle id="ed-enabled" labelledby="ed-enabled-label" checked={sc.enabled} label={enabledLabel} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} />
       </div>
-      <div class="ea-row">
+      <div class="ea-opts">
         <span class="lbl" id="rm">{stripColon(t('editor.runMode'))}</span>
         <div class="radio-line" role="radiogroup" aria-labelledby="rm">
           <label><input type="radio" value="once" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runOnce')}</label>
           <label><input type="radio" value="infinite" bind:group={sc.run_mode} onchange={() => ed.markDirty()} /> {t('main.runInfinite')}</label>
         </div>
-        <span class="spacer"></span>
-        <label class="ea-en" for="ed-enabled" id="ed-enabled-label">{enabledLabel}</label>
-        <Toggle id="ed-enabled" labelledby="ed-enabled-label" checked={sc.enabled} label={enabledLabel} onchange={(value) => { sc.enabled = value; ed.markDirty(); }} />
-      </div>
-      <div class="ea-row">
+        <span></span>
         <span class="lbl" id="hm">{stripColon(t('editor.hotkeyMode'))}</span>
         <div class="radio-line" role="radiogroup" aria-labelledby="hm">
           <label><input type="radio" value="toggle" bind:group={sc.hotkey_mode} onchange={() => ed.markDirty()} /> {t('main.hotkeyToggle')}</label>
@@ -278,14 +304,14 @@
         </div>
         <div class="ea-keys" class:sep={sc.hotkey_mode === 'separate'} title={t('editor.captureHint')}>
           {#if sc.hotkey_mode === 'toggle'}
-            <KeyCapture label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" display={hk('toggle') ? formatHotkey(hk('toggle')) : ''} capturing={ed.capturing === 'toggle'}
+            <KeyCapture label={t('editor.saveToggleHotkey')} testId="editor-hotkey-toggle" strokes={strokesOfHotkey(hk('toggle'))} placeholder={t('common.notSet')} capturing={ed.capturing === 'toggle'}
               onstart={() => ed.startCapture('toggle')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('toggle')} />
           {:else}
             <span class="lbl">{stripColon(t('editor.start'))}</span>
-            <KeyCapture short label={t('editor.saveStartHotkey')} testId="editor-hotkey-start" display={hk('start') ? formatHotkey(hk('start')) : ''} capturing={ed.capturing === 'start'}
+            <KeyCapture short label={t('editor.saveStartHotkey')} testId="editor-hotkey-start" strokes={strokesOfHotkey(hk('start'))} placeholder={t('common.notSet')} capturing={ed.capturing === 'start'}
               onstart={() => ed.startCapture('start')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('start')} />
             <span class="lbl">{stripColon(t('editor.stop'))}</span>
-            <KeyCapture short label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" display={hk('stop') ? formatHotkey(hk('stop')) : ''} capturing={ed.capturing === 'stop'}
+            <KeyCapture short label={t('editor.saveStopHotkey')} testId="editor-hotkey-stop" strokes={strokesOfHotkey(hk('stop'))} placeholder={t('common.notSet')} capturing={ed.capturing === 'stop'}
               onstart={() => ed.startCapture('stop')} oncancel={() => ed.cancelCapture()} onclear={() => ed.clearHotkey('stop')} />
           {/if}
         </div>
@@ -311,6 +337,7 @@
       </div>
       <div class="list" class:dragging={drag !== null} class:empty={sc.actions.length === 0} role="listbox" aria-label={t('editor.actions')} tabindex="-1" bind:this={listEl} onkeydown={onListKey}>
         {#each sc.actions as a, i (i)}
+          {#if ed.pendingKey && ed.pendingAt === i}{@render pendingRow()}{/if}
           {@const sel = ed.selected === i}
           <div class="action-row" class:selected={sel} role="option" aria-selected={sel} tabindex={sel || (ed.selected < 0 && i === 0) ? 0 : -1} data-index={i} class:blk={blocks[i].blk !== ''} data-blk={blocks[i].blk} style:--depth={blocks[i].depth}
             onclick={(e) => { if (!(e.target as Element).closest('.grip,.ea-btns')) ed.selectAction(i); }}
@@ -321,16 +348,19 @@
             <span class="ea-cell">
               {#if sel && ed.actionDialog}
                 <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} />
+              {:else if KEYED[a.type]}
+                <span class="ea-ktype">{keyPrefix(a.type)}</span><Keycaps strokes={a.type === 'key_press' ? strokesOfSequence(sequenceOf(a)) : strokesOfKey(a.key)} placeholder={t('common.notSet')} />{#if a.type === 'key_press' && sequenceOf(a).length > 1}<span class="ea-ksuf"> · {keyDelayText(a)}</span>{/if}
               {:else}<span class="ellip" title={rowLabel(i)}>{rowLabel(i)}</span>{/if}
             </span>
             <span class="ea-btns">
               <button type="button" tabindex={sel ? 0 : -1} aria-label={t('editor.up')} title={t('editor.moveUpRow')} disabled={i === 0} onclick={() => { ed.selectAction(i); void moveBy(-1); }}><Icon name="arrow-up" size={14} /></button>
               <button type="button" tabindex={sel ? 0 : -1} aria-label={t('editor.down')} title={t('editor.moveDownRow')} disabled={i >= sc.actions.length - 1} onclick={() => { ed.selectAction(i); void moveBy(1); }}><Icon name="arrow-down" size={14} /></button>
-              <button type="button" tabindex={sel ? 0 : -1} aria-label={t('common.delete')} title={t('editor.deleteRow')} onclick={() => { ed.selectAction(i); void del(); }}><Icon name="trash-2" size={14} /></button>
+              <button type="button" tabindex={sel ? 0 : -1} class="del" aria-label={t('common.delete')} title={t('editor.deleteRow')} onclick={() => { ed.selectAction(i); void del(); }}><Icon name="trash-2" size={14} /></button>
             </span>
           </div>
         {/each}
-        {#if sc.actions.length === 0}<div class="ea-empty muted">{t('editor.listEmpty')}</div>{/if}
+        {#if ed.pendingKey && ed.pendingAt >= sc.actions.length}{@render pendingRow()}{/if}
+        {#if sc.actions.length === 0 && !ed.pendingKey}<div class="ea-empty muted">{t('editor.listEmpty')}</div>{/if}
         {#if indicatorTop !== null}<div class="drop-line" style="top:{indicatorTop}px"></div>{/if}
       </div>
     </section>

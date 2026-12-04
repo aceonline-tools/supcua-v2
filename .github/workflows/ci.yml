@@ -220,6 +220,19 @@ jobs:
             }
           }
           exit $fail
+      - name: Admin indicator matches the runner's real elevation
+        shell: pwsh
+        run: |
+          $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+          $want = if ($admin) { "true" } else { "false" }
+          $fail = 0
+          foreach ($v in "plain","garble") {
+            $r = Get-Content -Raw "out/results/$v-selftest.json" | ConvertFrom-Json
+            $s = $r.steps | Where-Object { $_.name -eq "main window admin indicator matches the process token elevation" }
+            if (-not $s -or -not $s.ok -or $s.detail -notmatch "want elevated=$want ") { Write-Host "::error::$v admin indicator step missing/failed or disagrees with runner elevation=$want : $($s | ConvertTo-Json -Compress)"; $fail = 1 }
+            else { Write-Host "$v admin indicator OK (runner elevated=$want)" }
+          }
+          exit $fail
       - name: Production-sequence self-test (plain + garble, fixture data, hotkeys via SendInput)
         shell: pwsh
         run: |

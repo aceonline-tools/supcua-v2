@@ -72,6 +72,7 @@ type BootState struct {
 	Version        string   `json:"version"`
 	Macs           []string `json:"macs"`
 	RuntimeVersion string   `json:"runtimeVersion"`
+	Elevated       bool     `json:"elevated"`
 }
 
 type SettingsDTO struct {
