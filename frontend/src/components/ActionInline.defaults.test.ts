@@ -68,4 +68,45 @@ describe('remembered defaults apply to new actions only', () => {
   });
 });
 
+describe('a 0 ms between-keys delay is kept', () => {
+  const multi = () => ({ type: 'key_press', keys: [{ key: 'b' }, { key: 'b' }, { key: 'enter' }, { key: 'i' }] });
+  async function setDelay(v: string) {
+    const input = q<HTMLInputElement>('.ea-inline input[type=number]');
+    input.focus();
+    input.value = v;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await settle();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    await settle();
+    input.blur();
+    await settle();
+  }
+
+  it.each([[{}], [{ key_delay_ms: 50 }]])('stays 0 in the store and the collapsed row after blur (%j)', async (extra) => {
+    await select({ ...multi(), ...extra });
+    await setDelay('0');
+    expect($state_snapshot(store.editor.script!.actions[3]).key_delay_ms).toBe(0);
+    expect(q<HTMLInputElement>('.ea-inline input[type=number]').value).toBe('0');
+    store.editor.selectAction(0);
+    await settle();
+    expect($state_snapshot(store.editor.script!.actions[3]).key_delay_ms).toBe(0);
+    const suffixes = [...host.querySelectorAll('.ea-ksuf')].map((n) => n.textContent ?? '');
+    expect(suffixes).toHaveLength(1);
+    expect(suffixes[0]).toMatch(/(^|\D)0 ms/);
+    expect(suffixes[0]).not.toMatch(/50/);
+  });
+
+  it('survives save and reopen of the editor', async () => {
+    await select(multi());
+    await setDelay('0');
+    await store.editor.guard();
+    await settle();
+    expect(mock.calls.some((c) => c.method === 'editor.save')).toBe(true);
+    expect(store.editor.defaults.key_delay_ms).toBe(0);
+    const reopened = await editorStore(mock, 's3');
+    const action = reopened.editor.script!.actions[3] as { key_delay_ms?: number };
+    expect(action.key_delay_ms).toBe(0);
+  });
+});
+
 const $state_snapshot = (v: unknown) => JSON.parse(JSON.stringify(v));

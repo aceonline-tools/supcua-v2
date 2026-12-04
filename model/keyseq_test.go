@@ -18,6 +18,7 @@ func marshal(t *testing.T, a Action) string {
 
 func TestKeyPressEncoding(t *testing.T) {
 	d := 80
+	zero := 0
 	cases := map[string]struct {
 		in   Action
 		want string
@@ -26,6 +27,7 @@ func TestKeyPressEncoding(t *testing.T) {
 		"single":      {Action{Type: ActionKeyPress, Keys: []KeyStroke{{Key: "a"}}}, `{"type":"key_press","key":"a"}`},
 		"single+mods": {Action{Type: ActionKeyPress, Keys: []KeyStroke{{Key: "a", Mods: []string{"ctrl"}}}}, `{"type":"key_press","keys":[{"key":"a","mods":["ctrl"]}]}`},
 		"multi":       {Action{Type: ActionKeyPress, Keys: []KeyStroke{{Key: "a"}, {Key: "b"}}, KeyDelayMs: &d}, `{"type":"key_press","keys":[{"key":"a"},{"key":"b"}],"key_delay_ms":80}`},
+		"zero delay":  {Action{Type: ActionKeyPress, Keys: []KeyStroke{{Key: "a"}, {Key: "b"}}, KeyDelayMs: &zero}, `{"type":"key_press","keys":[{"key":"a"},{"key":"b"}],"key_delay_ms":0}`},
 		"both":        {Action{Type: ActionKeyPress, Key: "x", Keys: []KeyStroke{{Key: "a"}, {Key: "b"}}}, `{"type":"key_press","keys":[{"key":"a"},{"key":"b"}]}`},
 	}
 	for name, c := range cases {

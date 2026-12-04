@@ -197,3 +197,12 @@ func TestKeySeq_DiskLoadedValuesAreChecked(t *testing.T) {
 		t.Fatalf("delay not clamped to 5s: %v", sim.log())
 	}
 }
+
+func TestKeySeq_ZeroDelayAddsNoPauseBetweenKeys(t *testing.T) {
+	sim := &fakeSim{}
+	recordSleeps(t, sim)
+	if err := run(t, sim, nil, once(seqAction(intv(0), ks("a"), ks("b")))); err != nil {
+		t.Fatal(err)
+	}
+	eq(t, strip(sim.log()), []string{"kd:a", "sleep:1ms", "ku:a", "kd:b", "sleep:1ms", "ku:b"})
+}
