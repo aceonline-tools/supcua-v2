@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Proves `release.sh` builds the exe and makes no publish call:
 # git, gh, aws and curl are shadowed by stubs that log and fail.
-# Usage: scripts/test-release-build-only.sh [--plain]
+# Usage: scripts/test-release-build-only.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tray_stress:
-        description: "Repeat 50 native menu clicks in en and vi, plain and garble"
+        description: "Repeat 50 native menu clicks in en and vi"
         type: boolean
         default: false
       stress:
@@ -126,12 +126,12 @@ jobs:
           node-version: "26"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install rsrc (job-local GOBIN)
+      - name: Install go-winres (job-local GOBIN)
         run: |
-          GOBIN="$RUNNER_TEMP/tools" go install github.com/akavel/rsrc@v0.10.2
+          GOBIN="$RUNNER_TEMP/tools" go install github.com/tc-hib/go-winres@v0.3.3
           echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
       - name: release.sh makes no publish call
-        run: scripts/test-release-build-only.sh --plain
+        run: scripts/test-release-build-only.sh
 
   release-build:
     runs-on: windows-latest
@@ -172,25 +172,21 @@ jobs:
           node-version: "26"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Install garble and rsrc (job-local GOBIN)
+      - name: Install go-winres (job-local GOBIN)
         run: |
           set -euo pipefail
           export GOBIN="$RUNNER_TEMP/selftest-tools"
-          go install mvdan.cc/garble@v0.15.0
-          go install github.com/akavel/rsrc@v0.10.2
+          go install github.com/tc-hib/go-winres@v0.3.3
           echo "$GOBIN" >> "$GITHUB_PATH"
-      - name: Build plain and garble exes
-        run: |
-          set -euo pipefail
-          scripts/build.sh --plain --version 0.0.0-selftest --out out/plain
-          scripts/build.sh --version 0.0.0-selftest --out out/garble
-      - name: Self-tests (plain + garble, both modes)
+      - name: Build the release exe (same scripts/build.sh invocation as the release action)
+        run: scripts/build.sh --version 0.0.0-selftest --out out/release
+      - name: Self-tests (release exe, both modes)
         shell: pwsh
         run: |
           $fail = 0
           $results = Join-Path $PWD "out/results"
           New-Item -ItemType Directory -Force -Path $results | Out-Null
-          foreach ($v in "plain","garble") {
+          foreach ($v in "release") {
             foreach ($mode in "-selftest","-selftest-noruntime") {
               $name = $mode.TrimStart('-')
               $exe = Join-Path $PWD "out/$v/supcua-v2.exe"
@@ -226,14 +222,14 @@ jobs:
           $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
           $want = if ($admin) { "true" } else { "false" }
           $fail = 0
-          foreach ($v in "plain","garble") {
+          foreach ($v in "release") {
             $r = Get-Content -Raw "out/results/$v-selftest.json" | ConvertFrom-Json
             $s = $r.steps | Where-Object { $_.name -eq "main window admin indicator matches the process token elevation" }
             if (-not $s -or -not $s.ok -or $s.detail -notmatch "want elevated=$want ") { Write-Host "::error::$v admin indicator step missing/failed or disagrees with runner elevation=$want : $($s | ConvertTo-Json -Compress)"; $fail = 1 }
             else { Write-Host "$v admin indicator OK (runner elevated=$want)" }
           }
           exit $fail
-      - name: Production-sequence self-test (plain + garble, fixture data, hotkeys via SendInput)
+      - name: Production-sequence self-test (release exe, fixture data, hotkeys via SendInput)
         shell: pwsh
         run: |
           $fail = 0
@@ -242,7 +238,7 @@ jobs:
           $required = @("config loaded", "bridge ready", "webview created and shown", "tray done",
             "hotkey listener started", "fixed hotkeys registered (2,", "script hotkeys set", "auto-active started",
             "entering Run", "first navigation completed success=true", "app.ready received", "frontend mounted", "hotkey fired")
-          foreach ($v in "plain","garble") {
+          foreach ($v in "release") {
             $dir = Join-Path $PWD "out/$v"
             $log = Join-Path $dir "supcua-v2.log"
             Remove-Item -LiteralPath $log -ErrorAction SilentlyContinue
@@ -292,7 +288,7 @@ jobs:
       - name: Vietnamese production self-test (native live switch, dialogs, fonts, retained callbacks)
         shell: pwsh
         run: |
-          $dir = Join-Path $PWD "out/plain"
+          $dir = Join-Path $PWD "out/release"
           $fixture = Join-Path $PWD "testdata/prod-fixture"
           $env:SUPCUA_EDITOR_SHOTS = Join-Path $PWD "out/editor-window-shots/plain-vi"
           $env:SUPCUA_OVERLAY_SHOTS = Join-Path $PWD "out/overlay-shots/plain-vi"
@@ -308,7 +304,7 @@ jobs:
       - name: Fresh-profile default language (no -lang; main, loader, tray and config)
         shell: pwsh
         run: |
-          $dir = Join-Path $PWD "out/plain"
+          $dir = Join-Path $PWD "out/release"
           $p = Start-Process -FilePath (Join-Path $dir "supcua-v2.exe") -ArgumentList "-selftest-default-language","-label","plain-default-vi" -PassThru
           if (-not $p.WaitForExit(60000)) { $p.Kill($true); throw "Fresh-profile language selftest timed out" }
           $j = Join-Path $dir "supcua-v2.exe.selftest-default-language.json"
@@ -318,10 +314,10 @@ jobs:
           $steps = @($r.steps | Where-Object { $_.name -like "fresh profile:*" })
           $steps | Format-Table name,ok,detail -Wrap
           if ($p.ExitCode -ne 0 -or -not $r.pass -or $steps.Count -ne 5 -or @($steps | Where-Object { -not $_.ok }).Count -gt 0) { throw "Fresh-profile Vietnamese default failed or incomplete" }
-      - name: Production start without flags (garble; unlicensed runner must render the licence screen)
+      - name: Production start without flags (release exe; unlicensed runner must render the licence screen)
         shell: pwsh
         run: |
-          $dir = Join-Path $PWD "out/garble"
+          $dir = Join-Path $PWD "out/release"
           $log = Join-Path $dir "supcua-v2.log"
           Remove-Item -LiteralPath $log -ErrorAction SilentlyContinue
           $p = Start-Process -FilePath (Join-Path $dir "supcua-v2.exe") -PassThru
@@ -367,7 +363,7 @@ jobs:
           $exited = $p.HasExited
           if (-not $exited) { $p.Kill($true) }
           New-Item -ItemType Directory -Force -Path out/results | Out-Null
-          Set-Content -LiteralPath out/results/garble-noflags.log -Value ($text + "`n" + $paint)
+          Set-Content -LiteralPath out/results/release-noflags.log -Value ($text + "`n" + $paint)
           Write-Host $text
           $fail = 0
           if ($exited) { Write-Host "::error::app exited early (code $($p.ExitCode))"; $fail = 1 }
@@ -376,11 +372,11 @@ jobs:
           }
           if ($distinct -lt 4) { Write-Host "::error::no-flags window client area is blank (white surface): $paint"; $fail = 1 }
           exit $fail
-      - name: Startup loader evidence (production start, garble; themed loader frames, then hand-off)
+      - name: Startup loader evidence (production start, release exe; themed loader frames, then hand-off)
         id: loader-evidence
         shell: pwsh
         run: |
-          $dir = Join-Path $PWD "out/garble"
+          $dir = Join-Path $PWD "out/release"
           $log = Join-Path $dir "supcua-v2.log"
           $shots = Join-Path $PWD "out/loader-shots"
           New-Item -ItemType Directory -Force -Path $shots | Out-Null

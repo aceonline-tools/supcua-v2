@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 # Single build path for supcua-v2.exe, shared by release.sh, CI and the
-# release-build action: frontend -> ui/webview/assets/dist -> rsrc -> go/garble.
+# release-build action: frontend -> ui/webview/assets/dist -> go-winres -> go build.
 # Never tags, pushes or uploads, and never calls git.
 #
 # Usage: scripts/build.sh [--plain] [--version X] [--out DIR]
-#   --plain      plain `go build` instead of `garble -literals build`
-#   --version X  value for version.Version (default: dev)
+#   --plain      accepted and ignored (the build is always plain)
+#   --version X  value for version.Version and the exe VERSIONINFO (default: dev)
 #   --out DIR    output directory (default: repository root)
 # Env: BUILD_ROOT overrides the repository root (used by the composite action).
+#
+# VERSIONINFO (winres/winres.json carries the static fields): FileVersion and
+# ProductVersion strings are the full --version value. The numeric fixed
+# FILEVERSION/PRODUCTVERSION is X.Y.Z.0 from the leading numeric X.Y.Z of the
+# version (1.12.3 -> 1.12.3.0, 0.0.0-ci.abc -> 0.0.0.0, 1.2.3-rc.1 -> 1.2.3.0)
+# and 0.0.0.0 when the version does not start with X.Y.Z (dev, 0.0.0-test -> 0.0.0.0).
 set -euo pipefail
 
 MODULE="github.com/yanmad27/supcua-v2"
@@ -16,15 +22,14 @@ EXE="supcua-v2.exe"
 die() { echo "build.sh: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "$1 not found in PATH${2:+ ($2)}"; }
 
-PLAIN=0
 VERSION=dev
 OUT=
 while [ $# -gt 0 ]; do
   case "$1" in
-    --plain) PLAIN=1; shift ;;
+    --plain) shift ;;
     --version) [ $# -ge 2 ] || die "--version needs a value"; VERSION="$2"; shift 2 ;;
     --out) [ $# -ge 2 ] || die "--out needs a value"; OUT="$2"; shift 2 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -43,20 +48,22 @@ if command -v go1.25.0 >/dev/null 2>&1; then
 fi
 
 need go
-need rsrc
-[ "$PLAIN" = 1 ] || need garble "go install mvdan.cc/garble@v0.15.0"
+need go-winres "go install github.com/tc-hib/go-winres@v0.3.3"
 
 DIST="ui/webview/assets/dist"
 BACKUP="$(mktemp -d)"
+SYSO=rsrc_windows_amd64.syso
+WINRES_JSON=winres/winres.gen.json
 SYSO_CREATED=0
-[ -e rsrc.syso ] || SYSO_CREATED=1
+[ -e "$SYSO" ] || SYSO_CREATED=1
 cp -Rp "$DIST/." "$BACKUP/"
 cleanup() {
   rm -rf "$DIST"
   mkdir -p "$DIST"
   cp -Rp "$BACKUP/." "$DIST/"
   rm -rf "$BACKUP"
-  [ "$SYSO_CREATED" = 0 ] || rm -f rsrc.syso
+  rm -f "$WINRES_JSON"
+  [ "$SYSO_CREATED" = 0 ] || rm -f "$SYSO"
 }
 trap cleanup EXIT
 
@@ -74,18 +81,17 @@ else
   echo "==> No frontend/ directory; building with the placeholder UI"
 fi
 
-echo "==> Generating icon resource..."
-rsrc -ico app.ico -manifest main.manifest -o rsrc.syso
+NUMVER=0.0.0.0
+if [[ "$VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+)([^0-9].*)?$ ]]; then NUMVER="${BASH_REMATCH[1]}.0"; fi
+echo "==> Generating icon, manifest and VERSIONINFO resource ($VERSION, fixed $NUMVER)..."
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@NUMVER@/$NUMVER/g" winres/winres.tmpl.json > "$WINRES_JSON"
+go-winres make --in "$WINRES_JSON" --arch amd64 --out rsrc
 
-export GOOS=windows GOARCH=amd64 GOGARBLE="$MODULE"
+export GOOS=windows GOARCH=amd64
 LDFLAGS="-H windowsgui -s -w -X $MODULE/version.Version=$VERSION"
 
-echo "==> Building $EXE (version $VERSION, $([ "$PLAIN" = 1 ] && echo plain || echo garble)) with $(go version)"
-if [ "$PLAIN" = 1 ]; then
-  go build -buildvcs=false -trimpath -ldflags="$LDFLAGS" -o "$OUT/$EXE" .
-else
-  garble -literals build -buildvcs=false -trimpath -ldflags="$LDFLAGS" -o "$OUT/$EXE" .
-fi
+echo "==> Building $EXE (version $VERSION) with $(go version)"
+go build -buildvcs=false -trimpath -ldflags="$LDFLAGS" -o "$OUT/$EXE" .
 
 if command -v sha256sum >/dev/null 2>&1; then HASH="$(sha256sum "$OUT/$EXE")"; else HASH="$(shasum -a 256 "$OUT/$EXE")"; fi
 echo "==> Built $OUT/$EXE ($(wc -c < "$OUT/$EXE" | tr -d ' ') bytes)"

@@ -81,17 +81,16 @@ Scripts are stored as JSON files in the `scripts/` directory. Each script contai
 
 ### Prerequisites
 
-- Go 1.25.x (required for garble compatibility)
+- Go 1.25.x
 - Node.js 26.x and npm (builds the `frontend/` UI embedded in the exe)
 - Microsoft Edge WebView2 Runtime to run the app (preinstalled on Windows 11)
-- [garble](https://github.com/burrowers/garble) — `go install mvdan.cc/garble@latest`
-- [rsrc](https://github.com/akavel/rsrc) — `go install github.com/akavel/rsrc@latest`
+- [go-winres](https://github.com/tc-hib/go-winres) — `go install github.com/tc-hib/go-winres@v0.3.3` (icon, manifest and VERSIONINFO)
 
 ### Local build
 
 ```bash
-scripts/build.sh --version dev          # frontend + rsrc + garble -literals -> ./supcua-v2.exe
-scripts/build.sh --plain --out /tmp/x   # plain go build, no garble
+scripts/build.sh --version dev          # frontend + go-winres + go build -> ./supcua-v2.exe
+scripts/build.sh --version 1.2.3 --out /tmp/x
 ```
 
 `scripts/build.sh` copies `frontend/dist` into `ui/webview/assets/dist` for the build only and restores the committed placeholder afterwards.
@@ -101,8 +100,6 @@ scripts/build.sh --plain --out /tmp/x   # plain go build, no garble
 Releases are made by release-please: merge Conventional Commits into `main`, merge the release PR it opens, and CI tags `vX.Y.Z`, creates the GitHub Release and attaches `supcua-v2.exe`. If the build or upload failed, re-run Actions → release-please → Run workflow with `tag` set to the existing tag. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 `bash release.sh [version]` only builds `supcua-v2.exe` locally.
-
-> **Note:** garble is scoped to `github.com/yanmad27/supcua-v2` only. The `walk` UI library is excluded from obfuscation because it uses reflection internally.
 
 ## Updating from v1.0.28 or older
 
