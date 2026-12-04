@@ -78,6 +78,7 @@ describe('an empty text field shows no text', () => {
     expect(e).toMatchObject({ idle_text: '', run_text: '' });
     expect(previewLook(e, 'idle', 'x').text).toBe('');
     expect(previewLook(e, 'running', 'x').text).toBe('');
+    expect(previewLook({ ...e, run_show_name: true }, 'running', 'x').text).toBe('x');
     expect(previewLook(clampOverlayStyle(st()), 'idle', 'x').text).toBe('IDLE');
   });
 });

@@ -152,3 +152,15 @@ func TestOverlayTextUTF16EmptyIsValidAndNotAFallback(t *testing.T) {
 		t.Fatalf("embedded NUL must fall back to ?: %v fallback=%v", u, fb)
 	}
 }
+
+func TestPresentEmptyRunTextWithNameShowsOnlyTheName(t *testing.T) {
+	st := model.OverlayStyle{RunText: model.StrPtr("")}.Resolve()
+	run := status.Snapshot{GlobalActive: true, RunningScriptName: "my_script"}
+	if p := presentFor(run, st, 0, 0); p.Text != "my_script" {
+		t.Fatalf("empty run text + name must be the bare name, got %q", p.Text)
+	}
+	st = model.OverlayStyle{}.Resolve()
+	if p := presentFor(run, st, 0, 0); p.Text != "RUN: my_script" {
+		t.Fatalf("default keeps the separator, got %q", p.Text)
+	}
+}

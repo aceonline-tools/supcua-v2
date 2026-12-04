@@ -23,7 +23,12 @@ func overlayStatus(snap status.Snapshot, st model.ResolvedOverlayStyle) (string,
 	if snap.RunningScriptName != "" {
 		text := st.RunText
 		if st.RunShowName {
-			text += ": " + sanitizeStatusText(snap.RunningScriptName)
+			name := sanitizeStatusText(snap.RunningScriptName)
+			if text == "" {
+				text = name
+			} else {
+				text += ": " + name
+			}
 		}
 		return text, colorGreenActive
 	}

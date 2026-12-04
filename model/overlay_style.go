@@ -106,7 +106,6 @@ func firstNonEmpty(a, b string) string {
 	return b
 }
 
-// cleanOverlayText drops control characters, trims, cuts to OverlayMaxTextRunes and falls back to def.
 // StrPtr returns a pointer to a copy of s, for the presence-carrying text fields.
 func StrPtr(s string) *string { return &s }
 
@@ -118,6 +117,7 @@ func resolveOverlayText(p *string, def string) string {
 	return cleanOverlayText(*p, "")
 }
 
+// cleanOverlayText drops control characters, trims, cuts to OverlayMaxTextRunes and falls back to def.
 func cleanOverlayText(s, def string) string {
 	s = strings.TrimSpace(strings.Map(func(r rune) rune {
 		if unicode.IsControl(r) || r == utf8.RuneError {
