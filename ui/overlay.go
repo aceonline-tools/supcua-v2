@@ -305,7 +305,8 @@ func (overlayWindow *OverlayWindow) render(x, y int) error {
 // animating reports whether the overlay needs timed repaints: only a visible overlay with a running
 // script and progress on. Idle, disabled, hidden or progress-off overlays have no timer at all.
 func (overlayWindow *OverlayWindow) animating() bool {
-	return overlayWindow.isVisible && overlayWindow.lastInd.Mode != ""
+	m := overlayWindow.lastInd.Mode // the idle and disabled glyphs are static
+	return overlayWindow.isVisible && (m == model.OverlayProgressRing || m == model.OverlayProgressPercent)
 }
 
 // syncTimer starts or stops the animation timer to match animating(); it is idempotent.
