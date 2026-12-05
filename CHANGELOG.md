@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.3...v1.13.0) (2026-12-05)
+
+
+### Features
+
+* configurable delay between queued scripts ([#84](https://github.com/aceonline-tools/supcua-v2/issues/84)) ([758d1f3](https://github.com/aceonline-tools/supcua-v2/commit/758d1f385cf5cbd457215d98978eae48ba6b85f3))
+* configurable overlay disabled style with idle and disabled state icons ([#83](https://github.com/aceonline-tools/supcua-v2/issues/83)) ([6f5a4fb](https://github.com/aceonline-tools/supcua-v2/commit/6f5a4fb0f3bf43aae5d70225631b85747668535a))
+
 ## [1.12.3](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.2...v1.12.3) (2026-12-04)
 
 
