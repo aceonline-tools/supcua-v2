@@ -2427,6 +2427,13 @@
    "web"
   ]
  },
+ "settings.stateDisabled": {
+  "en": "Disabled",
+  "vi": "Đã tắt",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.stateRunning": {
   "en": "Running",
   "vi": "Đang chạy",

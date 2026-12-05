@@ -29,19 +29,25 @@
 
   const look = $derived(previewLook(style, shownPhase, name));
   const pct = $derived(`${Math.floor(fraction * 100)}%`);
-  const lay = $derived(previewLayout(style.width, style.height, look.progress, look.progress === 'percent' ? NATIVE_PCT_WIDTH : 0));
+  const lay = $derived(previewLayout(style.width, style.height, look.progress, look.progress === 'percent' ? NATIVE_PCT_WIDTH : 0, look.glyph));
   const r = $derived(lay.d / 2);
   const th = $derived(Math.max(2, r / 4));
   const circ = $derived(2 * Math.PI * (r - th / 2));
 </script>
 
 <div class="stage" role="img" aria-label={label} data-testid={testid}>
-  <div class="ov" data-state={shownPhase} data-text={look.text} data-bg={look.background} data-colour={look.colour} data-progress={look.progress}
+  <div class="ov" data-state={shownPhase} data-text={look.text} data-bg={look.background} data-colour={look.colour} data-progress={look.progress} data-glyph={look.glyph}
     style:--native-font={NATIVE_FONT_CSS} style:--w={style.width} style:--h={style.height} style:--r={style.radius} style:opacity={style.opacity} style:color={look.colour}>
     <div class="bg" style:background={look.background} style:opacity={style.background_opacity}></div>
     {#if lay.d > 0}
       <svg class="ind" width={lay.d} height={lay.d} style:--x={lay.cx - r} style:--y={lay.cy - r} viewBox="0 0 {lay.d} {lay.d}" aria-hidden="true" data-testid="preview-indicator">
-        {#if look.progress === 'ring'}
+        {#if look.glyph === 'idle'}
+          <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width={th} />
+          <circle cx={r} cy={r} r={r * 0.5} fill="currentColor" data-testid="preview-glyph-idle" />
+        {:else if look.glyph === 'disabled'}
+          <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width={th} />
+          <line x1={r - r * 0.7} y1={r + r * 0.7} x2={r + r * 0.7} y2={r - r * 0.7} stroke="currentColor" stroke-width={th} stroke-linecap="round" data-testid="preview-glyph-disabled" />
+        {:else if look.progress === 'ring'}
           <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-opacity="0.31" stroke-width={th} />
           <circle cx={r} cy={r} r={r - th / 2} fill="none" stroke="currentColor" stroke-width={th} stroke-dasharray="{circ * fraction} {circ}"
             transform="rotate(-90 {r} {r})" data-testid="preview-arc" />

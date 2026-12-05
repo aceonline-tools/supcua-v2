@@ -106,6 +106,38 @@ func TestPercentTextAndPhase(t *testing.T) {
 	}
 }
 
+func TestPresentDisabledLookAndGlyphs(t *testing.T) {
+	st := model.OverlayStyle{TextColor: "#111111", DisabledText: model.StrPtr("OFF"), DisabledTextColor: "#CC0000", DisabledBackground: "#101010"}.Resolve()
+	p := presentWith(status.Snapshot{}, st, 0, 0, Indicator{})
+	if p.Text != "OFF" || p.RGB != [3]uint8{0xCC, 0, 0} || p.Background != "#101010" || p.Indicator.Mode != IndicatorDisabled {
+		t.Fatalf("disabled look: %+v", p)
+	}
+	empty := model.OverlayStyle{DisabledText: model.StrPtr("")}.Resolve()
+	if p := presentWith(status.Snapshot{}, empty, 0, 0, Indicator{}); p.Text != "" {
+		t.Fatalf("empty disabled text = no text: %q", p.Text)
+	}
+	for _, mode := range []string{IndicatorIdle, IndicatorDisabled} {
+		l := layoutOverlay(136, 32, mode, 99)
+		if l.R == 0 || l.Pct != (image.Rectangle{}) || l.Text.Min.X <= int(l.R)*2 {
+			t.Fatalf("%s layout: %+v", mode, l)
+		}
+		mask := make([]uint8, 136*32)
+		drawIndicator(mask, 136, 32, l, Indicator{Mode: mode})
+		var solid, ink int
+		for _, v := range mask {
+			if v == 255 {
+				solid++
+			}
+			if v > 0 {
+				ink++
+			}
+		}
+		if solid < 8 || ink < 30 {
+			t.Fatalf("%s glyph too faint: solid=%d ink=%d", mode, solid, ink)
+		}
+	}
+}
+
 func TestPresentPerStateLook(t *testing.T) {
 	st := model.OverlayStyle{Background: "#222222", TextColor: "#111111", IdleText: model.StrPtr("WAIT"), IdleTextColor: "#AABBCC", RunText: model.StrPtr("GO"), RunBackground: "#00FF00", RunProgress: model.OverlayProgressRing}.Resolve()
 	run := status.Snapshot{GlobalActive: true, RunningScriptName: "my_script"}
@@ -116,11 +148,11 @@ func TestPresentPerStateLook(t *testing.T) {
 		t.Fatalf("running: %+v", p)
 	}
 	idle := presentWith(status.Snapshot{GlobalActive: true}, st, 1, 2, ind)
-	if idle.Text != "WAIT" || idle.RGB != [3]uint8{0xAA, 0xBB, 0xCC} || idle.Background != "#222222" || idle.Indicator.Mode != "" {
-		t.Fatalf("idle must carry no indicator: %+v", idle)
+	if idle.Text != "WAIT" || idle.RGB != [3]uint8{0xAA, 0xBB, 0xCC} || idle.Background != "#222222" || idle.Indicator.Mode != IndicatorIdle {
+		t.Fatalf("idle carries the idle glyph: %+v", idle)
 	}
 	off := presentWith(status.Snapshot{}, st, 1, 2, ind)
-	if off.Text != "DISABLE" || off.RGB != [3]uint8{0x11, 0x11, 0x11} || off.Background != "#222222" || off.Indicator.Mode != "" {
+	if off.Text != "DISABLE" || off.RGB != [3]uint8{0x11, 0x11, 0x11} || off.Background != "#222222" || off.Indicator.Mode != IndicatorDisabled {
 		t.Fatalf("disabled is unchanged by per-state options: %+v", off)
 	}
 	hide := st
