@@ -23,7 +23,9 @@ const (
 
 	OverlayDefaultIdleText = "IDLE"
 	OverlayDefaultRunText  = "RUN"
-	OverlayMaxTextRunes    = 24
+	// OverlayDefaultDisabledText is the disabled label (the text shown before it became configurable).
+	OverlayDefaultDisabledText = "DISABLE"
+	OverlayMaxTextRunes        = 24
 
 	OverlayProgressOff     = ""
 	OverlayProgressRing    = "ring"
@@ -53,13 +55,16 @@ type OverlayStyle struct {
 
 	// Per-state look. An absent text key (nil) means the default ("IDLE"/"RUN"); a present empty
 	// string means no text. Empty colours mean the global colours, then the status colours; a
-	// per-state colour wins over the global one. DISABLED has no overrides.
-	IdleText       *string `json:"idle_text,omitempty"`
-	IdleTextColor  string  `json:"idle_text_color,omitempty"`
-	IdleBackground string  `json:"idle_background,omitempty"`
-	RunText        *string `json:"run_text,omitempty"`
-	RunTextColor   string  `json:"run_text_color,omitempty"`
-	RunBackground  string  `json:"run_background,omitempty"`
+	// per-state colour wins over the global one.
+	IdleText           *string `json:"idle_text,omitempty"`
+	IdleTextColor      string  `json:"idle_text_color,omitempty"`
+	IdleBackground     string  `json:"idle_background,omitempty"`
+	RunText            *string `json:"run_text,omitempty"`
+	RunTextColor       string  `json:"run_text_color,omitempty"`
+	RunBackground      string  `json:"run_background,omitempty"`
+	DisabledText       *string `json:"disabled_text,omitempty"`
+	DisabledTextColor  string  `json:"disabled_text_color,omitempty"`
+	DisabledBackground string  `json:"disabled_background,omitempty"`
 	// RunHideName hides the running script's name (nil/false = shown, as before).
 	RunHideName bool `json:"run_hide_name,omitempty"`
 	// RunProgress is "" (off), "ring" or "percent".
@@ -77,8 +82,10 @@ type ResolvedOverlayStyle struct {
 
 	IdleText, IdleTextColor, IdleBackground string
 	RunText, RunTextColor, RunBackground    string
-	RunShowName                             bool
-	RunProgress                             string
+
+	DisabledText, DisabledTextColor, DisabledBackground string
+	RunShowName                                         bool
+	RunProgress                                         string
 }
 
 // StateLook is the text and colours the overlay uses for one state; empty colours fall back to the
@@ -97,6 +104,11 @@ func (r ResolvedOverlayStyle) Idle() StateLook {
 // Running returns the look of the running state.
 func (r ResolvedOverlayStyle) Running() StateLook {
 	return StateLook{Text: r.RunText, TextColor: firstNonEmpty(r.RunTextColor, r.TextColor), Background: firstNonEmpty(r.RunBackground, r.Background)}
+}
+
+// Disabled returns the look of the disabled state (global activation off).
+func (r ResolvedOverlayStyle) Disabled() StateLook {
+	return StateLook{Text: r.DisabledText, TextColor: firstNonEmpty(r.DisabledTextColor, r.TextColor), Background: firstNonEmpty(r.DisabledBackground, r.Background)}
 }
 
 func firstNonEmpty(a, b string) string {
@@ -183,6 +195,8 @@ func (s OverlayStyle) Resolve() ResolvedOverlayStyle {
 	}
 	r.IdleText = resolveOverlayText(s.IdleText, OverlayDefaultIdleText)
 	r.RunText = resolveOverlayText(s.RunText, OverlayDefaultRunText)
+	r.DisabledText = resolveOverlayText(s.DisabledText, OverlayDefaultDisabledText)
+	r.DisabledTextColor, r.DisabledBackground = cleanOverlayColor(s.DisabledTextColor), cleanOverlayColor(s.DisabledBackground)
 	r.IdleTextColor, r.IdleBackground = cleanOverlayColor(s.IdleTextColor), cleanOverlayColor(s.IdleBackground)
 	r.RunTextColor, r.RunBackground = cleanOverlayColor(s.RunTextColor), cleanOverlayColor(s.RunBackground)
 	r.RunShowName = !s.RunHideName
@@ -227,6 +241,10 @@ func (s OverlayStyle) Normalize() OverlayStyle {
 	if r.RunText != OverlayDefaultRunText {
 		out.RunText = StrPtr(r.RunText)
 	}
+	if r.DisabledText != OverlayDefaultDisabledText {
+		out.DisabledText = StrPtr(r.DisabledText)
+	}
+	out.DisabledTextColor, out.DisabledBackground = r.DisabledTextColor, r.DisabledBackground
 	out.IdleTextColor, out.IdleBackground = r.IdleTextColor, r.IdleBackground
 	out.RunTextColor, out.RunBackground = r.RunTextColor, r.RunBackground
 	out.RunHideName = !r.RunShowName

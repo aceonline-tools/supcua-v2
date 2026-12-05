@@ -404,6 +404,7 @@ export interface MsgParams {
   'settings.sizeLimits': { maxH: string | number; maxW: string | number; minH: string | number; minW: string | number };
   'settings.stateBackground': {};
   'settings.stateColourDesc': {};
+  'settings.stateDisabled': {};
   'settings.stateIdle': {};
   'settings.stateRunning': {};
   'settings.stateText': {};

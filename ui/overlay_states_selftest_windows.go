@@ -284,7 +284,7 @@ func (t *statesTest) progressRing(base model.OverlayStyle) {
 	deadline := time.Now().Add(6 * time.Second)
 	for time.Now().Before(deadline) {
 		ind, pix, w, h := t.frame()
-		if t.h.RunningScriptID() == "" && ind.Mode == "" {
+		if t.h.RunningScriptID() == "" && (ind.Mode == "" || ind.Mode == IndicatorIdle) {
 			sawIdle, idleAt = true, time.Now()
 			break // the run ended and the ring finished its sweep and hold
 		}
@@ -570,8 +570,10 @@ func (t *statesTest) emptyText() {
 	o := t.s.waitOverlay(func(o overlayObs) bool {
 		return o.text == "" && o.w > 0 && countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{0, 0, 0}) > 0
 	})
-	white := countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{255, 255, 255})
+	textZone := indicatorPad + 24 + indicatorGap // right of the idle state icon
+	white := countSolid(o.pix, o.w, o.h, textZone, o.w, [3]uint8{255, 255, 255})
+	icon := countSolid(o.pix, o.w, o.h, 0, textZone, [3]uint8{255, 255, 255})
 	bg := countSolid(o.pix, o.w, o.h, 0, o.w, [3]uint8{0, 0, 0})
-	t.check("an empty idle text draws no glyph (no \"?\" fallback)", white == 0 && bg > 0,
-		fmt.Sprintf("white pixels=%d background pixels=%d of %d", white, bg, o.w*o.h))
+	t.check("an empty idle text draws no glyph (no \"?\" fallback)", white == 0 && bg > 0 && icon > 0,
+		fmt.Sprintf("text-zone white pixels=%d icon white pixels=%d background pixels=%d of %d", white, icon, bg, o.w*o.h))
 }

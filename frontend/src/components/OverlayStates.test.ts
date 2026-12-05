@@ -23,7 +23,7 @@ async function typeAndCommit(label: string, v: string) {
   await vi.advanceTimersByTimeAsync(130);
   await settle();
 }
-const preview = (s: 'idle' | 'run') => host.querySelector<HTMLElement>(`[data-testid="preview-${s}"] .ov`)!;
+const preview = (s: 'idle' | 'run' | 'disabled') => host.querySelector<HTMLElement>(`[data-testid="preview-${s}"] .ov`)!;
 
 beforeEach(async () => {
   vi.useFakeTimers();
@@ -90,7 +90,19 @@ describe('per-state overlay settings', () => {
     expect(host.querySelector('[data-testid="preview-run"] .dot')).toBeNull();
     radio('Percent').click(); await settle(); await vi.advanceTimersByTimeAsync(130); await settle();
     expect(host.querySelector('[data-testid="preview-run"] [data-testid="preview-pct"]')?.textContent).toMatch(/^\d{1,3}%$/);
-    expect(host.querySelector('[data-testid="preview-idle"] [data-testid="preview-indicator"]')).toBeNull();
+    expect(host.querySelector('[data-testid="preview-idle"] [data-testid="preview-glyph-idle"]')).not.toBeNull();
+    expect(host.querySelector('[data-testid="preview-idle"] [data-testid="preview-arc"]')).toBeNull();
+    expect(host.querySelector('[data-testid="preview-disabled"] [data-testid="preview-glyph-disabled"]')).not.toBeNull();
+  });
+
+  it('disabled has its own text and colours like idle and running', async () => {
+    await typeAndCommit('Disabled – Text', 'OFF');
+    expect(last()).toMatchObject({ disabled_text: 'OFF' });
+    await typeAndCommit('Disabled – Text colour (hex)', '#cc0000');
+    expect(last()).toMatchObject({ disabled_text_color: '#CC0000' });
+    await typeAndCommit('Disabled – Text', '');
+    expect(last()).toMatchObject({ disabled_text: '' });
+    expect(preview('disabled').dataset.text).toBe('');
   });
 
   it('reset restores every per-state default', async () => {

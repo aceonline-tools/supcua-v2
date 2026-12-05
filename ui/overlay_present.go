@@ -14,11 +14,11 @@ var (
 	colorGrayIdle    = [3]uint8{0x80, 0x80, 0x80}
 )
 
-// overlayStatus is the overlay text and status colour for a published snapshot. The disabled text is
-// fixed; the idle and running texts, the script-name suffix and per-state colours come from the style.
+// overlayStatus is the overlay text and status colour for a published snapshot. The texts, the
+// script-name suffix and per-state colours come from the style.
 func overlayStatus(snap status.Snapshot, st model.ResolvedOverlayStyle) (string, [3]uint8) {
 	if !snap.GlobalActive {
-		return "DISABLE", colorRedInactive
+		return st.DisabledText, colorRedInactive
 	}
 	if snap.RunningScriptName != "" {
 		text := st.RunText
@@ -44,7 +44,14 @@ func overlayTextUTF16(text string) (u []uint16, fallback bool) {
 	return append(utf16.Encode([]rune(text)), 0), false
 }
 
-// Indicator is the running spinner / progress ring state of one frame.
+// Glyph modes of Indicator for the states without a spinner: a calm filled dot (idle) and a muted
+// slashed ring (disabled).
+const (
+	IndicatorIdle     = "idle"
+	IndicatorDisabled = "disabled"
+)
+
+// Indicator is the state icon of one frame: the running spinner / progress ring, or a state glyph.
 type Indicator struct {
 	Mode          string
 	Fraction      float64
@@ -77,9 +84,11 @@ func presentWith(snap status.Snapshot, st model.ResolvedOverlayStyle, x, y int, 
 	running := snap.GlobalActive && snap.RunningScriptName != ""
 	switch {
 	case !snap.GlobalActive:
-		if st.TextColor != "" {
-			rgb[0], rgb[1], rgb[2] = parseHex(st.TextColor)
+		look := st.Disabled()
+		if look.TextColor != "" {
+			rgb[0], rgb[1], rgb[2] = parseHex(look.TextColor)
 		}
+		bg = look.Background
 	case running:
 		look := st.Running()
 		if look.TextColor != "" {
@@ -93,10 +102,15 @@ func presentWith(snap status.Snapshot, st model.ResolvedOverlayStyle, x, y int, 
 		}
 		bg = look.Background
 	}
-	if !running || st.RunProgress == "" {
-		ind = Indicator{}
-	} else {
+	switch {
+	case running && st.RunProgress != "":
 		ind.Mode = st.RunProgress
+	case running:
+		ind = Indicator{}
+	case !snap.GlobalActive:
+		ind = Indicator{Mode: IndicatorDisabled}
+	default:
+		ind = Indicator{Mode: IndicatorIdle}
 	}
 	return layeredPresent{Text: text, RGB: rgb, Background: bg, Indicator: ind, Dst: [2]int32{int32(x), int32(y)}, Size: [2]int32{int32(st.Width), int32(st.Height)}}
 }

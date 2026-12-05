@@ -152,7 +152,7 @@ func (s *SelfTest) overlayCase(res *webview.Result, dir string, c overlayCase) {
 
 	var pix []byte
 	var rect win.RECT
-	var legacyDiff = -1
+	var legacyDiff, iconInk = -1, 0
 	var exStyle int32
 	s.onUI(func() {
 		ow := s.Overlay.Window()
@@ -161,7 +161,7 @@ func (s *SelfTest) overlayCase(res *webview.Result, dir string, c overlayCase) {
 		win.GetWindowRect(hwnd, &rect)
 		exStyle = win.GetWindowLong(hwnd, win.GWL_EXSTYLE)
 		if c.checkLegacy {
-			legacyDiff = diffAgainstLegacy(ow, pix)
+			legacyDiff, iconInk = diffAgainstLegacy(ow, pix)
 		}
 	})
 	alpha := func(x, y int) byte { return pix[(y*w+x)*4+3] }
@@ -181,16 +181,17 @@ func (s *SelfTest) overlayCase(res *webview.Result, dir string, c overlayCase) {
 	}
 
 	by := h / 2
-	_, _, sr := screen(6, by)
+	bx := indicatorPad + 24 + indicatorGap - 1 // first column right of the state icon and its halo, left of the text, still over the white backdrop (navy starts at x=140)
+	_, _, sr := screen(bx, by)
 	bgEff := (255 - float64(sr)) / (255 - float64(bgR))
 	wantA := c.wantBgEff / st.Opacity * 255
 	res.Step(fmt.Sprintf("overlay %s: background alpha = %.2f x %.2f", c.name, st.BackgroundOpacity, st.Opacity),
-		math.Abs(float64(alpha(6, by))-st.BackgroundOpacity*255) <= 1 && math.Abs(bgEff-c.wantBgEff) <= overlayAlphaTol,
-		fmt.Sprintf("buffer alpha=%d (want %.0f) effective over white=%.3f want %.3f", alpha(6, by), wantA, bgEff, c.wantBgEff))
+		math.Abs(float64(alpha(bx, by))-st.BackgroundOpacity*255) <= 1 && math.Abs(bgEff-c.wantBgEff) <= overlayAlphaTol,
+		fmt.Sprintf("buffer alpha=%d (want %.0f) effective over white=%.3f want %.3f", alpha(bx, by), wantA, bgEff, c.wantBgEff))
 
 	tx, ty, found := -1, -1, false
 	for y := 0; y < h && !found; y++ {
-		for x := 0; x < w && x < 138 && !found; x++ {
+		for x := indicatorPad + 24 + indicatorGap; x < w && x < 138 && !found; x++ { // past the state icon
 			i := (y*w + x) * 4
 			if pix[i+3] != 255 {
 				continue
@@ -222,8 +223,9 @@ func (s *SelfTest) overlayCase(res *webview.Result, dir string, c overlayCase) {
 			fmt.Sprintf("glyph (%d,%d) buffer alpha=%d effective=%.3f want %.3f", tx, ty, alpha(tx, ty), textEff, c.wantTextEff))
 	}
 	if c.checkLegacy {
-		res.Step("overlay default renders identically to the previous GDI painter (exact, tolerance 0)", legacyDiff == 0,
+		res.Step("overlay default renders identically to the previous GDI painter outside the state icon (exact, tolerance 0)", legacyDiff == 0,
 			fmt.Sprintf("%d of %d pixels differ", legacyDiff, w*h))
+		res.Step("overlay default: the state icon is drawn left of the text", iconInk >= 30, fmt.Sprintf("%d icon pixels differ from the background", iconInk))
 	}
 
 	if dir != "" {
@@ -272,8 +274,10 @@ func captureScreen(x, y, w, h int) ([]byte, error) {
 }
 
 // diffAgainstLegacy repaints the overlay the way the previous builds did (GDI FillRect +
-// DrawTextEx, no per-pixel alpha) and counts pixels whose colour differs from the new buffer.
-func diffAgainstLegacy(ow *OverlayWindow, pix []byte) int {
+// DrawTextEx, no per-pixel alpha) and counts pixels whose colour differs from the new buffer. The
+// text is centred in the zone right of the state icon (the only layout change since); the icon box
+// itself is excluded from the diff and reported as the number of its pixels that are not background.
+func diffAgainstLegacy(ow *OverlayWindow, pix []byte) (diff, iconInk int) {
 	w, h := ow.style.Width, ow.style.Height
 	text, rgb := ow.statusText()
 	screenDC := win.GetDC(0)
@@ -284,11 +288,12 @@ func diffAgainstLegacy(ow *OverlayWindow, pix []byte) int {
 	hdr := win.BITMAPINFOHEADER{BiSize: uint32(unsafe.Sizeof(win.BITMAPINFOHEADER{})), BiWidth: int32(w), BiHeight: -int32(h), BiPlanes: 1, BiBitCount: 32, BiCompression: win.BI_RGB}
 	bmp := win.CreateDIBSection(memDC, &hdr, win.DIB_RGB_COLORS, &bits, 0, 0)
 	if bmp == 0 {
-		return -1
+		return -1, 0
 	}
 	defer win.DeleteObject(win.HGDIOBJ(bmp))
 	old := win.SelectObject(memDC, win.HGDIOBJ(bmp))
 	defer win.SelectObject(memDC, old)
+	layout := layoutOverlay(w, h, ow.lastInd.Mode, 0)
 	brushH, _, _ := procCreateBrush.Call(0x00404040)
 	brush := win.HGDIOBJ(brushH)
 	rect := win.RECT{Right: int32(w), Bottom: int32(h)}
@@ -297,16 +302,23 @@ func diffAgainstLegacy(ow *OverlayWindow, pix []byte) int {
 	win.SetBkMode(memDC, win.TRANSPARENT)
 	win.SetTextColor(memDC, win.COLORREF(uint32(rgb[0])|uint32(rgb[1])<<8|uint32(rgb[2])<<16))
 	t, _ := syscall.UTF16FromString(text)
-	win.DrawTextEx(memDC, &t[0], int32(len(t)-1), &rect, win.DT_CENTER|win.DT_VCENTER|win.DT_SINGLELINE, nil)
+	textRect := win.RECT{Left: int32(layout.Text.Min.X), Right: int32(layout.Text.Max.X), Bottom: int32(h)}
+	win.DrawTextEx(memDC, &t[0], int32(len(t)-1), &textRect, win.DT_CENTER|win.DT_VCENTER|win.DT_SINGLELINE, nil)
 	procGdiFlush.Call()
 	legacy := unsafe.Slice((*byte)(bits), w*h*4)
-	diff := 0
+	icon := image.Rect(layout.Ind.X-int(layout.R)-1, layout.Ind.Y-int(layout.R)-1, layout.Ind.X+int(layout.R)+2, layout.Ind.Y+int(layout.R)+2)
 	for i := 0; i < w*h; i++ {
+		if layout.R > 0 && image.Pt(i%w, i/w).In(icon) {
+			if pix[4*i] != 0x40 || pix[4*i+1] != 0x40 || pix[4*i+2] != 0x40 {
+				iconInk++
+			}
+			continue
+		}
 		if legacy[4*i] != pix[4*i] || legacy[4*i+1] != pix[4*i+1] || legacy[4*i+2] != pix[4*i+2] || pix[4*i+3] != 255 {
 			diff++
 		}
 	}
-	return diff
+	return diff, iconInk
 }
 
 func savePNG(path string, bgra []byte, w, h, scale int) {
@@ -364,9 +376,15 @@ func abs(v int) int {
 	return v
 }
 
-func screenHue(o overlayObs, rgb [3]uint8) int {
+func screenHue(o overlayObs, rgb [3]uint8) int { return screenHueFrom(o, rgb, 0) }
+
+// screenHueFrom is screenHue restricted to columns >= x0 (the screen capture is sw pixels wide).
+func screenHueFrom(o overlayObs, rgb [3]uint8, x0 int) int {
 	n := 0
 	for i := 0; i+3 < len(o.screen); i += 4 {
+		if o.sw > 0 && (i/4)%o.sw < x0 {
+			continue
+		}
 		b, g, r := int(o.screen[i]), int(o.screen[i+1]), int(o.screen[i+2])
 		mx, mn := max(r, g, b), min(r, g, b)
 		switch {
@@ -388,9 +406,15 @@ func (s *SelfTest) waitOverlay(cond func(overlayObs) bool) overlayObs {
 }
 
 // solidGlyphPixels counts fully covered pixels that equal the text colour exactly.
-func solidGlyphPixels(o overlayObs, rgb [3]uint8) int {
+func solidGlyphPixels(o overlayObs, rgb [3]uint8) int { return solidGlyphPixelsFrom(o, rgb, 0) }
+
+// solidGlyphPixelsFrom is solidGlyphPixels restricted to columns >= x0.
+func solidGlyphPixelsFrom(o overlayObs, rgb [3]uint8, x0 int) int {
 	n := 0
 	for i := 0; i+3 < len(o.pix); i += 4 {
+		if o.w > 0 && (i/4)%o.w < x0 {
+			continue
+		}
 		if o.pix[i+3] == 255 && o.pix[i] == rgb[2] && o.pix[i+1] == rgb[1] && o.pix[i+2] == rgb[0] {
 			n++
 		}
@@ -415,12 +439,18 @@ func (s *SelfTest) overlayStatusE2E(res *webview.Result, h ProductionHooks, name
 		}
 		return green
 	}
+	// Idle and disabled draw a state icon (same text colour, partly translucent) left of the label; the
+	// solid-vs-on-screen agreement is a stale-frame check on the label, so it counts the text zone only.
 	check := func(label, prefix string, rgb [3]uint8, o overlayObs) {
-		n := solidGlyphPixels(o, rgb)
+		x0 := 0
+		if label != "running" {
+			x0 = indicatorPad + 24 + indicatorGap
+		}
+		n := solidGlyphPixelsFrom(o, rgb, x0)
 		res.Step(fmt.Sprintf("overlay e2e [%s] %s", name, label),
 			len(o.text) >= len(prefix) && o.text[:len(prefix)] == prefix && o.rgb == rgb && n >= 10,
 			fmt.Sprintf("text=%q rgb=%v want=%q/%v glyphPixels=%d", o.text, o.rgb, prefix, rgb, n))
-		sn := screenHue(o, rgb)
+		sn := screenHueFrom(o, rgb, x0)
 		res.Step(fmt.Sprintf("overlay e2e [%s] %s on screen", name, label), o.screenOK && sn >= 10 && abs(sn-n)*5 <= n,
 			fmt.Sprintf("screenOK=%v %dx%d screenPixels(%v)=%d internalGlyphPixels=%d (must agree within 20%%: a stale frame has a different glyph count)", o.screenOK, o.sw, o.sh, rgb, sn, n))
 		if dir != "" && len(o.pix) > 0 {

@@ -238,3 +238,46 @@ func TestOverlayTextWhitespaceOnlyCountsAsEmpty(t *testing.T) {
 		t.Fatalf("blank explicit text is empty, got %q", r.IdleText)
 	}
 }
+
+func TestOverlayDisabledStyleBackCompat(t *testing.T) {
+	var old OverlayStyle
+	if err := json.Unmarshal([]byte(`{"background":"#101010","idle_text":"WAIT","idle_text_color":"#AABBCC","run_text":"","run_progress":"ring"}`), &old); err != nil {
+		t.Fatal(err)
+	}
+	r := old.Resolve()
+	if r.DisabledText != "DISABLE" || r.DisabledTextColor != "" || r.DisabledBackground != "" {
+		t.Fatalf("absent disabled fields must default: %+v", r)
+	}
+	if r.IdleText != "WAIT" || r.IdleTextColor != "#AABBCC" || r.RunText != "" || r.RunProgress != "ring" || r.Background != "#101010" {
+		t.Fatalf("idle/running values changed: %+v", r)
+	}
+	if n := old.Normalize(); n.DisabledText != nil || n.DisabledTextColor != "" || n.DisabledBackground != "" {
+		t.Fatalf("defaults must not be persisted: %+v", n)
+	}
+	d := r.Disabled()
+	if d.Text != "DISABLE" || d.TextColor != "" || d.Background != "#101010" {
+		t.Fatalf("disabled look falls back to the global style: %+v", d)
+	}
+}
+
+func TestOverlayDisabledTextEmptyMeansNoText(t *testing.T) {
+	var s OverlayStyle
+	if err := json.Unmarshal([]byte(`{"disabled_text":"","disabled_text_color":"#cc0000"}`), &s); err != nil {
+		t.Fatal(err)
+	}
+	r := s.Resolve()
+	if r.DisabledText != "" || r.DisabledTextColor != "#CC0000" {
+		t.Fatalf("%+v", r)
+	}
+	n := s.Normalize()
+	if n.DisabledText == nil || *n.DisabledText != "" {
+		t.Fatal("present empty text must persist")
+	}
+	b, _ := json.Marshal(n)
+	if !strings.Contains(string(b), `"disabled_text":""`) {
+		t.Fatalf("lost on save: %s", b)
+	}
+	if c := (OverlayStyle{DisabledText: StrPtr("x" + strings.Repeat("y", 40))}).Resolve(); len([]rune(c.DisabledText)) != OverlayMaxTextRunes {
+		t.Fatal("disabled text must be cut to the max length")
+	}
+}

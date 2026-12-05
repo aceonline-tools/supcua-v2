@@ -417,28 +417,32 @@ func overlayStyleOf(s model.OverlayStyle, x, y int) OverlayStyleDTO {
 		Opacity: r.Opacity, Width: r.Width, Height: r.Height, X: x, Y: y,
 		IdleText: r.IdleText, IdleTextColor: r.IdleTextColor, IdleBackground: r.IdleBackground,
 		RunText: r.RunText, RunTextColor: r.RunTextColor, RunBackground: r.RunBackground,
+		DisabledText: r.DisabledText, DisabledTextColor: r.DisabledTextColor, DisabledBackground: r.DisabledBackground,
 		RunShowName: r.RunShowName, RunProgress: r.RunProgress,
 	}
 }
 
 type overlayStyleParams struct {
-	Radius            int     `json:"radius"`
-	Background        string  `json:"background"`
-	TextColor         string  `json:"text_color"`
-	BackgroundOpacity float64 `json:"background_opacity"`
-	Opacity           float64 `json:"opacity"`
-	Width             int     `json:"width"`
-	Height            int     `json:"height"`
-	X                 int     `json:"x"`
-	Y                 int     `json:"y"`
-	IdleText          *string `json:"idle_text"`
-	IdleTextColor     string  `json:"idle_text_color"`
-	IdleBackground    string  `json:"idle_background"`
-	RunText           *string `json:"run_text"`
-	RunTextColor      string  `json:"run_text_color"`
-	RunBackground     string  `json:"run_background"`
-	RunShowName       *bool   `json:"run_show_name"`
-	RunProgress       string  `json:"run_progress"`
+	Radius             int     `json:"radius"`
+	Background         string  `json:"background"`
+	TextColor          string  `json:"text_color"`
+	BackgroundOpacity  float64 `json:"background_opacity"`
+	Opacity            float64 `json:"opacity"`
+	Width              int     `json:"width"`
+	Height             int     `json:"height"`
+	X                  int     `json:"x"`
+	Y                  int     `json:"y"`
+	IdleText           *string `json:"idle_text"`
+	IdleTextColor      string  `json:"idle_text_color"`
+	IdleBackground     string  `json:"idle_background"`
+	RunText            *string `json:"run_text"`
+	RunTextColor       string  `json:"run_text_color"`
+	RunBackground      string  `json:"run_background"`
+	DisabledText       *string `json:"disabled_text"`
+	DisabledTextColor  string  `json:"disabled_text_color"`
+	DisabledBackground string  `json:"disabled_background"`
+	RunShowName        *bool   `json:"run_show_name"`
+	RunProgress        string  `json:"run_progress"`
 }
 
 // overlaySetStyle validates (malformed or absurd values are rejected; in-range values are clamped to
@@ -471,6 +475,12 @@ func (b *Bridge) overlaySetStyle(p overlayStyleParams) (any, error) {
 		return nil, invalidSetting("overlay_run_text_color")
 	case p.RunBackground != "" && !model.ValidHexColor(p.RunBackground):
 		return nil, invalidSetting("overlay_run_background")
+	case p.DisabledTextColor != "" && !model.ValidHexColor(p.DisabledTextColor):
+		return nil, invalidSetting("overlay_disabled_text_color")
+	case p.DisabledBackground != "" && !model.ValidHexColor(p.DisabledBackground):
+		return nil, invalidSetting("overlay_disabled_background")
+	case runeCount(p.DisabledText) > model.OverlayMaxTextRunes:
+		return nil, invalidSetting("overlay_disabled_text")
 	case p.RunProgress != model.OverlayProgressOff && p.RunProgress != model.OverlayProgressRing && p.RunProgress != model.OverlayProgressPercent:
 		return nil, invalidSetting("overlay_run_progress")
 	case runeCount(p.IdleText) > model.OverlayMaxTextRunes:
@@ -484,6 +494,7 @@ func (b *Bridge) overlaySetStyle(p overlayStyleParams) (any, error) {
 		BackgroundOpacity: &bgOpacity, Opacity: p.Opacity,
 		IdleText: p.IdleText, IdleTextColor: p.IdleTextColor, IdleBackground: p.IdleBackground,
 		RunText: p.RunText, RunTextColor: p.RunTextColor, RunBackground: p.RunBackground,
+		DisabledText: p.DisabledText, DisabledTextColor: p.DisabledTextColor, DisabledBackground: p.DisabledBackground,
 		RunHideName: p.RunShowName != nil && !*p.RunShowName, RunProgress: p.RunProgress,
 	}, p.X, p.Y)
 }

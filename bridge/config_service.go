@@ -56,5 +56,8 @@ func cloneConfig(cfg model.AppConfig) model.AppConfig {
 	if p := cfg.OverlayStyle.RunText; p != nil {
 		cfg.OverlayStyle.RunText = model.StrPtr(*p)
 	}
+	if p := cfg.OverlayStyle.DisabledText; p != nil {
+		cfg.OverlayStyle.DisabledText = model.StrPtr(*p)
+	}
 	return cfg
 }

@@ -80,6 +80,9 @@ export interface OverlayStyleDTO {
   run_text: string;
   run_text_color: string;
   run_background: string;
+  disabled_text: string;
+  disabled_text_color: string;
+  disabled_background: string;
   run_show_name: boolean;
   run_progress: OverlayProgressMode;
 }

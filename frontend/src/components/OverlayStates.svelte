@@ -10,8 +10,10 @@
   import Icon from './Icon.svelte';
   let { store, st }: { store: AppStore; st: OverlayStyleDTO } = $props();
 
-  type Colour = 'idle_text_color' | 'idle_background' | 'run_text_color' | 'run_background';
-  async function commitText(field: 'idle_text' | 'run_text', raw: string | number): Promise<SettingResult> {
+  type S = 'idle' | 'run' | 'disabled';
+  type TextField = 'idle_text' | 'run_text' | 'disabled_text';
+  type Colour = 'idle_text_color' | 'idle_background' | 'run_text_color' | 'run_background' | 'disabled_text_color' | 'disabled_background';
+  async function commitText(field: TextField, raw: string | number): Promise<SettingResult> {
     const v = String(raw);
     if ([...v].length > OVERLAY_MAX_TEXT) return { ok: false, field };
     await store.setOverlayStyle({ [field]: cleanOverlayText(v) });
@@ -30,23 +32,22 @@
     { k: 'text', name: 'settings.textColour' }, { k: 'bg', name: 'settings.stateBackground' },
   ];
   const sample = $derived(t('settings.previewScriptName'));
-  const stateLabel = (s: 'idle' | 'run') => t(s === 'idle' ? 'settings.stateIdle' : 'settings.stateRunning');
-  const lbl = (s: 'idle' | 'run', f: string) => `${stateLabel(s)} – ${f}`;
-  const colourOf = (s: 'idle' | 'run', k: 'text' | 'bg') => (s === 'idle'
-    ? (k === 'text' ? st.idle_text_color : st.idle_background) : (k === 'text' ? st.run_text_color : st.run_background));
-  const fallbackOf = (s: 'idle' | 'run', k: 'text' | 'bg') =>
-    k === 'bg' ? st.background : (st.text_color || (s === 'idle' ? STATUS_COLOURS.idle : STATUS_COLOURS.running));
+  const stateLabel = (s: S) => t(s === 'idle' ? 'settings.stateIdle' : s === 'run' ? 'settings.stateRunning' : 'settings.stateDisabled');
+  const lbl = (s: S, f: string) => `${stateLabel(s)} – ${f}`;
+  const colourOf = (s: S, k: 'text' | 'bg') => st[`${s}_${k === 'text' ? 'text_color' : 'background'}` as Colour];
+  const fallbackOf = (s: S, k: 'text' | 'bg') =>
+    k === 'bg' ? st.background : (st.text_color || STATUS_COLOURS[s === 'run' ? 'running' : s]);
 </script>
 
 <div class="ov-states" data-testid="overlay-states">
   <div class="setting-row sub"><div><strong>{t('settings.overlayStates')}</strong><p>{t('settings.overlayStatesDesc')}</p></div></div>
-  {#each ['idle', 'run'] as const as s (s)}
-    {@const textField = s === 'idle' ? 'idle_text' : 'run_text'}
+  {#each ['idle', 'run', 'disabled'] as const as s (s)}
+    {@const textField = `${s}_text` as TextField}
     {@const textKey = `${s}_text_color` as Colour}
     {@const bgKey = `${s}_background` as Colour}
     <div class="state" data-testid={`state-${s}`}>
       <div class="state-head"><strong>{stateLabel(s)}</strong>
-        <OverlayPreview style={st} phase={s === 'idle' ? 'idle' : 'running'} animate name={sample} label={lbl(s, t('settings.preview'))} testid={`preview-${s}`} />
+        <OverlayPreview style={st} phase={s === 'run' ? 'running' : s} animate name={sample} label={lbl(s, t('settings.preview'))} testid={`preview-${s}`} />
       </div>
       <div class="setting-row">
         <div><strong>{t('settings.stateText')}</strong><p>{t('settings.stateTextDesc', { max: OVERLAY_MAX_TEXT })}</p></div>

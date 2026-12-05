@@ -31,6 +31,7 @@ func layoutOverlay(w, h int, mode string, pctW int) overlayLayout {
 	if mode == model.OverlayProgressOff {
 		return l
 	}
+	glyph := mode == IndicatorIdle || mode == IndicatorDisabled
 	d := min(h-8, 24)
 	if d < 8 {
 		return l
@@ -39,7 +40,7 @@ func layoutOverlay(w, h int, mode string, pctW int) overlayLayout {
 	l.Ind = image.Pt(indicatorPad+d/2, h/2)
 	l.Text.Min.X = indicatorPad + d + indicatorGap
 	l.Text.Max.X = w - indicatorPad
-	if mode == model.OverlayProgressPercent && pctW > 0 {
+	if !glyph && mode == model.OverlayProgressPercent && pctW > 0 {
 		l.Pct = image.Rect(w-indicatorPad-pctW, 0, w-indicatorPad, h)
 		l.Text.Max.X = l.Pct.Min.X - indicatorGap
 	}
@@ -90,6 +91,10 @@ func drawIndicator(mask []uint8, w, h int, l overlayLayout, ind Indicator) {
 	cx, cy := float64(l.Ind.X), float64(l.Ind.Y)
 	th := math.Max(2, l.R/4)
 	rot := 2 * math.Pi * math.Mod(ind.Phase, 1)
+	if ind.Mode == IndicatorIdle || ind.Mode == IndicatorDisabled {
+		drawGlyph(mask, w, h, l, ind.Mode)
+		return
+	}
 	for y := max(l.Ind.Y-int(l.R)-1, 0); y <= min(l.Ind.Y+int(l.R)+1, h-1); y++ {
 		for x := max(l.Ind.X-int(l.R)-1, 0); x <= min(l.Ind.X+int(l.R)+1, w-1); x++ {
 			px, py := float64(x)+0.5, float64(y)+0.5
@@ -101,6 +106,36 @@ func drawIndicator(mask []uint8, w, h int, l overlayLayout, ind Indicator) {
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi), 60)
 				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, rot, 1.5*math.Pi), 255)
 			}
+		}
+	}
+}
+
+// segmentCoverage is the anti-aliased coverage of a round-capped line of thickness th from (ax, ay)
+// to (bx, by) at pixel centre (px, py).
+func segmentCoverage(px, py, ax, ay, bx, by, th float64) float64 {
+	vx, vy := bx-ax, by-ay
+	t := math.Min(math.Max(((px-ax)*vx+(py-ay)*vy)/(vx*vx+vy*vy), 0), 1)
+	d := math.Hypot(px-(ax+t*vx), py-(ay+t*vy))
+	return math.Min(math.Max(th/2-d+0.5, 0), 1)
+}
+
+// drawGlyph paints the state icon in the spinner's footprint and weight. Idle: the spinner's faint
+// track with a solid centre dot (ready, nothing moving). Disabled: a dimmed ring crossed by a solid
+// slash (off). Both read at the minimum 8 px diameter and take the state's text colour.
+func drawGlyph(mask []uint8, w, h int, l overlayLayout, mode string) {
+	cx, cy := float64(l.Ind.X), float64(l.Ind.Y)
+	th := math.Max(2, l.R/4)
+	k := l.R * 0.7
+	for y := max(l.Ind.Y-int(l.R)-1, 0); y <= min(l.Ind.Y+int(l.R)+1, h-1); y++ {
+		for x := max(l.Ind.X-int(l.R)-1, 0); x <= min(l.Ind.X+int(l.R)+1, w-1); x++ {
+			px, py := float64(x)+0.5, float64(y)+0.5
+			if mode == IndicatorIdle {
+				maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi), 60)
+				maxMask(mask, w, x, y, math.Min(math.Max(l.R*0.5-math.Hypot(px-cx, py-cy)+0.5, 0), 1), 255)
+				continue
+			}
+			maxMask(mask, w, x, y, arcCoverage(px, py, cx, cy, l.R, th, 0, 2*math.Pi), 140)
+			maxMask(mask, w, x, y, segmentCoverage(px, py, cx-k, cy+k, cx+k, cy-k, th), 255)
 		}
 	}
 }

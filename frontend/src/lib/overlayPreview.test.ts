@@ -6,8 +6,8 @@ const st = (p: Partial<typeof OVERLAY_DEFAULTS> = {}) => ({ ...OVERLAY_DEFAULTS,
 
 describe('previewLook mirrors the native overlay', () => {
   it('defaults reproduce today: IDLE gray, RUN: name green, background #404040', () => {
-    expect(previewLook(st(), 'idle', 'x')).toEqual({ text: 'IDLE', colour: '#808080', background: '#404040', progress: '' });
-    expect(previewLook(st(), 'running', 'my_script')).toEqual({ text: 'RUN: my_script', colour: '#00FF00', background: '#404040', progress: '' });
+    expect(previewLook(st(), 'idle', 'x')).toEqual({ text: 'IDLE', colour: '#808080', background: '#404040', progress: '', glyph: 'idle' });
+    expect(previewLook(st(), 'running', 'my_script')).toEqual({ text: 'RUN: my_script', colour: '#00FF00', background: '#404040', progress: '', glyph: '' });
     expect(previewLook(st(), 'disabled', 'x').text).toBe('DISABLE');
   });
   it('per-state colours beat the global ones, which beat the status colours', () => {
@@ -18,6 +18,15 @@ describe('previewLook mirrors the native overlay', () => {
   });
   it('the name toggle drops the name', () => {
     expect(previewLook(st({ run_show_name: false, run_text: 'GO' }), 'running', 'my_script').text).toBe('GO');
+  });
+  it('disabled has its own text and colours and falls back to global then status', () => {
+    expect(previewLook(st({ disabled_text: 'OFF', disabled_text_color: '#AA0000', disabled_background: '#010101' }), 'disabled', 'n'))
+      .toMatchObject({ text: 'OFF', colour: '#AA0000', background: '#010101', glyph: 'disabled' });
+    expect(previewLook(st({ disabled_text: '' }), 'disabled', 'n')).toMatchObject({ text: '', colour: '#FF0000' });
+  });
+  it('idle and disabled reserve the icon zone like the ring', () => {
+    expect(previewLayout(136, 32, '', 0, 'idle')).toMatchObject({ d: 24, textLeft: 34, textRight: 130, pctWidth: 0 });
+    expect(previewLayout(136, 32, '', 0, 'disabled').d).toBe(24);
   });
   it('progress only applies to running', () => {
     expect(previewLook(st({ run_progress: 'ring' }), 'idle', 'n').progress).toBe('');
