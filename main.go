@@ -446,6 +446,7 @@ func main() {
 	scriptExecutor.SetProgress(&executor.Progress{})
 	hotkeyManager := hotkey.NewManager()
 	appController := app.NewController(scriptExecutor, hotkeyManager, scriptStore, configStore)
+	appController.SetInterScriptDelay(func() time.Duration { return configService.Get().InterScriptDelay() })
 	hotkeyManager.SetEpochSource(appController.HotkeyEpoch)
 
 	// Allow rctrl to toggle global active even during keyboard lock

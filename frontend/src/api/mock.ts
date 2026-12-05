@@ -37,7 +37,7 @@ export function defaultSeed(): MockSeed {
     ],
     settings: {
       theme: 'dark', global_hotkey: 'rctrl', capture_hotkey: 'p', overlay_hotkey: 'ctrl + o',
-      overlay_enabled: true, key_press_duration_ms: 10, scripts_dir: './scripts',
+      overlay_enabled: true, key_press_duration_ms: 10, inter_script_delay_ms: 100, scripts_dir: './scripts',
       auto_active_enabled: true, auto_active_process_name: 'game.exe', collapsed_groups: [], sidebar_collapsed: false, language: 'en',
       editor_defaults: { wait_ms: 100, key_delay_ms: 50, other_ms: 5000 },
       overlay_style: { ...OVERLAY_DEFAULTS },
@@ -481,6 +481,8 @@ export class MockBackend implements Transport {
         const patch = p.patch as Partial<SettingsDTO>;
         for (const [k, v] of Object.entries(patch)) {
           if (k === 'key_press_duration_ms' && !(Number.isInteger(v) && (v as number) > 0 && (v as number) <= 1000))
+            throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
+          if (k === 'inter_script_delay_ms' && !(Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 60000))
             throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
           if (k === 'scripts_dir' && !String(v).trim())
             throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });

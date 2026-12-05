@@ -1,5 +1,7 @@
 package model
 
+import "time"
+
 // WindowPos stores a window's screen position and size.
 type WindowPos struct {
 	X      int `json:"x"`
@@ -37,6 +39,9 @@ type AppConfig struct {
 	EditorWindow       EditorWindow `json:"editor_window,omitempty"`
 	ScriptsDir         string       `json:"scripts_dir"`
 	KeyPressDurationMs int          `json:"key_press_duration_ms"`
+	// InterScriptDelayMs is the pause between two consecutive queued scripts. nil (field absent in
+	// an older config) means DefaultInterScriptDelayMs; an explicit 0 means no pause.
+	InterScriptDelayMs *int `json:"inter_script_delay_ms,omitempty"`
 
 	AutoActiveEnabled     bool   `json:"auto_active_enabled"`
 	AutoActiveProcessName string `json:"auto_active_process_name"`
@@ -49,6 +54,21 @@ type AppConfig struct {
 	EditorDefaults   EditorDefaults `json:"editor_defaults,omitempty"`
 	// WindowLayout is the window-size layout version MainWindowPos was saved under (0 = before it existed).
 	WindowLayout int `json:"window_layout,omitempty"`
+}
+
+const (
+	DefaultInterScriptDelayMs = 100
+	MaxInterScriptDelayMs     = 60000
+)
+
+// InterScriptDelay returns the configured pause between consecutive queued scripts, clamped to
+// [0, MaxInterScriptDelayMs]; an absent value yields the default.
+func (c AppConfig) InterScriptDelay() time.Duration {
+	ms := DefaultInterScriptDelayMs
+	if c.InterScriptDelayMs != nil {
+		ms = min(max(*c.InterScriptDelayMs, 0), MaxInterScriptDelayMs)
+	}
+	return time.Duration(ms) * time.Millisecond
 }
 
 // WindowLayoutVersion is bumped when the default window size changes so a size saved by an older

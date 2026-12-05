@@ -96,6 +96,17 @@ describe('settings', () => {
     expect(bad).toEqual({ ok: false, field: 'key_press_duration_ms', code: 'INVALID_SETTING' });
     expect(store.settings?.key_press_duration_ms).toBe(20);
   });
+
+  it('applies the inter-script delay at once, keeps 0 and rejects out-of-range values', async () => {
+    expect(store.settings?.inter_script_delay_ms).toBe(100);
+    expect((await store.updateSettings({ inter_script_delay_ms: 0 })).ok).toBe(true);
+    expect(store.settings?.inter_script_delay_ms).toBe(0);
+    expect(store.restartPending).not.toContain('inter_script_delay_ms');
+    for (const v of [-1, 60001]) {
+      expect(await store.updateSettings({ inter_script_delay_ms: v })).toEqual({ ok: false, field: 'inter_script_delay_ms', code: 'INVALID_SETTING' });
+    }
+    expect(store.settings?.inter_script_delay_ms).toBe(0);
+  });
 });
 
 describe('theme persistence for first paint', () => {

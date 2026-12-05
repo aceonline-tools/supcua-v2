@@ -96,6 +96,7 @@ export interface SettingsDTO {
   overlay_hotkey: string;
   overlay_enabled: boolean;
   key_press_duration_ms: number;
+  inter_script_delay_ms: number;
   scripts_dir: string;
   auto_active_enabled: boolean;
   auto_active_process_name: string;

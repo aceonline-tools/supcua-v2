@@ -95,6 +95,7 @@ type SettingsDTO struct {
 	OverlayHotkey         string            `json:"overlay_hotkey"`
 	OverlayEnabled        bool              `json:"overlay_enabled"`
 	KeyPressDurationMs    int               `json:"key_press_duration_ms"`
+	InterScriptDelayMs    int               `json:"inter_script_delay_ms"`
 	ScriptsDir            string            `json:"scripts_dir"`
 	AutoActiveEnabled     bool              `json:"auto_active_enabled"`
 	AutoActiveProcessName string            `json:"auto_active_process_name"`
@@ -118,6 +119,7 @@ type SettingsPatch struct {
 	OverlayHotkey         *string `json:"overlay_hotkey"`
 	OverlayEnabled        *bool   `json:"overlay_enabled"`
 	KeyPressDurationMs    *int    `json:"key_press_duration_ms"`
+	InterScriptDelayMs    *int    `json:"inter_script_delay_ms"`
 	ScriptsDir            *string `json:"scripts_dir"`
 	AutoActiveEnabled     *bool   `json:"auto_active_enabled"`
 	AutoActiveProcessName *string `json:"auto_active_process_name"`

@@ -2042,6 +2042,27 @@
    "web"
   ]
  },
+ "settings.interScriptDelay": {
+  "en": "Delay between scripts (ms)",
+  "vi": "Thời gian chờ giữa các kịch bản (ms)",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.interScriptDelayDesc": {
+  "en": "Pause between queued scripts. 0 = no wait.",
+  "vi": "Khoảng nghỉ giữa các kịch bản trong hàng đợi. 0 = không chờ.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.interScriptDelayLabel": {
+  "en": "Delay between scripts",
+  "vi": "Thời gian chờ giữa các kịch bản",
+  "scope": [
+   "web"
+  ]
+ },
  "settings.language": {
   "en": "Language",
   "vi": "Ngôn ngữ"

@@ -349,6 +349,9 @@ export interface MsgParams {
   'settings.installUpdate': {};
   'settings.installing': {};
   'settings.installingUpdate': {};
+  'settings.interScriptDelay': {};
+  'settings.interScriptDelayDesc': {};
+  'settings.interScriptDelayLabel': {};
   'settings.invalidValue': {};
   'settings.keyDuration': {};
   'settings.keyDurationLabel': {};
