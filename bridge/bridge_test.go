@@ -525,6 +525,26 @@ func TestInvalidParamsAreRejected(t *testing.T) {
 	wantCode(t, err, CodeBadRequest)
 }
 
+func TestSettingsInterScriptDelay(t *testing.T) {
+	r := newRig(t)
+	if got := r.mustCall(t, "settings.get", `{}`)["inter_script_delay_ms"]; got != float64(100) {
+		t.Fatalf("default = %v, want 100", got)
+	}
+	_, err := r.call(t, "settings.update", `{"patch":{"inter_script_delay_ms":60001}}`)
+	wantCode(t, err, CodeInvalidSetting)
+
+	res := r.mustCall(t, "settings.update", `{"patch":{"inter_script_delay_ms":0}}`)
+	if !reflect.DeepEqual(toStrings(res["applied"]), []string{"inter_script_delay_ms"}) || len(toStrings(res["restartRequired"])) != 0 {
+		t.Errorf("classification: %v", res)
+	}
+	if c := r.cfg.Get(); c.InterScriptDelayMs == nil || c.InterScriptDelay() != 0 {
+		t.Fatalf("explicit 0 not persisted: %v", c.InterScriptDelayMs)
+	}
+	if got := r.mustCall(t, "settings.get", `{}`)["inter_script_delay_ms"]; got != float64(0) {
+		t.Fatalf("get after 0 = %v", got)
+	}
+}
+
 func TestSettingsRestartOnlyAndImmediateClassification(t *testing.T) {
 	r := newRig(t)
 	dir := filepath.Join(t.TempDir(), "new-scripts")
@@ -578,6 +598,7 @@ func TestSettingsValidationAndRollback(t *testing.T) {
 		"global_hotkey":            `{"global_hotkey":"Ctrl + + X"}`,
 		"overlay_hotkey":           `{"overlay_hotkey":"Ctrl + O", "capture_hotkey":"Ctrl + O"}`,
 		"key_press_duration_ms":    `{"key_press_duration_ms":0}`,
+		"inter_script_delay_ms":    `{"inter_script_delay_ms":-1}`,
 		"scripts_dir":              `{"scripts_dir":"` + strings.ReplaceAll(file, `\`, `\\`) + `"}`,
 		"auto_active_process_name": `{"auto_active_process_name":"..\\evil.exe"}`,
 	} {

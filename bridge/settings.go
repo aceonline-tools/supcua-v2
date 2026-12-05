@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/yanmad27/supcua-v2/locale"
@@ -21,7 +22,7 @@ func settingsOf(c model.AppConfig) SettingsDTO {
 	return SettingsDTO{
 		Theme: themeOf(c), GlobalHotkey: DisplayHotkey(c.GlobalHotkey), CaptureHotkey: DisplayHotkey(c.CaptureHotkey),
 		OverlayHotkey: DisplayHotkey(c.OverlayHotkey), OverlayEnabled: c.OverlayEnabled,
-		KeyPressDurationMs: c.KeyPressDurationMs, ScriptsDir: c.ScriptsDir,
+		KeyPressDurationMs: c.KeyPressDurationMs, InterScriptDelayMs: int(c.InterScriptDelay() / time.Millisecond), ScriptsDir: c.ScriptsDir,
 		AutoActiveEnabled: c.AutoActiveEnabled, AutoActiveProcessName: c.AutoActiveProcessName,
 		CollapsedGroups: groups, SidebarCollapsed: c.SidebarCollapsed,
 		OverlayStyle:   overlayStyleOf(c.OverlayStyle, c.OverlayPosition.X, c.OverlayPosition.Y),
@@ -178,6 +179,16 @@ func (b *Bridge) settingsUpdate(p struct {
 			restart = append(restart, "key_press_duration_ms")
 		}
 	}
+	if patch.InterScriptDelayMs != nil {
+		if *patch.InterScriptDelayMs < 0 || *patch.InterScriptDelayMs > model.MaxInterScriptDelayMs {
+			return nil, invalidSetting("inter_script_delay_ms")
+		}
+		if cfg.InterScriptDelay() != time.Duration(*patch.InterScriptDelayMs)*time.Millisecond {
+			v := *patch.InterScriptDelayMs
+			next.InterScriptDelayMs = &v
+			immediate = append(immediate, "inter_script_delay_ms")
+		}
+	}
 	if patch.AutoActiveProcessName != nil {
 		name := strings.TrimSpace(*patch.AutoActiveProcessName)
 		if !validProcessName(name) {
@@ -277,6 +288,7 @@ func withPersisted(current, next model.AppConfig) model.AppConfig {
 	current.GlobalHotkey, current.CaptureHotkey, current.OverlayHotkey = next.GlobalHotkey, next.CaptureHotkey, next.OverlayHotkey
 	current.OverlayEnabled = next.OverlayEnabled
 	current.KeyPressDurationMs = next.KeyPressDurationMs
+	current.InterScriptDelayMs = next.InterScriptDelayMs
 	current.ScriptsDir = next.ScriptsDir
 	current.AutoActiveEnabled, current.AutoActiveProcessName = next.AutoActiveEnabled, next.AutoActiveProcessName
 	return current

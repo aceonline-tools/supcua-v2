@@ -102,6 +102,10 @@
       <TextSetting label={t('settings.keyDurationLabel')} numeric value={cfg.key_press_duration_ms} commit={(v) => store.updateSettings({ key_press_duration_ms: Number(v) })} />
     </div>
     <div class="setting-row">
+      <div><strong>{t('settings.interScriptDelay')}</strong><p>{t('settings.interScriptDelayDesc')}</p></div>
+      <TextSetting label={t('settings.interScriptDelayLabel')} numeric value={cfg.inter_script_delay_ms} commit={(v) => store.updateSettings({ inter_script_delay_ms: Number(v) })} />
+    </div>
+    <div class="setting-row">
       <div>
         <strong>{t('settings.scriptsDir')}</strong><span class="tag" class:pending={store.restartPending.includes('scripts_dir')}>{t('settings.restartRequired')}</span>
       </div>
