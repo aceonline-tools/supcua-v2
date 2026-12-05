@@ -174,9 +174,13 @@ func (appController *Controller) CanStartScript(script model.Script) bool {
 func (appController *Controller) SetEditDialogOpen(open bool) {
 	appController.stateMutex.Lock()
 	appController.editDialogOpen = open
+	resumed := !open && appController.drainQueueLocked()
 	appController.stateMutex.Unlock()
 	if open {
 		appController.StopRunningScript()
+	}
+	if resumed {
+		appController.notify()
 	}
 	appController.publish()
 }
@@ -199,8 +203,12 @@ func (appController *Controller) SetHotkeyRecording(on bool) {
 		appController.hotkeyRecording--
 	}
 	cleared := appController.clearPreviewLocked()
+	resumed := !on && appController.drainQueueLocked()
 	appController.stateMutex.Unlock()
 	appController.previewCleared(cleared)
+	if resumed {
+		appController.notify()
+	}
 }
 
 // HotkeyEpoch is stamped on each hotkey event when it is detected (listener thread). An action
@@ -371,14 +379,28 @@ func (appController *Controller) dequeueNext(wake <-chan struct{}) {
 	appController.cancelRunningScript = nil
 	appController.stopping = false
 	latency.Mark(latency.State)
-	if len(appController.scriptQueue) > 0 && appController.globalActive && !appController.editDialogOpen && appController.hotkeyRecording == 0 {
-		next, _ := appController.popQueueLocked()
-		if next.Enabled {
-			appController.launchLocked(next)
-		}
-	}
+	appController.drainQueueLocked()
 	appController.stateMutex.Unlock()
 	appController.notify()
+}
+
+// drainQueueLocked launches the queue head when nothing runs and no gate blocks it, so queued
+// scripts always start in order and a fresh trigger can never jump them. Disabled heads are
+// dropped. Reports whether a script was launched. Must be called with stateMutex held.
+func (appController *Controller) drainQueueLocked() bool {
+	if appController.runningScriptID != "" || !appController.globalActive || appController.editDialogOpen || appController.hotkeyRecording > 0 {
+		return false
+	}
+	for {
+		next, ok := appController.popQueueLocked()
+		if !ok {
+			return false
+		}
+		if next.Enabled {
+			appController.launchLocked(next)
+			return true
+		}
+	}
 }
 
 // enqueueLocked appends script unless one with the same ID is already queued.
@@ -458,10 +480,14 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 		appController.stateMutex.Unlock()
 		return
 	}
-	if appController.runningScriptID != "" {
+	if appController.runningScriptID != "" || len(appController.scriptQueue) > 0 {
 		log.Printf("StartScript queued: id=%s name=%s queueLen=%d", script.ID, script.Name, len(appController.scriptQueue)+1)
 		appController.enqueueLocked(script)
+		resumed := appController.drainQueueLocked()
 		appController.stateMutex.Unlock()
+		if resumed {
+			appController.notify()
+		}
 		return
 	}
 	appController.launchLocked(script)

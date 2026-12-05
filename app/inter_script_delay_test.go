@@ -171,22 +171,86 @@ func TestInterScriptDelay_UserStopSkipsConfiguredDelay(t *testing.T) {
 	eventually(t, "slot freed without waiting the configured hour", idle(c))
 }
 
-func TestInterScriptDelay_StopDuringHoldReleasesSlotAndDropsQueue(t *testing.T) {
+func TestInterScriptDelay_StopDuringHoldWakesTheHold(t *testing.T) {
 	c, sim := newCtl(t)
+	fh := installFakeHold(t, sim)
+	fh.gate = make(chan struct{}) // never released: only the stop's wake can end the hold
 	var ms atomic.Int64
 	ms.Store(3600000)
 	setDelay(c, &ms)
 
 	c.StartScript(quick("a"))
-	eventually(t, "a finished", func() bool { return sim.count("unlockall") == 1 })
+	eventually(t, "hold entered", func() bool { return len(fh.calls()) == 1 })
 	if c.GetRunningScriptID() != "a" {
 		t.Fatal("slot not held during the delay")
 	}
 	c.StartScript(quick("b"))
 	c.StopRunningScript()
-	eventually(t, "slot freed by the stop", idle(c))
+	eventually(t, "slot freed by the stop waking the hold", idle(c))
 	if sim.count("run:b") != 0 || c.GetQueueLength() != 0 {
 		t.Fatalf("queued b must be dropped by the stop: queue=%d", c.GetQueueLength())
+	}
+}
+
+// B queued, recording spans the end of A's hold, recording ends, C triggered: B must run before C.
+func TestQueue_RecordingSpanningHoldKeepsFIFOAndResumesOnEnd(t *testing.T) {
+	c, sim := newCtl(t)
+	fh := installFakeHold(t, sim)
+	fh.gate = make(chan struct{})
+	var ms atomic.Int64
+	ms.Store(500)
+	setDelay(c, &ms)
+
+	c.StartScript(quick("a"))
+	eventually(t, "holding after a", func() bool { return len(fh.calls()) == 1 })
+	c.StartScript(quick("b"))
+	c.SetHotkeyRecording(true)
+	close(fh.gate)
+	eventually(t, "slot freed by hold end", idle(c))
+	if sim.count("run:b") != 0 || c.GetQueueLength() != 1 {
+		t.Fatalf("b must stay queued during recording: queue=%d", c.GetQueueLength())
+	}
+	c.SetHotkeyRecording(false)
+	eventually(t, "b resumed when recording ended", func() bool { return sim.count("run:b") == 1 })
+
+	c.StartScript(quick("c"))
+	eventually(t, "c ran", func() bool { return sim.count("run:c") == 1 && c.GetRunningScriptID() == "" })
+	var runs []string
+	for _, e := range sim.order() {
+		if e == "run:b" || e == "run:c" {
+			runs = append(runs, e)
+		}
+	}
+	if fmt.Sprint(runs) != "[run:b run:c]" {
+		t.Fatalf("order = %v", runs)
+	}
+}
+
+// Even without the resume hook firing first, a fresh trigger on an idle slot with a non-empty queue
+// must queue behind it.
+func TestQueue_FreshTriggerNeverJumpsQueuedScripts(t *testing.T) {
+	c, sim := newCtl(t)
+	c.SetHotkeyRecording(true)
+	c.stateMutex.Lock()
+	c.enqueueLocked(quick("b"))
+	c.stateMutex.Unlock()
+	c.SetHotkeyRecording(false)
+	// the resume above already ran b; queue again while a gate is closed to hit the startScript path
+	eventually(t, "b ran", func() bool { return sim.count("run:b") == 1 && c.GetRunningScriptID() == "" })
+	c.stateMutex.Lock()
+	c.hotkeyRecording = 0
+	c.enqueueLocked(quick("x"))
+	c.stateMutex.Unlock()
+	c.StartScript(quick("y"))
+	eventually(t, "both ran", func() bool { return sim.count("run:x") == 1 && sim.count("run:y") == 1 && c.GetRunningScriptID() == "" })
+	var runs []string
+	for _, e := range sim.order() {
+		if e == "run:x" || e == "run:y" {
+			runs = append(runs, e)
+		}
+	}
+	if fmt.Sprint(runs) != "[run:x run:y]" {
+		t.Fatalf("order = %v", runs)
 	}
 }
 
