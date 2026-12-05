@@ -272,3 +272,15 @@ func TestInterScriptDelay_NilSourceFallsBackToDequeueDelay(t *testing.T) {
 		t.Fatalf("holdDuration = %v, want %v", got, dequeueDelay)
 	}
 }
+
+// Regression for the race CI caught: startScript logged runningScriptID without the lock while
+// dequeueNext wrote it. Only synchronises through the sim, never the controller mutex, so the race
+// detector sees the unlocked read if it comes back.
+func TestStartScript_ReadsStateUnderLockWhileDequeueWrites(t *testing.T) {
+	c, sim := newCtl(t)
+	c.StartScript(quick("a"))
+	eventually(t, "a ran", func() bool { return sim.count("unlockall") == 1 })
+	time.Sleep(30 * time.Millisecond)
+	c.StartScript(quick("b"))
+	eventually(t, "b ran", func() bool { return sim.count("run:b") == 1 })
+}

@@ -472,8 +472,11 @@ func (appController *Controller) StartScript(script model.Script) {
 
 // startScript launches or queues script; allowed is evaluated with stateMutex held.
 func (appController *Controller) startScript(script model.Script, allowed func() bool) {
+	appController.stateMutex.RLock()
+	active, runningID := appController.globalActive, appController.runningScriptID
+	appController.stateMutex.RUnlock()
 	log.Printf("StartScript called: id=%s name=%s globalActive=%v enabled=%v runningID=%q",
-		script.ID, script.Name, appController.globalActive, script.Enabled, appController.runningScriptID)
+		script.ID, script.Name, active, script.Enabled, runningID)
 
 	appController.stateMutex.Lock()
 	if !appController.globalActive || appController.editDialogOpen || appController.hotkeyRecording > 0 || !script.Enabled || !allowed() {
