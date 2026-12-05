@@ -181,7 +181,7 @@ func (s *SelfTest) overlayCase(res *webview.Result, dir string, c overlayCase) {
 	}
 
 	by := h / 2
-	bx := w - 3 // right of the text zone, clear of the state icon
+	bx := indicatorPad + 24 + indicatorGap - 1 // first column right of the state icon and its halo, left of the text, still over the white backdrop (navy starts at x=140)
 	_, _, sr := screen(bx, by)
 	bgEff := (255 - float64(sr)) / (255 - float64(bgR))
 	wantA := c.wantBgEff / st.Opacity * 255
@@ -376,9 +376,15 @@ func abs(v int) int {
 	return v
 }
 
-func screenHue(o overlayObs, rgb [3]uint8) int {
+func screenHue(o overlayObs, rgb [3]uint8) int { return screenHueFrom(o, rgb, 0) }
+
+// screenHueFrom is screenHue restricted to columns >= x0 (the screen capture is sw pixels wide).
+func screenHueFrom(o overlayObs, rgb [3]uint8, x0 int) int {
 	n := 0
 	for i := 0; i+3 < len(o.screen); i += 4 {
+		if o.sw > 0 && (i/4)%o.sw < x0 {
+			continue
+		}
 		b, g, r := int(o.screen[i]), int(o.screen[i+1]), int(o.screen[i+2])
 		mx, mn := max(r, g, b), min(r, g, b)
 		switch {
@@ -400,9 +406,15 @@ func (s *SelfTest) waitOverlay(cond func(overlayObs) bool) overlayObs {
 }
 
 // solidGlyphPixels counts fully covered pixels that equal the text colour exactly.
-func solidGlyphPixels(o overlayObs, rgb [3]uint8) int {
+func solidGlyphPixels(o overlayObs, rgb [3]uint8) int { return solidGlyphPixelsFrom(o, rgb, 0) }
+
+// solidGlyphPixelsFrom is solidGlyphPixels restricted to columns >= x0.
+func solidGlyphPixelsFrom(o overlayObs, rgb [3]uint8, x0 int) int {
 	n := 0
 	for i := 0; i+3 < len(o.pix); i += 4 {
+		if o.w > 0 && (i/4)%o.w < x0 {
+			continue
+		}
 		if o.pix[i+3] == 255 && o.pix[i] == rgb[2] && o.pix[i+1] == rgb[1] && o.pix[i+2] == rgb[0] {
 			n++
 		}
@@ -427,12 +439,18 @@ func (s *SelfTest) overlayStatusE2E(res *webview.Result, h ProductionHooks, name
 		}
 		return green
 	}
+	// Idle and disabled draw a state icon (same text colour, partly translucent) left of the label; the
+	// solid-vs-on-screen agreement is a stale-frame check on the label, so it counts the text zone only.
 	check := func(label, prefix string, rgb [3]uint8, o overlayObs) {
-		n := solidGlyphPixels(o, rgb)
+		x0 := 0
+		if label != "running" {
+			x0 = indicatorPad + 24 + indicatorGap
+		}
+		n := solidGlyphPixelsFrom(o, rgb, x0)
 		res.Step(fmt.Sprintf("overlay e2e [%s] %s", name, label),
 			len(o.text) >= len(prefix) && o.text[:len(prefix)] == prefix && o.rgb == rgb && n >= 10,
 			fmt.Sprintf("text=%q rgb=%v want=%q/%v glyphPixels=%d", o.text, o.rgb, prefix, rgb, n))
-		sn := screenHue(o, rgb)
+		sn := screenHueFrom(o, rgb, x0)
 		res.Step(fmt.Sprintf("overlay e2e [%s] %s on screen", name, label), o.screenOK && sn >= 10 && abs(sn-n)*5 <= n,
 			fmt.Sprintf("screenOK=%v %dx%d screenPixels(%v)=%d internalGlyphPixels=%d (must agree within 20%%: a stale frame has a different glyph count)", o.screenOK, o.sw, o.sh, rgb, sn, n))
 		if dir != "" && len(o.pix) > 0 {
