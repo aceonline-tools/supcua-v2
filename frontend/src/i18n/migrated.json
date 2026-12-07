@@ -44,6 +44,7 @@
   "src/lib/group.ts",
   "src/lib/measure.ts",
   "src/lib/reorder.ts",
+  "src/lib/perfmark.ts",
   "src/lib/role.ts",
   "src/components/Keycaps.svelte",
   "src/lib/keycaps.ts",
