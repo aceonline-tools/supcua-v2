@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.2...v1.15.0) (2026-12-07)
+
+
+### Features
+
+* Script action that runs another saved script in place ([#95](https://github.com/aceonline-tools/supcua-v2/issues/95)) ([c977fe5](https://github.com/aceonline-tools/supcua-v2/commit/c977fe516fb6b949bb1a606a3a3f2c023ae3497d))
+
 ## [1.14.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.1...v1.14.2) (2026-12-07)
 
 
