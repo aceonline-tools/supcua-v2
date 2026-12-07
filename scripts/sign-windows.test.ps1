@@ -2,7 +2,7 @@
 # CI proof for .github/actions/release-build/sign-windows.ps1 using a throwaway
 # self-signed certificate. Windows only. Nothing here is ever uploaded as a release asset.
 $ErrorActionPreference = 'Stop'
-$helper = (Resolve-Path "$PSScriptRoot/../.github/actions/release-build/sign-windows.ps1").Path
+$helper = (Resolve-Path "$PSScriptRoot/../.github/actions/release-build/sign/sign-windows.ps1").Path
 $work = Join-Path $env:RUNNER_TEMP ("signtest-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work | Out-Null
 $certs = @()
@@ -12,10 +12,10 @@ function Assert([bool]$Cond, [string]$Msg) {
   if ($Cond) { Write-Host "PASS: $Msg" } else { Write-Host "FAIL: $Msg"; $script:fail++ }
 }
 function Run-Helper([string]$Exe, [hashtable]$EnvVars) {
-  $names = 'WINDOWS_SIGN_PFX_BASE64', 'WINDOWS_SIGN_PFX_PASSWORD', 'WINDOWS_SIGN_TIMESTAMP_URL', 'WINDOWS_SIGN_METHOD', 'GITHUB_OUTPUT'
+  $names = 'WINDOWS_SIGN_PFX_BASE64', 'WINDOWS_SIGN_PFX_PASSWORD', 'WINDOWS_SIGN_TIMESTAMP_URL', 'WINDOWS_SIGN_METHOD', 'WINDOWS_SIGN_RETRY_SECONDS', 'GITHUB_OUTPUT'
   $saved = @{}; foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n); [Environment]::SetEnvironmentVariable($n, $null) }
   foreach ($k in $EnvVars.Keys) { [Environment]::SetEnvironmentVariable($k, $EnvVars[$k]) }
-  try { & pwsh -NoProfile -File $helper -File $Exe 2>&1 | ForEach-Object { Write-Host "  | $_" }; return $LASTEXITCODE }
+  try { & pwsh -NoProfile -File $helper -Path $Exe 2>&1 | ForEach-Object { Write-Host "  | $_" }; return $LASTEXITCODE }
   finally { foreach ($n in $names) { [Environment]::SetEnvironmentVariable($n, $saved[$n]) } }
 }
 function New-Fixture([string]$Name) {
@@ -24,6 +24,7 @@ function New-Fixture([string]$Name) {
   Push-Location $dir; try { go mod init fixture 2>$null | Out-Null; go build -o fixture.exe . ; if ($LASTEXITCODE) { throw 'fixture build failed' } } finally { Pop-Location }
   return "$dir/fixture.exe"
 }
+function Store-Thumbs { @(Get-ChildItem Cert:\CurrentUser\My | ForEach-Object Thumbprint) | Sort-Object }
 function Sha([string]$P) { (Get-FileHash -Algorithm SHA256 -LiteralPath $P).Hash }
 
 try {
@@ -76,6 +77,36 @@ try {
   Write-Host "sha256 before=$before after=$after"
   $n = (Get-ChildItem Cert:\CurrentUser\My | Where-Object Thumbprint -eq $cert.Thumbprint | Measure-Object).Count
   Assert ($n -eq 0) 'helper left no key in the user store'
+
+  Write-Host '== (d) failure after import (dead timestamp server) still cleans up'
+  $exe = New-Fixture 'd'; $before = Sha $exe; $mine = Store-Thumbs
+  $rc = Run-Helper $exe @{ WINDOWS_SIGN_PFX_BASE64 = $b64; WINDOWS_SIGN_PFX_PASSWORD = $pw; WINDOWS_SIGN_TIMESTAMP_URL = 'http://127.0.0.1:9/'; WINDOWS_SIGN_RETRY_SECONDS = '0' }
+  Assert ($rc -ne 0) 'dead timestamp server fails the step'
+  Assert ((Sha $exe) -eq $before) 'exe untouched'
+  Assert (((Store-Thumbs) -join ',') -eq ($mine -join ',')) 'user store identical to before (imported cert and key removed)'
+
+  Write-Host '== (e) chain-bundled PFX (root + leaf): sign, leave nothing behind'
+  $root = New-SelfSignedCertificate -Type Custom -Subject 'CN=supcua-ci-root' -KeyUsage CertSign, CRLSign -KeyUsageProperty All -TextExtension @('2.5.29.19={critical}{text}ca=1') -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddDays(1)
+  $leaf = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=supcua-ci-leaf' -Signer $root -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddDays(1)
+  $certs += $root.Thumbprint, $leaf.Thumbprint
+  $cpfx = Join-Path $work 'chain.pfx'
+  Export-PfxCertificate -Cert $leaf -FilePath $cpfx -Password $secure -ChainOption BuildChain | Out-Null
+  $rootCer = Join-Path $work 'root.cer'; $leafCer = Join-Path $work 'leaf.cer'
+  Export-Certificate -Cert $root -FilePath $rootCer | Out-Null; Export-Certificate -Cert $leaf -FilePath $leafCer | Out-Null
+  Import-Certificate -FilePath $rootCer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+  Import-Certificate -FilePath $leafCer -CertStoreLocation Cert:\LocalMachine\TrustedPublisher | Out-Null
+  Remove-Item "Cert:\CurrentUser\My\$($root.Thumbprint)" -DeleteKey -Force; Remove-Item "Cert:\CurrentUser\My\$($leaf.Thumbprint)" -DeleteKey -Force
+  $col = New-Object Security.Cryptography.X509Certificates.X509Certificate2Collection
+  $col.Import($cpfx, $pw, [Security.Cryptography.X509Certificates.X509KeyStorageFlags]::DefaultKeySet)
+  Write-Host ("PFX holds {0} certs; order: {1}" -f $col.Count, (($col | ForEach-Object { $_.Subject }) -join ' | '))
+  Assert ($col.Count -ge 2) 'PFX bundles more than the leaf'
+  $mine = Store-Thumbs
+  $exe = New-Fixture 'e'
+  $rc = Run-Helper $exe @{ WINDOWS_SIGN_PFX_BASE64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($cpfx)); WINDOWS_SIGN_PFX_PASSWORD = $pw }
+  Assert ($rc -eq 0) 'chain PFX signs'
+  $sig = Get-AuthenticodeSignature $exe
+  Assert ($sig.Status -eq 'Valid' -and $sig.SignerCertificate.Subject -eq 'CN=supcua-ci-leaf') "signer is $($sig.SignerCertificate.Subject), status $($sig.Status)"
+  Assert (((Store-Thumbs) -join ',') -eq ($mine -join ',')) 'user store identical to before (every imported cert removed)'
 }
 finally {
   foreach ($t in $certs) { Remove-Item "Cert:\CurrentUser\My\$t" -DeleteKey -Force -ErrorAction SilentlyContinue }

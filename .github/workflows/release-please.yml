@@ -35,16 +35,14 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  build-and-attach:
+  build:
     needs: release-please
     if: ${{ always() && (needs.release-please.outputs.release_created == 'true' || inputs.tag != '') }}
     runs-on: windows-latest
     permissions:
-      contents: write
+      contents: read
     env:
       TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-      IS_RECOVERY: ${{ inputs.tag != '' }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Validate tag
         shell: bash
@@ -55,6 +53,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
           submodules: false
+          persist-credentials: false
       - name: Checkout workflow revision (for the shared build action)
         uses: actions/checkout@v7
         with:
@@ -62,23 +61,62 @@ jobs:
           path: _wf
           sparse-checkout: .github/actions
           submodules: false
+          persist-credentials: false
       - id: build
         uses: ./_wf/.github/actions/release-build
         with:
           version: ${{ env.VERSION }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-unsigned
+          path: |
+            supcua-v2.exe
+            supcua-v2.exe.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only job that sees signing secrets (Environment secrets on `release`). It never
+  # builds: it signs (if configured), verifies, hashes the FINAL exe and uploads.
+  sign-and-attach:
+    needs: [release-please, build]
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+      IS_RECOVERY: ${{ inputs.tag != '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: .github/actions
+          submodules: false
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release-unsigned
+          path: dist
+      - id: sign
+        uses: ./.github/actions/release-build/sign
+        with:
+          working-directory: dist
           sign-pfx-base64: ${{ secrets.WINDOWS_SIGN_PFX_BASE64 }}
           sign-pfx-password: ${{ secrets.WINDOWS_SIGN_PFX_PASSWORD }}
           sign-timestamp-url: ${{ vars.WINDOWS_SIGN_TIMESTAMP_URL }}
       - name: Attach to release
         shell: bash
+        working-directory: dist
         run: |
           args=()
           [ "$IS_RECOVERY" = "true" ] && args+=(--clobber)
           gh release upload "$TAG" supcua-v2.exe supcua-v2.exe.sha256 "${args[@]}"
 
   winget:
-    needs: [release-please, build-and-attach]
-    if: ${{ needs.release-please.outputs.release_created == 'true' && needs.build-and-attach.result == 'success' }}
+    needs: [release-please, sign-and-attach]
+    if: ${{ needs.release-please.outputs.release_created == 'true' && needs.sign-and-attach.result == 'success' }}
     permissions:
       contents: read
     uses: ./.github/workflows/winget.yml

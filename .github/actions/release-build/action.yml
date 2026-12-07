@@ -4,22 +4,7 @@ inputs:
   version:
     description: Version embedded via ldflags, without leading "v".
     required: true
-  sign-pfx-base64:
-    description: Optional base64 PFX for Authenticode signing. Empty => signing is skipped.
-    required: false
-    default: ""
-  sign-pfx-password:
-    description: Password for sign-pfx-base64.
-    required: false
-    default: ""
-  sign-timestamp-url:
-    description: RFC3161 timestamp server (default http://timestamp.digicert.com).
-    required: false
-    default: ""
 outputs:
-  signed:
-    description: "true when the exe was Authenticode-signed and verified"
-    value: ${{ steps.sign.outputs.signed }}
   sha256:
     description: SHA-256 of supcua-v2.exe
     value: ${{ steps.hash.outputs.sha256 }}
@@ -52,15 +37,7 @@ runs:
       env:
         VERSION: ${{ inputs.version }}
       run: bash scripts/build.sh --version "$VERSION"
-    - name: Sign (optional; no-op without secrets) and verify
-      id: sign
-      shell: pwsh
-      env:
-        WINDOWS_SIGN_PFX_BASE64: ${{ inputs.sign-pfx-base64 }}
-        WINDOWS_SIGN_PFX_PASSWORD: ${{ inputs.sign-pfx-password }}
-        WINDOWS_SIGN_TIMESTAMP_URL: ${{ inputs.sign-timestamp-url }}
-      run: '& "${{ github.action_path }}/sign-windows.ps1" -File supcua-v2.exe'
-    - name: Hash (of the final, possibly signed, exe)
+    - name: Hash
       id: hash
       shell: bash
       run: |
