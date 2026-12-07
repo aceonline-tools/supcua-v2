@@ -9,7 +9,7 @@
   import type { EditorStore } from '../lib/editor.svelte';
   import type { Action, ActionSpec } from '../api/types';
   import { DEFAULT_DELAY_MS, MAX_KEYS, formatSequence, parseStroke, sequenceOf, toKeyPressPayload, validateSequence, type KeyPressAction, type KeyStroke } from '../lib/keySequence';
-  let { ed, label, captureKey, onnote, view = null }: { ed: EditorStore; label: string; captureKey: string; onnote: (text: string, bad: boolean) => void; view?: { action: Action; spec: ActionSpec; index: number } | null } = $props();
+  let { ed, label, captureKey, onnote, view = null }: { ed: EditorStore; label: string; captureKey: string; onnote: (text: string, bad: boolean) => void; view?: { action: Action; spec: ActionSpec; index: number; tail?: string } | null } = $props();
   // A read-only view renders the very same markup for an unselected row, so entering edit mode moves nothing.
   const ro = $derived(view !== null);
   const d = $derived(view ?? ed.actionDialog);
@@ -117,10 +117,11 @@
           {#if ro}<span class="input ea-numv">{Number(rec(d.action)[p.name] ?? 0)}</span>
           {:else}<input class="input ea-num" class:invalid={!Number.isInteger(Number(rec(d.action)[p.name] ?? 0)) || (p.min !== undefined && Number(rec(d.action)[p.name]) < p.min) || (p.max !== undefined && Number(rec(d.action)[p.name]) > p.max)} data-first type="number" min={p.min} max={p.max} onfocus={(e) => e.currentTarget.select()} aria-label={p.name === 'ms' ? t('editor.paramms') : p.name === 'count' ? t('editor.paramcount') : p.name}
             value={Number(rec(d.action)[p.name] ?? 0)} oninput={(e) => (rec(d.action)[p.name] = e.currentTarget.valueAsNumber)} />{/if}
-          {#if p.name === 'count'}<span class="muted ellip">{t('editor.zeroInfinite')}</span>
+          {#if p.name === 'count'}<span class="muted ellip" class:ro-off={ro && Number(rec(d.action)[p.name] ?? 0) !== 0}>{ro ? '∞' : t('editor.zeroInfinite')}</span>
           {:else if p.name !== 'x' && p.name !== 'y'}<span class="muted">{t('editor.ms')}</span>{/if}
         {/if}
       {/each}
     {/if}
+    {#if view?.tail}<span class="muted ellip">{view.tail}</span>{/if}
   </div>
 {/if}

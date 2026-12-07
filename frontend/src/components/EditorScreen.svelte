@@ -75,6 +75,8 @@
     stack.forEach((st) => { out[st].blk = 'start'; });
     return out;
   });
+  // The part of the host's row text the value fields do not show (a loop's or branch's action counts).
+  const viewTail = (a: Action, i: number) => (a.type === 'loop' || a.type === 'if_image' ? rowLabel(i).match(/\([^()]*\)\s*$/)?.[0] : undefined);
   const inlineSpec = (a: Action) => (a.type === 'mouse_move' && a.source === 'found' ? undefined : ed.catalog.find((c) => c.type === a.type && c.params.length > 0));
   const rowLabel = (i: number) => i18n.lang && (ed.labels[i] ?? sc?.actions[i].type ?? '');
 
@@ -357,11 +359,11 @@
             <span class="grip" role="button" tabindex="-1" aria-label={t('editor.dragReorder')} title={t('editor.dragReorder')} onpointerdown={(e) => startDrag(e, i)}><Icon name="grip-vertical" size={14} /></span>
             <span class="num">{num(i)}</span>
             <Icon name={ICONS[a.type] ?? 'braces'} size={16} />
-            <span class="ea-cell">
+            <span class="ea-cell" title={sel && ed.actionDialog ? undefined : rowLabel(i)}>
               {#if sel && ed.actionDialog}
                 <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} />
               {:else if inlineSpec(a)}
-                <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} view={{ action: a, spec: inlineSpec(a)!, index: i }} />
+                <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} view={{ action: a, spec: inlineSpec(a)!, index: i, tail: viewTail(a, i) }} />
               {:else}<span class="ellip" title={rowLabel(i)}>{rowLabel(i)}</span>{/if}
             </span>
             <span class="ea-btns">

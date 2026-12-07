@@ -312,6 +312,23 @@ describe('list-first editing', () => {
     expect([a.x, a.y]).toEqual([321, 123]);
   });
 
+  it('display rows keep the full row text on hover and the loop/branch details they showed before', async () => {
+    store.editor.script!.actions[1] = { type: 'wait_for_image', timeout_ms: 5000 } as never;
+    store.editor.script!.actions[2] = { type: 'loop', count: 0 } as never;
+    store.editor.script!.actions[3] = { type: 'loop', count: 3 } as never;
+    store.editor.selectAction(-1);
+    await settle();
+    expect(rows()[1].querySelector('.ea-cell')!.getAttribute('title')).toBe(store.editor.labels[1]);
+    expect(rows()[1].querySelector('.ea-view')!.textContent).toContain('5000');
+    const hint = (i: number) => rows()[i].querySelector<HTMLElement>('.ea-view .ellip')!;
+    expect(hint(2).textContent).toBe('∞');
+    expect(hint(2).classList.contains('ro-off')).toBe(false);
+    expect(hint(3).classList.contains('ro-off')).toBe(true);
+    store.editor.selectAction(1);
+    await settle();
+    expect(rows()[1].querySelector('.ea-cell')!.hasAttribute('title')).toBe(false);
+  });
+
   it('other new actions keep focusing their first control', async () => {
     await click(menuBtn('wait'));
     await click(item('Wait'));
