@@ -1,0 +1,12 @@
+PackageIdentifier: @ID@
+PackageVersion: @VERSION@
+InstallerType: portable
+Commands:
+- supcua-v2
+ReleaseDate: @DATE@
+Installers:
+- Architecture: x64
+  InstallerUrl: @URL@
+  InstallerSha256: @SHA@
+ManifestType: installer
+ManifestVersion: 1.9.0

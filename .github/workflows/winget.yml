@@ -1,0 +1,90 @@
+name: winget
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.16.1)
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.16.1)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unit-test the renderer
+        run: bash packaging/winget/test/render_test.sh
+      - name: Download release assets
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/assets" \
+            --pattern supcua-v2.exe --pattern supcua-v2.exe.sha256
+      - name: Render manifest (verifies exe hash against sidecar)
+        run: |
+          set -euo pipefail
+          bash packaging/winget/render.sh "$TAG" "$RUNNER_TEMP/assets/supcua-v2.exe" \
+            "$RUNNER_TEMP/assets/supcua-v2.exe.sha256" "$RUNNER_TEMP/out" | tee "$RUNNER_TEMP/manifest-dir"
+          cat "$(cat "$RUNNER_TEMP/manifest-dir")"/*.yaml
+      - name: Check winget
+        id: probe
+        run: |
+          if winget --version; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Provision pinned winget
+        if: steps.probe.outputs.present != 'true'
+        shell: pwsh
+        env:
+          WINGET_VERSION: v1.11.510
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = "https://github.com/microsoft/winget-cli/releases/download/$env:WINGET_VERSION"
+          $d = Join-Path $env:RUNNER_TEMP 'wg'; New-Item -ItemType Directory $d | Out-Null
+          Invoke-WebRequest "$base/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle" -OutFile "$d\wg.msixbundle"
+          $sig = Get-AuthenticodeSignature "$d\wg.msixbundle"
+          $sig | Format-List Status, SignerCertificate
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'winget bundle signature invalid' }
+          Add-AppxPackage "$d\wg.msixbundle"
+          winget --version
+      - name: winget validate
+        run: |
+          set -euo pipefail
+          winget --version
+          winget validate --manifest "$(cat "$RUNNER_TEMP/manifest-dir")"
+      - name: Portable install/uninstall from local manifest
+        id: install
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $m = Get-Content "$env:RUNNER_TEMP/manifest-dir"
+          winget settings --enable LocalManifestFiles
+          winget install --manifest $m --accept-source-agreements --accept-package-agreements --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "install exit $LASTEXITCODE" }
+          winget list --id AceonlineTools.SupcuaV2 --accept-source-agreements
+          winget uninstall --manifest $m --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "uninstall exit $LASTEXITCODE" }
+      - name: Summary
+        if: always()
+        run: echo "install/uninstall: ${{ steps.install.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: winget-manifest-${{ inputs.tag }}
+          path: ${{ runner.temp }}/out/manifests
+          if-no-files-found: error

@@ -1,0 +1,15 @@
+PackageIdentifier: @ID@
+PackageVersion: @VERSION@
+PackageLocale: en-US
+Publisher: aceonline-tools
+PublisherUrl: https://github.com/aceonline-tools
+PackageName: SupCua v2
+PackageUrl: https://github.com/aceonline-tools/supcua-v2
+License: Proprietary
+ShortDescription: SupCua v2 key automation for Windows.
+ReleaseNotesUrl: https://github.com/aceonline-tools/supcua-v2/releases/tag/@TAG@
+Tags:
+- automation
+- hotkey
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0
