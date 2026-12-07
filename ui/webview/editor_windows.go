@@ -55,10 +55,13 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 		title = "Editor"
 	}
 	otrace.At("createwindow-begin")
-	hwnd, err := createHostWindow(title, Bounds{}, false, 0, 0, u.cfg.IconIDs, u.hwnd)
+	hwnd, err := createHostWindow(title, Bounds{}, false, 0, 0, u.cfg.IconIDs, 0)
 	if err != nil {
 		return nil, err
 	}
+	// Not owned by main: hiding an owner hides its owned windows, and the editor must stay visible
+	// (with its own taskbar button) while main is hidden. Modality is EnableWindow(main, false).
+	win.SetWindowLong(hwnd, win.GWL_EXSTYLE, win.GetWindowLong(hwnd, win.GWL_EXSTYLE)|win.WS_EX_APPWINDOW)
 	win.SetWindowLong(hwnd, win.GWL_STYLE, win.GetWindowLong(hwnd, win.GWL_STYLE)&^(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX))
 	win.SetWindowPos(hwnd, 0, 0, 0, 0, 0, win.SWP_NOMOVE|win.SWP_NOSIZE|win.SWP_NOZORDER|win.SWP_NOACTIVATE|win.SWP_FRAMECHANGED)
 	w := &Window{host: u, role: rpc.RoleEditor, gen: u.genSeq.Add(1), owner: u.Window, hwnd: hwnd,

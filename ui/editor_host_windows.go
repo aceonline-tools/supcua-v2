@@ -50,7 +50,9 @@ func (h *EditorHost) EnableMain(enabled bool) {
 	h.U.SetMainEnabled(enabled)
 }
 
-func (h *EditorHost) RevealMain() { h.rec("revealMain"); h.U.Window.Show() }
+func (h *EditorHost) RevealMain() { h.rec("revealMain"); h.U.RevealMain() }
+
+func (h *EditorHost) HideMain(gen uint64) { h.rec("hideMain"); h.U.HideMainForEditor(gen) }
 
 func (h *EditorHost) CreateEditor() (uint64, error) {
 	ev := h.Events()

@@ -112,7 +112,8 @@ func (h *fakeEdHost) EnableMain(e bool) {
 	}
 	h.rec("enableMain=" + map[bool]string{true: "true", false: "false"}[e] + gate)
 }
-func (h *fakeEdHost) RevealMain() { h.rec("revealMain") }
+func (h *fakeEdHost) RevealMain()     { h.rec("revealMain") }
+func (h *fakeEdHost) HideMain(uint64) { h.rec("hideMain") }
 func (h *fakeEdHost) CreateEditor() (uint64, error) {
 	if h.createErr != nil {
 		h.mu.Lock()
