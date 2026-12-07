@@ -283,8 +283,8 @@ func (s *SelfTest) mainPriorStateCases(mainHWND win.HWND) {
 			func() bool { return !win.IsWindowVisible(mainHWND) },
 			func() bool { return win.IsWindowVisible(mainHWND) && win.IsZoomed(mainHWND) }},
 		{"minimized", func() { win.ShowWindow(mainHWND, win.SW_MINIMIZE) },
-			func() bool { return win.IsIconic(mainHWND) },
-			func() bool { return win.IsIconic(mainHWND) }},
+			func() bool { return win.IsIconic(mainHWND) && win.IsWindowVisible(mainHWND) },
+			func() bool { return win.IsIconic(mainHWND) && win.IsWindowVisible(mainHWND) }},
 		{"hidden (tray)", func() { win.ShowWindow(mainHWND, win.SW_HIDE) },
 			func() bool { return !win.IsWindowVisible(mainHWND) },
 			func() bool { return !win.IsWindowVisible(mainHWND) }},
@@ -303,7 +303,7 @@ func (s *SelfTest) mainPriorStateCases(mainHWND win.HWND) {
 			fmt.Sprintf("editorVisible=%v foreground=%v", win.IsWindowVisible(win.HWND(h)), fg))
 		win.PostMessage(win.HWND(h), win.WM_CLOSE, 0, 0)
 		_, gone := s.waitEditorGone(h, 15*time.Second)
-		waitFor(5*time.Second, func() bool { return !s.EditOpen() })
+		s.step("main "+c.name+": session cleanup released script execution", waitFor(5*time.Second, func() bool { return !s.EditOpen() }), "")
 		s.step("main "+c.name+": prior state kept after the editor closed", gone && c.back(),
 			fmt.Sprintf("visible=%v iconic=%v zoomed=%v", win.IsWindowVisible(mainHWND), win.IsIconic(mainHWND), win.IsZoomed(mainHWND)))
 		win.ShowWindow(mainHWND, win.SW_RESTORE)
