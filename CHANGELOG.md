@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.1...v1.14.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* stable inline action editing and no input focus after adding a mouse move ([#93](https://github.com/aceonline-tools/supcua-v2/issues/93)) ([a3c5620](https://github.com/aceonline-tools/supcua-v2/commit/a3c5620043a3765429092a8fc4cd77a334e7fd36))
+
 ## [1.14.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.0...v1.14.1) (2026-12-07)
 
 
