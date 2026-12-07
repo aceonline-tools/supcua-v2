@@ -17,6 +17,15 @@
   let errSeq = $state(0);
   let unsSeq = $state(0);
   let notices = $state<HTMLElement>();
+  const runFail = $derived(store.state?.last_error ?? null);
+  const runKey = $derived(runFail ? `${runFail.script}|${runFail.code}|${runFail.detail}` : '');
+  let hideRun = $state(false);
+  let runSeq = $state(0);
+  const runFailText = $derived(!runFail ? '' : runFail.code === 'missing_script' ? t('main.runFailMissing', { script: runFail.script })
+    : runFail.code === 'script_cycle' ? t('main.runFailCycle', { script: runFail.script, detail: runFail.detail })
+    : runFail.code === 'script_depth' ? t('main.runFailDepth', { script: runFail.script, detail: runFail.detail })
+    : t('main.runFailOther', { script: runFail.script, detail: runFail.detail }));
+  $effect(() => { if (runKey) { hideRun = false; runSeq = ++seq; } });
   $effect(() => { if (store.error) errSeq = ++seq; });
   $effect(() => { if (failed > 0) { hideUnsaved = false; unsSeq = ++seq; } });
   $effect(() => {
@@ -51,10 +60,13 @@
       {/if}
     </main>
   </div>
-  {#if store.error || showUnsaved}
+  {#if store.error || showUnsaved || (runFail && !hideRun)}
     <div class="notices" role="region" aria-label={t('main.notifications')} bind:this={notices}>
       {#if showUnsaved}
         <div class="banner" role="alert" style:order={unsSeq}>{t('main.changesNotSaved', { n: failed })}<button onclick={() => (hideUnsaved = true)}><Icon name="x" />{t('common.dismiss')}</button></div>
+      {/if}
+      {#if runFail && !hideRun}
+        <div class="banner" role="alert" style:order={runSeq}>{runFailText}<button onclick={() => (hideRun = true)}><Icon name="x" />{t('common.dismiss')}</button></div>
       {/if}
       {#if store.error}
         <div class="banner" role="alert" style:order={errSeq}>{errorMessage(store.error)}<button onclick={() => (store.error = null)}><Icon name="x" />{t('common.dismiss')}</button></div>

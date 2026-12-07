@@ -310,6 +310,10 @@ export interface MsgParams {
   'main.noScripts': {};
   'main.noScriptsHint': {};
   'main.notifications': {};
+  'main.runFailCycle': { detail: string | number; script: string | number };
+  'main.runFailDepth': { detail: string | number; script: string | number };
+  'main.runFailMissing': { script: string | number };
+  'main.runFailOther': { detail: string | number; script: string | number };
   'main.runInfinite': {};
   'main.runOnce': {};
   'main.scriptCount': { n: number };

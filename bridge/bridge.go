@@ -387,6 +387,9 @@ func (b *Bridge) stateDTO(s status.Snapshot) StateDTO {
 		Theme:        themeOf(cfg),
 		AutoActive:   AutoActiveDTO{Enabled: cfg.AutoActiveEnabled, ProcessName: cfg.AutoActiveProcessName},
 	}
+	if s.LastErrorCode != "" {
+		dto.LastError = &RunErrorDTO{Script: s.LastErrorScript, Code: s.LastErrorCode, Detail: s.LastErrorDetail}
+	}
 	if b.d.Locks != nil {
 		dto.MouseLocked = b.d.Locks.MouseLocked()
 		dto.KeyboardLocked = b.d.Locks.KeyboardLocked()

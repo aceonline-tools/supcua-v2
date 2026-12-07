@@ -52,6 +52,18 @@ type Executor struct {
 	planning           map[string]bool
 }
 
+// Run error codes carried by RunError so the UI can localise the failure.
+const (
+	ErrCodeMissingScript = "missing_script"
+	ErrCodeScriptCycle   = "script_cycle"
+	ErrCodeScriptDepth   = "script_depth"
+)
+
+// RunError is a run failure the user should see; Detail is the script ID (missing) or the chain (cycle, depth).
+type RunError struct{ Code, Detail, Message string }
+
+func (e *RunError) Error() string { return e.Message }
+
 // ScriptResolver looks up a script by its stable ID in the snapshot a run started with.
 type ScriptResolver func(id string) (model.Script, bool)
 
@@ -308,15 +320,17 @@ func (scriptExecutor *Executor) executeRunScript(ctx context.Context, currentAct
 		target, found = scriptExecutor.resolveScript(id)
 	}
 	if !found {
-		return fmt.Errorf("referenced script %q not found", id)
+		return &RunError{ErrCodeMissingScript, id, fmt.Sprintf("referenced script %q not found", id)}
 	}
 	for _, entry := range scriptExecutor.chain {
 		if entry.id == id {
-			return fmt.Errorf("script cycle: %s", model.FormatChain(append(scriptExecutor.chainNames(), target.Name)))
+			chain := model.FormatChain(append(scriptExecutor.chainNames(), target.Name))
+			return &RunError{ErrCodeScriptCycle, chain, "script cycle: " + chain}
 		}
 	}
 	if len(scriptExecutor.chain) >= model.MaxScriptDepth {
-		return fmt.Errorf("script nesting too deep (max %d): %s", model.MaxScriptDepth, model.FormatChain(append(scriptExecutor.chainNames(), target.Name)))
+		chain := model.FormatChain(append(scriptExecutor.chainNames(), target.Name))
+		return &RunError{ErrCodeScriptDepth, chain, fmt.Sprintf("script nesting too deep (max %d): %s", model.MaxScriptDepth, chain)}
 	}
 	scriptExecutor.chain = append(scriptExecutor.chain, chainEntry{id, target.Name})
 	defer func() { scriptExecutor.chain = scriptExecutor.chain[:len(scriptExecutor.chain)-1] }()

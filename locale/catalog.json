@@ -1651,6 +1651,34 @@
   "tight": true,
   "ctx": "lock state after mouse/keyboard icon"
  },
+ "main.runFailCycle": {
+  "en": "Script \"{script}\" stopped: scripts run each other in a loop ({detail}).",
+  "vi": "Kịch bản \"{script}\" đã dừng: các kịch bản gọi nhau thành vòng lặp ({detail}).",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.runFailDepth": {
+  "en": "Script \"{script}\" stopped: scripts are nested too deeply ({detail}).",
+  "vi": "Kịch bản \"{script}\" đã dừng: các kịch bản lồng nhau quá sâu ({detail}).",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.runFailMissing": {
+  "en": "Script \"{script}\" stopped: a script it runs was not found.",
+  "vi": "Kịch bản \"{script}\" đã dừng: không tìm thấy một kịch bản mà nó gọi.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.runFailOther": {
+  "en": "Script \"{script}\" stopped: {detail}",
+  "vi": "Kịch bản \"{script}\" đã dừng: {detail}",
+  "scope": [
+   "web"
+  ]
+ },
  "main.unlocked": {
   "en": "unlocked",
   "vi": "mở khóa",

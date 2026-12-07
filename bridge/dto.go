@@ -54,6 +54,14 @@ type StateDTO struct {
 	AutoActive     AutoActiveDTO `json:"auto_active"`
 	MouseLocked    bool          `json:"mouse_locked"`
 	KeyboardLocked bool          `json:"keyboard_locked"`
+	LastError      *RunErrorDTO  `json:"last_error,omitempty"`
+}
+
+// RunErrorDTO is why the latest run ended when it failed; Code selects the localised message, Detail fills it.
+type RunErrorDTO struct {
+	Script string `json:"script"`
+	Code   string `json:"code"`
+	Detail string `json:"detail"`
 }
 
 type ScriptSummary struct {

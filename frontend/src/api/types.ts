@@ -28,6 +28,14 @@ export interface StateDTO {
   auto_active: AutoActiveDTO;
   mouse_locked: boolean;
   keyboard_locked: boolean;
+  last_error?: RunErrorDTO;
+}
+
+/** Why the latest run ended when it failed (a stop is not a failure); code selects the message, detail fills it. */
+export interface RunErrorDTO {
+  script: string;
+  code: string;
+  detail: string;
 }
 
 export interface ScriptSummary {

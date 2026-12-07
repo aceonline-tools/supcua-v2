@@ -31,6 +31,7 @@ type Controller struct {
 	runningScriptID     string
 	runningScriptName   string
 	cancelRunningScript context.CancelFunc
+	lastErr             status.Snapshot // only the LastError* fields are used
 	// stopping is set once the running script was cancelled: the slot stays held until dequeueNext
 	// (dequeueDelay), but Snapshot already reports no running script so the overlay does not lag.
 	stopping bool
@@ -126,6 +127,9 @@ func (appController *Controller) snapshotLocked() status.Snapshot {
 		RunningScriptName: appController.runningScriptName,
 		EditDialogOpen:    appController.editDialogOpen,
 		QueueLength:       len(appController.scriptQueue),
+		LastErrorScript:   appController.lastErr.LastErrorScript,
+		LastErrorCode:     appController.lastErr.LastErrorCode,
+		LastErrorDetail:   appController.lastErr.LastErrorDetail,
 	}
 	if appController.stopping {
 		snap.RunningScriptID, snap.RunningScriptName = "", ""
@@ -320,16 +324,31 @@ func (appController *Controller) launchLocked(script model.Script) {
 	appController.runningScriptName = toSnakeCase(script.Name)
 	appController.cancelRunningScript = cancel
 	appController.stopping = false
+	appController.lastErr = status.Snapshot{}
 	wake := make(chan struct{}, 1)
 	appController.holdWake = wake
 	source := appController.scriptSource
 	go func() {
 		defer appController.dequeueNext(wake)
 		resolve := snapshotResolver(source)
-		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && !errors.Is(err, context.Canceled) {
+		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && ctx.Err() == nil && !errors.Is(err, context.Canceled) {
 			log.Printf("script run failed: id=%s name=%s: %v", script.ID, script.Name, err)
+			appController.reportRunError(script.Name, err)
 		}
 	}()
+}
+
+// reportRunError publishes a failed (not stopped) run so the UI can tell the user why it ended.
+func (appController *Controller) reportRunError(scriptName string, err error) {
+	failure := status.Snapshot{LastErrorScript: scriptName, LastErrorCode: "failed", LastErrorDetail: err.Error()}
+	var runErr *executor.RunError
+	if errors.As(err, &runErr) {
+		failure.LastErrorCode, failure.LastErrorDetail = runErr.Code, runErr.Detail
+	}
+	appController.stateMutex.Lock()
+	appController.lastErr = failure
+	appController.stateMutex.Unlock()
+	appController.publish()
 }
 
 // snapshotResolver freezes source's scripts so nested run_script lookups see one consistent set.
