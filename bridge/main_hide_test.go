@@ -3,6 +3,7 @@ package bridge
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestMainHideStateMachine(t *testing.T) {
@@ -70,12 +71,13 @@ func TestEditorFocusedOpenDoesNotHideMainTwice(t *testing.T) {
 	}
 }
 
-func TestEditorShutdownRestoresMain(t *testing.T) {
+func TestEditorShutdownDoesNotRevealMain(t *testing.T) {
 	e := newEdRig(t, edScript("a"))
 	e.openAll(t, "a")
+	e.b.BeginShutdown(time.Second, func() {})
 	e.b.win.forceForShutdown()
 	e.waitDone(t)
-	if logCount(e, "hideMain") != 1 || logCount(e, "revealMain") != 1 {
-		t.Fatalf("shutdown must leave main restored: %v", e.h.log)
+	if logCount(e, "hideMain") != 1 || logCount(e, "revealMain") != 0 {
+		t.Fatalf("shutdown must not flash main back: %v", e.h.log)
 	}
 }

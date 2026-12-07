@@ -738,7 +738,7 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 	}
 	c.state = stClosing
 	c.stopTimersLocked()
-	wasVisible := c.mainHide.restore()
+	wasVisible := c.mainHide.restore() && !c.shutdown // app exit: never flash main back
 	destroyed, done := c.destroyed, c.done
 	deadline := c.clk.Now().Add(recoverBound)
 	if !c.recoverBy.IsZero() && c.recoverBy.Before(deadline) {
