@@ -17,6 +17,10 @@ inputs:
     description: RFC3161 timestamp server (default http://timestamp.digicert.com).
     required: false
     default: ""
+  sign-required:
+    description: When "true", an empty PFX/password fails instead of skipping.
+    required: false
+    default: ""
 outputs:
   signed:
     description: "true when the exe was Authenticode-signed and verified"
@@ -39,6 +43,7 @@ runs:
         WINDOWS_SIGN_PFX_BASE64: ${{ inputs.sign-pfx-base64 }}
         WINDOWS_SIGN_PFX_PASSWORD: ${{ inputs.sign-pfx-password }}
         WINDOWS_SIGN_TIMESTAMP_URL: ${{ inputs.sign-timestamp-url }}
+        WINDOWS_SIGN_REQUIRED: ${{ inputs.sign-required }}
       run: pwsh -NoProfile -File "$GITHUB_ACTION_PATH/sign-windows.ps1" -Path supcua-v2.exe
     - name: Hash (of the final, possibly signed, exe)
       id: hash

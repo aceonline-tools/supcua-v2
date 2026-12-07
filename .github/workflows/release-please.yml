@@ -73,7 +73,7 @@ jobs:
             supcua-v2.exe
             supcua-v2.exe.sha256
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
 
   # Only job that sees signing secrets (Environment secrets on `release`). It never
   # builds: it signs (if configured), verifies, hashes the FINAL exe and uploads.
@@ -87,7 +87,6 @@ jobs:
     env:
       TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
       IS_RECOVERY: ${{ inputs.tag != '' }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -106,9 +105,12 @@ jobs:
           sign-pfx-base64: ${{ secrets.WINDOWS_SIGN_PFX_BASE64 }}
           sign-pfx-password: ${{ secrets.WINDOWS_SIGN_PFX_PASSWORD }}
           sign-timestamp-url: ${{ vars.WINDOWS_SIGN_TIMESTAMP_URL }}
+          sign-required: ${{ vars.WINDOWS_SIGN_REQUIRED }}
       - name: Attach to release
         shell: bash
         working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           args=()
           [ "$IS_RECOVERY" = "true" ] && args+=(--clobber)

@@ -12,7 +12,7 @@ function Assert([bool]$Cond, [string]$Msg) {
   if ($Cond) { Write-Host "PASS: $Msg" } else { Write-Host "FAIL: $Msg"; $script:fail++ }
 }
 function Run-Helper([string]$Exe, [hashtable]$EnvVars) {
-  $names = 'WINDOWS_SIGN_PFX_BASE64', 'WINDOWS_SIGN_PFX_PASSWORD', 'WINDOWS_SIGN_TIMESTAMP_URL', 'WINDOWS_SIGN_METHOD', 'WINDOWS_SIGN_RETRY_SECONDS', 'GITHUB_OUTPUT'
+  $names = 'WINDOWS_SIGN_PFX_BASE64', 'WINDOWS_SIGN_PFX_PASSWORD', 'WINDOWS_SIGN_TIMESTAMP_URL', 'WINDOWS_SIGN_METHOD', 'WINDOWS_SIGN_RETRY_SECONDS', 'WINDOWS_SIGN_REQUIRED', 'GITHUB_OUTPUT'
   $saved = @{}; foreach ($n in $names) { $saved[$n] = [Environment]::GetEnvironmentVariable($n); [Environment]::SetEnvironmentVariable($n, $null) }
   foreach ($k in $EnvVars.Keys) { [Environment]::SetEnvironmentVariable($k, $EnvVars[$k]) }
   try { & pwsh -NoProfile -File $helper -Path $Exe 2>&1 | ForEach-Object { Write-Host "  | $_" }; return $LASTEXITCODE }
@@ -46,6 +46,13 @@ try {
   Assert ($rc -eq 0) 'helper exits 0 without secrets'
   Assert ((Sha $exe) -eq $before) 'exe hash unchanged'
   Assert ((Get-AuthenticodeSignature $exe).Status -eq 'NotSigned') 'exe is still unsigned'
+
+  Write-Host '== (a2) WINDOWS_SIGN_REQUIRED: fail-closed when signing is expected'
+  $before = Sha $exe
+  Assert ((Run-Helper $exe @{ WINDOWS_SIGN_REQUIRED = 'true' }) -ne 0) 'required=true with nothing configured fails'
+  Assert ((Run-Helper $exe @{ WINDOWS_SIGN_REQUIRED = 'true'; WINDOWS_SIGN_PFX_BASE64 = $b64 }) -ne 0) 'required=true without password fails'
+  Assert ((Run-Helper $exe @{ WINDOWS_SIGN_REQUIRED = 'false' }) -eq 0) 'required=false with nothing configured still no-ops'
+  Assert ((Sha $exe) -eq $before) 'exe untouched'
 
   Write-Host '== (b) configured but invalid credentials: must fail'
   $exe = New-Fixture 'b'; $before = Sha $exe

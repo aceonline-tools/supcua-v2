@@ -23,7 +23,12 @@ Why: anyone with write access can push a branch or dispatch a workflow. Reposito
 
 These protections depend on the repository staying **public on the free plan**. If it ever becomes private on the free plan, environment reviewers, deployment-branch rules and tag rulesets are unavailable: do **not** add signing secrets to Actions then; signing would need another route.
 
-Every release job will wait for reviewer approval once `release` has required reviewers, even unsigned ones.
+With required reviewers set, **every** release, signed or unsigned, waits for approval. On this single-maintainer repo do **not** enable "Prevent self-review" on `release`, or releases will block.
+
+## Recovery
+
+- The `release-unsigned` artifact is kept 30 days (the longest a deployment can wait for approval). If it expires, or `sign-and-attach` fails, re-run the **whole workflow** through `workflow_dispatch` with the tag: re-running only the failed job cannot restore an expired artifact.
+- A `workflow_dispatch` recovery does not trigger winget. Afterwards run `gh workflow run winget.yml -f tag=<tag>`.
 
 ## Secrets
 
@@ -32,6 +37,9 @@ Every release job will wait for reviewer approval once `release` has required re
 | `WINDOWS_SIGN_PFX_BASE64` | secret | yes | `base64` of the `.pfx` (`[Convert]::ToBase64String([IO.File]::ReadAllBytes('cert.pfx'))`) |
 | `WINDOWS_SIGN_PFX_PASSWORD` | secret | yes | PFX password |
 | `WINDOWS_SIGN_TIMESTAMP_URL` | variable | no | RFC3161 TSA, default `http://timestamp.digicert.com` |
+| `WINDOWS_SIGN_REQUIRED` | variable | no | Set to `true` on the `release` environment **once signing is live**: an empty/missing PFX or password then fails the release instead of silently publishing unsigned |
+
+The certificate must carry the Code Signing EKU (OID 1.3.6.1.5.5.7.3.3), as commercial code-signing certificates do; a leaf without an EKU extension is rejected.
 
 Once the PFX secret is set, any failure fails the release job rather than publishing an unsigned exe: bad password, corrupt PFX, a PFX without exactly one code-signing certificate with a private key, timestamp server down after 3 tries, signature not `Valid`, or a failure to remove the imported key material. A password without a PFX also fails.
 

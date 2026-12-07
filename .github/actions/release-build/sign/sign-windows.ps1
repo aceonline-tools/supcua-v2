@@ -7,6 +7,7 @@ Environment:
   WINDOWS_SIGN_PFX_BASE64     base64 of a .pfx (unset/empty => no-op, exit 0)
   WINDOWS_SIGN_PFX_PASSWORD   password for the PFX (required when the PFX is set)
   WINDOWS_SIGN_TIMESTAMP_URL  RFC3161 TSA (default http://timestamp.digicert.com)
+  WINDOWS_SIGN_REQUIRED       "true" => empty PFX or password fails instead of skipping (set once signing is live)
   WINDOWS_SIGN_RETRY_SECONDS  base back-off between signtool attempts (default 5)
   WINDOWS_SIGN_METHOD         "pfx" (default). Seam for cloud-HSM/KSP signing: add a
                               branch in Invoke-Signer that signs $Path and returns the
@@ -79,6 +80,10 @@ function Invoke-Signer([string]$File, [string]$Tsa) {
     foreach ($e in $cleanupErrors) { Write-Warning $e }
     if ($cleanupErrors.Count) { throw 'cleanup of signing key material failed' }
   }
+}
+
+if ($env:WINDOWS_SIGN_REQUIRED -eq 'true' -and ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGN_PFX_BASE64) -or [string]::IsNullOrEmpty($env:WINDOWS_SIGN_PFX_PASSWORD))) {
+  throw 'WINDOWS_SIGN_REQUIRED is true but the signing PFX or password is not configured'
 }
 
 if ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGN_PFX_BASE64)) {

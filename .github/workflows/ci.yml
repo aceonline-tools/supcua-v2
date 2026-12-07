@@ -204,12 +204,15 @@ jobs:
           working-directory: dist
       - name: No secrets => no-op, hash identical to the build's
         shell: bash
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          SHA: ${{ steps.sign.outputs.sha256 }}
         run: |
           set -euo pipefail
-          [ "${{ steps.sign.outputs.signed }}" = "false" ]
-          [ "${{ steps.sign.outputs.sha256 }}" = "$(cut -d' ' -f1 dist/supcua-v2.exe.sha256)" ]
-          [ "$(sha256sum dist/supcua-v2.exe | cut -d' ' -f1)" = "${{ steps.sign.outputs.sha256 }}" ]
-          echo "no-op confirmed: signed=false sha256=${{ steps.sign.outputs.sha256 }}"
+          [ "$SIGNED" = "false" ]
+          [ "$SHA" = "$(cut -d' ' -f1 dist/supcua-v2.exe.sha256)" ]
+          [ "$(sha256sum dist/supcua-v2.exe | cut -d' ' -f1)" = "$SHA" ]
+          echo "no-op confirmed: signed=false sha256=$SHA"
 
   app-selftest:
     env:
