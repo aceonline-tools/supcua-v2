@@ -34,11 +34,11 @@
     delay: 'timer', loop: 'repeat', loop_end: 'circle-stop', wait_for_image: 'image-wait', if_image: 'image-if',
     run_script: 'braces', lock_mouse: 'mouse-lock', unlock_mouse: 'mouse-unlock', lock_keyboard: 'keyboard-lock', unlock_keyboard: 'keyboard-unlock',
   };
-  type Item = { label: string; icon: IconName; make: () => Action; keyed?: 'key_press' | 'key_down' | 'key_up' };
+  type Item = { label: string; icon: IconName; make: () => Action; keyed?: 'key_press' | 'key_down' | 'key_up'; wide?: boolean };
   const simple = (label: string, type: string): Item => ({ label, icon: ICONS[type], make: () => ({ type }) });
   const menus = $derived<{ id: string; title: string; icon: IconName; items: Item[] }[]>([
     { id: 'mouse', title: t('editor.mouse'), icon: 'mouse', items: [
-      { label: t('editor.move'), icon: ICONS.mouse_move, make: () => ({ type: 'mouse_move', x: ed.mouse.x, y: ed.mouse.y }) },
+      { label: t('editor.move'), icon: ICONS.mouse_move, wide: true, make: () => ({ type: 'mouse_move', x: ed.mouse.x, y: ed.mouse.y }) },
       simple(t('editor.buttonLeftClick'), 'mouse_left_click'), simple(t('editor.buttonRightClick'), 'mouse_right_click'),
       simple(t('editor.buttonLeftDouble'), 'mouse_left_double'), simple(t('editor.buttonRightDouble'), 'mouse_right_double'),
       simple(t('editor.buttonLeftDown'), 'mouse_left_down'), simple(t('editor.buttonRightDown'), 'mouse_right_down'),
@@ -342,7 +342,7 @@
             <button type="button" class="ea-menubtn" aria-haspopup="menu" aria-expanded={menuOpen === m.id} data-menu={m.id} onclick={() => openMenu(m.id)}><Icon name={m.icon} size={14} />{m.title}<Icon name="chevron-down" size={12} /></button>
             {#if menuOpen === m.id}
               <div class="ea-menu" class:two={m.items.length > 6} role="menu" tabindex="-1" aria-label={m.title} onkeydown={onMenuKey}>
-                {#each m.items as it (it.label)}<button type="button" role="menuitem" onclick={() => add(it)}><Icon name={it.icon} size={14} /><span>{it.label}</span></button>{/each}
+                {#each m.items as it (it.label)}<button type="button" role="menuitem" class:wide={it.wide} onclick={() => add(it)}><Icon name={it.icon} size={14} /><span>{it.label}</span></button>{/each}
               </div>
             {/if}
           </div>
