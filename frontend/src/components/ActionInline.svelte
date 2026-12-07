@@ -110,7 +110,7 @@
         {#if p.kind === 'bool'}
           <label class="ea-chk">{#if ro}<span class="cbv">{rec(d.action)[p.name] ? '✓' : ''}</span>{:else}<input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{/if}{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
         {:else if p.name === 'key'}
-          <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={ed.capturing === 'key'}
+          <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={!ro && ed.capturing === 'key'}
             onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} />
         {:else}
           <span class="muted ea-lbl">{p.name === 'ms' || p.name === 'count' ? '' : t(p.name === 'x' ? 'editor.paramx' : p.name === 'y' ? 'editor.paramy' : 'editor.paramtimeoutms').replace(/\s*\(ms\)/, '')}</span>

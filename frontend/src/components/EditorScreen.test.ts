@@ -329,6 +329,20 @@ describe('list-first editing', () => {
     expect(rows()[1].querySelector('.ea-cell')!.hasAttribute('title')).toBe(false);
   });
 
+  it('recording one key on the selected row does not show Recording on other key rows', async () => {
+    store.editor.script!.actions[1] = { type: 'key_down', key: 'w' } as never;
+    store.editor.script!.actions[2] = { type: 'key_down', key: 'q' } as never;
+    store.editor.selectAction(1);
+    await settle();
+    void store.editor.startKeyCapture();
+    await vi.waitFor(() => expect(store.editor.capturing).toBe('key'));
+    await settle();
+    expect(rows()[1].querySelector('.ea-inline')!.textContent).toContain('Recording');
+    const other = rows()[2].querySelector('.ea-view')!;
+    expect(other.textContent).not.toContain('Recording');
+    expect(other.textContent!.toLowerCase()).toContain('q');
+  });
+
   it('other new actions keep focusing their first control', async () => {
     await click(menuBtn('wait'));
     await click(item('Wait'));
