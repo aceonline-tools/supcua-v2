@@ -26,7 +26,7 @@ export function startEditorWindow(api: Client, store: AppStore, init: Promise<un
   const initDone = init.then(() => { mark('init'); });
   const opened = Promise.all([ready, initDone, store.editor.open()])
     .then(async ([, , ok]) => { await tick(); mark('session'); return ok; });
-  const measure = new MeasureController(api, { root: () => document.getElementById('editor-root'), ready: async () => { await opened; await tick(); }, paint: async () => { await store.editor.captureReady.catch(() => {}); await afterPaint(); } });
+  const measure = new MeasureController(api, { root: () => document.getElementById('editor-root'), ready: async () => { await opened; await tick(); }, paint: async () => { await store.editor.captureReady.catch(() => {}); mark('capture-ready'); await afterPaint(); } });
   api.on('editor.measureRequest', (e) => { performance.mark('eo:measure-request'); void measure.request(e.token); });
   api.on('editor.measureAbort', () => void measure.abort());
   window.__editorMetrics = () => {

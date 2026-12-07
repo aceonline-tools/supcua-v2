@@ -124,6 +124,7 @@ export class MeasureController {
     await this.api.call('editor.measureAck', { token }).catch(() => {});
     await (this.env.paint ?? this.env.frames ?? afterPaint)();
     performance.mark('eo:painted');
+    performance.mark('eo:painted-sent');
     await this.api.call('editor.painted', {}).catch(() => {});
   }
 }

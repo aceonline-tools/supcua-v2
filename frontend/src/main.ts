@@ -1,3 +1,4 @@
+import './lib/perfmark';
 import { mount, tick } from 'svelte';
 import { t } from './i18n';
 import './app.css';
@@ -10,6 +11,7 @@ import { startEditorWindow } from './lib/editorWindow';
 import { reportMounted, reportRendered } from './lib/diag';
 import { createLoader, delayCalls, failCall, reportLoader, trackFirstCalls } from './lib/loader';
 
+performance.mark('eo:imports-done');
 const loader = createLoader();
 loader.stage('interface');
 let raw = await createAppClient();

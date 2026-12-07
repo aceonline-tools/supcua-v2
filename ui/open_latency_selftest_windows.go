@@ -191,6 +191,7 @@ type openTrial struct {
 	ByPainted   bool
 	ByGrace     bool
 	Stages      string
+	StageMs     map[string]float64
 	err         error
 }
 
@@ -342,36 +343,42 @@ func (s *SelfTest) openByClick(kind, wantName string, shotName string, afterClic
 			revealByGrace++
 		}
 	}
-	tr.Stages = s.stageLine(t0)
+	tr.StageMs = s.stageMarks(t0)
+	tr.Stages = stageLine(tr.StageMs)
 	return tr
 }
 
 const marksJS = `(function(){var o=performance.timeOrigin,r={};performance.getEntriesByType('mark').forEach(function(m){if(m.name.indexOf('eo:')===0)r[m.name.slice(3)]=o+m.startTime});
-var n=performance.getEntriesByType('navigation')[0];if(n){r.dcl=o+n.domContentLoadedEventEnd;r.nav=o+n.responseStart}return r})()`
+var n=performance.getEntriesByType('navigation')[0];if(n){r.dcl=o+n.domContentLoadedEventEnd;r.nav=o+n.responseStart;r['nav-start']=o+n.startTime;r['nav-fetch']=o+n.fetchStart;r['nav-resp-end']=o+n.responseEnd;r['nav-interactive']=o+n.domInteractive;if(n.loadEventEnd>0)r['nav-load']=o+n.loadEventEnd}
+var f=0,l=0;performance.getEntriesByType('resource').forEach(function(e){if(/\.js(\?|$)/.test(e.name)){if(!f||e.startTime<f)f=e.startTime;if(e.responseEnd>l)l=e.responseEnd}});if(f){r['js-first-start']=o+f;r['js-last-end']=o+l}return r})()`
 
-// stageLine merges the host marks and the page marks into one ordered "name +ms" line from the click.
-func (s *SelfTest) stageLine(t0 time.Time) string {
-	type m struct {
-		n string
-		t float64
-	}
-	var all []m
-	rel := func(t time.Time) float64 { return ms(t.Sub(t0)) }
+// stageMarks merges the host marks and the page marks into ms-from-click values per stage name.
+func (s *SelfTest) stageMarks(t0 time.Time) map[string]float64 {
+	out := map[string]float64{}
 	for _, k := range otrace.Marks() {
-		all = append(all, m{k.Name, rel(k.At)})
+		out[k.Name] = ms(k.At.Sub(t0))
 	}
 	if raw, err := s.driveEd(marksJS, 3*time.Second); err == nil {
 		var pm map[string]float64
 		if json.Unmarshal(raw, &pm) == nil {
 			for k, v := range pm {
-				all = append(all, m{"page:" + k, v - float64(t0.UnixNano())/1e6})
+				out["page:"+k] = v - float64(t0.UnixNano())/1e6
 			}
 		}
 	}
-	sort.SliceStable(all, func(i, j int) bool { return all[i].t < all[j].t })
+	return out
+}
+
+// stageLine renders the stage marks as one ordered "name=ms" line from the click.
+func stageLine(all map[string]float64) string {
+	names := make([]string, 0, len(all))
+	for k := range all {
+		names = append(names, k)
+	}
+	sort.SliceStable(names, func(i, j int) bool { return all[names[i]] < all[names[j]] })
 	var b strings.Builder
-	for _, x := range all {
-		fmt.Fprintf(&b, " %s=%.0f", x.n, x.t)
+	for _, k := range names {
+		fmt.Fprintf(&b, " %s=%.0f", k, all[k])
 	}
 	return b.String()
 }
@@ -393,9 +400,12 @@ func (s *SelfTest) closeEditorAndWait() bool {
 func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string) bool) {
 	otrace.Enable()
 	const repeats = 5
+	report := olReport{}
+	defer func() { report.write() }()
 	for _, kind := range []string{"new", "dblclick", "edit"} {
 		var first openTrial
 		var vis, use []float64
+		rec := olScenario{Kind: kind}
 		okAll, blank := true, 0
 		for i := 0; i <= repeats; i++ {
 			want := scriptName
@@ -416,6 +426,7 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 			fmt.Printf("open-latency %s #%d visible=%.0fms usable=%.0fms firstFrame=[%s] blankFrames=%d |%s\n",
 				kind, i, ms(tr.Visible), ms(tr.Usable), tr.Frame, tr.BlankFrames, tr.Stages)
 			blank += tr.BlankFrames
+			rec.Trials = append(rec.Trials, olTrial{N: i, Path: "cold", VisibleMs: ms(tr.Visible), UsableMs: ms(tr.Usable), Stages: tr.StageMs})
 			if !strings.Contains(tr.Stages, "page:measured-sent") || tr.Visible > 2*time.Second {
 				step(fmt.Sprintf("open latency: %s #%d used the measured natural size (no fallback)", kind, i), false, tr.Stages)
 				okAll = false
@@ -449,6 +460,8 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 		}
 		vm, vx := medMax(vis)
 		um, ux := medMax(use)
+		rec.Visible, rec.Usable = summarizeMs(vis), summarizeMs(use)
+		report.Scenarios = append(report.Scenarios, rec)
 		// CI-tolerant bounds (shared runner, BitBlt + eval polling floor ~90 ms in "usable"): the stall this
 		// guards against was 5000 ms, so these catch any return of it with margin.
 		okAll = okAll && vm <= 400 && vx <= 800 && um <= 500 && ux <= 900
@@ -536,4 +549,59 @@ func (s *SelfTest) stagingEdgeCases(scriptName string, step func(string, bool, s
 	check("repeated open during creation/measure/paint reveals once and never takes the focus while transparent", tr)
 	s.closeEditorAndWait()
 	step("open latency: reveal cause", revealByGrace == 0 && revealByPainted > 0, fmt.Sprintf("revealed by editor.painted=%d, by grace timer=%d", revealByPainted, revealByGrace))
+}
+
+type olTrial struct {
+	N         int                `json:"n"`
+	Path      string             `json:"path"`
+	VisibleMs float64            `json:"visibleMs"`
+	UsableMs  float64            `json:"usableMs"`
+	Stages    map[string]float64 `json:"stagesMs"`
+}
+
+type olSummary struct {
+	N      int     `json:"n"`
+	Median float64 `json:"median"`
+	P90    float64 `json:"p90"`
+	Max    float64 `json:"max"`
+}
+
+type olScenario struct {
+	Kind    string    `json:"kind"`
+	Visible olSummary `json:"visible"`
+	Usable  olSummary `json:"usable"`
+	Trials  []olTrial `json:"trials"`
+}
+
+type olReport struct {
+	Scenarios []olScenario `json:"scenarios"`
+}
+
+// summarizeMs is over the repeat trials (the first open of each kind is in Trials only).
+func summarizeMs(v []float64) olSummary {
+	if len(v) == 0 {
+		return olSummary{}
+	}
+	c := append([]float64(nil), v...)
+	sort.Float64s(c)
+	return olSummary{N: len(c), Median: c[len(c)/2], P90: c[int(math.Ceil(0.9*float64(len(c))))-1], Max: c[len(c)-1]}
+}
+
+// write stores the per-trial JSON at SUPCUA_OPEN_LATENCY_JSON (CI points it into the results artifact).
+func (r olReport) write() {
+	path := os.Getenv("SUPCUA_OPEN_LATENCY_JSON")
+	if path == "" {
+		exe, err := os.Executable()
+		if err != nil {
+			return
+		}
+		path = exe + ".open-latency.json"
+	}
+	b, err := json.MarshalIndent(r, "", " ")
+	if err != nil {
+		return
+	}
+	if err := os.WriteFile(path, b, 0o644); err != nil {
+		fmt.Println("open-latency json:", err)
+	}
 }
