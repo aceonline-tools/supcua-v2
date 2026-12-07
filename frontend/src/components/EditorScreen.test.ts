@@ -5,6 +5,7 @@ import { MockBackend } from '../api/mock';
 import type { AppStore } from '../lib/store.svelte';
 import { decisions, editorStore } from '../lib/test-editor';
 import EditorScreen from './EditorScreen.svelte';
+import { t } from '../i18n';
 import css from '../app.css?inline';
 import editorCss from '../editor-a.css?inline';
 
@@ -265,6 +266,30 @@ describe('list-first editing', () => {
   const click = async (el: Element) => { (el as HTMLElement).click(); await settle(); };
   const menuBtn = (id: string) => host.querySelector<HTMLButtonElement>(`.ea-menubtn[data-menu="${id}"]`)!;
   const item = (label: string) => Array.from(host.querySelectorAll<HTMLElement>('.ea-menu [role=menuitem]')).find((b) => b.textContent!.trim() === label)!;
+
+  it('the Mouse menu reads by button: Move alone, then left|right pairs, then Save|Go to saved', async () => {
+    await click(menuBtn('mouse'));
+    const btns = Array.from(host.querySelectorAll<HTMLElement>('.ea-menu [role=menuitem]'));
+    const names = btns.map((b) => b.textContent!.trim());
+    expect(names.length).toBe(11);
+    expect(host.querySelector('.ea-menu')!.classList.contains('two')).toBe(true);
+    expect(btns.map((b) => b.classList.contains('wide'))).toEqual([true, ...Array(10).fill(false)]);
+    const rows = [[names[0]], ...[1, 3, 5, 7, 9].map((i) => [names[i], names[i + 1]])];
+    expect(rows.map((r) => r.length)).toEqual([1, 2, 2, 2, 2, 2]);
+    expect(rows.slice(1, 5).map(([l, r]) => [/left|trái/i.test(l), /right|phải/i.test(r)])).toEqual(Array(4).fill([true, true]));
+    expect(rows[5]).toEqual([t('editor.buttonStorePos'), t('editor.buttonMoveStored')]);
+    expect(rows[0]).toEqual([t('editor.move')]);
+    expect(rows.slice(1, 5).flat()).toEqual([
+      t('editor.buttonLeftClick'), t('editor.buttonRightClick'), t('editor.buttonLeftDouble'), t('editor.buttonRightDouble'),
+      t('editor.buttonLeftDown'), t('editor.buttonRightDown'), t('editor.buttonLeftUp'), t('editor.buttonRightUp'),
+    ]);
+    expect(editorCss).toMatch(/\.ea-menu\.two \.wide\{grid-column:1\/-1\}/);
+    btns[0].focus();
+    const key = (k: string) => { host.querySelector('.ea-menu')!.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); };
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) { key('ArrowDown'); seen.push(document.activeElement!.textContent!.trim()); }
+    expect(seen).toEqual(names.slice(1, 5));
+  });
 
   it('the four add menus are always on screen, each with an icon, and open on click', async () => {
     expect(['mouse', 'keyboard', 'wait', 'lock'].map((id) => !!menuBtn(id))).toEqual([true, true, true, true]);

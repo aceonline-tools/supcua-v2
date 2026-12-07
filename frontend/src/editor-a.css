@@ -33,6 +33,7 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-menubtn[aria-expanded=true]{border-color:var(--accent)}
 .ea-menu{position:absolute;top:calc(100% + 4px);left:0;min-width:190px;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:4px;display:flex;flex-direction:column;gap:1px}
 .ea-menu.two{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.ea-menu.two .wide{grid-column:1/-1}
 .ea-menu button{display:flex;align-items:center;justify-content:flex-start;gap:8px;border:0;background:transparent;min-height:26px;width:100%;padding:0 8px;text-align:left}
 .ea-menu button:hover,.ea-menu button:focus-visible{background:var(--selected)}
 .ea-insert{display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
