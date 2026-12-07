@@ -8,8 +8,8 @@ tag=$1 exe=$2 sidecar=$3 out=$4 id=${5:-AceonlineTools.SupcuaV2}
 [[ $id =~ ^[A-Za-z0-9]+(\.[A-Za-z0-9]+)+$ ]] || { echo "bad package id: $id" >&2; exit 2; }
 version=${tag#v}
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-if command -v sha256sum >/dev/null; then actual=$(sha256sum "$exe" | cut -d' ' -f1); else actual=$(shasum -a 256 "$exe" | cut -d' ' -f1); fi
-expected=$(awk 'NR==1{print $1}' "$sidecar")
+if command -v sha256sum >/dev/null; then actual=$(sha256sum < "$exe" | cut -d' ' -f1); else actual=$(shasum -a 256 < "$exe" | cut -d' ' -f1); fi
+expected=$(awk 'NR==1{sub(/^\\/,"",$1);print $1}' "$sidecar")
 [[ $expected =~ ^[0-9a-fA-F]{64}$ ]] || { echo "sidecar has no valid sha256" >&2; exit 1; }
 actual=$(tr a-f A-F <<<"$actual"); expected=$(tr a-f A-F <<<"$expected")
 [ "$actual" = "$expected" ] || { echo "SHA256 MISMATCH: exe=$actual sidecar=$expected" >&2; exit 1; }
