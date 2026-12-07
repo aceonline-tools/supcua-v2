@@ -280,6 +280,10 @@ func (w *Window) Visible() bool { return win.IsWindowVisible(w.hwnd) && !win.IsI
 // (iconic) or shows (hidden with its owner) and activates it too: the tray Show path. The editor,
 // not the disabled main window, ends up focused. UI thread only.
 func (u *UI) Show() {
+	if ed := u.editor; u.mainHeld && ed != nil && ed.hwnd != 0 && ed.shownOnce {
+		ed.Show() // main stays hidden until the editor closes
+		return
+	}
 	u.Window.Show()
 	if ed := u.editor; ed != nil && ed.hwnd != 0 && ed.shownOnce {
 		ed.Show()
@@ -299,3 +303,21 @@ func (u *UI) publishMainEnabled() {
 
 // MainEnabled reports whether the main window accepts input. Safe from any goroutine.
 func (u *UI) MainEnabled() bool { return win.IsWindowEnabled(u.hwnd) }
+
+// HideMainForEditor hides the main window while the (unowned) editor gen is visible and keeps the
+// editor foreground. UI thread only.
+func (u *UI) HideMainForEditor(gen uint64) {
+	ed := u.editor
+	if ed == nil || ed.gen != gen || ed.hwnd == 0 {
+		return
+	}
+	u.mainHeld = true
+	u.Window.Hide()
+	win.SetForegroundWindow(ed.hwnd)
+}
+
+// RevealMain restores and activates the main window and ends the editor hold. UI thread only.
+func (u *UI) RevealMain() {
+	u.mainHeld = false
+	u.Window.Show()
+}

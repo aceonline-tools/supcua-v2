@@ -169,7 +169,13 @@ func (s *SelfTest) editorLifecycle() {
 	fits := outerW <= g.WorkW && outerH <= g.WorkH && g.Outer[0] >= g.Work[0] && g.Outer[1] >= g.Work[1] && g.Outer[2] <= g.Work[2] && g.Outer[3] <= g.Work[3]
 	s.step("opened at the measured size converted by the real DPI, clamped to the work area", fits && absInt32(g.CliW-wantCli) <= 24,
 		fmt.Sprintf("outer=%v client=%v dpi=%d work=%v wantClientW~%d", g.Outer, g.Client, g.DPI, g.Work, wantCli))
-	s.step("editor is owned by main and main is still disabled while it is open", win.GetWindow(win.HWND(h), win.GW_OWNER) == win.HWND(s.UI.HWND()) && !s.UI.MainEnabled(), "")
+	mainHWND := win.HWND(s.UI.HWND())
+	for i := 0; i < 40 && win.IsWindowVisible(mainHWND); i++ { // the hide follows the reveal on the UI thread
+		time.Sleep(50 * time.Millisecond)
+	}
+	s.step("editor is unowned and visible, main is hidden and disabled while it is open",
+		win.GetWindow(win.HWND(h), win.GW_OWNER) == 0 && win.IsWindowVisible(win.HWND(h)) && !win.IsWindowVisible(mainHWND) && !s.UI.MainEnabled(),
+		fmt.Sprintf("editorVisible=%v mainVisible=%v", win.IsWindowVisible(win.HWND(h)), win.IsWindowVisible(mainHWND)))
 
 	// Display change: park the window far off-screen (as a removed monitor would leave it), send
 	// WM_DISPLAYCHANGE, and it must come back onto a monitor.
@@ -185,6 +191,8 @@ func (s *SelfTest) editorLifecycle() {
 	s.step("WM_CLOSE → closeRequested → page decision → host cleanup closes it", gone, fmt.Sprintf("closed in %s", d.Round(time.Millisecond)))
 	s.step("main re-enabled BEFORE the editor was destroyed", orderedIn(log, "enableMain=false", "create", "enableMain=true", "destroy") && s.UI.MainEnabled(), fmt.Sprint(log))
 	s.step("session cleanup released script execution", waitFor(5*time.Second, func() bool { return !s.EditOpen() }), "")
+	s.step("main visible again after the editor closed", win.IsWindowVisible(mainHWND) && !win.IsIconic(mainHWND), "")
+	s.mainPriorStateCases(mainHWND)
 
 	// B. unresponsive renderer: the watchdog force-closes it and the checkpoint is recovered on disk.
 	before := len(s.recoveredDrafts())
@@ -260,4 +268,46 @@ func (s *SelfTest) AfterRun() {
 	s.step("shutdown with an unresponsive (real or fixture) editor open completes within the worst-case bound and destroys it", gone && el <= 7*time.Second,
 		fmt.Sprintf("shutdown %s (bound 5.5 s + teardown), editor destroyed=%v", el.Round(time.Millisecond), gone))
 	s.step("and its checkpoint was recovered to disk", n > s.shutdownBefore, fmt.Sprintf("files with the draft %d -> %d", s.shutdownBefore, n))
+}
+
+// mainPriorStateCases opens and closes the editor over a maximized, minimized and hidden (tray) main
+// window and asserts each prior state is restored exactly. Main is returned to normal afterwards.
+func (s *SelfTest) mainPriorStateCases(mainHWND win.HWND) {
+	cases := []struct {
+		name  string
+		setup func()
+		held  func() bool // main state while the editor is open
+		back  func() bool // main state after it closed
+	}{
+		{"maximized", func() { win.ShowWindow(mainHWND, win.SW_MAXIMIZE) },
+			func() bool { return !win.IsWindowVisible(mainHWND) },
+			func() bool { return win.IsWindowVisible(mainHWND) && win.IsZoomed(mainHWND) }},
+		{"minimized", func() { win.ShowWindow(mainHWND, win.SW_MINIMIZE) },
+			func() bool { return win.IsIconic(mainHWND) && win.IsWindowVisible(mainHWND) },
+			func() bool { return win.IsIconic(mainHWND) && win.IsWindowVisible(mainHWND) }},
+		{"hidden (tray)", func() { win.ShowWindow(mainHWND, win.SW_HIDE) },
+			func() bool { return !win.IsWindowVisible(mainHWND) },
+			func() bool { return !win.IsWindowVisible(mainHWND) }},
+	}
+	for _, c := range cases {
+		c.setup()
+		h, _, err := s.openFixtureEditor("responsive")
+		if err != nil {
+			s.step("main "+c.name+": open editor", false, err.Error())
+			win.ShowWindow(mainHWND, win.SW_RESTORE)
+			win.ShowWindow(mainHWND, win.SW_SHOW)
+			return
+		}
+		fg := waitFor(3*time.Second, func() bool { return win.GetForegroundWindow() == win.HWND(h) })
+		s.step("main "+c.name+": editor visible and foreground, main held", win.IsWindowVisible(win.HWND(h)) && fg && c.held(),
+			fmt.Sprintf("editorVisible=%v foreground=%v", win.IsWindowVisible(win.HWND(h)), fg))
+		win.PostMessage(win.HWND(h), win.WM_CLOSE, 0, 0)
+		_, gone := s.waitEditorGone(h, 15*time.Second)
+		s.step("main "+c.name+": session cleanup released script execution", waitFor(5*time.Second, func() bool { return !s.EditOpen() }), "")
+		s.step("main "+c.name+": prior state kept after the editor closed", gone && c.back(),
+			fmt.Sprintf("visible=%v iconic=%v zoomed=%v", win.IsWindowVisible(mainHWND), win.IsIconic(mainHWND), win.IsZoomed(mainHWND)))
+		win.ShowWindow(mainHWND, win.SW_RESTORE)
+		win.ShowWindow(mainHWND, win.SW_SHOW)
+	}
+	s.step("main restored to normal for the remaining tests", win.IsWindowVisible(mainHWND) && !win.IsIconic(mainHWND) && !win.IsZoomed(mainHWND), "")
 }

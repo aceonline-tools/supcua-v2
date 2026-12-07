@@ -108,13 +108,13 @@ func SelftestEditorWindow(u *UI, res *Result) bool {
 	var owned, hidden, enabled bool
 	var genEditor, genMain uint64
 	u.onUIThread(func() {
-		owned = win.GetWindow(w.hwnd, win.GW_OWNER) == u.hwnd
+		owned = win.GetWindow(w.hwnd, win.GW_OWNER) != 0
 		hidden = !win.IsWindowVisible(w.hwnd)
 		enabled = win.IsWindowEnabled(u.hwnd)
 		genEditor, genMain = w.gen, u.gen
 	})
-	step("created hidden and owned by main (non-blocking, call returned in "+time.Since(t0).Round(time.Millisecond).String()+")",
-		owned && hidden && genEditor != genMain, fmt.Sprintf("owned=%v hidden=%v genEditor=%d genMain=%d mainEnabled=%v (modality is E1b)", owned, hidden, genEditor, genMain, enabled))
+	step("created hidden and not owned by main (non-blocking, call returned in "+time.Since(t0).Round(time.Millisecond).String()+")",
+		!owned && hidden && genEditor != genMain, fmt.Sprintf("owned=%v hidden=%v genEditor=%d genMain=%d mainEnabled=%v (modality is E1b)", owned, hidden, genEditor, genMain, enabled))
 
 	select {
 	case <-ready:
