@@ -169,7 +169,10 @@ func (s *SelfTest) editorLifecycle() {
 	fits := outerW <= g.WorkW && outerH <= g.WorkH && g.Outer[0] >= g.Work[0] && g.Outer[1] >= g.Work[1] && g.Outer[2] <= g.Work[2] && g.Outer[3] <= g.Work[3]
 	s.step("opened at the measured size converted by the real DPI, clamped to the work area", fits && absInt32(g.CliW-wantCli) <= 24,
 		fmt.Sprintf("outer=%v client=%v dpi=%d work=%v wantClientW~%d", g.Outer, g.Client, g.DPI, g.Work, wantCli))
-	s.step("editor is owned by main and main is still disabled while it is open", win.GetWindow(win.HWND(h), win.GW_OWNER) == win.HWND(s.UI.HWND()) && !s.UI.MainEnabled(), "")
+	mainHWND := win.HWND(s.UI.HWND())
+	s.step("editor is unowned and visible, main is hidden and disabled while it is open",
+		win.GetWindow(win.HWND(h), win.GW_OWNER) == 0 && win.IsWindowVisible(win.HWND(h)) && !win.IsWindowVisible(mainHWND) && !s.UI.MainEnabled(),
+		fmt.Sprintf("editorVisible=%v mainVisible=%v", win.IsWindowVisible(win.HWND(h)), win.IsWindowVisible(mainHWND)))
 
 	// Display change: park the window far off-screen (as a removed monitor would leave it), send
 	// WM_DISPLAYCHANGE, and it must come back onto a monitor.
