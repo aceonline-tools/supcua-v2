@@ -91,6 +91,9 @@ func (s *SelfTest) separateHotkeySuite(h ProductionHooks, step func(string, bool
 	if !step(name+": close reopened editor", closeEditor(), "") {
 		return
 	}
+	goneAt := time.Now()
+	cleared := waitFor(2*time.Second, func() bool { return !s.EditOpen() })
+	step(name+": gate cleared after the editor HWND was gone", cleared, fmt.Sprintf("hwnd-gone-to-gate-clear=%dms", time.Since(goneAt).Milliseconds()))
 	err = SendHotkey(model.Hotkey{Key: "up"})
 	step(name+": SendInput UP starts saved script", err == nil && waitFor(4*time.Second, func() bool { return h.RunningScriptID() == id }), fmt.Sprint(err))
 	err = SendHotkey(model.Hotkey{Key: "down"})

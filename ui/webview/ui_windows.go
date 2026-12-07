@@ -86,6 +86,7 @@ type UI struct {
 	loaded     chan struct{}
 
 	editor    *Window // UI thread only; nil when no editor window exists
+	mainHeld  bool    // UI thread only: main is hidden because the editor is open
 	editorWin atomic.Pointer[Window]
 	editorGen atomic.Uint64 // generation of the live editor, 0 when none (dispatcher validity check)
 	genSeq    atomic.Uint64

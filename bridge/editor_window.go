@@ -22,7 +22,10 @@ type EditorHost interface {
 	MainVisible() bool
 	EnableMain(enabled bool)
 	RevealMain() // restore and activate the main window
-	// CreateEditor creates the hidden window owned by main and starts its asynchronous controller;
+	// HideMain hides the main window while the editor is visible; the editor must stay visible and
+	// active (it is not owned by main). RevealMain undoes it.
+	HideMain(gen uint64)
+	// CreateEditor creates the hidden, unowned window and starts its asynchronous controller;
 	// the host later calls WindowReady/WindowFailed with the returned generation. On a synchronous
 	// failure it returns the error WITH the generation of the half-made (invalidated) window, which
 	// the caller destroys via DestroyEditor after rolling back; it never calls WindowFailed then.
@@ -107,19 +110,19 @@ type windowCtl struct {
 	h   EditorHost
 	clk Clock
 
-	mu             sync.Mutex
-	state          windowState
-	gen            uint64
-	scriptID       *string
-	mainWasVisible bool
-	token          uint64
-	tries          int
-	metrics        EditorMetrics
-	shown          bool
-	shutdown       bool
-	cleanups       map[uint64]struct{} // one token per running teardown cleanup (amendment F)
-	nextTok        uint64
-	recoverBy      time.Time // shutdown: the D2 recovery deadline (zero outside shutdown)
+	mu        sync.Mutex
+	state     windowState
+	gen       uint64
+	scriptID  *string
+	mainHide  mainHide
+	token     uint64
+	tries     int
+	metrics   EditorMetrics
+	shown     bool
+	shutdown  bool
+	cleanups  map[uint64]struct{} // one token per running teardown cleanup (amendment F)
+	nextTok   uint64
+	recoverBy time.Time // shutdown: the D2 recovery deadline (zero outside shutdown)
 
 	t0, ceiling time.Time
 	deadline    time.Time
@@ -259,7 +262,7 @@ func (c *windowCtl) openWindow(id *string) (status string, gen uint64, err error
 	// Creation start: the state and the gate are raised together under c.mu, so an older cleanup's
 	// gate release (also under c.mu) can never slip between them. Script hotkeys are blocked and main
 	// is disabled BEFORE the editor can be interactive (contract §4.2).
-	c.mainWasVisible = visible
+	c.mainHide.capture(visible)
 	c.state, c.gen, c.scriptID = stCreating, 0, id
 	c.b.admitMu.Lock() // atomic with recovery's admission + enqueue (amendment J)
 	c.activeScript.Store(id)
@@ -474,6 +477,7 @@ func (c *windowCtl) present(gen uint64, out BoundsOut) {
 		c.mu.Lock()
 		c.revealed = true
 		c.mu.Unlock()
+		c.hideMain(gen)
 		otrace.At("shown")
 		return
 	}
@@ -518,7 +522,18 @@ func (c *windowCtl) reveal(gen uint64, cause string) {
 	if focus {
 		c.h.ShowEditor(gen)
 	}
+	c.hideMain(gen)
 	otrace.At("shown")
+}
+
+// hideMain hides the main window once the editor is visible, if it was visible before the open.
+func (c *windowCtl) hideMain(gen uint64) {
+	c.mu.Lock()
+	do := c.gen == gen && c.state == stOpen && c.mainHide.hide()
+	c.mu.Unlock()
+	if do {
+		c.h.HideMain(gen)
+	}
 }
 
 // fallback shows the window at the failure-only size and tells the page to leave measure mode.
@@ -723,7 +738,7 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 	}
 	c.state = stClosing
 	c.stopTimersLocked()
-	wasVisible := c.mainWasVisible
+	wasVisible := c.mainHide.restore() && !c.shutdown // app exit: never flash main back
 	destroyed, done := c.destroyed, c.done
 	deadline := c.clk.Now().Add(recoverBound)
 	if !c.recoverBy.IsZero() && c.recoverBy.Before(deadline) {
@@ -753,11 +768,11 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 		c.b.d.Controller.SetEditDialogOpen(false) // nothing to recover and no other cleanup: restore the gate before destroy
 	}
 	c.mu.Unlock()
+	if wasVisible {
+		c.h.RevealMain() // before the editor HWND disappears: its disappearance is the "closed" signal
+	}
 	c.h.DestroyEditor(gen)
 	close(destroyed)
-	if wasVisible {
-		c.h.RevealMain()
-	}
 	c.mu.Lock()
 	c.state, c.gen, c.pendingOut = stNone, 0, nil
 	c.activeScript.Store(nil)

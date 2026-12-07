@@ -112,7 +112,8 @@ func (h *fakeEdHost) EnableMain(e bool) {
 	}
 	h.rec("enableMain=" + map[bool]string{true: "true", false: "false"}[e] + gate)
 }
-func (h *fakeEdHost) RevealMain() { h.rec("revealMain") }
+func (h *fakeEdHost) RevealMain()     { h.rec("revealMain") }
+func (h *fakeEdHost) HideMain(uint64) { h.rec("hideMain") }
 func (h *fakeEdHost) CreateEditor() (uint64, error) {
 	if h.createErr != nil {
 		h.mu.Lock()
@@ -361,7 +362,7 @@ func TestCloseReEnablesMainBeforeDestroyThenFocusRule(t *testing.T) {
 		if !e.h.order("enableMain=true", "destroy") {
 			t.Fatalf("main must be re-enabled BEFORE destroy: %v", e.h.log)
 		}
-		revealed := e.h.order("destroy", "revealMain")
+		revealed := e.h.order("revealMain", "destroy")
 		if revealed != visible {
 			t.Fatalf("visible=%v revealed=%v %v", visible, revealed, e.h.log)
 		}
