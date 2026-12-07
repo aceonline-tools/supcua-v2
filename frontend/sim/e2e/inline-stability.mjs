@@ -8,7 +8,7 @@ const [base = 'http://127.0.0.1:5790', out = '/tmp/inline-stability', tag = 'run
 fs.mkdirSync(out, { recursive: true });
 const ACTIONS = [
   { type: 'delay', ms: 250 }, { type: 'mouse_move', x: 640, y: 360 }, { type: 'key_press', keys: [{ key: 'A', mods: ['Ctrl'] }] },
-  { type: 'key_down', key: 'W' }, { type: 'key_up', key: 'W' }, { type: 'wait_for_image', image: 'target.png', timeout_ms: 5000, use_found_position: true },
+  { type: 'key_press', keys: ['space', 'a', 'd', 'f', 'g', 'h'].map((key) => ({ key, mods: [] })), key_delay_ms: 50 }, { type: 'key_down', key: 'W' }, { type: 'key_up', key: 'W' }, { type: 'wait_for_image', image: 'target.png', timeout_ms: 5000, use_found_position: true },
   { type: 'loop', count: 3 }, { type: 'delay', ms: 100 },
   { type: 'run_script', script_id: 'b2' }, { type: 'run_script', script_id: 'no-such-script' },
 ];

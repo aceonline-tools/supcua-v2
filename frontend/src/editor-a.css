@@ -55,7 +55,10 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-view .cbv{display:inline-block;width:16px;height:16px;border:1px solid transparent;box-sizing:border-box;text-align:center;line-height:14px;font-size:12px;color:var(--accent)}
 .ea-view :is(.ro-off,.hk-rec-btn){visibility:hidden}
 .ea-num,.ea-numv{width:84px;flex:none}
-.ea-seq,.ea-seqv{flex:1 1 150px;min-width:56px}
+.ea-seqw{position:relative;display:flex;flex:1 1 150px;min-width:56px}
+.ea-seqw .input{flex:1 1 0;min-width:0;padding-right:18px}
+.ea-seqw .ea-recstat{position:absolute;right:6px;top:50%;transform:translateY(-50%);gap:0}
+.ea-seqw:has(.ea-recstat:not(.off)) .ea-seq{box-shadow:0 0 0 1px var(--accent)}
 .ea-lbl:empty{display:none}
 .ea-scr,.ea-scrv{flex:1 1 220px;min-width:80px;padding-right:22px!important;text-align:left}
 .ea-scr{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 11px) 9px,calc(100% - 7px) 9px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
@@ -132,7 +135,7 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
   .dl-full{display:none}.dl-short{display:inline}
   :is(.ea-inline,.ea-view) .hk-rec-btn.ea-rec{min-width:64px}
   :is(.ea-inline,.ea-view) :is(.ea-num,.ea-numv){width:64px}
-  :is(.ea-seq,.ea-seqv){min-width:40px;max-width:120px}
+  .ea-seqw{min-width:40px}
 }
 .ea-ktype{flex:none;margin-right:6px}
 .ea-cell>.kcs{flex:0 1 auto}
