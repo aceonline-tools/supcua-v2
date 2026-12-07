@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.13.0...v1.14.0) (2026-12-07)
+
+
+### Features
+
+* hide the main window while the script editor is open ([#86](https://github.com/aceonline-tools/supcua-v2/issues/86)) ([e843d0e](https://github.com/aceonline-tools/supcua-v2/commit/e843d0e7b63e1eb2298da94f100887b12e0a778d))
+
 ## [1.13.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.12.3...v1.13.0) (2026-12-05)
 
 
