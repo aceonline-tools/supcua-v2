@@ -151,6 +151,69 @@ jobs:
             supcua-v2.exe.sha256
           if-no-files-found: error
 
+  sign-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.25.0"
+          cache: false
+      - name: Signing helper tests (no-op, invalid credentials, throwaway self-signed cert)
+        shell: pwsh
+        run: ./scripts/sign-windows.test.ps1
+
+  release-flow-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: ./.github/actions/release-build
+        with:
+          version: 0.0.0-ci.${{ github.sha }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-flow-unsigned
+          path: |
+            supcua-v2.exe
+            supcua-v2.exe.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  # Same shape as release-please.yml sign-and-attach (separate job, artifact in,
+  # sign action, no secrets), minus `environment: release` and the upload.
+  release-flow-finalize:
+    needs: release-flow-build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions
+          submodules: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-flow-unsigned
+          path: dist
+      - id: sign
+        uses: ./.github/actions/release-build/sign
+        with:
+          working-directory: dist
+      - name: No secrets => no-op, hash identical to the build's
+        shell: bash
+        env:
+          SIGNED: ${{ steps.sign.outputs.signed }}
+          SHA: ${{ steps.sign.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [ "$SIGNED" = "false" ]
+          [ "$SHA" = "$(cut -d' ' -f1 dist/supcua-v2.exe.sha256)" ]
+          [ "$(sha256sum dist/supcua-v2.exe | cut -d' ' -f1)" = "$SHA" ]
+          echo "no-op confirmed: signed=false sha256=$SHA"
+
   app-selftest:
     env:
       SUPCUA_TRAY_STRESS: ${{ github.event_name == 'workflow_dispatch' && inputs.tray_stress && '1' || '0' }}

@@ -1,0 +1,61 @@
+name: release-sign
+description: Optionally Authenticode-sign supcua-v2.exe (no-op without secrets), verify, then compute supcua-v2.exe.sha256 from the final exe. Run in the dedicated secret-bearing job only.
+inputs:
+  working-directory:
+    description: Directory holding supcua-v2.exe (and the build's supcua-v2.exe.sha256).
+    required: false
+    default: "."
+  sign-pfx-base64:
+    description: Optional base64 PFX. Empty => signing is skipped.
+    required: false
+    default: ""
+  sign-pfx-password:
+    description: Password for sign-pfx-base64.
+    required: false
+    default: ""
+  sign-timestamp-url:
+    description: RFC3161 timestamp server (default http://timestamp.digicert.com).
+    required: false
+    default: ""
+  sign-required:
+    description: When "true", an empty PFX/password fails instead of skipping.
+    required: false
+    default: ""
+outputs:
+  signed:
+    description: "true when the exe was Authenticode-signed and verified"
+    value: ${{ steps.sign.outputs.signed }}
+  sha256:
+    description: SHA-256 of the final supcua-v2.exe
+    value: ${{ steps.hash.outputs.sha256 }}
+runs:
+  using: composite
+  steps:
+    - name: Keep the build's hash for comparison
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: '[ ! -f supcua-v2.exe.sha256 ] || mv supcua-v2.exe.sha256 supcua-v2.exe.sha256.build'
+    - name: Sign (optional; no-op without secrets) and verify
+      id: sign
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        WINDOWS_SIGN_PFX_BASE64: ${{ inputs.sign-pfx-base64 }}
+        WINDOWS_SIGN_PFX_PASSWORD: ${{ inputs.sign-pfx-password }}
+        WINDOWS_SIGN_TIMESTAMP_URL: ${{ inputs.sign-timestamp-url }}
+        WINDOWS_SIGN_REQUIRED: ${{ inputs.sign-required }}
+      run: pwsh -NoProfile -File "$GITHUB_ACTION_PATH/sign-windows.ps1" -Path supcua-v2.exe
+    - name: Hash (of the final, possibly signed, exe)
+      id: hash
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SIGNED: ${{ steps.sign.outputs.signed }}
+      run: |
+        set -euo pipefail
+        sha256sum supcua-v2.exe | tee supcua-v2.exe.sha256
+        if [ "$SIGNED" != "true" ] && [ -f supcua-v2.exe.sha256.build ]; then
+          cmp supcua-v2.exe.sha256 supcua-v2.exe.sha256.build || { echo "unsigned exe differs from the build output"; exit 1; }
+        fi
+        rm -f supcua-v2.exe.sha256.build
+        echo "sha256=$(cut -d' ' -f1 supcua-v2.exe.sha256)" >> "$GITHUB_OUTPUT"
