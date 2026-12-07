@@ -47,7 +47,15 @@ type Executor struct {
 	storedPositionY    int
 	progress           *Progress
 	ifWeights          map[*model.Action]int64
+	resolveScript      ScriptResolver
+	chain              []chainEntry
+	planning           map[string]bool
 }
+
+// ScriptResolver looks up a script by its stable ID in the snapshot a run started with.
+type ScriptResolver func(id string) (model.Script, bool)
+
+type chainEntry struct{ id, name string }
 
 // NewExecutor creates an Executor with the given input simulator, image detector, and key press duration.
 func NewExecutor(inputSimulator InputSimulatorInterface, imageDetector ImageDetectorInterface, keyPressDurationMs int) *Executor {
@@ -59,8 +67,22 @@ func NewExecutor(inputSimulator InputSimulatorInterface, imageDetector ImageDete
 }
 
 // Execute runs a script's actions. Blocks until complete, cancelled, or error.
-func (scriptExecutor *Executor) Execute(ctx context.Context, script model.Script) (err error) {
+// run_script actions cannot resolve their target and fail the run.
+func (scriptExecutor *Executor) Execute(ctx context.Context, script model.Script) error {
+	return scriptExecutor.ExecuteWith(ctx, script, nil)
+}
+
+// ExecuteWith is Execute with a resolver for run_script actions. A run_script action runs its
+// target's actions once, in place, under the same ctx and run state; the target's RunMode, hotkeys
+// and Enabled flag do not apply to the nested run.
+func (scriptExecutor *Executor) ExecuteWith(ctx context.Context, script model.Script, resolve ScriptResolver) (err error) {
 	defer scriptExecutor.inputSimulator.UnlockAll()
+	scriptExecutor.resolveScript = resolve
+	scriptExecutor.chain = scriptExecutor.chain[:0]
+	if script.ID != "" {
+		scriptExecutor.chain = append(scriptExecutor.chain, chainEntry{script.ID, script.Name})
+	}
+	defer func() { scriptExecutor.resolveScript, scriptExecutor.chain = nil, nil }()
 	if scriptExecutor.progress != nil {
 		scriptExecutor.ifWeights = map[*model.Action]int64{}
 		total, indeterminate := scriptExecutor.planWeight(script.Actions)
@@ -251,6 +273,9 @@ func (scriptExecutor *Executor) executeOneAction(ctx context.Context, currentAct
 	case model.ActionIfImage:
 		return scriptExecutor.executeIfImage(ctx, currentAction)
 
+	case model.ActionRunScript:
+		return scriptExecutor.executeRunScript(ctx, currentAction)
+
 	case model.ActionLockMouse:
 		scriptExecutor.inputSimulator.LockMouse()
 		return nil
@@ -270,6 +295,43 @@ func (scriptExecutor *Executor) executeOneAction(ctx context.Context, currentAct
 	default:
 		return fmt.Errorf("unknown action type: %s", currentAction.Type)
 	}
+}
+
+// executeRunScript runs the referenced script's actions once in place. The active script chain
+// rejects cycles and nesting beyond model.MaxScriptDepth; a missing target fails the run because
+// silently skipping a step of a macro chain is more dangerous than stopping.
+func (scriptExecutor *Executor) executeRunScript(ctx context.Context, currentAction model.Action) error {
+	id := currentAction.ScriptID
+	var target model.Script
+	found := false
+	if scriptExecutor.resolveScript != nil {
+		target, found = scriptExecutor.resolveScript(id)
+	}
+	if !found {
+		return fmt.Errorf("referenced script %q not found", id)
+	}
+	for _, entry := range scriptExecutor.chain {
+		if entry.id == id {
+			return fmt.Errorf("script cycle: %s", model.FormatChain(append(scriptExecutor.chainNames(), target.Name)))
+		}
+	}
+	if len(scriptExecutor.chain) >= model.MaxScriptDepth {
+		return fmt.Errorf("script nesting too deep (max %d): %s", model.MaxScriptDepth, model.FormatChain(append(scriptExecutor.chainNames(), target.Name)))
+	}
+	scriptExecutor.chain = append(scriptExecutor.chain, chainEntry{id, target.Name})
+	defer func() { scriptExecutor.chain = scriptExecutor.chain[:len(scriptExecutor.chain)-1] }()
+	return scriptExecutor.executeActions(ctx, target.Actions)
+}
+
+func (scriptExecutor *Executor) chainNames() []string {
+	names := make([]string, len(scriptExecutor.chain))
+	for i, entry := range scriptExecutor.chain {
+		names[i] = entry.name
+		if names[i] == "" {
+			names[i] = entry.id
+		}
+	}
+	return names
 }
 
 func (scriptExecutor *Executor) executeMouseMove(currentAction model.Action) error {

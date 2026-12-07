@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"log"
 	"strings"
 	"sync"
@@ -48,6 +49,8 @@ type Controller struct {
 
 	// interScriptDelay reports the pause held after a script finishes; read when it finishes.
 	interScriptDelay func() time.Duration
+	// scriptSource supplies the current scripts; run_script targets are resolved from a snapshot taken when a run starts.
+	scriptSource func() []model.Script
 	// holdWake wakes the hold of the current run early when the user stops it (buffered, one token).
 	holdWake chan struct{}
 
@@ -319,10 +322,36 @@ func (appController *Controller) launchLocked(script model.Script) {
 	appController.stopping = false
 	wake := make(chan struct{}, 1)
 	appController.holdWake = wake
+	source := appController.scriptSource
 	go func() {
 		defer appController.dequeueNext(wake)
-		appController.scriptExecutor.Execute(ctx, script)
+		resolve := snapshotResolver(source)
+		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && !errors.Is(err, context.Canceled) {
+			log.Printf("script run failed: id=%s name=%s: %v", script.ID, script.Name, err)
+		}
 	}()
+}
+
+// snapshotResolver freezes source's scripts so nested run_script lookups see one consistent set.
+func snapshotResolver(source func() []model.Script) executor.ScriptResolver {
+	if source == nil {
+		return nil
+	}
+	byID := map[string]model.Script{}
+	for _, s := range source() {
+		byID[s.ID] = s
+	}
+	return func(id string) (model.Script, bool) {
+		s, ok := byID[id]
+		return s, ok
+	}
+}
+
+// SetScriptSource sets where run_script actions find their target scripts. Call before any script runs.
+func (appController *Controller) SetScriptSource(source func() []model.Script) {
+	appController.stateMutex.Lock()
+	appController.scriptSource = source
+	appController.stateMutex.Unlock()
 }
 
 // dequeueDelay is the fallback hold after a script finishes when no delay source is set.

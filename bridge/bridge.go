@@ -258,6 +258,13 @@ func New(d Deps, e Emitter) *Bridge {
 
 // InitialScripts is the script list New loaded. The host seeds script-hotkey registration from it
 // so startup lists the scripts directory exactly once.
+// ScriptsSnapshot returns a copy of the current script list (the source run_script targets resolve from).
+func (b *Bridge) ScriptsSnapshot() []model.Script {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return append([]model.Script(nil), b.scripts...)
+}
+
 func (b *Bridge) InitialScripts() []model.Script { return append([]model.Script(nil), b.initial...) }
 
 // InitialScriptsOK reports whether New's listing succeeded; when it did not, the host re-lists.

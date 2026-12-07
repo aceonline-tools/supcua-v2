@@ -1,4 +1,5 @@
 import { ApiError, type Transport } from './client';
+import { scriptReaches, scriptRefs } from '../lib/scriptRefs';
 import { formatHotkey, parseHotkey } from '../lib/format';
 import { OVERLAY_DEFAULTS, clampOverlayStyle, validateOverlayStyle } from '../lib/overlayStyle';
 import type {
@@ -88,6 +89,7 @@ export const MOCK_CATALOG: ActionSpec[] = [
   spec('loop_end', 'loop'),
   spec('wait_for_image', 'image', [P('timeout_ms', 'int', 0, 600000, 5000), P('use_found_position', 'bool')]),
   spec('if_image', 'image', [P('use_found_position', 'bool')]),
+  spec('run_script', 'script', [P('script_id', 'script', undefined, undefined, '')]),
   ...['lock_mouse', 'unlock_mouse', 'lock_keyboard', 'unlock_keyboard'].map((t) => spec(t, 'lock')),
 ];
 
@@ -106,6 +108,7 @@ function describe(a: Action): string {
   switch (a.type) {
     case 'mouse_move': return a.source === 'found' ? 'Mouse Move → found position' : `Mouse Move → (${a.x ?? 0}, ${a.y ?? 0})`;
     case 'wait_for_image': return `Wait For Image (timeout: ${a.timeout_ms ?? 0}ms)`;
+    case 'run_script': return 'Run Script';
     case 'if_image': return `If Image (then: ${a.then?.length ?? 0}, else: ${a.else?.length ?? 0})`;
     case 'key_press': return describeKeyPress(a);
     case 'key_down': return `Key Down: ${(a.key ?? '').toLowerCase()}`;
@@ -131,6 +134,8 @@ function labelOf(sc: Script): string {
 export class MockBackend implements Transport {
   readonly calls: { method: string; params: unknown }[] = [];
   failSaveFor = new Set<string>();
+  /** Script IDs each saved script runs through Script rows (the real host derives them from the saved actions). */
+  refs = new Map<string, string[]>();
   private seed: MockSeed;
   private bodies = new Map<string, Script>();
   private session: string | null = null;
@@ -387,7 +392,7 @@ export class MockBackend implements Transport {
         this.activeCap = null;
         st.state.editor_open = true;
         const groups = [...new Set(st.scripts.map((x) => x.group).filter(Boolean))].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-        return { sessionId: this.session, script, catalog: MOCK_CATALOG, revision: 0, isNew, groups };
+        return { sessionId: this.session, script, catalog: MOCK_CATALOG, revision: 0, isNew, groups, scripts: st.scripts.map((x) => ({ id: x.id, name: x.name, refs: this.refs.get(x.id) ?? [] })) };
       }
       case 'editor.measured': return { next: 'show' };
       case 'editor.measureAck': return {};
@@ -427,10 +432,12 @@ export class MockBackend implements Transport {
           this.find(c.scriptId).hotkey_label = labelOf(ob);
         }
         const id = sc.id || `s${this.nextId++}`;
+        if (scriptReaches([...st.scripts.filter((x) => x.id !== id).map((x) => ({ id: x.id, name: x.name, refs: this.refs.get(x.id) ?? [] })), { id, name, refs: scriptRefs(sc.actions) }], id, id)) throw new ApiError({ code: 'SCRIPT_CYCLE', message: 'Script cycle' });
         if (this.failSaveFor.has(id)) throw new ApiError({ code: 'SAVE_FAILED', message: 'Save failed' });
         const saved: Script = { ...sc, name, id };
         this.bodies.set(id, structuredClone(saved));
         const summary: ScriptSummary = { id, name, group: sc.group ?? '', run_mode: sc.run_mode, hotkey_mode: sc.hotkey_mode, hotkey_label: labelOf(sc), enabled: sc.enabled, running: false };
+        this.refs.set(id, scriptRefs(sc.actions));
         const at = st.scripts.findIndex((x) => x.id === id);
         if (at >= 0) st.scripts[at] = summary; else st.scripts.push(summary);
         const savedRev = (p.snapshotRev as number | undefined) ?? this.sessionRev + 1;

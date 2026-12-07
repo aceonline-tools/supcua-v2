@@ -56,6 +56,10 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-num,.ea-numv{width:84px;flex:none}
 .ea-seq,.ea-seqv{flex:1 1 150px;min-width:56px}
 .ea-lbl:empty{display:none}
+.ea-scr,.ea-scrv{flex:1 1 220px;min-width:80px;padding-right:22px!important;text-align:left}
+.ea-scr{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 11px) 9px,calc(100% - 7px) 9px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.ea-scrv.ea-miss{color:var(--danger)}
+.ea-scrv.ea-ph{color:var(--muted,inherit);opacity:.7}
 .ea-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
 .ea-btns{display:flex;gap:2px;flex:none}
 .ea-btns button{width:24px;height:22px;min-height:22px;padding:0;border:0;background:transparent;color:var(--text)}

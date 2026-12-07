@@ -32,7 +32,7 @@
     mouse_left_down: 'mouse-left-down', mouse_right_down: 'mouse-right-down', mouse_left_up: 'mouse-left-up', mouse_right_up: 'mouse-right-up',
     mouse_store_pos: 'map-pin', mouse_move_stored: 'locate-fixed', key_press: 'keyboard', key_down: 'key-down', key_up: 'key-up',
     delay: 'timer', loop: 'repeat', loop_end: 'circle-stop', wait_for_image: 'image-wait', if_image: 'image-if',
-    lock_mouse: 'mouse-lock', unlock_mouse: 'mouse-unlock', lock_keyboard: 'keyboard-lock', unlock_keyboard: 'keyboard-unlock',
+    run_script: 'braces', lock_mouse: 'mouse-lock', unlock_mouse: 'mouse-unlock', lock_keyboard: 'keyboard-lock', unlock_keyboard: 'keyboard-unlock',
   };
   type Item = { label: string; icon: IconName; make: () => Action; keyed?: 'key_press' | 'key_down' | 'key_up' };
   const simple = (label: string, type: string): Item => ({ label, icon: ICONS[type], make: () => ({ type }) });
@@ -54,6 +54,7 @@
       { label: t('editor.wait'), icon: ICONS.delay, make: () => ({ type: 'delay', ms: ed.defaults.wait_ms }) },
       { label: t('editor.startLoop'), icon: ICONS.loop, make: () => ({ type: 'loop', count: 1 }) },
       simple(t('editor.endLoop'), 'loop_end'),
+      { label: t('editor.runScript'), icon: ICONS.run_script, make: () => ({ type: 'run_script', script_id: '' }) },
     ] },
     { id: 'lock', title: t('editor.lock'), icon: 'key', items: [
       simple(t('editor.buttonLockMouse'), 'lock_mouse'), simple(t('editor.buttonUnlockMouse'), 'unlock_mouse'),
@@ -62,7 +63,7 @@
   ]);
   const TYPE_LABEL = $derived<Record<string, string>>({
     mouse_move: t('editor.move'), key_press: t('editor.press'), key_down: t('editor.keyDown'), key_up: t('editor.keyUp'), delay: t('editor.wait'), loop: t('editor.loop'),
-    wait_for_image: t('editor.imageWait'), if_image: t('editor.imageIf'),
+    wait_for_image: t('editor.imageWait'), if_image: t('editor.imageIf'), run_script: t('editor.runScript'),
   });
   const blocks = $derived.by(() => {
     const acts = sc?.actions ?? [];

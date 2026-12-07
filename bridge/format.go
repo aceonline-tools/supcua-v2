@@ -181,6 +181,8 @@ func describeAction(a model.Action) string {
 		return fmt.Sprintf("Loop (%dx)", a.LoopCount)
 	case model.ActionWaitForImage:
 		return fmt.Sprintf("Wait For Image (timeout: %dms)", a.TimeoutMs)
+	case model.ActionRunScript:
+		return "Run Script"
 	case model.ActionIfImage:
 		return fmt.Sprintf("If Image (then: %d, else: %d)", len(a.ThenActions), len(a.ElseActions))
 	}
@@ -228,6 +230,7 @@ func buildCatalog() []ActionSpec {
 			{Name: "use_found_position", Kind: "bool", Default: false},
 		}},
 		{model.ActionIfImage, "image", []ParamSpec{{Name: "use_found_position", Kind: "bool", Default: false}}},
+		{model.ActionRunScript, "script", []ParamSpec{{Name: "script_id", Kind: "script", Default: ""}}},
 		{model.ActionLockMouse, "lock", none},
 		{model.ActionUnlockMouse, "lock", none},
 		{model.ActionLockKeyboard, "lock", none},
@@ -298,7 +301,7 @@ func validateActions(actions []model.Action, known map[string]bool, depth int, c
 			return badRequest()
 		}
 		if a.DelayMs < 0 || a.DelayMs > maxDelayMs || a.TimeoutMs < 0 || a.TimeoutMs > maxDelayMs ||
-			a.LoopCount < 0 || a.LoopCount > maxLoopCount || len(a.Key) > 32 || len(a.Image) > maxImageBytes {
+			a.LoopCount < 0 || a.LoopCount > maxLoopCount || len(a.Key) > 32 || len(a.ScriptID) > 64 || len(a.Image) > maxImageBytes {
 			return badRequest()
 		}
 		if a.Type == model.ActionKeyPress && !a.NormalizeKeys() {

@@ -446,6 +446,12 @@ func main() {
 	scriptExecutor.SetProgress(&executor.Progress{})
 	hotkeyManager := hotkey.NewManager()
 	appController := app.NewController(scriptExecutor, hotkeyManager, scriptStore, configStore)
+	appController.SetScriptSource(func() []model.Script {
+		if br == nil {
+			return nil
+		}
+		return br.ScriptsSnapshot()
+	})
 	appController.SetInterScriptDelay(func() time.Duration { return configService.Get().InterScriptDelay() })
 	hotkeyManager.SetEpochSource(appController.HotkeyEpoch)
 

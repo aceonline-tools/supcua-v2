@@ -170,11 +170,25 @@ func (b *Bridge) editorOpen(p struct {
 	b.setSessionLocked(sess)
 	rev := sess.lastSavedRev
 	groups := b.groupNamesLocked()
+	refs := b.scriptRefsLocked()
 	b.mu.Unlock()
 
 	// An editor window raised the gate at creation start; the legacy route raises it here.
 	b.d.Controller.SetEditDialogOpen(true)
-	return EditorSession{SessionID: sess.id, Script: script, Catalog: buildCatalog(), Revision: rev, IsNew: isNew, Groups: groups}, nil
+	return EditorSession{SessionID: sess.id, Script: script, Catalog: buildCatalog(), Revision: rev, IsNew: isNew, Groups: groups, Scripts: refs}, nil
+}
+
+// scriptRefsLocked lists every saved script with the IDs it runs, for the editor's Script picker.
+func (b *Bridge) scriptRefsLocked() []ScriptRef {
+	out := make([]ScriptRef, 0, len(b.scripts))
+	for _, s := range b.scripts {
+		refs := model.ScriptRefs(s.Actions)
+		if refs == nil {
+			refs = []string{}
+		}
+		out = append(out, ScriptRef{ID: s.ID, Name: s.Name, Refs: refs})
+	}
+	return out
 }
 
 // groupNamesLocked lists the distinct non-empty group names in the Scripts list order (case-insensitive).
@@ -345,6 +359,11 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	}
 	b.mu.Unlock()
 	b.at("validated")
+	if model.ReferenceCycle(others, script) != nil {
+		e := newErr(CodeScriptCycle)
+		e.Field = "actions"
+		return fail(e)
+	}
 	if taken || b.d.Store.NameOrFileTakenExcept(script.Name, script.ID) {
 		return fail(newErr(CodeNameTaken))
 	}

@@ -10,6 +10,7 @@ const ACTIONS = [
   { type: 'delay', ms: 250 }, { type: 'mouse_move', x: 640, y: 360 }, { type: 'key_press', keys: [{ key: 'A', mods: ['Ctrl'] }] },
   { type: 'key_down', key: 'W' }, { type: 'key_up', key: 'W' }, { type: 'wait_for_image', image: 'target.png', timeout_ms: 5000, use_found_position: true },
   { type: 'loop', count: 3 }, { type: 'delay', ms: 100 },
+  { type: 'run_script', script_id: 'b2' }, { type: 'run_script', script_id: 'no-such-script' },
 ];
 const rect = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
 const PROBE = (n) => {
@@ -18,7 +19,7 @@ const PROBE = (n) => {
   const cell = row.querySelector('.ea-cell');
   const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
   const live = cell.querySelector('.ea-inline [data-first]');
-  const view = cell.querySelector('.ea-view [data-first]') ?? cell.querySelector('.ea-seqv') ?? cell.querySelector('.ea-numv') ?? cell.querySelector('.ellip, .kcs');
+  const view = cell.querySelector('.ea-view [data-first]') ?? cell.querySelector('.ea-seqv') ?? cell.querySelector('.ea-scrv') ?? cell.querySelector('.ea-numv') ?? cell.querySelector('.ellip, .kcs');
   const first = live ?? view;
   const wrap = cell.querySelector('.ea-type');
   const ae = document.activeElement;
@@ -35,7 +36,8 @@ for (let i = 0; i < ACTIONS.length; i++) {
   const d = await s.frame().evaluate(PROBE, i);
   const fr = await s.frame().frameElement();
   const off = rect(await fr.boundingBox());
-  await s.page.mouse.click(off.x + d.first.x + Math.min(10, d.first.w / 2), off.y + d.first.y + d.first.h / 2);
+  const k = off.w / (await s.frame().evaluate(() => innerWidth)); // the sim scales the editor iframe to fit: frame CSS px -> page px
+  await s.page.mouse.click(off.x + (d.first.x + Math.min(10, d.first.w / 2)) * k, off.y + (d.first.y + d.first.h / 2) * k);
   await s.settle();
   const e = await s.frame().evaluate(PROBE, i);
   await s.page.screenshot({ path: `${out}/${tag}-${String(i).padStart(2, '0')}-${ACTIONS[i].type}-edit.png`, clip: { x: off.x, y: off.y + d.cell.y - 30, width: 900, height: 90 } });

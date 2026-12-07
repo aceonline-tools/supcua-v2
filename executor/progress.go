@@ -188,12 +188,35 @@ func (scriptExecutor *Executor) planWeight(actionList []model.Action) (total int
 			}
 			total, indeterminate = satAdd(total, w), indeterminate || i1 || i2
 			i++
+		case a.Type == model.ActionRunScript:
+			w, ind := scriptExecutor.runScriptWeight(a.ScriptID)
+			total, indeterminate = satAdd(total, w), indeterminate || ind
+			i++
 		default:
 			total = satAdd(total, scriptExecutor.leafWeight(a))
 			i++
 		}
 	}
 	return total, indeterminate
+}
+
+// runScriptWeight is the weight of one nested pass of the referenced script. An unresolvable,
+// cyclic or too deeply nested target weighs one instant step: the run fails there anyway.
+func (scriptExecutor *Executor) runScriptWeight(id string) (int64, bool) {
+	target, ok := model.Script{}, false
+	if scriptExecutor.resolveScript != nil {
+		target, ok = scriptExecutor.resolveScript(id)
+	}
+	if !ok || scriptExecutor.planning[id] || len(scriptExecutor.planning) >= model.MaxScriptDepth {
+		return instantWeight, false
+	}
+	if scriptExecutor.planning == nil {
+		scriptExecutor.planning = map[string]bool{}
+	}
+	scriptExecutor.planning[id] = true
+	defer delete(scriptExecutor.planning, id)
+	w, ind := scriptExecutor.planWeight(target.Actions)
+	return max(w, instantWeight), ind
 }
 
 // ifWeight returns the reserved weight of the if_image action at a (cached by planWeight).
@@ -222,6 +245,17 @@ func (scriptExecutor *Executor) runLeaf(ctx context.Context, a model.Action, at 
 	p := scriptExecutor.progress
 	if p == nil {
 		return scriptExecutor.executeOneAction(ctx, a)
+	}
+	if a.Type == model.ActionRunScript {
+		// The parent row owns the nested script's whole weight: nested leaves add their own as they
+		// run, and the remainder (or nothing) is reconciled once the row finishes.
+		w, _ := scriptExecutor.runScriptWeight(a.ScriptID)
+		before := p.done.Load()
+		err := scriptExecutor.executeOneAction(ctx, a)
+		if err == nil {
+			p.add(w - (p.done.Load() - before))
+		}
+		return err
 	}
 	if a.Type == model.ActionIfImage {
 		before := p.done.Load()

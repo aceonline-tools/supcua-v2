@@ -44,6 +44,7 @@ export interface MsgParams {
   'editor.actionMouseRightDown': {};
   'editor.actionMouseRightUp': {};
   'editor.actionMouseStorePos': {};
+  'editor.actionRunScript': { name: string | number };
   'editor.actionUnlockKeyboard': {};
   'editor.actionUnlockMouse': {};
   'editor.actionWaitImage': { ms: string | number };
@@ -153,6 +154,7 @@ export interface MsgParams {
   'editor.recordingShort': {};
   'editor.removeKey': { key: string | number };
   'editor.runMode': {};
+  'editor.runScript': {};
   'editor.saveBadRequest': {};
   'editor.saveFailed': {};
   'editor.saveFileFailed': {};
@@ -166,6 +168,7 @@ export interface MsgParams {
   'editor.saveNoReply': {};
   'editor.saveRecording': {};
   'editor.saveRecordingAria': {};
+  'editor.saveScriptCycle': {};
   'editor.saveSessionClosed': {};
   'editor.saveShuttingDown': {};
   'editor.saveStartHotkey': {};
@@ -175,7 +178,10 @@ export interface MsgParams {
   'editor.saveTooFast': {};
   'editor.saved': {};
   'editor.script': {};
+  'editor.scriptChoose': {};
   'editor.scriptJSON': {};
+  'editor.scriptMissing': {};
+  'editor.scriptPicker': {};
   'editor.separateHint': {};
   'editor.seqPlaceholder': {};
   'editor.showAll': {};
@@ -204,6 +210,7 @@ export interface MsgParams {
   'editor.typeMouseRightDown': {};
   'editor.typeMouseRightUp': {};
   'editor.typeMouseStorePos': {};
+  'editor.typeRunScript': {};
   'editor.typeUnlockKeyboard': {};
   'editor.typeUnlockMouse': {};
   'editor.typeWaitForImage': {};
@@ -250,6 +257,7 @@ export interface MsgParams {
   'error.not_found': {};
   'error.not_licensed': {};
   'error.save_failed': {};
+  'error.script_cycle': {};
   'error.session_closing': {};
   'error.shutting_down': {};
   'error.something_wrong': {};

@@ -67,6 +67,13 @@ type ScriptSummary struct {
 	Running     bool   `json:"running"`
 }
 
+// ScriptRef is what the editor's Script action needs to know about a saved script.
+type ScriptRef struct {
+	ID   string   `json:"id"`
+	Name string   `json:"name"`
+	Refs []string `json:"refs"`
+}
+
 type GroupDTO struct {
 	Name       string `json:"name"`
 	Count      int    `json:"count"`
@@ -159,6 +166,7 @@ type EditorSession struct {
 	Catalog   []ActionSpec `json:"catalog"`
 	Revision  uint64       `json:"revision,omitempty"` // the session's revision at open (editor-window contract §6.1)
 	IsNew     bool         `json:"isNew,omitempty"`    // the host created this script for the session (New, not Edit)
+	Scripts   []ScriptRef  `json:"scripts"`            // every saved script, for the Script action picker (cycle candidates are excluded client-side from Refs)
 	Groups    []string     `json:"groups"`             // existing group names, ordered like the Scripts list
 }
 

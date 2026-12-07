@@ -223,6 +223,13 @@
    "web"
   ]
  },
+ "editor.actionRunScript": {
+  "en": "Run Script: {name}",
+  "vi": "Chạy kịch bản: {name}",
+  "scope": [
+   "web"
+  ]
+ },
  "editor.actionUnlockKeyboard": {
   "en": "Unlock Keyboard",
   "vi": "Mở khóa phím",
@@ -887,6 +894,14 @@
    "web"
   ]
  },
+ "editor.runScript": {
+  "en": "Script",
+  "vi": "Kịch bản",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Action type label and Add Action menu item: runs another saved script in place."
+ },
  "editor.saveBadRequest": {
   "en": "Script settings contain an unsupported value. Check the hotkeys and actions, then try again.",
   "vi": "Cài đặt kịch bản chứa giá trị không được hỗ trợ. Hãy kiểm tra hotkey và các thao tác, rồi thử lại."
@@ -935,6 +950,13 @@
  "editor.saveNoReply": {
   "en": "Script could not be saved: the app did not respond. Try again.",
   "vi": "Không thể lưu kịch bản: ứng dụng không phản hồi. Hãy thử lại."
+ },
+ "editor.saveScriptCycle": {
+  "en": "Not saved: a Script row would make this script run itself, directly or through other scripts. Remove or change that row.",
+  "vi": "Chưa lưu: một dòng Kịch bản khiến kịch bản này tự chạy chính nó, trực tiếp hay qua kịch bản khác. Hãy xóa hoặc đổi dòng đó.",
+  "scope": [
+   "web"
+  ]
  },
  "editor.saveSessionClosed": {
   "en": "Script editor session has closed. Keep editing and reopen the editor to try again.",
@@ -987,9 +1009,31 @@
   "why": "Gamer terminology or coordinate/unit notation retained.",
   "pending": "retired-by-list-first-editor"
  },
+ "editor.scriptChoose": {
+  "en": "Choose a script…",
+  "vi": "Chọn kịch bản…",
+  "scope": [
+   "web"
+  ]
+ },
  "editor.scriptJSON": {
   "en": "Script JSON",
   "vi": "JSON của kịch bản",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.scriptMissing": {
+  "en": "Missing script",
+  "vi": "Không tìm thấy kịch bản",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Shown on a Script row whose target script no longer exists."
+ },
+ "editor.scriptPicker": {
+  "en": "Script to run",
+  "vi": "Kịch bản cần chạy",
   "scope": [
    "web"
   ]
@@ -1194,6 +1238,14 @@
  "editor.typeMouseStorePos": {
   "en": "mouse_store_pos",
   "vi": "Lưu tọa độ chuột",
+  "scope": [
+   "web"
+  ],
+  "ctx": "Type-only action dialog title. English preserves the original wire type label."
+ },
+ "editor.typeRunScript": {
+  "en": "run_script",
+  "vi": "Chạy kịch bản",
   "scope": [
    "web"
   ],
@@ -1434,6 +1486,10 @@
  "error.save_failed": {
   "en": "could not write script file",
   "vi": "Không ghi được tệp kịch bản"
+ },
+ "error.script_cycle": {
+  "en": "a script cannot run itself, directly or through other scripts",
+  "vi": "Kịch bản không thể tự chạy chính nó, trực tiếp hay qua kịch bản khác"
  },
  "error.session_closing": {
   "en": "editor session is closing",

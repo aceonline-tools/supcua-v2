@@ -28,6 +28,7 @@ const (
 	CodeSessionClosing     = "SESSION_CLOSING"
 	CodeDraftTooLarge      = "DRAFT_TOO_LARGE"
 	CodeShuttingDown       = "SHUTTING_DOWN"
+	CodeScriptCycle        = "SCRIPT_CYCLE"
 )
 
 var messages = map[string]string{
@@ -51,6 +52,7 @@ var messages = map[string]string{
 	CodeSessionClosing:     "editor session is closing",
 	CodeDraftTooLarge:      "draft is too large",
 	CodeShuttingDown:       "application is closing",
+	CodeScriptCycle:        "a script cannot run itself, directly or through other scripts",
 }
 
 // Error is the only error type handlers return; it marshals to the contract's ApiErrorBody.

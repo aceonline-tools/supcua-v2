@@ -19,6 +19,7 @@ export function saveErrorMessage(error: unknown, script: Script): string {
     }
     case 'NAME_EMPTY': return t('editor.saveNameEmpty');
     case 'NAME_TAKEN': return t('editor.saveNameTaken');
+    case 'SCRIPT_CYCLE': return t('editor.saveScriptCycle');
     case 'SAVE_FAILED': return t('editor.saveFileFailed');
     case 'BAD_REQUEST': return t('editor.saveBadRequest');
     case 'SESSION_CLOSING': case 'EDITOR_CLOSED': case 'STALE_GEN': return t('editor.saveSessionClosed');
