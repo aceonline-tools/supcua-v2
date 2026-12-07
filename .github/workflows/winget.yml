@@ -92,7 +92,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "uninstall exit $LASTEXITCODE" }
       - name: Summary
         if: always()
-        run: echo "install/uninstall: ${{ steps.install.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "install-uninstall result - ${{ steps.install.outcome }}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
           name: winget-manifest-${{ inputs.tag || 'latest' }}
