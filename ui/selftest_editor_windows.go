@@ -299,8 +299,11 @@ func (s *SelfTest) mainPriorStateCases(mainHWND win.HWND) {
 			return
 		}
 		fg := waitFor(3*time.Second, func() bool { return win.GetForegroundWindow() == win.HWND(h) })
-		s.step("main "+c.name+": editor visible and foreground, main held", win.IsWindowVisible(win.HWND(h)) && fg && c.held(),
-			fmt.Sprintf("editorVisible=%v foreground=%v", win.IsWindowVisible(win.HWND(h)), fg))
+		// Main is hidden right AFTER the editor is shown (bridge hideMain), so the editor can be
+		// foreground a moment before main is held: poll, do not sample once.
+		held := waitFor(3*time.Second, c.held)
+		s.step("main "+c.name+": editor visible and foreground, main held", win.IsWindowVisible(win.HWND(h)) && fg && held,
+			fmt.Sprintf("editorVisible=%v foreground=%v held=%v", win.IsWindowVisible(win.HWND(h)), fg, held))
 		win.PostMessage(win.HWND(h), win.WM_CLOSE, 0, 0)
 		_, gone := s.waitEditorGone(h, 15*time.Second)
 		s.step("main "+c.name+": session cleanup released script execution", waitFor(5*time.Second, func() bool { return !s.EditOpen() }), "")
