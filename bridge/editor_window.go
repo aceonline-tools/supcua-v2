@@ -768,11 +768,11 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 		c.b.d.Controller.SetEditDialogOpen(false) // nothing to recover and no other cleanup: restore the gate before destroy
 	}
 	c.mu.Unlock()
+	if wasVisible {
+		c.h.RevealMain() // before the editor HWND disappears: its disappearance is the "closed" signal
+	}
 	c.h.DestroyEditor(gen)
 	close(destroyed)
-	if wasVisible {
-		c.h.RevealMain()
-	}
 	c.mu.Lock()
 	c.state, c.gen, c.pendingOut = stNone, 0, nil
 	c.activeScript.Store(nil)
