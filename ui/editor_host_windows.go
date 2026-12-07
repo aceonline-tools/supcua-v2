@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"errors"
 	"sync"
 	"syscall"
 	"unsafe"
@@ -36,6 +37,10 @@ func (h *EditorHost) Log() []string {
 	return append([]string(nil), h.log...)
 }
 
+// SetWarm switches the warm editor on or off and WarmReady reports an adoptable one (self-test).
+func (h *EditorHost) SetWarm(on bool) { h.Events().SetWarm(on) }
+func (h *EditorHost) WarmReady() bool { return h.Events().WarmReady() }
+
 func (h *EditorHost) ResetLog() { h.mu.Lock(); h.log = nil; h.mu.Unlock() }
 
 func (h *EditorHost) Post(f func())     { h.U.Post(f) }
@@ -61,6 +66,9 @@ func (h *EditorHost) CreateWarmEditor() (uint64, error) { return h.create(true) 
 func (h *EditorHost) AdoptEditor(gen uint64) bool { h.rec("adopt"); return h.U.AdoptEditorWindow(gen) }
 
 func (h *EditorHost) create(warm bool) (uint64, error) {
+	if warm && h.Fixture != nil && h.Fixture() != "" {
+		return 0, errors.New("no warm editor in fixture mode")
+	}
 	ev := h.Events()
 	o := webview.EditorOptions{
 		Warm:    warm,

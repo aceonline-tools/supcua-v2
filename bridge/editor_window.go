@@ -188,6 +188,8 @@ type EditorEvents interface {
 	DPIChanged(gen uint64)
 	BoundsChanged(gen uint64, r Rect)
 	SharedBrowserFailed()
+	SetWarm(on bool)
+	WarmReady() bool
 }
 
 // EditorEvents returns the controller to wire native callbacks to (nil before AttachEditorHost).
@@ -443,42 +445,40 @@ func (b *Bridge) WarmEditor() {
 	}
 }
 
-// SetWarmEditor enables or disables the warm window (self-test); disabling destroys it.
-func (b *Bridge) SetWarmEditor(on bool) {
-	w := b.winCtl()
-	if w == nil {
-		return
-	}
-	b.callUI(func() error {
-		w.mu.Lock()
-		w.warmOff = !on
+// SetWarm enables or disables the warm window (self-test); disabling destroys it. Any goroutine.
+func (c *windowCtl) SetWarm(on bool) {
+	_ = c.b.callUI(func() error {
+		c.mu.Lock()
+		c.warmOff = !on
 		if on {
-			w.warmOn = true
+			c.warmOn = true
 		}
 		var g uint64
 		if !on {
-			g = w.dropWarmLocked()
+			g = c.dropWarmLocked()
 		}
-		w.mu.Unlock()
+		c.mu.Unlock()
 		if g != 0 {
-			w.h.DestroyEditor(g)
+			c.h.DestroyEditor(g)
 		}
 		if on {
-			w.scheduleWarm(rewarmDelay)
+			c.scheduleWarm(rewarmDelay)
 		}
 		return nil
 	})
 }
 
+// WarmReady reports whether an adoptable warm window exists.
+func (c *windowCtl) WarmReady() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.warmGen != 0 && c.warmReady
+}
+
 // WarmEditorReady reports whether an adoptable warm window exists.
 func (b *Bridge) WarmEditorReady() bool {
 	w := b.winCtl()
-	if w == nil {
-		return false
-	}
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	return w.warmGen != 0 && w.warmReady
+	return w != nil && w.WarmReady()
 }
 
 // releaseGateLocked releases script execution when no editor generation is active and no

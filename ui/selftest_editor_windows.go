@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 	"time"
@@ -315,4 +316,94 @@ func (s *SelfTest) mainPriorStateCases(mainHWND win.HWND) {
 		win.ShowWindow(mainHWND, win.SW_SHOW)
 	}
 	s.step("main restored to normal for the remaining tests", win.IsWindowVisible(mainHWND) && !win.IsIconic(mainHWND) && !win.IsZoomed(mainHWND), "")
+}
+
+const staleReadJS = `(function(){var n=document.getElementById('ed-name');var ind=document.querySelector('.indicator');
+return {name:n?n.value:'',actions:document.querySelectorAll('.action-list .list > *').length,dirty:!ind||!ind.classList.contains('ok')}})()`
+
+const discardDirtyJS = `(async function(){var close=document.querySelector('.editor-foot .primary');if(!close)throw new Error('missing Close');close.click();var selector='[aria-labelledby="dc-title"] .dialog-footer button:not(.primary)';var button=document.querySelector(selector);if(!button){button=await new Promise(function(resolve,reject){var timer=setTimeout(function(){observer.disconnect();reject(new Error('discard dialog missing'))},5000);var observer=new MutationObserver(function(){var b=document.querySelector(selector);if(b){clearTimeout(timer);observer.disconnect();resolve(b)}});observer.observe(document.body,{childList:true,subtree:true})})}setTimeout(function(){button.click()},0);return true})()`
+
+type staleRead struct {
+	Name    string `json:"name"`
+	Actions int    `json:"actions"`
+	Dirty   bool   `json:"dirty"`
+}
+
+// warmStaleContent: a draft left in script A (discarded) must not show in script B or a new script
+// opened afterwards through the warm path (each editor is a fresh window; none is reused).
+func (s *SelfTest) warmStaleContent(probeID string, step func(string, bool, string) bool) {
+	s.Host.SetWarm(true)
+	defer s.Host.SetWarm(true)
+	var list []struct {
+		ID      string            `json:"id"`
+		Name    string            `json:"name"`
+		Actions []json.RawMessage `json:"actions"`
+	}
+	raw, err := s.call("scripts.list", `{}`)
+	if err == nil {
+		var wrapped struct {
+			Scripts json.RawMessage `json:"scripts"`
+		}
+		if json.Unmarshal(raw, &list) != nil {
+			if err = json.Unmarshal(raw, &wrapped); err == nil {
+				err = json.Unmarshal(wrapped.Scripts, &list)
+			}
+		}
+	}
+	bID, bName, bActions := "", "", 0
+	for _, sc := range list {
+		if sc.ID != probeID {
+			bID, bName, bActions = sc.ID, sc.Name, len(sc.Actions)
+			break
+		}
+	}
+	if err != nil || bID == "" {
+		step("warm editor: no stale content from the previous script", false, fmt.Sprint("need two scripts: ", err))
+		return
+	}
+	open := func(id string) (staleRead, bool, error) {
+		waitFor(5*time.Second, s.Host.WarmReady)
+		s.Host.ResetLog()
+		_, _, _, oerr := s.openRealEditor(id)
+		var r staleRead
+		if oerr != nil {
+			return r, false, oerr
+		}
+		out, rerr := s.driveEd(staleReadJS, 5*time.Second)
+		if rerr == nil {
+			rerr = json.Unmarshal(out, &r)
+		}
+		return r, slices.Contains(s.Host.Log(), "adopt"), rerr
+	}
+	closeDiscard := func() bool {
+		if _, derr := s.driveEd(discardDirtyJS, 8*time.Second); derr != nil {
+			return false
+		}
+		return waitFor(15*time.Second, func() bool { return s.UI.Editor() == nil && !s.EditOpen() })
+	}
+	a, _, err := open(probeID)
+	ok := err == nil
+	detail := fmt.Sprintf("A=%+v", a)
+	if ok {
+		ok = s.setEditorName("") == nil && closeDiscard()
+	}
+	var b, n staleRead
+	var bWarm, nWarm bool
+	if ok {
+		b, bWarm, err = open(bID)
+		ok = err == nil && b.Name == bName && b.Actions == bActions && !b.Dirty
+		detail += fmt.Sprintf(" B=%+v want{%s,%d} warm=%v", b, bName, bActions, bWarm)
+	}
+	if ok {
+		_ = s.setEditorName("")
+		ok = closeDiscard()
+	}
+	if ok {
+		n, nWarm, err = open("")
+		ok = err == nil && n.Name != "" && n.Name != bName && n.Name != a.Name && n.Actions == 0 && !n.Dirty
+		detail += fmt.Sprintf(" new=%+v warm=%v", n, nWarm)
+		_ = s.setEditorName("")
+		closeDiscard()
+	}
+	step("warm editor: no stale content from the previous script", ok && bWarm, fmt.Sprintf("%s err=%v", detail, err))
 }

@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"syscall"
@@ -176,6 +177,7 @@ var revealByPainted, revealByGrace int
 
 type openTrial struct {
 	Kind        string
+	path        string
 	Visible     time.Duration
 	Usable      time.Duration
 	Frame       frameStats
@@ -232,6 +234,7 @@ func (s *SelfTest) openByClick(kind, wantName string, shotName string, afterClic
 	}
 	otrace.Reset()
 	otrace.At("armed")
+	s.Host.ResetLog()
 	type vis struct {
 		t  time.Time
 		h  uintptr
@@ -402,71 +405,86 @@ func (s *SelfTest) openLatency(scriptName string, step func(string, bool, string
 	const repeats = 5
 	report := olReport{}
 	defer func() { report.write() }()
+	defer s.Host.SetWarm(true)
 	for _, kind := range []string{"new", "dblclick", "edit"} {
-		var first openTrial
-		var vis, use []float64
-		rec := olScenario{Kind: kind}
-		okAll, blank := true, 0
-		for i := 0; i <= repeats; i++ {
-			want := scriptName
-			if kind == "new" {
-				want = ""
+		okKind := true
+		var summary []string
+		for _, mode := range []string{"cold", "warm"} {
+			s.Host.SetWarm(mode == "warm")
+			var first openTrial
+			var vis, use []float64
+			rec := olScenario{Kind: kind, Path: mode}
+			okAll, blank := true, 0
+			for i := 0; i <= repeats; i++ {
+				want := scriptName
+				if kind == "new" {
+					want = ""
+				}
+				shot := ""
+				if i == 0 {
+					shot = "open-first-frame-" + kind
+				}
+				if mode == "warm" {
+					waitFor(5*time.Second, s.Host.WarmReady)
+				}
+				tr := s.openByClick(kind, want, shot, nil)
+				tr.path = "cold"
+				if slices.Contains(s.Host.Log(), "adopt") {
+					tr.path = "warm"
+				}
+				if tr.err != nil || tr.Usable == 0 {
+					step(fmt.Sprintf("open latency: %s #%d", kind, i), false, fmt.Sprint(tr.err))
+					okAll = false
+					s.closeEditorAndWait()
+					continue
+				}
+				fmt.Printf("open-latency %s #%d visible=%.0fms usable=%.0fms firstFrame=[%s] blankFrames=%d |%s\n",
+					kind, i, ms(tr.Visible), ms(tr.Usable), tr.Frame, tr.BlankFrames, tr.Stages)
+				blank += tr.BlankFrames
+				rec.Trials = append(rec.Trials, olTrial{N: i, Path: tr.path, VisibleMs: ms(tr.Visible), UsableMs: ms(tr.Usable), Stages: tr.StageMs})
+				if !strings.Contains(tr.Stages, "page:measured-sent") || tr.Visible > 2*time.Second {
+					step(fmt.Sprintf("open latency: %s #%d used the measured natural size (no fallback)", kind, i), false, tr.Stages)
+					okAll = false
+				}
+				if !tr.ByPainted || tr.ByGrace {
+					step(fmt.Sprintf("open latency: %s #%d revealed by editor.painted, not the grace timer", kind, i), false, tr.Stages)
+					okAll = false
+				}
+				if tr.EarlyFocus || tr.FirstW != tr.ClientW || tr.FirstH != tr.ClientH {
+					step(fmt.Sprintf("open latency: %s #%d no focus on the transparent window before the reveal, no resize after it", kind, i), false, fmt.Sprintf("earlyFocus=%v first=%dx%d usable=%dx%d", tr.EarlyFocus, tr.FirstW, tr.FirstH, tr.ClientW, tr.ClientH))
+					okAll = false
+				}
+				if tr.BlankFrames > 0 {
+					step(fmt.Sprintf("open latency: %s #%d never showed a blank frame", kind, i), false, tr.Frame.String())
+					okAll = false
+				}
+				if m, merr := s.edMetrics(); merr != nil || m.M == nil || !m.noScroll() || !m.layoutOK() {
+					step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no root scroll, flush column bottom, one-row add menus, 6–10px zone slack)", kind, i), false, fmt.Sprint(merr, " ", m))
+					okAll = false
+				}
+				if i == 0 {
+					first = tr
+				} else {
+					vis, use = append(vis, ms(tr.Visible)), append(use, ms(tr.Usable))
+				}
+				if !s.closeEditorAndWait() {
+					step("open latency: close "+kind, false, "editor did not close")
+					return
+				}
+				time.Sleep(400 * time.Millisecond)
 			}
-			shot := ""
-			if i == 0 {
-				shot = "open-first-frame-" + kind
-			}
-			tr := s.openByClick(kind, want, shot, nil)
-			if tr.err != nil || tr.Usable == 0 {
-				step(fmt.Sprintf("open latency: %s #%d", kind, i), false, fmt.Sprint(tr.err))
-				okAll = false
-				s.closeEditorAndWait()
-				continue
-			}
-			fmt.Printf("open-latency %s #%d visible=%.0fms usable=%.0fms firstFrame=[%s] blankFrames=%d |%s\n",
-				kind, i, ms(tr.Visible), ms(tr.Usable), tr.Frame, tr.BlankFrames, tr.Stages)
-			blank += tr.BlankFrames
-			rec.Trials = append(rec.Trials, olTrial{N: i, Path: "cold", VisibleMs: ms(tr.Visible), UsableMs: ms(tr.Usable), Stages: tr.StageMs})
-			if !strings.Contains(tr.Stages, "page:measured-sent") || tr.Visible > 2*time.Second {
-				step(fmt.Sprintf("open latency: %s #%d used the measured natural size (no fallback)", kind, i), false, tr.Stages)
-				okAll = false
-			}
-			if !tr.ByPainted || tr.ByGrace {
-				step(fmt.Sprintf("open latency: %s #%d revealed by editor.painted, not the grace timer", kind, i), false, tr.Stages)
-				okAll = false
-			}
-			if tr.EarlyFocus || tr.FirstW != tr.ClientW || tr.FirstH != tr.ClientH {
-				step(fmt.Sprintf("open latency: %s #%d no focus on the transparent window before the reveal, no resize after it", kind, i), false, fmt.Sprintf("earlyFocus=%v first=%dx%d usable=%dx%d", tr.EarlyFocus, tr.FirstW, tr.FirstH, tr.ClientW, tr.ClientH))
-				okAll = false
-			}
-			if tr.BlankFrames > 0 {
-				step(fmt.Sprintf("open latency: %s #%d never showed a blank frame", kind, i), false, tr.Frame.String())
-				okAll = false
-			}
-			if m, merr := s.edMetrics(); merr != nil || m.M == nil || !m.noScroll() || !m.layoutOK() {
-				step(fmt.Sprintf("open latency: %s #%d fits its content at the opened size (no root scroll, flush column bottom, one-row add menus, 6–10px zone slack)", kind, i), false, fmt.Sprint(merr, " ", m))
-				okAll = false
-			}
-			if i == 0 {
-				first = tr
-			} else {
-				vis, use = append(vis, ms(tr.Visible)), append(use, ms(tr.Usable))
-			}
-			if !s.closeEditorAndWait() {
-				step("open latency: close "+kind, false, "editor did not close")
-				return
-			}
-			time.Sleep(400 * time.Millisecond)
+			vm, vx := medMax(vis)
+			um, ux := medMax(use)
+			rec.Visible, rec.Usable = summarizeMs(vis), summarizeMs(use)
+			report.Scenarios = append(report.Scenarios, rec)
+			// CI-tolerant bounds (shared runner, BitBlt + eval polling floor ~90 ms in "usable"): the stall this
+			// guards against was 5000 ms, so these catch any return of it with margin.
+			okAll = okAll && vm <= 400 && vx <= 800 && um <= 500 && ux <= 900
+			okKind = okKind && okAll
+			summary = append(summary, fmt.Sprintf("%s: first visible=%.0fms usable=%.0fms | repeat n=%d visible med=%.0f max=%.0f usable med=%.0f max=%.0f ms | blank frames=%d",
+				mode, ms(first.Visible), ms(first.Usable), len(vis), vm, vx, um, ux, blank))
 		}
-		vm, vx := medMax(vis)
-		um, ux := medMax(use)
-		rec.Visible, rec.Usable = summarizeMs(vis), summarizeMs(use)
-		report.Scenarios = append(report.Scenarios, rec)
-		// CI-tolerant bounds (shared runner, BitBlt + eval polling floor ~90 ms in "usable"): the stall this
-		// guards against was 5000 ms, so these catch any return of it with margin.
-		okAll = okAll && vm <= 400 && vx <= 800 && um <= 500 && ux <= 900
-		step("open latency: "+kind, okAll, fmt.Sprintf("first visible=%.0fms usable=%.0fms | repeat n=%d visible med=%.0f max=%.0f usable med=%.0f max=%.0f ms | blank frames=%d",
-			ms(first.Visible), ms(first.Usable), len(vis), vm, vx, um, ux, blank))
+		step("open latency: "+kind, okKind, strings.Join(summary, " || "))
 	}
 }
 
@@ -568,6 +586,7 @@ type olSummary struct {
 
 type olScenario struct {
 	Kind    string    `json:"kind"`
+	Path    string    `json:"path"`
 	Visible olSummary `json:"visible"`
 	Usable  olSummary `json:"usable"`
 	Trials  []olTrial `json:"trials"`

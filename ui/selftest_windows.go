@@ -391,6 +391,7 @@ await __st.sleep(100)}return null})()`, h.ExpectRow)
 		s.rctrlLatency(h, step)
 		if s.Host != nil {
 			s.openLatency(h.ExpectRow, step)
+			s.warmStaleContent(h.ProbeID, step)
 			s.stagingEdgeCases(h.ExpectRow, step)
 			s.prodEditorGate(h, step)
 			s.separateHotkeySuite(h, step)
