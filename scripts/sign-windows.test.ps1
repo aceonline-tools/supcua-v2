@@ -71,6 +71,7 @@ try {
   $after = Sha $exe
   Assert ($after -ne $before) 'exe bytes changed by signing'
   $line = (sha256sum ($exe -replace '\\', '/')) 2>$null
+  Assert ($null -ne $line) 'sha256sum available'
   if ($line) { Assert (($line -split ' ')[0].TrimStart('\').ToUpper() -eq $after) 'sha256 recomputed after signing matches final exe' }
   Write-Host "sha256 before=$before after=$after"
   $n = (Get-ChildItem Cert:\CurrentUser\My | Where-Object Thumbprint -eq $cert.Thumbprint | Measure-Object).Count
