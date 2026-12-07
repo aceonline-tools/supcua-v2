@@ -35,7 +35,7 @@ try {
   Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $secure | Out-Null
   $cer = Join-Path $work 'test.cer'
   Export-Certificate -Cert $cert -FilePath $cer | Out-Null
-  foreach ($store in 'Root', 'TrustedPublisher') { Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\CurrentUser\$store" | Out-Null }
+  foreach ($store in 'Root', 'TrustedPublisher') { Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\LocalMachine\$store" | Out-Null }
   Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -DeleteKey -Force
   $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($pfx))
 
@@ -77,8 +77,9 @@ try {
   Assert ($n -eq 0) 'helper left no key in the user store'
 }
 finally {
-  foreach ($store in 'My', 'Root', 'TrustedPublisher') {
-    foreach ($t in $certs) { Remove-Item "Cert:\CurrentUser\$store\$t" -DeleteKey -Force -ErrorAction SilentlyContinue }
+  foreach ($t in $certs) { Remove-Item "Cert:\CurrentUser\My\$t" -DeleteKey -Force -ErrorAction SilentlyContinue }
+  foreach ($store in 'Root', 'TrustedPublisher') {
+    foreach ($t in $certs) { Remove-Item "Cert:\LocalMachine\$store\$t" -Force -ErrorAction SilentlyContinue }
   }
   Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 }

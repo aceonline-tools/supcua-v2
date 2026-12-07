@@ -153,6 +153,7 @@ jobs:
 
   sign-windows:
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
