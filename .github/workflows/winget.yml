@@ -53,25 +53,12 @@ jobs:
           bash packaging/winget/render.sh "$TAG" "$RUNNER_TEMP/assets/supcua-v2.exe" \
             "$RUNNER_TEMP/assets/supcua-v2.exe.sha256" "$RUNNER_TEMP/out" | tee "$RUNNER_TEMP/manifest-dir"
           cat "$(cat "$RUNNER_TEMP/manifest-dir")"/*.yaml
-      - name: Check winget
-        id: probe
+      - name: Require winget
         run: |
-          if winget --version; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Provision pinned winget
-        if: steps.probe.outputs.present != 'true'
-        shell: pwsh
-        env:
-          WINGET_VERSION: v1.11.510
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $base = "https://github.com/microsoft/winget-cli/releases/download/$env:WINGET_VERSION"
-          $d = Join-Path $env:RUNNER_TEMP 'wg'; New-Item -ItemType Directory $d | Out-Null
-          Invoke-WebRequest "$base/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle" -OutFile "$d\wg.msixbundle"
-          $sig = Get-AuthenticodeSignature "$d\wg.msixbundle"
-          $sig | Format-List Status, SignerCertificate
-          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'winget bundle signature invalid' }
-          Add-AppxPackage "$d\wg.msixbundle"
-          winget --version
+          if ! winget --version; then
+            echo "::error::winget not available on this runner image; pin a runner image that ships winget or add signature-verified provisioning of App Installer + dependencies"
+            exit 1
+          fi
       - name: winget validate
         run: |
           set -euo pipefail
@@ -97,4 +84,5 @@ jobs:
         with:
           name: winget-manifest-${{ inputs.tag || 'latest' }}
           path: ${{ runner.temp }}/out/manifests
+          # artifact root is a/<Publisher>/<App>/<version>
           if-no-files-found: error
