@@ -1,0 +1,218 @@
+[
+ {
+  "type": "delay",
+  "disp": {
+   "x": 97,
+   "y": 163.5,
+   "w": 89.03125,
+   "h": 20
+  },
+  "edit": {
+   "x": 207,
+   "y": 162.5,
+   "w": 64,
+   "h": 22
+  },
+  "dx": 110,
+  "dy": -1,
+  "dw": -25.03125,
+  "dh": 2,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "mouse_move",
+  "disp": {
+   "x": 97,
+   "y": 191.5,
+   "w": 172.28125,
+   "h": 20
+  },
+  "edit": {
+   "x": 226.359375,
+   "y": 190.5,
+   "w": 64,
+   "h": 22
+  },
+  "dx": 129.359375,
+  "dy": -1,
+  "dw": -108.28125,
+  "dh": 2,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "key_press",
+  "disp": {
+   "x": 170.265625,
+   "y": 218.9375,
+   "w": 60.84375,
+   "h": 21.109375
+  },
+  "edit": {
+   "x": 207,
+   "y": 218.5,
+   "w": 120,
+   "h": 22
+  },
+  "dx": 36.734375,
+  "dy": -0.4375,
+  "dw": 59.15625,
+  "dh": 0.890625,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "key_down",
+  "disp": {
+   "x": 171.0625,
+   "y": 247.328125,
+   "w": 19.640625,
+   "h": 20.328125
+  },
+  "edit": {
+   "x": 446.609375,
+   "y": 246.5,
+   "w": 90.390625,
+   "h": 22
+  },
+  "dx": 275.546875,
+  "dy": -0.828125,
+  "dw": 70.75,
+  "dh": 1.671875,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "key_up",
+  "disp": {
+   "x": 153.046875,
+   "y": 275.328125,
+   "w": 19.640625,
+   "h": 20.328125
+  },
+  "edit": {
+   "x": 446.609375,
+   "y": 274.5,
+   "w": 90.390625,
+   "h": 22
+  },
+  "dx": 293.5625,
+  "dy": -0.828125,
+  "dw": 70.75,
+  "dh": 1.671875,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "wait_for_image",
+  "disp": {
+   "x": 97,
+   "y": 303.5,
+   "w": 221.765625,
+   "h": 20
+  },
+  "edit": {
+   "x": 269.859375,
+   "y": 302.5,
+   "w": 64,
+   "h": 22
+  },
+  "dx": 172.859375,
+  "dy": -1,
+  "dw": -157.765625,
+  "dh": 2,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "loop",
+  "disp": {
+   "x": 97,
+   "y": 331.5,
+   "w": 126.8125,
+   "h": 20
+  },
+  "edit": {
+   "x": 207,
+   "y": 330.5,
+   "w": 64,
+   "h": 22
+  },
+  "dx": 110,
+  "dy": -1,
+  "dw": -62.8125,
+  "dh": 2,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ },
+ {
+  "type": "delay",
+  "disp": {
+   "x": 113,
+   "y": 359.5,
+   "w": 89.03125,
+   "h": 20
+  },
+  "edit": {
+   "x": 223,
+   "y": 358.5,
+   "w": 64,
+   "h": 22
+  },
+  "dx": 110,
+  "dy": -1,
+  "dw": -25.03125,
+  "dh": 2,
+  "neighbourShift": 0,
+  "backShift": 0,
+  "backDx": 0,
+  "backDy": 0,
+  "mode": "edit",
+  "focused": false,
+  "caret": null,
+  "sel": null
+ }
+]

@@ -291,6 +291,61 @@ describe('list-first editing', () => {
     expect(types().at(-1)).toBe('lock_mouse');
   });
 
+  const isText = (el: Element | null) => !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'button'].includes((el as HTMLInputElement).type)));
+  const pointerClick = async (el: Element) => { el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, clientX: -999, clientY: -999 })); await settle(); };
+
+  it('a newly added mouse move leaves no text input focused, and the capture hotkey still reaches the row', async () => {
+    host.querySelectorAll('input').forEach((i) => i.blur());
+    await click(menuBtn('mouse'));
+    await click(item('Move'));
+    const i = store.editor.selected;
+    expect(types()[i]).toBe('mouse_move');
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(isText(document.activeElement)).toBe(false);
+    expect(document.activeElement).toBe(rows()[i]);
+    // P is a host-side hotkey: it arrives as a capture.mouse event, which the store drops while a text input has focus.
+    await vi.waitFor(() => expect(mock.currentCaptureId).toBeGreaterThan(0));
+    mock.push('capture.mouse', { capture_id: mock.currentCaptureId, x: 321, y: 123 });
+    await settle();
+    expect(store.editor.mouse).toEqual({ x: 321, y: 123 });
+    const a = store.editor.script!.actions[i] as { x: number; y: number };
+    expect([a.x, a.y]).toEqual([321, 123]);
+  });
+
+  it('other new actions keep focusing their first control', async () => {
+    await click(menuBtn('wait'));
+    await click(item('Wait'));
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(document.activeElement?.closest('.action-row.selected')).not.toBeNull();
+    expect(isText(document.activeElement)).toBe(true);
+  });
+
+  it('clicking an unselected row opens its editor with the value under the pointer focused and the layout unchanged', async () => {
+    store.editor.script!.actions[1] = { type: 'wait_for_image', timeout_ms: 5000 } as never;
+    store.editor.script!.actions[2] = { type: 'mouse_move', x: 4, y: 5 } as never;
+    store.editor.selectAction(-1);
+    await settle();
+    const before = rows().map((r) => r.className);
+    const view = rows()[1].querySelector('.ea-view .ea-numv')!;
+    expect(view.textContent).toBe('5000');
+    const sibs = (root: Element) => Array.from(root.querySelectorAll(':scope > *'), (e) => e.className.toString().replace(/\b(ea-numv|ea-seqv)\b/, 'v').replace(/\binput\b/, '').trim() || e.tagName);
+    const viewShape = sibs(rows()[1].querySelector('.ea-view')!);
+    await pointerClick(rows()[1]);
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    const active = document.activeElement as HTMLInputElement;
+    expect(active.closest('.action-row')).toBe(rows()[1]);
+    expect(active.type).toBe('number');
+    expect(active.value).toBe('5000');
+    expect(rows().map((r) => r.className.replace(' selected', ''))).toEqual(before);
+    expect(sibs(rows()[1].querySelector('.ea-inline')!).map((c) => c.replace(/\bea-(num|seq)\b/, 'v'))).toEqual(viewShape.map((c) => c.replace(/\bea-(numv|seqv)\b/, 'v')));
+    // a mouse move row opens for editing without taking focus unless its x/y value itself was hit (jsdom has no layout: the click is off every control)
+    store.editor.selectAction(-1); await settle();
+    (document.activeElement as HTMLElement | null)?.blur();
+    await pointerClick(rows()[2]);
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(isText(document.activeElement)).toBe(false);
+  });
+
   it('Esc closes an open add menu without adding', async () => {
     const n = rows().length;
     await click(menuBtn('keyboard'));

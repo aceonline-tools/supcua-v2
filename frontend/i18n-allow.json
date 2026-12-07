@@ -351,11 +351,6 @@
   },
   {
     "file": "src/components/EditorScreen.svelte",
-    "match": ".action-row.selected [data-first]",
-    "reason": "code"
-  },
-  {
-    "file": "src/components/EditorScreen.svelte",
     "match": ".ea-menu [role=menuitem]",
     "reason": "code"
   },

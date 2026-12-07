@@ -10,7 +10,6 @@
   import GroupCombobox from './GroupCombobox.svelte';
   import KeyCapture from './KeyCapture.svelte';
   import { strokesOfHotkey, strokesOfKey, strokesOfSequence } from '../lib/keycaps';
-  import { keyDelayText } from '../lib/format';
   import { sequenceOf } from '../lib/keySequence';
   import Keycaps from './Keycaps.svelte';
   import ActionInline from './ActionInline.svelte';
@@ -76,8 +75,7 @@
     stack.forEach((st) => { out[st].blk = 'start'; });
     return out;
   });
-  const keyPrefix = (type: string) => i18n.lang && (type === 'key_press' ? t('editor.actionKeyPress', { keys: '' }) : type === 'key_down' ? t('editor.actionKeyDown', { key: '' }) : t('editor.actionKeyUp', { key: '' })).trim();
-  const KEYED: Record<string, boolean> = { key_press: true, key_down: true, key_up: true };
+  const inlineSpec = (a: Action) => (a.type === 'mouse_move' && a.source === 'found' ? undefined : ed.catalog.find((c) => c.type === a.type && c.params.length > 0));
   const rowLabel = (i: number) => i18n.lang && (ed.labels[i] ?? sc?.actions[i].type ?? '');
 
   let menuOpen = $state<string | null>(null);
@@ -132,8 +130,22 @@
     if (item.keyed) { await ed.addKeyed(item.keyed); return; }
     await ed.insert(item.make());
     await tick(); await tick();
-    const first = listEl?.querySelector<HTMLElement>('.action-row.selected [data-first]');
-    if (first) first.focus(); else listEl?.querySelector<HTMLElement>('.action-row.selected')?.focus();
+    const row = listEl?.querySelector<HTMLElement>('.action-row.selected');
+    // A new mouse move keeps focus on the row: a focused input would swallow the capture hotkey (P) the user presses next.
+    const first = ed.script?.actions[ed.selected]?.type === 'mouse_move' ? null : row?.querySelector<HTMLElement>('[data-first]');
+    (first ?? row)?.focus();
+  }
+  // A pointer click on an unselected row opens its editor under the pointer: the value that was clicked gets focus, so no second click is needed.
+  async function openAt(e: MouseEvent, i: number) {
+    if ((e.target as Element).closest('.grip,.ea-btns')) return;
+    const was = ed.selected === i;
+    ed.selectAction(i);
+    if (was || e.detail === 0) return;
+    const { clientX: x, clientY: y } = e;
+    await tick(); await tick();
+    const row = listEl?.querySelectorAll<HTMLElement>('.action-row')[i];
+    const hit = Array.from(row?.querySelectorAll<HTMLElement>('[data-first]') ?? []).find((el) => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+    (hit ?? (ed.script?.actions[i]?.type === 'mouse_move' ? null : row?.querySelector<HTMLElement>('[data-first]')))?.focus();
   }
   async function focusRow(i: number) { await tick(); await tick(); listEl?.querySelectorAll<HTMLElement>('.action-row')[i]?.focus(); }
   async function moveBy(d: -1 | 1) { await ed.move(d); await focusRow(ed.selected); }
@@ -340,7 +352,7 @@
           {#if ed.pendingKey && ed.pendingAt === i}{@render pendingRow()}{/if}
           {@const sel = ed.selected === i}
           <div class="action-row" class:selected={sel} role="option" aria-selected={sel} tabindex={sel || (ed.selected < 0 && i === 0) ? 0 : -1} data-index={i} class:blk={blocks[i].blk !== ''} data-blk={blocks[i].blk} style:--depth={blocks[i].depth}
-            onclick={(e) => { if (!(e.target as Element).closest('.grip,.ea-btns')) ed.selectAction(i); }}
+            onclick={(e) => void openAt(e, i)}
             onkeydown={(e) => { if (e.key === ' ' && e.target === e.currentTarget) { e.preventDefault(); ed.selectAction(i); } }}>
             <span class="grip" role="button" tabindex="-1" aria-label={t('editor.dragReorder')} title={t('editor.dragReorder')} onpointerdown={(e) => startDrag(e, i)}><Icon name="grip-vertical" size={14} /></span>
             <span class="num">{num(i)}</span>
@@ -348,8 +360,8 @@
             <span class="ea-cell">
               {#if sel && ed.actionDialog}
                 <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} />
-              {:else if KEYED[a.type]}
-                <span class="ea-ktype">{keyPrefix(a.type)}</span><Keycaps strokes={a.type === 'key_press' ? strokesOfSequence(sequenceOf(a)) : strokesOfKey(a.key)} placeholder={t('common.notSet')} />{#if a.type === 'key_press' && sequenceOf(a).length > 1}<span class="ea-ksuf"> · {keyDelayText(a)}</span>{/if}
+              {:else if inlineSpec(a)}
+                <ActionInline {ed} {captureKey} label={TYPE_LABEL[a.type] ?? ''} {onnote} view={{ action: a, spec: inlineSpec(a)!, index: i }} />
               {:else}<span class="ellip" title={rowLabel(i)}>{rowLabel(i)}</span>{/if}
             </span>
             <span class="ea-btns">
