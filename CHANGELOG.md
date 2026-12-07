@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.16.0...v1.16.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* let inline action values use the available row width ([#99](https://github.com/aceonline-tools/supcua-v2/issues/99)) ([56c3877](https://github.com/aceonline-tools/supcua-v2/commit/56c387761cd756b6efe621aeb1687ba85210a430))
+
 ## [1.16.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.15.0...v1.16.0) (2026-12-07)
 
 
