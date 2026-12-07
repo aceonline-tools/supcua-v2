@@ -75,3 +75,12 @@ jobs:
           args=()
           [ "$IS_RECOVERY" = "true" ] && args+=(--clobber)
           gh release upload "$TAG" supcua-v2.exe supcua-v2.exe.sha256 "${args[@]}"
+
+  winget:
+    needs: [release-please, build-and-attach]
+    if: ${{ needs.release-please.outputs.release_created == 'true' && needs.build-and-attach.result == 'success' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/winget.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}
