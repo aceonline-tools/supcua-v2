@@ -54,6 +54,14 @@ type StateDTO struct {
 	AutoActive     AutoActiveDTO `json:"auto_active"`
 	MouseLocked    bool          `json:"mouse_locked"`
 	KeyboardLocked bool          `json:"keyboard_locked"`
+	LastError      *RunErrorDTO  `json:"last_error,omitempty"`
+}
+
+// RunErrorDTO is why the latest run ended when it failed; Code selects the localised message, Detail fills it.
+type RunErrorDTO struct {
+	Script string `json:"script"`
+	Code   string `json:"code"`
+	Detail string `json:"detail"`
 }
 
 type ScriptSummary struct {
@@ -65,6 +73,13 @@ type ScriptSummary struct {
 	HotkeyLabel string `json:"hotkey_label"`
 	Enabled     bool   `json:"enabled"`
 	Running     bool   `json:"running"`
+}
+
+// ScriptRef is what the editor's Script action needs to know about a saved script.
+type ScriptRef struct {
+	ID   string   `json:"id"`
+	Name string   `json:"name"`
+	Refs []string `json:"refs"`
 }
 
 type GroupDTO struct {
@@ -159,6 +174,7 @@ type EditorSession struct {
 	Catalog   []ActionSpec `json:"catalog"`
 	Revision  uint64       `json:"revision,omitempty"` // the session's revision at open (editor-window contract §6.1)
 	IsNew     bool         `json:"isNew,omitempty"`    // the host created this script for the session (New, not Edit)
+	Scripts   []ScriptRef  `json:"scripts"`            // every saved script, for the Script action picker (cycle candidates are excluded client-side from Refs)
 	Groups    []string     `json:"groups"`             // existing group names, ordered like the Scripts list
 }
 

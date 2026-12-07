@@ -33,6 +33,7 @@ const (
 	ActionUnlockMouse      = "unlock_mouse"
 	ActionLockKeyboard     = "lock_keyboard"
 	ActionUnlockKeyboard   = "unlock_keyboard"
+	ActionRunScript        = "run_script"
 )
 
 // Region defines a rectangular area on screen for image search.
@@ -167,6 +168,7 @@ func (a Action) MarshalJSON() ([]byte, error) {
 //   - loop: LoopCount, Actions
 //   - wait_for_image: Image, SearchRegion, TimeoutMs, UseFoundPosition
 //   - if_image: Image, SearchRegion, UseFoundPosition, ThenActions, ElseActions
+//   - run_script: ScriptID (the stable ID of the script to run in place)
 type Action struct {
 	Type             string      `json:"type"`
 	X                int         `json:"x,omitempty"`
@@ -186,4 +188,5 @@ type Action struct {
 	UseFoundPosition bool        `json:"use_found_position,omitempty"`
 	ThenActions      []Action    `json:"then,omitempty"`
 	ElseActions      []Action    `json:"else,omitempty"`
+	ScriptID         string      `json:"script_id,omitempty"`
 }

@@ -28,6 +28,14 @@ export interface StateDTO {
   auto_active: AutoActiveDTO;
   mouse_locked: boolean;
   keyboard_locked: boolean;
+  last_error?: RunErrorDTO;
+}
+
+/** Why the latest run ended when it failed (a stop is not a failure); code selects the message, detail fills it. */
+export interface RunErrorDTO {
+  script: string;
+  code: string;
+  detail: string;
 }
 
 export interface ScriptSummary {
@@ -168,6 +176,7 @@ export interface Action {
   use_found_position?: boolean;
   then?: Action[];
   else?: Action[];
+  script_id?: string;
 }
 
 // model/script.go
@@ -186,12 +195,12 @@ export interface Script {
 
 export type HotkeyField = 'toggle' | 'start' | 'stop';
 export type SettingsHotkeyField = 'global_hotkey' | 'overlay_hotkey' | 'capture_hotkey';
-export type ActionGroup = 'mouse' | 'keyboard' | 'wait' | 'loop' | 'lock' | 'image';
+export type ActionGroup = 'mouse' | 'keyboard' | 'wait' | 'loop' | 'lock' | 'image' | 'script';
 
 // ASSUMED: param `name` equals the Action JSON tag it edits; kind is int|string|bool.
 export interface ParamSpec {
   name: string;
-  kind: 'int' | 'string' | 'bool' | 'keys';
+  kind: 'int' | 'string' | 'bool' | 'keys' | 'script';
   min?: number;
   max?: number;
   default?: number | string | boolean;
@@ -210,6 +219,7 @@ export interface EditorSession {
   revision?: number;
   isNew?: boolean;
   groups?: string[];
+  scripts?: { id: string; name: string; refs: string[] }[];
 }
 
 export type CloseDecision = 'saved' | 'discard' | 'cancel';
@@ -232,7 +242,7 @@ export type ErrorCode =
   | 'BAD_REQUEST' | 'UNKNOWN_METHOD' | 'BUSY' | 'INTERNAL' | 'NOT_FOUND' | 'NAME_EMPTY'
   | 'NAME_TAKEN' | 'HOTKEY_INVALID' | 'HOTKEY_CONFLICT' | 'HOTKEY_REGISTER_FAILED' | 'HOTKEY_RESTORE_FAILED' | 'EDITOR_BUSY' | 'EDITOR_CLOSED'
   | 'SAVE_FAILED' | 'INVALID_SETTING' | 'UPDATE_FAILED' | 'NOT_LICENSED'
-  | 'FORBIDDEN_ROLE' | 'STALE_GEN' | 'SESSION_CLOSING' | 'DRAFT_TOO_LARGE' | 'SHUTTING_DOWN' | 'EDITOR_WINDOW_BUSY'
+  | 'FORBIDDEN_ROLE' | 'STALE_GEN' | 'SESSION_CLOSING' | 'DRAFT_TOO_LARGE' | 'SCRIPT_CYCLE' | 'SHUTTING_DOWN' | 'EDITOR_WINDOW_BUSY'
   | 'CLIENT_TIMEOUT' | 'CLIENT_DISCONNECTED' | 'UPDATE_STALE';
 
 export interface ApiErrorBody {

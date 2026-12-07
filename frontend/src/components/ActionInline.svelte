@@ -38,6 +38,7 @@
     if (type === 'key_press') return seqBad || seqOver || !!keyErrors.keys || !!keyErrors.delay;
     return d.spec.params.some((p) => {
       if (p.kind === 'int') { const v = Number(rec(d.action)[p.name] ?? 0); return !Number.isInteger(v) || (p.min !== undefined && v < p.min) || (p.max !== undefined && v > p.max); }
+      if (p.kind === 'script') return !d.action.script_id;
       if (p.name === 'key') return !d.action.key;
       return false;
     });
@@ -109,6 +110,14 @@
       {#each d.spec.params as p (p.name)}
         {#if p.kind === 'bool'}
           <label class="ea-chk">{#if ro}<span class="cbv">{rec(d.action)[p.name] ? '✓' : ''}</span>{:else}<input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{/if}{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
+        {:else if p.kind === 'script'}
+          {@const sid = d.action.script_id ?? ''}
+          {#if ro}<span class="input ea-scrv" class:ea-miss={ed.scriptMissing(sid)} class:ea-ph={!sid}>{ed.scriptName(sid)}</span>
+          {:else}<select class="input ea-scr" class:invalid={!sid} data-first aria-label={t('editor.scriptPicker')} aria-invalid={!sid} onchange={(e) => (d.action.script_id = e.currentTarget.value)}>
+            {#if !sid}<option value="" selected disabled>{t('editor.scriptChoose')}</option>{/if}
+            {#if ed.scriptMissing(sid)}<option value={sid} selected>{t('editor.scriptMissing')}</option>{/if}
+            {#each ed.scriptChoices(sid) as s (s.id)}<option value={s.id} selected={s.id === sid}>{s.name}</option>{/each}
+          </select>{/if}
         {:else if p.name === 'key'}
           <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={!ro && ed.capturing === 'key'}
             onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} />

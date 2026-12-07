@@ -11,6 +11,10 @@ type Snapshot struct {
 	RunningScriptName string
 	EditDialogOpen    bool
 	QueueLength       int
+	// LastError describes how the most recent run ended when it failed (not a stop); cleared when the next run starts.
+	LastErrorScript string
+	LastErrorCode   string
+	LastErrorDetail string
 }
 
 type subscriber struct {

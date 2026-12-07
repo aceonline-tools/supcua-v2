@@ -913,3 +913,69 @@ func TestEditorDefaultsPersistValidateAndRoundTrip(t *testing.T) {
 		t.Fatalf("invalid input changed state: %v", got)
 	}
 }
+
+func TestEditorSaveRejectsScriptReferenceCycles(t *testing.T) {
+	a, b := script("a", "Alpha", "", true), script("b", "Beta", "", true)
+	b.Actions = []model.Action{{Type: model.ActionRunScript, ScriptID: "a"}}
+	r := newRig(t, a, b)
+	sid, edit := openEditor(t, r, "a")
+	save := func(refs ...string) error {
+		acts := []map[string]any{}
+		for _, ref := range refs {
+			acts = append(acts, map[string]any{"type": "run_script", "script_id": ref})
+		}
+		edit["actions"] = acts
+		body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
+		_, err := r.call(t, "editor.save", string(body))
+		return err
+	}
+	wantCode(t, save("a"), CodeScriptCycle)
+	wantCode(t, save("b"), CodeScriptCycle)
+	if len(r.store.calls()) != 0 {
+		t.Fatal("a rejected cycle must not be saved")
+	}
+	if err := save("ghost"); err != nil {
+		t.Fatalf("a dangling reference must be saveable: %v", err)
+	}
+	if len(r.store.calls()) != 1 {
+		t.Fatalf("calls=%d", len(r.store.calls()))
+	}
+}
+
+func TestEditorOpenListsScriptsWithTheirReferences(t *testing.T) {
+	a, b := script("a", "Alpha", "", true), script("b", "Beta", "", true)
+	b.Actions = []model.Action{{Type: model.ActionLoop, LoopCount: 2, Actions: []model.Action{{Type: model.ActionRunScript, ScriptID: "a"}}}}
+	r := newRig(t, a, b)
+	res := r.mustCall(t, "editor.open", `{"id":"a"}`)
+	raw, _ := json.Marshal(res["scripts"])
+	var got []ScriptRef
+	if err := json.Unmarshal(raw, &got); err != nil || len(got) != 2 {
+		t.Fatalf("scripts=%s err=%v", raw, err)
+	}
+	for _, s := range got {
+		if s.ID == "b" && (len(s.Refs) != 1 || s.Refs[0] != "a") {
+			t.Errorf("b refs=%v", s.Refs)
+		}
+		if s.ID == "a" && s.Refs == nil {
+			t.Error("refs must serialise as [] not null")
+		}
+	}
+}
+
+func TestEditorSaveRejectsACycleLongerThanTheRuntimeDepthLimit(t *testing.T) {
+	const n = 20
+	var scripts []model.Script
+	for i := 1; i < n; i++ {
+		s := script(fmt.Sprintf("c%d", i), fmt.Sprintf("Chain %d", i), "", true)
+		s.Actions = []model.Action{{Type: model.ActionRunScript, ScriptID: fmt.Sprintf("c%d", (i+1)%n)}}
+		scripts = append(scripts, s)
+	}
+	head := script("c0", "Chain 0", "", true)
+	scripts = append(scripts, head)
+	r := newRig(t, scripts...)
+	sid, edit := openEditor(t, r, "c0")
+	edit["actions"] = []map[string]any{{"type": "run_script", "script_id": "c1"}}
+	body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
+	_, err := r.call(t, "editor.save", string(body))
+	wantCode(t, err, CodeScriptCycle)
+}

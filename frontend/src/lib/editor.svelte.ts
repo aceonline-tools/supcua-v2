@@ -1,5 +1,6 @@
 import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
 import { describeEditorAction } from './format';
+import { pickableScripts, type ScriptRefInfo } from './scriptRefs';
 import { saveErrorMessage } from './saveError';
 import { ApiError, type Client } from '../api/client';
 import { resolveDefaults, validMs, type MsKind } from './editorDefaults';
@@ -36,7 +37,21 @@ export class EditorStore {
   script = $state<Script | null>(null);
   catalog = $state<ActionSpec[]>([]);
   private englishLabels = $state<string[]>([]);
-  labels = $derived(i18n.lang === 'en' ? this.englishLabels : (this.script?.actions.map(describeEditorAction) ?? []));
+  labels = $derived.by(() => {
+    const base = i18n.lang === 'en' ? this.englishLabels : (this.script?.actions.map((a) => describeEditorAction(a)) ?? []);
+    return (this.script?.actions ?? []).map((a, i) => (a.type === 'run_script' ? describeEditorAction(a, (id) => this.scriptName(id)) : base[i] ?? a.type));
+  });
+
+  /** The current name of a referenced script (follows renames); empty-looking targets read as missing. */
+  scriptName(id: string | undefined): string { if (!id) return t('editor.scriptChoose'); return this.scriptList.find((s) => s.id === id)?.name ?? t('editor.scriptMissing'); }
+  scriptMissing(id: string | undefined): boolean { return !!id && !this.scriptList.some((s) => s.id === id); }
+  /** Scripts offered by a Script row: all but this one and the ones that run it; the row's own target stays listed. */
+  scriptChoices(current: string | undefined): ScriptRefInfo[] {
+    const all = this.scriptList;
+    const list = pickableScripts(all, this.script?.id ?? '');
+    const own = all.find((s) => s.id === current);
+    return own && !list.some((s) => s.id === own.id) && own.id !== this.script?.id ? [...list, own] : list;
+  }
   selected = $state(-1);
   dirty = $state(false);
   saveFailed = $state(false);
@@ -65,6 +80,8 @@ export class EditorStore {
   raw = $state<{ text: string; error: MsgId | '' } | null>(null);
   isNew = $state(false);
   groups = $state<string[]>([]);
+  /** Saved scripts (with the scripts each runs) as of the editor's open: the Script action's candidates and names. */
+  scriptList = $state<ScriptRefInfo[]>([]);
   private closing = false;
   private guardPromise: Promise<void> | null = null;
   private rev = 0;
@@ -134,6 +151,7 @@ export class EditorStore {
       this.catalog = r.catalog;
       this.isNew = r.isNew === true;
       this.groups = r.groups ?? [];
+      this.scriptList = r.scripts ?? [];
       this.rev = this.savedRev = this.baseRev = r.revision ?? 0;
       this.dirty = false;
     } catch (e) {

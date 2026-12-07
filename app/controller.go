@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"log"
 	"strings"
 	"sync"
@@ -30,6 +31,7 @@ type Controller struct {
 	runningScriptID     string
 	runningScriptName   string
 	cancelRunningScript context.CancelFunc
+	lastErr             status.Snapshot // only the LastError* fields are used
 	// stopping is set once the running script was cancelled: the slot stays held until dequeueNext
 	// (dequeueDelay), but Snapshot already reports no running script so the overlay does not lag.
 	stopping bool
@@ -48,6 +50,8 @@ type Controller struct {
 
 	// interScriptDelay reports the pause held after a script finishes; read when it finishes.
 	interScriptDelay func() time.Duration
+	// scriptSource supplies the current scripts; run_script targets are resolved from a snapshot taken when a run starts.
+	scriptSource func() []model.Script
 	// holdWake wakes the hold of the current run early when the user stops it (buffered, one token).
 	holdWake chan struct{}
 
@@ -123,6 +127,9 @@ func (appController *Controller) snapshotLocked() status.Snapshot {
 		RunningScriptName: appController.runningScriptName,
 		EditDialogOpen:    appController.editDialogOpen,
 		QueueLength:       len(appController.scriptQueue),
+		LastErrorScript:   appController.lastErr.LastErrorScript,
+		LastErrorCode:     appController.lastErr.LastErrorCode,
+		LastErrorDetail:   appController.lastErr.LastErrorDetail,
 	}
 	if appController.stopping {
 		snap.RunningScriptID, snap.RunningScriptName = "", ""
@@ -317,12 +324,53 @@ func (appController *Controller) launchLocked(script model.Script) {
 	appController.runningScriptName = toSnakeCase(script.Name)
 	appController.cancelRunningScript = cancel
 	appController.stopping = false
+	appController.lastErr = status.Snapshot{}
 	wake := make(chan struct{}, 1)
 	appController.holdWake = wake
+	source := appController.scriptSource
 	go func() {
 		defer appController.dequeueNext(wake)
-		appController.scriptExecutor.Execute(ctx, script)
+		resolve := snapshotResolver(source)
+		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && ctx.Err() == nil && !errors.Is(err, context.Canceled) {
+			log.Printf("script run failed: id=%s name=%s: %v", script.ID, script.Name, err)
+			appController.reportRunError(script.Name, err)
+		}
 	}()
+}
+
+// reportRunError publishes a failed (not stopped) run so the UI can tell the user why it ended.
+func (appController *Controller) reportRunError(scriptName string, err error) {
+	failure := status.Snapshot{LastErrorScript: scriptName, LastErrorCode: "failed", LastErrorDetail: err.Error()}
+	var runErr *executor.RunError
+	if errors.As(err, &runErr) {
+		failure.LastErrorCode, failure.LastErrorDetail = runErr.Code, runErr.Detail
+	}
+	appController.stateMutex.Lock()
+	appController.lastErr = failure
+	appController.stateMutex.Unlock()
+	appController.publish()
+}
+
+// snapshotResolver freezes source's scripts so nested run_script lookups see one consistent set.
+func snapshotResolver(source func() []model.Script) executor.ScriptResolver {
+	if source == nil {
+		return nil
+	}
+	byID := map[string]model.Script{}
+	for _, s := range source() {
+		byID[s.ID] = s
+	}
+	return func(id string) (model.Script, bool) {
+		s, ok := byID[id]
+		return s, ok
+	}
+}
+
+// SetScriptSource sets where run_script actions find their target scripts. Call before any script runs.
+func (appController *Controller) SetScriptSource(source func() []model.Script) {
+	appController.stateMutex.Lock()
+	appController.scriptSource = source
+	appController.stateMutex.Unlock()
 }
 
 // dequeueDelay is the fallback hold after a script finishes when no delay source is set.

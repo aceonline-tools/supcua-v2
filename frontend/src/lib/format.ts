@@ -21,8 +21,9 @@ export function parseHotkey(text: string): Hotkey | null {
 export const keyDelayText = (a: Action): string => t('editor.keyDelayApart', { ms: a.key_delay_ms ?? DEFAULT_DELAY_MS });
 
 // Presentation only: the bridge's English diagnostics and wire types remain unchanged.
-export function describeEditorAction(a: Action): string {
+export function describeEditorAction(a: Action, scriptName?: (id: string | undefined) => string): string {
   switch (a.type) {
+    case 'run_script': return t('editor.actionRunScript', { name: scriptName?.(a.script_id) ?? '' });
     case 'mouse_left_click': return t('editor.actionMouseLeftClick');
     case 'mouse_right_click': return t('editor.actionMouseRightClick');
     case 'mouse_left_double': return t('editor.actionMouseLeftDouble');
@@ -74,6 +75,7 @@ const ACTION_TYPE_LABELS: Record<string, MsgId> = {
   "loop_end": "editor.typeLoopEnd",
   "wait_for_image": "editor.typeWaitForImage",
   "if_image": "editor.typeIfImage",
+  "run_script": "editor.typeRunScript",
   "lock_mouse": "editor.typeLockMouse",
   "unlock_mouse": "editor.typeUnlockMouse",
   "lock_keyboard": "editor.typeLockKeyboard",
