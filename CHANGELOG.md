@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.15.0...v1.16.0) (2026-12-07)
+
+
+### Features
+
+* group the Mouse add-action menu by button ([#97](https://github.com/aceonline-tools/supcua-v2/issues/97)) ([8adb52b](https://github.com/aceonline-tools/supcua-v2/commit/8adb52bc5da397ef439e4fcd278c66c37a1269fb))
+
 ## [1.15.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.2...v1.15.0) (2026-12-07)
 
 
