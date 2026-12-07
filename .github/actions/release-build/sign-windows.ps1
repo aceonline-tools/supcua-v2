@@ -48,7 +48,7 @@ function Invoke-Signer([string]$Path, [string]$Tsa) {
     $signtool = Find-SignTool
     $ok = $false
     foreach ($i in 1..3) {
-      & $signtool sign /sha1 $cert.Thumbprint /fd SHA256 /tr $Tsa /td SHA256 $Path
+      & $signtool sign /sha1 $cert.Thumbprint /fd SHA256 /tr $Tsa /td SHA256 $Path | Out-Host
       if ($LASTEXITCODE -eq 0) { $ok = $true; break }
       Start-Sleep -Seconds (5 * $i)
     }
@@ -76,7 +76,7 @@ $sig = Get-AuthenticodeSignature -LiteralPath $File
 if ($sig.Status -ne 'Valid') { throw "signature verification failed: $($sig.Status) $($sig.StatusMessage)" }
 if ($sig.SignerCertificate.Thumbprint -ne $thumb) { throw 'signer certificate differs from the one used to sign' }
 if (-not $sig.TimeStamperCertificate) { throw 'signature has no RFC3161 timestamp' }
-& (Find-SignTool) verify /pa /q $File
+& (Find-SignTool) verify /pa /q $File | Out-Host
 if ($LASTEXITCODE -ne 0) { throw 'signtool verify /pa failed' }
 Write-Host "Signed and verified: $($sig.SignerCertificate.Subject)"
 Set-Output 'true'
