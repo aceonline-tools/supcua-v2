@@ -145,8 +145,10 @@ var _ bridge.EditorHost = (*EditorHost)(nil)
 
 // ApplyLanguage updates an existing editor title. UI thread only; no new open-path RPC.
 func (h *EditorHost) ApplyLanguage() {
-	if w := h.U.Editor(); w != nil && w.HWND() != 0 {
-		title := syscall.StringToUTF16Ptr(locale.T("native.editorTitle"))
-		win.SendMessage(win.HWND(w.HWND()), win.WM_SETTEXT, 0, uintptr(unsafe.Pointer(title)))
+	for _, w := range []*webview.Window{h.U.Editor(), h.U.WarmWindow()} { // the warm window too: it is adopted later
+		if w != nil && w.HWND() != 0 {
+			title := syscall.StringToUTF16Ptr(locale.T("native.editorTitle"))
+			win.SendMessage(win.HWND(w.HWND()), win.WM_SETTEXT, 0, uintptr(unsafe.Pointer(title)))
+		}
 	}
 }

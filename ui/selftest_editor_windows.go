@@ -354,8 +354,18 @@ func (s *SelfTest) warmStaleContent(probeID string, step func(string, bool, stri
 	bID, bName, bActions := "", "", 0
 	for _, sc := range list {
 		if sc.ID != probeID {
-			bID, bName, bActions = sc.ID, sc.Name, len(sc.Actions)
+			bID, bName = sc.ID, sc.Name
 			break
+		}
+	}
+	if err == nil && bID != "" { // the list rows carry no actions: ask for the script itself
+		var full struct {
+			Actions []json.RawMessage `json:"actions"`
+		}
+		if g, gerr := s.call("scripts.get", fmt.Sprintf(`{"id":%q}`, bID)); gerr != nil {
+			err = gerr
+		} else if err = json.Unmarshal(g, &full); err == nil {
+			bActions = len(full.Actions)
 		}
 	}
 	if err != nil || bID == "" {
@@ -382,6 +392,14 @@ func (s *SelfTest) warmStaleContent(probeID string, step func(string, bool, stri
 		}
 		return waitFor(15*time.Second, func() bool { return s.UI.Editor() == nil && !s.EditOpen() })
 	}
+	defer func() { // never leave an editor behind for the next step
+		if s.UI.Editor() != nil {
+			_ = s.setEditorName("")
+			if !closeDiscard() {
+				s.closeEditorAndWait()
+			}
+		}
+	}()
 	a, _, err := open(probeID)
 	ok := err == nil
 	detail := fmt.Sprintf("A=%+v", a)

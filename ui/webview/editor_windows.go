@@ -37,6 +37,9 @@ func (w *Window) Gen() uint64 { return w.gen }
 // HWND is the native handle (0 once destroyed). Safe from any goroutine.
 func (w *Window) HWND() uintptr { return w.hw.Load() }
 
+// WarmWindow returns the unadopted pre-warmed editor window, or nil. Safe from any goroutine.
+func (u *UI) WarmWindow() *Window { return u.warmWin.Load() }
+
 // Editor returns the live editor window, or nil. Safe from any goroutine.
 func (u *UI) Editor() *Window { return u.editorWin.Load() }
 
