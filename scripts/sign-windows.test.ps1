@@ -70,8 +70,8 @@ try {
   Assert ((Get-Content $out) -contains 'signed=true') 'output signed=true'
   $after = Sha $exe
   Assert ($after -ne $before) 'exe bytes changed by signing'
-  $line = (sha256sum $exe) 2>$null
-  if ($line) { Assert (($line -split ' ')[0].ToUpper() -eq $after) 'sha256 recomputed after signing matches final exe' }
+  $line = (sha256sum ($exe -replace '\\', '/')) 2>$null
+  if ($line) { Assert (($line -split ' ')[0].TrimStart('\').ToUpper() -eq $after) 'sha256 recomputed after signing matches final exe' }
   Write-Host "sha256 before=$before after=$after"
   $n = (Get-ChildItem Cert:\CurrentUser\My | Where-Object Thumbprint -eq $cert.Thumbprint | Measure-Object).Count
   Assert ($n -eq 0) 'helper left no key in the user store'
