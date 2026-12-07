@@ -2,14 +2,17 @@
   import { untrack } from 'svelte';
   import { t } from '../i18n';
   import Icon from './Icon.svelte';
-  import { strokesOfKey } from '../lib/keycaps';
+  import { strokesOfKey, strokesOfSequence } from '../lib/keycaps';
+  import Keycaps from './Keycaps.svelte';
   import KeyCapture from './KeyCapture.svelte';
   import RecLabel from './RecLabel.svelte';
   import type { EditorStore } from '../lib/editor.svelte';
-  import type { Action } from '../api/types';
+  import type { Action, ActionSpec } from '../api/types';
   import { DEFAULT_DELAY_MS, MAX_KEYS, formatSequence, parseStroke, sequenceOf, toKeyPressPayload, validateSequence, type KeyPressAction, type KeyStroke } from '../lib/keySequence';
-  let { ed, label, captureKey, onnote }: { ed: EditorStore; label: string; captureKey: string; onnote: (text: string, bad: boolean) => void } = $props();
-  const d = $derived(ed.actionDialog);
+  let { ed, label, captureKey, onnote, view = null }: { ed: EditorStore; label: string; captureKey: string; onnote: (text: string, bad: boolean) => void; view?: { action: Action; spec: ActionSpec; index: number; tail?: string } | null } = $props();
+  // A read-only view renders the very same markup for an unselected row, so entering edit mode moves nothing.
+  const ro = $derived(view !== null);
+  const d = $derived(view ?? ed.actionDialog);
   const rec = (a: Action) => a as unknown as Record<string, unknown>;
   const type = $derived(d?.action.type ?? '');
   const kp = $derived(d?.action as KeyPressAction | undefined);
@@ -22,12 +25,13 @@
   let seenFor: object | null = null;
   const fmt = (a: KeyPressAction) => formatSequence(sequenceOf(a));
   $effect(() => {
-    if (!d || d.action.type !== 'key_press') return;
+    if (ro || !d || d.action.type !== 'key_press') return;
     const rev = ed.draftRev;
     if (seenFor !== d || seenRev !== rev) { seenFor = d; seenRev = rev; delayText = String((d.action as KeyPressAction).key_delay_ms ?? (ed.isFresh(d.index) ? ed.defaults.key_delay_ms : DEFAULT_DELAY_MS)); seqBad = false; seqOver = false; seqText = fmt(d.action as KeyPressAction); }
     const text = fmt(d.action as KeyPressAction);
     if (document.activeElement !== seqEl || ed.capturing === 'keys') { seqText = text; seqBad = false; seqOver = false; }
   });
+  const shownDelay = $derived(ro && kp ? String(kp.key_delay_ms ?? DEFAULT_DELAY_MS) : delayText);
   const keyErrors = $derived(type === 'key_press' && kp ? validateSequence(sequenceOf(kp), delayText.trim() === '' ? NaN : Number(delayText)) : {});
   const invalid = $derived.by(() => {
     if (!d) return false;
@@ -55,6 +59,7 @@
     delete kp.key;
   }
   $effect(() => {
+    if (ro) return;
     if (!d) { onnote('', false); return; }
     const recKeys = ed.capturing === 'keys';
     const snap = $state.snapshot(d.action) as Action;
@@ -83,37 +88,40 @@
   let lastMouse = `${untrack(() => ed.mouse.x)},${untrack(() => ed.mouse.y)}`;
   $effect(() => {
     const key = `${ed.mouse.x},${ed.mouse.y}`;
-    if (key === lastMouse) return;
+    if (ro || key === lastMouse) return;
     lastMouse = key;
     untrack(() => { if (d && d.action.type === 'mouse_move') { d.action.x = ed.mouse.x; d.action.y = ed.mouse.y; } });
   });
 </script>
 
 {#if d}
-  <div class="ea-inline" role="group" aria-label={label}>
+  <div class={ro ? 'ea-view' : 'ea-inline'} role="group" aria-label={label} inert={ro}>
     <span class="ea-type">{label}</span>
     {#if type === 'key_press' && kp}
-      <input class="input ea-seq" class:invalid={seqBad || seqOver || !!keyErrors.keys} data-first bind:this={seqEl} value={seqText} title={seqText} placeholder={t('editor.seqPlaceholder')} aria-label={t('editor.keySequence')} aria-invalid={seqBad || seqOver || !!keyErrors.keys}
-        oninput={(e) => onSeq(e.currentTarget.value)} onblur={() => { seqText = fmt(kp); seqBad = false; seqOver = false; }} />
-      <button type="button" class="hk-rec-btn ea-rec" aria-label={ed.capturing === 'keys' ? t('editor.saveRecordingAria') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
+      {#if ro}<span class="input ea-seqv"><Keycaps strokes={strokesOfSequence(sequenceOf(kp))} placeholder={t('common.notSet')} /></span>
+      {:else}<input class="input ea-seq" class:invalid={seqBad || seqOver || !!keyErrors.keys} data-first bind:this={seqEl} value={seqText} title={seqText} placeholder={t('editor.seqPlaceholder')} aria-label={t('editor.keySequence')} aria-invalid={seqBad || seqOver || !!keyErrors.keys}
+        oninput={(e) => onSeq(e.currentTarget.value)} onblur={() => { seqText = fmt(kp); seqBad = false; seqOver = false; }} />{/if}
+      <button type="button" class="hk-rec-btn ea-rec" class:ro-off={ro} aria-label={ed.capturing === 'keys' ? t('editor.saveRecordingAria') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
         onclick={() => (ed.capturing === 'keys' ? ed.finishRecording() : ed.startKeyRecording())}><Icon name={ed.capturing === 'keys' ? 'check' : 'keyboard'} size={14} /><RecLabel idle={t('common.record')} alt={t('editor.saveRecording')} active={ed.capturing === 'keys'} /></button>
-      <span class="ea-recstat" class:off={ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
-      <span class="ea-dgrp" class:off={sequenceOf(kp).length < 2}><span class="muted ea-dlbl"><Icon name="timer" size={14} /><span class="dl-full">{t('editor.keyDelayLabel')}</span><span class="dl-short">{t('editor.keyDelayShort')}</span></span><input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={delayText} oninput={(e) => (delayText = e.currentTarget.value)} onchange={(e) => { const v = e.currentTarget.value.trim() === '' ? NaN : Number(e.currentTarget.value); if (!validateSequence([{ key: 'a', mods: [] }], v).delay) { if (kp) kp.key_delay_ms = v; ed.rememberKeyDelay(v); } }} /><span class="muted">{t('editor.ms')}</span></span>
+      <span class="ea-recstat" class:off={ro || ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
+      <span class="ea-dgrp" class:off={sequenceOf(kp).length < 2}><span class="muted ea-dlbl"><Icon name="timer" size={14} /><span class="dl-full">{t('editor.keyDelayLabel')}</span><span class="dl-short">{t('editor.keyDelayShort')}</span></span>{#if ro}<span class="input ea-numv">{shownDelay}</span>{:else}<input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={shownDelay} oninput={(e) => (delayText = e.currentTarget.value)} onchange={(e) => { const v = e.currentTarget.value.trim() === '' ? NaN : Number(e.currentTarget.value); if (!validateSequence([{ key: 'a', mods: [] }], v).delay) { if (kp) kp.key_delay_ms = v; ed.rememberKeyDelay(v); } }} />{/if}<span class="muted">{t('editor.ms')}</span></span>
     {:else}
       {#each d.spec.params as p (p.name)}
         {#if p.kind === 'bool'}
-          <label class="ea-chk"><input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
+          <label class="ea-chk">{#if ro}<span class="cbv">{rec(d.action)[p.name] ? '✓' : ''}</span>{:else}<input class="cb" type="checkbox" data-first checked={!!rec(d.action)[p.name]} onchange={(e) => (rec(d.action)[p.name] = e.currentTarget.checked)} />{/if}{t('editor.paramusefoundposition').replace(/\s*[:：]\s*$/, '')}</label>
         {:else if p.name === 'key'}
-          <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={ed.capturing === 'key'}
+          <KeyCapture first label={t('editor.key')} strokes={strokesOfKey(d.action.key)} placeholder={t('editor.clickKey')} invalid={!d.action.key} capturing={!ro && ed.capturing === 'key'}
             onstart={() => ed.startKeyCapture()} oncancel={() => ed.cancelCapture()} />
         {:else}
           <span class="muted ea-lbl">{p.name === 'ms' || p.name === 'count' ? '' : t(p.name === 'x' ? 'editor.paramx' : p.name === 'y' ? 'editor.paramy' : 'editor.paramtimeoutms').replace(/\s*\(ms\)/, '')}</span>
-          <input class="input ea-num" class:invalid={!Number.isInteger(Number(rec(d.action)[p.name] ?? 0)) || (p.min !== undefined && Number(rec(d.action)[p.name]) < p.min) || (p.max !== undefined && Number(rec(d.action)[p.name]) > p.max)} data-first type="number" min={p.min} max={p.max} onfocus={(e) => e.currentTarget.select()} aria-label={p.name === 'ms' ? t('editor.paramms') : p.name === 'count' ? t('editor.paramcount') : p.name}
-            value={Number(rec(d.action)[p.name] ?? 0)} oninput={(e) => (rec(d.action)[p.name] = e.currentTarget.valueAsNumber)} />
-          {#if p.name === 'count'}<span class="muted ellip">{t('editor.zeroInfinite')}</span>
+          {#if ro}<span class="input ea-numv">{Number(rec(d.action)[p.name] ?? 0)}</span>
+          {:else}<input class="input ea-num" class:invalid={!Number.isInteger(Number(rec(d.action)[p.name] ?? 0)) || (p.min !== undefined && Number(rec(d.action)[p.name]) < p.min) || (p.max !== undefined && Number(rec(d.action)[p.name]) > p.max)} data-first type="number" min={p.min} max={p.max} onfocus={(e) => e.currentTarget.select()} aria-label={p.name === 'ms' ? t('editor.paramms') : p.name === 'count' ? t('editor.paramcount') : p.name}
+            value={Number(rec(d.action)[p.name] ?? 0)} oninput={(e) => (rec(d.action)[p.name] = e.currentTarget.valueAsNumber)} />{/if}
+          {#if p.name === 'count'}<span class="muted ellip" class:ro-off={ro && Number(rec(d.action)[p.name] ?? 0) !== 0}>{ro ? '∞' : t('editor.zeroInfinite')}</span>
           {:else if p.name !== 'x' && p.name !== 'y'}<span class="muted">{t('editor.ms')}</span>{/if}
         {/if}
       {/each}
     {/if}
+    {#if view?.tail}<span class="muted ellip">{view.tail}</span>{/if}
   </div>
 {/if}

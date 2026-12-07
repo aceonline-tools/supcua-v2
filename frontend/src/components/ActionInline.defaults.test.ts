@@ -90,9 +90,9 @@ describe('a 0 ms between-keys delay is kept', () => {
     store.editor.selectAction(0);
     await settle();
     expect($state_snapshot(store.editor.script!.actions[3]).key_delay_ms).toBe(0);
-    const suffixes = [...host.querySelectorAll('.ea-ksuf')].map((n) => n.textContent ?? '');
+    const suffixes = [...host.querySelectorAll('.ea-view .ea-dgrp:not(.off) .ea-numv')].map((n) => n.textContent ?? '');
     expect(suffixes).toHaveLength(1);
-    expect(suffixes[0]).toMatch(/(^|\D)0 ms/);
+    expect(suffixes[0]).toBe('0');
     expect(suffixes[0]).not.toMatch(/50/);
   });
 

@@ -260,7 +260,7 @@ describe('delay field with one key (part 5)', () => {
     store.editor.script!.actions[4] = { type: 'key_press', keys: [{ key: 'a' }], key_delay_ms: 70 } as never;
     store.editor.selectAction(0); await settle();
     const rows = host.querySelectorAll('.action-row');
-    expect(rows[3].querySelector('.ea-ksuf')!.textContent).toContain('0 ms');
-    expect(rows[4].querySelector('.ea-ksuf')).toBeNull();
+    expect(rows[3].querySelector('.ea-dgrp:not(.off) .ea-numv')!.textContent).toBe('0');
+    expect(rows[4].querySelector('.ea-dgrp:not(.off)')).toBeNull();
   });
 });
