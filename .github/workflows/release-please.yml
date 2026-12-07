@@ -66,6 +66,9 @@ jobs:
         uses: ./_wf/.github/actions/release-build
         with:
           version: ${{ env.VERSION }}
+          sign-pfx-base64: ${{ secrets.WINDOWS_SIGN_PFX_BASE64 }}
+          sign-pfx-password: ${{ secrets.WINDOWS_SIGN_PFX_PASSWORD }}
+          sign-timestamp-url: ${{ vars.WINDOWS_SIGN_TIMESTAMP_URL }}
       - name: Attach to release
         shell: bash
         run: |

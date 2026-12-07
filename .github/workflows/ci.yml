@@ -151,6 +151,20 @@ jobs:
             supcua-v2.exe.sha256
           if-no-files-found: error
 
+  sign-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.25.0"
+          cache: false
+      - name: Signing helper tests (no-op, invalid credentials, throwaway self-signed cert)
+        shell: pwsh
+        run: ./scripts/sign-windows.test.ps1
+
   app-selftest:
     env:
       SUPCUA_TRAY_STRESS: ${{ github.event_name == 'workflow_dispatch' && inputs.tray_stress && '1' || '0' }}
