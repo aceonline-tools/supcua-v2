@@ -25,7 +25,7 @@ type EditorHost interface {
 	// HideMain hides the main window while the editor is visible; the editor must stay visible and
 	// active (it is not owned by main). RevealMain undoes it.
 	HideMain(gen uint64)
-	// CreateEditor creates the hidden window owned by main and starts its asynchronous controller;
+	// CreateEditor creates the hidden, unowned window and starts its asynchronous controller;
 	// the host later calls WindowReady/WindowFailed with the returned generation. On a synchronous
 	// failure it returns the error WITH the generation of the half-made (invalidated) window, which
 	// the caller destroys via DestroyEditor after rolling back; it never calls WindowFailed then.
