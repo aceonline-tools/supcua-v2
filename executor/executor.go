@@ -50,6 +50,7 @@ type Executor struct {
 	resolveScript      ScriptResolver
 	chain              []chainEntry
 	planning           map[string]bool
+	weights            map[string]weightMemo
 }
 
 // Run error codes carried by RunError so the UI can localise the failure.
@@ -91,10 +92,13 @@ func (scriptExecutor *Executor) ExecuteWith(ctx context.Context, script model.Sc
 	defer scriptExecutor.inputSimulator.UnlockAll()
 	scriptExecutor.resolveScript = resolve
 	scriptExecutor.chain = scriptExecutor.chain[:0]
+	scriptExecutor.weights, scriptExecutor.planning = nil, nil
 	if script.ID != "" {
 		scriptExecutor.chain = append(scriptExecutor.chain, chainEntry{script.ID, script.Name})
 	}
-	defer func() { scriptExecutor.resolveScript, scriptExecutor.chain = nil, nil }()
+	defer func() {
+		scriptExecutor.resolveScript, scriptExecutor.chain, scriptExecutor.weights, scriptExecutor.planning = nil, nil, nil, nil
+	}()
 	if scriptExecutor.progress != nil {
 		scriptExecutor.ifWeights = map[*model.Action]int64{}
 		total, indeterminate := scriptExecutor.planWeight(script.Actions)

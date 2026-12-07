@@ -961,3 +961,21 @@ func TestEditorOpenListsScriptsWithTheirReferences(t *testing.T) {
 		}
 	}
 }
+
+func TestEditorSaveRejectsACycleLongerThanTheRuntimeDepthLimit(t *testing.T) {
+	const n = 20
+	var scripts []model.Script
+	for i := 1; i < n; i++ {
+		s := script(fmt.Sprintf("c%d", i), fmt.Sprintf("Chain %d", i), "", true)
+		s.Actions = []model.Action{{Type: model.ActionRunScript, ScriptID: fmt.Sprintf("c%d", (i+1)%n)}}
+		scripts = append(scripts, s)
+	}
+	head := script("c0", "Chain 0", "", true)
+	scripts = append(scripts, head)
+	r := newRig(t, scripts...)
+	sid, edit := openEditor(t, r, "c0")
+	edit["actions"] = []map[string]any{{"type": "run_script", "script_id": "c1"}}
+	body, _ := json.Marshal(map[string]any{"sessionId": sid, "script": edit})
+	_, err := r.call(t, "editor.save", string(body))
+	wantCode(t, err, CodeScriptCycle)
+}

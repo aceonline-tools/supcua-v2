@@ -57,49 +57,58 @@ func ScriptReaches(scripts []Script, from, target string) bool {
 }
 
 // ReferenceCycle returns the first reference cycle that passes through edited once edited replaces
-// the stored script with the same ID, as "A → B → A" names; nil when there is none.
+// the stored script with the same ID, as "A → B → A" names; nil when there is none. It is a full
+// depth-first traversal with visited sets (no depth cutoff, linear in scripts plus references), so a
+// cycle of any length is found and a DAG with heavily repeated references is not re-expanded.
 func ReferenceCycle(scripts []Script, edited Script) []string {
-	set := make([]Script, 0, len(scripts)+1)
+	byID := make(map[string]Script, len(scripts)+1)
 	for _, s := range scripts {
-		if s.ID != edited.ID {
-			set = append(set, s)
-		}
-	}
-	set = append(set, edited)
-	byID := make(map[string]Script, len(set))
-	for _, s := range set {
 		byID[s.ID] = s
 	}
+	byID[edited.ID] = edited
 	label := func(id string) string {
 		if s, ok := byID[id]; ok && s.Name != "" {
 			return s.Name
 		}
 		return id
 	}
-	var chain []string
-	var visit func(id string, onPath map[string]bool) []string
-	visit = func(id string, onPath map[string]bool) []string {
-		if onPath[id] {
+	const (
+		active = 1
+		done   = 2
+	)
+	state := map[string]int{}
+	var path []string
+	var visit func(id string) []string
+	visit = func(id string) []string {
+		switch state[id] {
+		case done:
+			return nil
+		case active:
 			if id != edited.ID {
-				return nil
+				return nil // a cycle that does not involve the edited script is not this save's doing
 			}
-			return append(append([]string(nil), chain...), label(id))
+			names := make([]string, 0, len(path)+1)
+			for _, p := range path {
+				names = append(names, label(p))
+			}
+			return append(names, label(id))
 		}
 		s, ok := byID[id]
-		if !ok || len(chain) >= MaxScriptDepth {
+		if !ok {
 			return nil
 		}
-		onPath[id] = true
-		chain = append(chain, label(id))
-		defer func() { chain = chain[:len(chain)-1]; delete(onPath, id) }()
+		state[id] = active
+		path = append(path, id)
 		for _, ref := range ScriptRefs(s.Actions) {
-			if c := visit(ref, onPath); c != nil {
+			if c := visit(ref); c != nil {
 				return c
 			}
 		}
+		path = path[:len(path)-1]
+		state[id] = done
 		return nil
 	}
-	return visit(edited.ID, map[string]bool{})
+	return visit(edited.ID)
 }
 
 // FormatChain renders a script chain as "A → B → C".

@@ -2,6 +2,7 @@ package executor
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -188,5 +189,56 @@ func TestRunScript_ProgressStaysOneRun(t *testing.T) {
 	}
 	if p.done.Load() > p.total.Load() {
 		t.Fatalf("done %d exceeds total %d", p.done.Load(), p.total.Load())
+	}
+}
+
+func repeatedDAG(depth, fanout int) []model.Script {
+	var all []model.Script
+	for i := 0; i < depth; i++ {
+		id := fmt.Sprintf("n%d", i)
+		var acts []model.Action
+		for k := 0; k < fanout && i+1 < depth; k++ {
+			acts = append(acts, runS(fmt.Sprintf("n%d", i+1)))
+		}
+		if i+1 == depth {
+			acts = []model.Action{mk("leaf")}
+		}
+		all = append(all, sc(id, acts...))
+	}
+	return all
+}
+
+func TestRunScript_ProgressPlanningIsLinearOnARepeatedReferenceDAG(t *testing.T) {
+	all := repeatedDAG(12, 10) // 10^11 expansions if every reference were re-planned
+	sim := &fakeSim{}
+	ex := NewExecutor(sim, nil, 1)
+	p := &Progress{}
+	ex.SetProgress(p)
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel() // Stop issued at the very start
+	done := make(chan error, 1)
+	start := time.Now()
+	go func() { done <- ex.ExecuteWith(ctx, all[0], resolverOf(all...)) }()
+	select {
+	case err := <-done:
+		if err != context.Canceled {
+			t.Fatalf("err=%v", err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("planning did not finish: progress weights are not memoised")
+	}
+	if time.Since(start) > time.Second || sim.count("unlockall") != 1 {
+		t.Fatalf("took %v, unlockall=%d", time.Since(start), sim.count("unlockall"))
+	}
+}
+
+func TestRunScript_PlanningMemoKeepsCycleFiniteAndErrorAtRuntime(t *testing.T) {
+	sim := &fakeSim{}
+	ex := NewExecutor(sim, nil, 1)
+	ex.SetProgress(&Progress{})
+	root := sc("a", mk("1"), runS("b"))
+	err := ex.ExecuteWith(context.Background(), root, resolverOf(root, sc("b", runS("c"), runS("c")), sc("c", runS("b"))))
+	if err == nil || !strings.Contains(err.Error(), "script cycle") {
+		t.Fatalf("err=%v", err)
 	}
 }

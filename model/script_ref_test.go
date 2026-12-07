@@ -2,8 +2,10 @@ package model
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
+	"time"
 )
 
 func refScript(id string, refs ...string) Script {
@@ -58,5 +60,41 @@ func TestRunScriptJSONRoundTripAndLegacyUnchanged(t *testing.T) {
 	var back Script
 	if err := json.Unmarshal(out, &back); err != nil || back.Actions[2].ScriptID != "other" || !strings.Contains(string(out), `{"type":"run_script","script_id":"other"}`) {
 		t.Fatalf("round trip: %v %s", err, out)
+	}
+}
+
+func TestReferenceCycleHasNoDepthCutoff(t *testing.T) {
+	const n = 40
+	var stored []Script
+	for i := 1; i < n; i++ {
+		stored = append(stored, refScript(fmt.Sprintf("s%d", i), fmt.Sprintf("s%d", (i+1)%n)))
+	}
+	c := ReferenceCycle(stored, refScript("s0", "s1"))
+	if len(c) != n+1 || c[0] != "S0" || c[n] != "S0" {
+		t.Fatalf("cycle of %d scripts not reported: %v", n, c)
+	}
+}
+
+func TestReferenceCycleIsLinearOnARepeatedReferenceDAG(t *testing.T) {
+	const depth = 60
+	var stored []Script
+	for i := 1; i < depth; i++ {
+		refs := make([]string, 10)
+		for k := range refs {
+			refs[k] = fmt.Sprintf("s%d", i+1)
+		}
+		s := refScript(fmt.Sprintf("s%d", i), refs...)
+		stored = append(stored, s)
+	}
+	stored = append(stored, refScript(fmt.Sprintf("s%d", depth)))
+	done := make(chan []string, 1)
+	go func() { done <- ReferenceCycle(stored, refScript("s0", "s1", "s1", "s1")) }()
+	select {
+	case c := <-done:
+		if c != nil {
+			t.Fatalf("a DAG has no cycle: %v", c)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("cycle check is not linear on a repeated-reference DAG")
 	}
 }

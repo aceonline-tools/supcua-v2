@@ -200,23 +200,38 @@ func (scriptExecutor *Executor) planWeight(actionList []model.Action) (total int
 	return total, indeterminate
 }
 
-// runScriptWeight is the weight of one nested pass of the referenced script. An unresolvable,
-// cyclic or too deeply nested target weighs one instant step: the run fails there anyway.
+// runScriptWeight is the weight of one nested pass of the referenced script, memoised per script ID for
+// the run so planning is linear in scripts plus actions however often a script is referenced. A target
+// that cannot be resolved or is already being planned (a cycle) weighs one instant step: the run fails
+// there anyway. Weights saturate (satAdd/satMul), so they cannot overflow.
 func (scriptExecutor *Executor) runScriptWeight(id string) (int64, bool) {
+	if m, ok := scriptExecutor.weights[id]; ok {
+		return m.weight, m.indeterminate
+	}
 	target, ok := model.Script{}, false
 	if scriptExecutor.resolveScript != nil {
 		target, ok = scriptExecutor.resolveScript(id)
 	}
-	if !ok || scriptExecutor.planning[id] || len(scriptExecutor.planning) >= model.MaxScriptDepth {
+	if !ok || scriptExecutor.planning[id] {
 		return instantWeight, false
 	}
 	if scriptExecutor.planning == nil {
 		scriptExecutor.planning = map[string]bool{}
 	}
+	if scriptExecutor.weights == nil {
+		scriptExecutor.weights = map[string]weightMemo{}
+	}
 	scriptExecutor.planning[id] = true
-	defer delete(scriptExecutor.planning, id)
 	w, ind := scriptExecutor.planWeight(target.Actions)
-	return max(w, instantWeight), ind
+	delete(scriptExecutor.planning, id)
+	w = max(w, instantWeight)
+	scriptExecutor.weights[id] = weightMemo{w, ind}
+	return w, ind
+}
+
+type weightMemo struct {
+	weight        int64
+	indeterminate bool
 }
 
 // ifWeight returns the reserved weight of the if_image action at a (cached by planWeight).
