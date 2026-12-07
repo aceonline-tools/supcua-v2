@@ -96,6 +96,7 @@ func SelftestEditorWindow(u *UI, res *Result) bool {
 	var cerr error
 	t0 := time.Now()
 	if !u.onUIThread(func() {
+		u.dropWarmForSelftest()
 		w, cerr = u.CreateEditorWindow(EditorOptions{
 			Title: "editor window selftest", Fixture: editorFixture,
 			OnReady:  func(*Window) { ready <- struct{}{} },
@@ -189,6 +190,7 @@ func selftestEditorSecurityFailure(u *UI, step func(string, bool, string)) bool 
 	var w *Window
 	var cerr error
 	if !u.onUIThread(func() {
+		u.dropWarmForSelftest()
 		w, cerr = u.CreateEditorWindow(EditorOptions{Title: "editor security failure", Fixture: editorFixture,
 			OnReady: func(*Window) { ready <- struct{}{} }})
 	}) || cerr != nil {

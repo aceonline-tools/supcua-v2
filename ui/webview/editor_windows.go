@@ -451,3 +451,10 @@ func (u *UI) RecoverEditorOnScreen() bool {
 	}
 	return moved
 }
+
+// dropWarmForSelftest destroys an unadopted warm window so a self-test can create its own editor. UI thread.
+func (u *UI) dropWarmForSelftest() {
+	if w := u.editor; w != nil && w.warm {
+		u.destroyEditor(w)
+	}
+}

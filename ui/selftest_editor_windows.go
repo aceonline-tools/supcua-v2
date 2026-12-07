@@ -66,6 +66,7 @@ func (s *SelfTest) step(name string, ok bool, detail string) bool {
 // openFixtureEditor opens the editor window with the fixture in the given mode and waits until it
 // is visible. It reports main's enabled state at that moment.
 func (s *SelfTest) openFixtureEditor(mode string) (hwnd uintptr, mainEnabledWhenVisible bool, err error) {
+	s.Host.SetWarm(false) // the fixture must be created cold, never replaced by an adopted real page
 	s.fixture = fmt.Sprintf(lifecycleFixture, mode)
 	if _, err = s.call("editor.openWindow", `{"id":null}`); err != nil {
 		return 0, true, err
