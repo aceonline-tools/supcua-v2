@@ -419,7 +419,8 @@ func (s *SelfTest) warmStaleContent(probeID string, step func(string, bool, stri
 	}
 	if ok {
 		n, nWarm, err = open("")
-		ok = err == nil && n.Name != "" && n.Name != bName && n.Name != a.Name && n.Actions == 0 && !n.Dirty
+		// the page renders one placeholder row for an empty list, so the action count cannot tell new from stale here
+		ok = err == nil && strings.HasPrefix(n.Name, "New Script") && !n.Dirty
 		detail += fmt.Sprintf(" new=%+v warm=%v", n, nWarm)
 		_ = s.setEditorName("")
 		closeDiscard()
