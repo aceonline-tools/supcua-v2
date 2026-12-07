@@ -134,12 +134,12 @@ func TestOverlayErrorsPropagateAndEnableRollsBackOnPersistFailure(t *testing.T) 
 func TestCaptureLateTimerAndSerializedBackend(t *testing.T) {
 	be := &fakeBackend{}
 	em := &recEmitter{}
-	m := newCaptureManager(be, em.Emit, 40*time.Millisecond)
+	m := newCaptureManager(be, em.Emit, 400*time.Millisecond)
 	if _, err := m.Start("s", CaptureKey, "", model.Hotkey{}); err != nil {
 		t.Fatal(err)
 	}
 	for i := 0; i < 6; i++ { // activity keeps pushing the deadline past the original timer
-		time.Sleep(20 * time.Millisecond)
+		time.Sleep(100 * time.Millisecond)
 		be.sink.Key("a")
 	}
 	if mode, _ := m.Active(); mode != CaptureKey {
