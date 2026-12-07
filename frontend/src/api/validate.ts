@@ -24,6 +24,7 @@ const validators: Record<EventName, (v: Obj) => boolean> = {
   'app.closing': (v) => num(v.deadline_ms),
   'editor.reset': (v) => str(v.reason) && str(v.session_id),
   'editor.closeRequested': (v) => int(v.gen) && oneOf(v.reason, ['user', 'app-closing', 'owner-closing']) && (v.sessionId === undefined || str(v.sessionId)),
+  'editor.attach': (v) => int(v.gen) && (v.id === null || str(v.id)) && typeof v.new === 'boolean',
   'editor.measureRequest': (v) => int(v.token),
   'editor.measureAbort': (v) => oneOf(v.reason, ['fallback', 'dpi', 'timeout']),
   'editor.windowFailed': (v) => int(v.gen) && str(v.stage) && str(v.message) && (v.recoveredPath === undefined || str(v.recoveredPath)),

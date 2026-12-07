@@ -88,7 +88,9 @@ type UI struct {
 	editor    *Window // UI thread only; nil when no editor window exists
 	mainHeld  bool    // UI thread only: main is hidden because the editor is open
 	editorWin atomic.Pointer[Window]
-	editorGen atomic.Uint64 // generation of the live editor, 0 when none (dispatcher validity check)
+	editorGen atomic.Uint64          // generation of the live editor, 0 when none (dispatcher validity check)
+	warmWin   atomic.Pointer[Window] // the hidden pre-warmed editor window (not editorWin until adopted)
+	warmGen   atomic.Uint64          // its generation while unadopted: editor.*/capture.* RPCs from it are denied
 	genSeq    atomic.Uint64
 	retired   Stats // counters of destroyed editor windows
 	retiredMu sync.Mutex
@@ -135,7 +137,9 @@ func New(cfg Config) (*UI, error) {
 		u.disp.HandleCtx(name, h)
 	}
 	if cfg.Roles != nil {
-		u.disp.Authorize(func(c rpc.Caller, method string) bool { return cfg.Roles.Allow(c.Role, method) })
+		u.disp.Authorize(func(c rpc.Caller, method string) bool {
+			return !warmDenied(c.Role == rpc.RoleEditor, c.Gen, u.warmGen.Load(), method) && cfg.Roles.Allow(c.Role, method)
+		})
 	}
 	u.disp.Validate(u.callerCurrent)
 	u.disp.HandleCtx(MethodMainSyncEnabled, mainEnabledSync(u.publishMainEnabled))
@@ -300,8 +304,13 @@ func (u *UI) EmitToWindows(toMain, toEditor bool, event string, payload any) {
 	if toMain {
 		u.postFrame(b, false)
 	}
-	if toEditor && ed != nil {
-		ed.postFrame(b, false)
+	if toEditor {
+		if ed == nil {
+			ed = u.warmWin.Load() // keeps the warm page's stores current
+		}
+		if ed != nil {
+			ed.postFrame(b, false)
+		}
 	}
 }
 

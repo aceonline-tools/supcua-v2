@@ -54,9 +54,16 @@ func (h *EditorHost) RevealMain() { h.rec("revealMain"); h.U.RevealMain() }
 
 func (h *EditorHost) HideMain(gen uint64) { h.rec("hideMain"); h.U.HideMainForEditor(gen) }
 
-func (h *EditorHost) CreateEditor() (uint64, error) {
+func (h *EditorHost) CreateEditor() (uint64, error) { return h.create(false) }
+
+func (h *EditorHost) CreateWarmEditor() (uint64, error) { return h.create(true) }
+
+func (h *EditorHost) AdoptEditor(gen uint64) bool { h.rec("adopt"); return h.U.AdoptEditorWindow(gen) }
+
+func (h *EditorHost) create(warm bool) (uint64, error) {
 	ev := h.Events()
 	o := webview.EditorOptions{
+		Warm:    warm,
 		Title:   locale.T("native.editorTitle"),
 		OnReady: func(w *webview.Window) { ev.WindowReady(w.Gen()) },
 		OnFailed: func(w *webview.Window, err error) {
@@ -87,7 +94,11 @@ func (h *EditorHost) CreateEditor() (uint64, error) {
 	if err != nil {
 		return gen, err
 	}
-	h.rec("create")
+	if warm {
+		h.rec("createWarm")
+	} else {
+		h.rec("create")
+	}
 	return gen, nil
 }
 

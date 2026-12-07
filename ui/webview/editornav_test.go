@@ -45,3 +45,23 @@ func TestEditorNavigationFixtureExceptionOnlyWhenInstalled(t *testing.T) {
 		t.Fatal("fixture exception must be exact")
 	}
 }
+
+func TestWarmDeniedBlocksEditorAndCaptureRPCsOfAnUnadoptedWarmWindow(t *testing.T) {
+	for _, m := range []string{"editor.windowReady", "editor.open", "editor.painted", "capture.key.start", "capture.stop"} {
+		if !warmDenied(true, 5, 5, m) {
+			t.Fatalf("%s must be denied from the warm generation", m)
+		}
+	}
+	for _, c := range []struct {
+		editor    bool
+		gen, warm uint64
+		method    string
+	}{
+		{true, 5, 5, "editor.warmReady"}, {true, 5, 5, "state.get"}, {true, 5, 5, "scripts.list"},
+		{true, 6, 5, "editor.windowReady"}, {true, 5, 0, "editor.windowReady"}, {false, 5, 5, "editor.windowReady"},
+	} {
+		if warmDenied(c.editor, c.gen, c.warm, c.method) {
+			t.Fatalf("%+v must pass", c)
+		}
+	}
+}

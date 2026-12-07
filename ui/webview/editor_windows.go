@@ -21,6 +21,7 @@ type EditorOptions struct {
 	Title          string
 	StartupTimeout time.Duration // controller creation + navigation start; default 10 s
 	Fixture        string        // self-test only: HTML served instead of the app
+	Warm           bool          // pre-warmed: hidden (not staged), controller invisible, inert page until AdoptEditorWindow
 	OnReady        func(w *Window)
 	OnFailed       func(w *Window, err error)
 	OnProcessFail  func(w *Window, kind int32)
@@ -65,7 +66,7 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 	win.SetWindowLong(hwnd, win.GWL_STYLE, win.GetWindowLong(hwnd, win.GWL_STYLE)&^(win.WS_THICKFRAME|win.WS_MAXIMIZEBOX))
 	win.SetWindowPos(hwnd, 0, 0, 0, 0, 0, win.SWP_NOMOVE|win.SWP_NOSIZE|win.SWP_NOZORDER|win.SWP_NOACTIVATE|win.SWP_FRAMECHANGED)
 	w := &Window{host: u, role: rpc.RoleEditor, gen: u.genSeq.Add(1), owner: u.Window, hwnd: hwnd,
-		fixtureHTML: o.Fixture}
+		fixtureHTML: o.Fixture, warm: o.Warm}
 	w.onCloseRequest = func() {
 		if o.OnCloseRequest != nil {
 			o.OnCloseRequest(w)
@@ -95,7 +96,12 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 	}
 	w.register()
 	u.editor = w
-	u.editorWin.Store(w)
+	if o.Warm { // the warm window is not "the editor": Editor() (the capture hooks' modal window) stays nil
+		u.warmWin.Store(w)
+		u.warmGen.Store(w.gen)
+	} else {
+		u.editorWin.Store(w)
+	}
 	u.editorGen.Store(w.gen)
 
 	var once sync.Once
@@ -152,6 +158,12 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 				fail(err)
 				return
 			}
+			if o.Warm {
+				if err := w.browser.SetVisible(false); err != nil {
+					fail(err)
+					return
+				}
+			}
 			url := editorURL(w.gen)
 			if o.Fixture != "" {
 				url = serve.Origin + fixturePath
@@ -175,10 +187,28 @@ func (u *UI) CreateEditorWindow(o EditorOptions) (*Window, error) {
 		u.editorGen.CompareAndSwap(w.gen, 0)
 		return w, err
 	}
-	if o.Fixture == "" {
+	if o.Fixture == "" && !o.Warm {
 		w.stageEditor()
 	}
 	return w, nil
+}
+
+// AdoptEditorWindow turns the warm window of gen into the live editor: its RPCs are authorised, its
+// controller visible and the window staged (transparent) so the page can paint. UI thread only.
+func (u *UI) AdoptEditorWindow(gen uint64) bool {
+	w := u.editor
+	if w == nil || w.gen != gen || !w.warm || w.hwnd == 0 || w.browser == nil || !u.warmGen.CompareAndSwap(gen, 0) {
+		return false
+	}
+	w.warm = false
+	u.warmWin.CompareAndSwap(w, nil)
+	u.editorWin.Store(w)
+	if err := w.browser.SetVisible(true); err != nil {
+		log.Printf("webview: adopt editor: %v", err)
+		return false
+	}
+	w.stageEditor()
+	return true
 }
 
 var procSetLayeredWindowAttributes = user32.NewProc("SetLayeredWindowAttributes")
@@ -232,6 +262,8 @@ func (u *UI) destroyEditor(w *Window) {
 		u.editorWin.Store(nil)
 	}
 	u.editorGen.CompareAndSwap(w.gen, 0)
+	u.warmGen.CompareAndSwap(w.gen, 0)
+	u.warmWin.CompareAndSwap(w, nil)
 	if !first {
 		return
 	}
@@ -377,6 +409,9 @@ func workOffset(h win.HWND) (dx, dy int32) {
 // EmitEditor pushes an event to the editor window of generation gen (dropped when it is gone).
 func (u *UI) EmitEditor(gen uint64, event string, payload any) {
 	ed := u.editorWin.Load()
+	if ed == nil {
+		ed = u.warmWin.Load()
+	}
 	if ed == nil || ed.gen != gen {
 		return
 	}

@@ -43,6 +43,14 @@ type EditorHost interface {
 	// DestroyEditor invalidates the generation, posts the controller Close() and destroys the HWND.
 	// It never blocks (no COM call, no lock).
 	DestroyEditor(gen uint64)
+	// CreateWarmEditor creates the hidden, inert pre-warmed editor window (same creation path, its own
+	// generation, no staging, controller invisible). The host reports navigation failure and renderer
+	// loss through WindowFailed/ProcessFailed with its generation. Sync failure: as CreateEditor.
+	CreateWarmEditor() (gen uint64, err error)
+	// AdoptEditor turns the warm window into the live editor: its generation becomes the active one for
+	// the editor RPCs, the controller becomes visible and the window is staged (transparent). False: no
+	// such warm window.
+	AdoptEditor(gen uint64) bool
 	EmitEditor(gen uint64, event string, payload any)
 }
 
@@ -95,6 +103,9 @@ const (
 	closeLease      = 3 * time.Second
 	closeCeiling    = 60 * time.Second
 	LeaseMs         = 3000
+	warmFirstDelay  = time.Second            // first warm window after the main UI is ready
+	rewarmDelay     = 600 * time.Millisecond // fresh warm window after an editor closed
+	warmRetryDelay  = 30 * time.Second       // after a warm window failed
 )
 
 type teardownKind int
@@ -138,6 +149,14 @@ type windowCtl struct {
 	pendingOut *BoundsOut // fallback size waiting for the page's measureAck or the grace timer
 
 	activeScript atomic.Pointer[string] // the script of the active generation; set under Bridge.admitMu
+
+	// The warm slot: one hidden, inert, pre-created window, invisible to active()/currentGen()/the gate.
+	warmGen   uint64
+	warmReady bool  // the warm page subscribed to editor.attach and loaded (editor.warmReady)
+	warmOn    bool  // enabled once the main UI is ready (never in unit rigs that do not ask)
+	warmOff   bool  // self-test switch
+	warmT     Timer // pending creation
+	warmStart Timer // startup guard of the existing warm window
 
 	destroyed chan struct{} // closed when this window's HWND is gone
 	done      chan struct{} // closed when its session cleanup (recovery included) finished
@@ -272,8 +291,18 @@ func (c *windowCtl) openWindow(id *string) (status string, gen uint64, err error
 	c.recoverBy = time.Time{}
 	c.destroyed, c.done = make(chan struct{}), make(chan struct{})
 	c.b.d.Controller.SetEditDialogOpen(true)
+	adopt, drop := c.takeWarmLocked()
 	c.mu.Unlock()
 	c.h.EnableMain(false)
+	if drop != 0 { // a warm window that is not ready yet: cold path
+		c.h.DestroyEditor(drop)
+	}
+	if adopt != 0 {
+		if c.h.AdoptEditor(adopt) {
+			return c.adopted(adopt, id)
+		}
+		c.h.DestroyEditor(adopt)
+	}
 	gen, cerr := c.h.CreateEditor()
 	otrace.At("create-editor-returned")
 	if cerr != nil {
@@ -300,6 +329,156 @@ func (c *windowCtl) openWindow(id *string) (status string, gen uint64, err error
 	})
 	c.mu.Unlock()
 	return "opening", gen, nil
+}
+
+// adopted continues openWindow with the adopted warm window: same state as a created one that
+// already loaded, then the attach event starts the page's normal windowReady → open → measure path.
+func (c *windowCtl) adopted(gen uint64, id *string) (string, uint64, error) {
+	c.mu.Lock()
+	c.gen, c.state = gen, stLoading
+	c.startupT = c.clk.AfterFunc(startupGuard, func() {
+		c.postGen(gen, func() { c.failEditor(gen, "timeout", "the editor window did not start in time") })
+	})
+	c.mu.Unlock()
+	otrace.At("adopted")
+	c.h.EmitEditor(gen, evEditorAttach, attachEvent{Gen: gen, ID: id, New: id == nil})
+	return "opening", gen, nil
+}
+
+// ---- warm window ----
+
+// takeWarmLocked removes the warm window from its slot for an open: a ready one is adopted, one
+// still loading is dropped (c.mu held).
+func (c *windowCtl) takeWarmLocked() (adopt, drop uint64) {
+	g, ready := c.warmGen, c.warmReady
+	c.warmGen, c.warmReady = 0, false
+	if c.warmStart != nil {
+		c.warmStart.Stop()
+		c.warmStart = nil
+	}
+	if ready {
+		return g, 0
+	}
+	return 0, g
+}
+
+// dropWarmLocked clears the warm slot and cancels its timers; the caller destroys the returned gen.
+func (c *windowCtl) dropWarmLocked() uint64 {
+	adopt, drop := c.takeWarmLocked()
+	if c.warmT != nil {
+		c.warmT.Stop()
+		c.warmT = nil
+	}
+	return adopt + drop
+}
+
+// scheduleWarm arranges one warm window after d unless one exists or is pending.
+func (c *windowCtl) scheduleWarm(d time.Duration) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if !c.warmOn || c.warmOff || c.shutdown || c.b.stopping.Load() || c.warmGen != 0 || c.warmT != nil {
+		return
+	}
+	c.warmT = c.clk.AfterFunc(d, func() { c.h.Post(c.createWarm) })
+}
+
+// createWarm (UI thread) pre-creates the warm window when no editor exists.
+func (c *windowCtl) createWarm() {
+	c.mu.Lock()
+	c.warmT = nil
+	if c.warmOff || c.shutdown || c.b.stopping.Load() || c.warmGen != 0 || c.state != stNone {
+		c.mu.Unlock()
+		return
+	}
+	c.mu.Unlock()
+	gen, err := c.h.CreateWarmEditor()
+	if err != nil {
+		if gen != 0 {
+			c.h.DestroyEditor(gen)
+		}
+		c.scheduleWarm(warmRetryDelay)
+		return
+	}
+	c.mu.Lock()
+	c.warmGen, c.warmReady = gen, false
+	c.warmStart = c.clk.AfterFunc(startupGuard, func() { c.h.Post(func() { c.discardWarm(gen) }) })
+	c.mu.Unlock()
+}
+
+// discardWarm destroys the warm window of gen (failed, lost or timed out) and retries much later.
+func (c *windowCtl) discardWarm(gen uint64) {
+	c.mu.Lock()
+	if gen == 0 || c.warmGen != gen {
+		c.mu.Unlock()
+		return
+	}
+	c.dropWarmLocked()
+	c.mu.Unlock()
+	c.h.DestroyEditor(gen)
+	c.scheduleWarm(warmRetryDelay)
+}
+
+// warmPageReady is editor.warmReady from the warm page: it subscribed to editor.attach.
+func (c *windowCtl) warmPageReady(gen uint64) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if gen == 0 || c.warmGen != gen || c.warmReady {
+		return newErr(CodeBadRequest)
+	}
+	c.warmReady = true
+	if c.warmStart != nil {
+		c.warmStart.Stop()
+		c.warmStart = nil
+	}
+	return nil
+}
+
+// WarmEditor starts pre-warming (called when the main UI is ready); idempotent.
+func (b *Bridge) WarmEditor() {
+	if w := b.winCtl(); w != nil {
+		w.mu.Lock()
+		w.warmOn = true
+		w.mu.Unlock()
+		w.scheduleWarm(warmFirstDelay)
+	}
+}
+
+// SetWarmEditor enables or disables the warm window (self-test); disabling destroys it.
+func (b *Bridge) SetWarmEditor(on bool) {
+	w := b.winCtl()
+	if w == nil {
+		return
+	}
+	b.callUI(func() error {
+		w.mu.Lock()
+		w.warmOff = !on
+		if on {
+			w.warmOn = true
+		}
+		var g uint64
+		if !on {
+			g = w.dropWarmLocked()
+		}
+		w.mu.Unlock()
+		if g != 0 {
+			w.h.DestroyEditor(g)
+		}
+		if on {
+			w.scheduleWarm(rewarmDelay)
+		}
+		return nil
+	})
+}
+
+// WarmEditorReady reports whether an adoptable warm window exists.
+func (b *Bridge) WarmEditorReady() bool {
+	w := b.winCtl()
+	if w == nil {
+		return false
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.warmGen != 0 && w.warmReady
 }
 
 // releaseGateLocked releases script execution when no editor generation is active and no
@@ -342,7 +521,19 @@ func (c *windowCtl) WindowReady(gen uint64) {
 }
 
 // WindowFailed is the host's report that controller creation or navigation failed.
-func (c *windowCtl) WindowFailed(gen uint64, stage, msg string) { c.failEditor(gen, stage, msg) }
+func (c *windowCtl) WindowFailed(gen uint64, stage, msg string) {
+	if c.isWarm(gen) {
+		c.discardWarm(gen)
+		return
+	}
+	c.failEditor(gen, stage, msg)
+}
+
+func (c *windowCtl) isWarm(gen uint64) bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return gen != 0 && c.warmGen == gen
+}
 
 // pageReady is editor.windowReady: start the measurement handshake.
 func (c *windowCtl) pageReady() error {
@@ -708,6 +899,10 @@ func (c *windowCtl) failEditor(gen uint64, stage, msg string) { c.teardown(gen, 
 
 // ProcessFailed is a WebView2 process failure of the editor's own controller.
 func (c *windowCtl) ProcessFailed(gen uint64, kind int32) {
+	if c.isWarm(gen) {
+		c.discardWarm(gen)
+		return
+	}
 	c.failEditor(gen, "renderer", "the editor stopped responding")
 }
 
@@ -715,8 +910,9 @@ func (c *windowCtl) ProcessFailed(gen uint64, kind int32) {
 // editor is cleaned up first so main is re-enabled before main's own recovery policy runs.
 func (c *windowCtl) SharedBrowserFailed() {
 	c.mu.Lock()
-	gen, st := c.gen, c.state
+	gen, st, wg := c.gen, c.state, c.warmGen
 	c.mu.Unlock()
+	c.discardWarm(wg)
 	if st != stNone && st != stClosing {
 		c.failEditor(gen, "renderer", "the editor stopped responding")
 	}
@@ -778,6 +974,7 @@ func (c *windowCtl) teardown(gen uint64, kind teardownKind, stage, msg string) {
 	c.activeScript.Store(nil)
 	c.releaseGateLocked()
 	c.mu.Unlock()
+	c.scheduleWarm(rewarmDelay)
 
 	go func() {
 		defer close(done)
@@ -821,7 +1018,11 @@ func (c *windowCtl) beginShutdown(recoverBy time.Time) {
 	gen, st := c.gen, c.state
 	c.shutdown = true
 	c.recoverBy = recoverBy
+	wg := c.dropWarmLocked()
 	c.mu.Unlock()
+	if wg != 0 {
+		c.h.DestroyEditor(wg)
+	}
 	switch st {
 	case stOpen:
 		c.requestClose(gen, "app-closing")

@@ -83,6 +83,7 @@ type fakeEdHost struct {
 	showFails   bool
 	nextGen     uint64
 	createErr   error
+	adoptFails  bool
 	metrics     EditorMetrics
 	bounds      Rect
 	destroyed   map[uint64]bool
@@ -129,6 +130,18 @@ func (h *fakeEdHost) CreateEditor() (uint64, error) {
 	h.mu.Unlock()
 	h.rec("create")
 	return g, nil
+}
+func (h *fakeEdHost) CreateWarmEditor() (uint64, error) {
+	h.mu.Lock()
+	g := h.nextGen
+	h.nextGen++
+	h.mu.Unlock()
+	h.rec("createWarm")
+	return g, nil
+}
+func (h *fakeEdHost) AdoptEditor(g uint64) bool {
+	h.rec("adopt")
+	return !h.adoptFails
 }
 func (h *fakeEdHost) PrepareEditor(uint64, model.EditorWindow) (EditorMetrics, error) {
 	h.rec("prepare")
