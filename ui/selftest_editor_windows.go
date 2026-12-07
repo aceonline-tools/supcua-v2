@@ -170,6 +170,9 @@ func (s *SelfTest) editorLifecycle() {
 	s.step("opened at the measured size converted by the real DPI, clamped to the work area", fits && absInt32(g.CliW-wantCli) <= 24,
 		fmt.Sprintf("outer=%v client=%v dpi=%d work=%v wantClientW~%d", g.Outer, g.Client, g.DPI, g.Work, wantCli))
 	mainHWND := win.HWND(s.UI.HWND())
+	for i := 0; i < 40 && win.IsWindowVisible(mainHWND); i++ { // the hide follows the reveal on the UI thread
+		time.Sleep(50 * time.Millisecond)
+	}
 	s.step("editor is unowned and visible, main is hidden and disabled while it is open",
 		win.GetWindow(win.HWND(h), win.GW_OWNER) == 0 && win.IsWindowVisible(win.HWND(h)) && !win.IsWindowVisible(mainHWND) && !s.UI.MainEnabled(),
 		fmt.Sprintf("editorVisible=%v mainVisible=%v", win.IsWindowVisible(win.HWND(h)), win.IsWindowVisible(mainHWND)))
