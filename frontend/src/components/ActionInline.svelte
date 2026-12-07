@@ -99,12 +99,12 @@
   <div class={ro ? 'ea-view' : 'ea-inline'} role="group" aria-label={label} inert={ro}>
     <span class="ea-type">{label}</span>
     {#if type === 'key_press' && kp}
-      {#if ro}<span class="input ea-seqv"><Keycaps strokes={strokesOfSequence(sequenceOf(kp))} placeholder={t('common.notSet')} /></span>
+      <span class="ea-seqw">{#if ro}<span class="input ea-seqv"><Keycaps strokes={strokesOfSequence(sequenceOf(kp))} placeholder={t('common.notSet')} /></span>
       {:else}<input class="input ea-seq" class:invalid={seqBad || seqOver || !!keyErrors.keys} data-first bind:this={seqEl} value={seqText} title={seqText} placeholder={t('editor.seqPlaceholder')} aria-label={t('editor.keySequence')} aria-invalid={seqBad || seqOver || !!keyErrors.keys}
         oninput={(e) => onSeq(e.currentTarget.value)} onblur={() => { seqText = fmt(kp); seqBad = false; seqOver = false; }} />{/if}
+        <span class="ea-recstat" class:off={ro || ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot" title={t('common.recording')}></i><span class="sr-only">{t('common.recording')}</span></span></span>
       <button type="button" class="hk-rec-btn ea-rec" class:ro-off={ro} aria-label={ed.capturing === 'keys' ? t('editor.saveRecordingAria') : t('editor.recordKeys')} disabled={ed.capturing !== 'keys' && sequenceOf(kp).length >= MAX_KEYS}
         onclick={() => (ed.capturing === 'keys' ? ed.finishRecording() : ed.startKeyRecording())}><Icon name={ed.capturing === 'keys' ? 'check' : 'keyboard'} size={14} /><RecLabel idle={t('common.record')} alt={t('editor.saveRecording')} active={ed.capturing === 'keys'} /></button>
-      <span class="ea-recstat" class:off={ro || ed.capturing !== 'keys'} role="status" aria-live="polite"><i class="rec-dot"></i>{t('common.recording')}</span>
       <span class="ea-dgrp" class:off={sequenceOf(kp).length < 2}><span class="muted ea-dlbl"><Icon name="timer" size={14} /><span class="dl-full">{t('editor.keyDelayLabel')}</span><span class="dl-short">{t('editor.keyDelayShort')}</span></span>{#if ro}<span class="input ea-numv">{shownDelay}</span>{:else}<input class="input ea-num" class:invalid={!!keyErrors.delay} type="number" min="0" max="5000" aria-label={t('editor.keyDelay')} title={t('editor.keyDelay')} onfocus={(e) => e.currentTarget.select()} value={shownDelay} oninput={(e) => (delayText = e.currentTarget.value)} onchange={(e) => { const v = e.currentTarget.value.trim() === '' ? NaN : Number(e.currentTarget.value); if (!validateSequence([{ key: 'a', mods: [] }], v).delay) { if (kp) kp.key_delay_ms = v; ed.rememberKeyDelay(v); } }} />{/if}<span class="muted">{t('editor.ms')}</span></span>
     {:else}
       {#each d.spec.params as p (p.name)}
