@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.14.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.14.0...v1.14.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* widen the capture idle-timer margins in TestCaptureLateTimerAndSerializedBackend ([#92](https://github.com/aceonline-tools/supcua-v2/issues/92)) ([e10f2db](https://github.com/aceonline-tools/supcua-v2/commit/e10f2db698dad24f5e59eaa74d8de303ef84daf5))
+
+
+### Performance
+
+* open the script editor instantly from a pre-warmed window ([#90](https://github.com/aceonline-tools/supcua-v2/issues/90)) ([674e989](https://github.com/aceonline-tools/supcua-v2/commit/674e989fe86ef3613d59477b4edfe97971b901af))
+
 ## [1.14.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.13.0...v1.14.0) (2026-12-07)
 
 
