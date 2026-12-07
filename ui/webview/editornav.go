@@ -39,3 +39,13 @@ func editorNavAllowed(uri string, gen uint64, fixture bool) bool {
 
 // The editor's compact-density minimum window size in CSS px (bridge.MinCssW × MinCssH).
 const editorMinCssW, editorMinCssH = 720, 240
+
+// warmDenied reports whether a call must be rejected because it comes from the pre-warmed, not yet
+// adopted editor window: it may load its data and announce itself (editor.warmReady) but never
+// open a session, drive the editor handshake or capture input.
+func warmDenied(editor bool, gen, warmGen uint64, method string) bool {
+	if !editor || warmGen == 0 || gen != warmGen || method == "editor.warmReady" {
+		return false
+	}
+	return strings.HasPrefix(method, "editor.") || strings.HasPrefix(method, "capture.")
+}

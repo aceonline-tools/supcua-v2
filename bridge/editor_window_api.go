@@ -10,6 +10,7 @@ import (
 const (
 	evEditorCloseRequested = "editor.closeRequested"
 	evEditorMeasureRequest = "editor.measureRequest"
+	evEditorAttach         = "editor.attach"
 	evEditorMeasureAbort   = "editor.measureAbort"
 	evEditorWindowFailed   = "editor.windowFailed"
 	evEditorWindowClosed   = "editor.windowClosed"
@@ -139,6 +140,26 @@ func (b *Bridge) editorWindowReady() (any, error) {
 	}
 	var rerr error
 	if err := b.callUI(func() error { rerr = w.pageReady(); return nil }); err != nil {
+		return nil, err
+	}
+	return empty{}, rerr
+}
+
+type attachEvent struct {
+	Gen uint64  `json:"gen"`
+	ID  *string `json:"id"`
+	New bool    `json:"new"`
+}
+
+func (b *Bridge) editorWarmReady(p struct {
+	Gen uint64 `json:"gen"`
+}) (any, error) {
+	w, err := b.needWindow()
+	if err != nil {
+		return nil, err
+	}
+	var rerr error
+	if err := b.callUI(func() error { rerr = w.warmPageReady(p.Gen); return nil }); err != nil {
 		return nil, err
 	}
 	return empty{}, rerr

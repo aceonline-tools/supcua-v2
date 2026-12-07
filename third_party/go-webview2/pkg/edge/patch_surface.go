@@ -71,3 +71,18 @@ func (e *Chromium) SetDefaultBackground(r, g, b uint8) error {
 	}
 	return nil
 }
+
+// SetVisible shows or hides the controller's rendering surface (put_IsVisible); the HRESULT is checked.
+func (e *Chromium) SetVisible(visible bool) error {
+	if e.controller == nil {
+		return errors.New("no controller")
+	}
+	var v uintptr
+	if visible {
+		v = 1
+	}
+	if r, _, _ := e.controller.vtbl.PutIsVisible.Call(uintptr(unsafe.Pointer(e.controller)), v); int32(r) < 0 {
+		return fmt.Errorf("put_IsVisible: HRESULT 0x%08X", uint32(r))
+	}
+	return nil
+}

@@ -738,6 +738,7 @@ func (b *Bridge) Methods() map[string]Handler {
 	reg(m, "editor.save", b.editorSave, "sessionId", "script")
 	reg(m, "editor.openWindow", b.editorOpenWindow)
 	regNoParams(m, "editor.windowReady", b.editorWindowReady)
+	reg(m, "editor.warmReady", b.editorWarmReady, "gen")
 	reg(m, "editor.measured", b.editorMeasured, "token", "cssW", "cssH")
 	reg(m, "editor.measureAck", b.editorMeasureAck, "token")
 	regNoParams(m, "editor.painted", b.editorPainted)
@@ -786,6 +787,7 @@ func (b *Bridge) bootState() (any, error) {
 
 func (b *Bridge) ready() (any, error) {
 	b.NotifyStateChanged()
+	b.WarmEditor()
 	return empty{}, nil
 }
 

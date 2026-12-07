@@ -261,6 +261,7 @@ export interface Methods {
   'scripts.delete': { params: { id: string }; result: { rev: number } };
   'editor.openWindow': { params: { id?: string }; result: { status: 'opening' | 'focused'; gen: number } };
   'editor.windowReady': { params: undefined; result: Record<string, never> };
+  'editor.warmReady': { params: { gen: number }; result: Record<string, never> };
   'editor.open': { params: { id: string | null }; result: EditorSession };
   'editor.measured': { params: { token: number; cssW: number; cssH: number; dpr: number }; result: MeasureReply };
   'editor.measureAck': { params: { token: number }; result: Record<string, never> };
@@ -311,6 +312,7 @@ export interface Events {
   'settings.capture.ended': { capture_id: number; reason: CaptureEndReason };
   'editor.reset': { reason: string; session_id: string };
   'editor.closeRequested': { gen: number; sessionId?: string; reason: 'user' | 'app-closing' | 'owner-closing' };
+  'editor.attach': { gen: number; id: string | null; new: boolean };
   'editor.measureRequest': { token: number };
   'editor.measureAbort': { reason: 'fallback' | 'dpi' | 'timeout' };
   'editor.windowFailed': { gen: number; stage: string; message: string; recoveredPath?: string };

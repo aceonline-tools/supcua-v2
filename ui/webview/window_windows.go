@@ -47,6 +47,7 @@ type Window struct {
 	preparing       bool           // PrepareEditorWindow is moving the hidden window: ignore DPI changes
 	shownOnce       bool
 	staged          bool // shown but fully transparent until revealed (editor)
+	warm            bool // pre-warmed editor not yet adopted
 }
 
 var (
@@ -161,7 +162,11 @@ func (w *Window) serveRequest(req *edge.ICoreWebView2WebResourceRequest, args *e
 // bootstrapJS tells the page which window it is (injected before page scripts).
 func (w *Window) bootstrapJS() string {
 	lang := locale.Current()
-	return fmt.Sprintf("window.__role=%q;window.__gen=%d;window.__lang=%q;window.__i18nBoot=%s;", w.role.String(), w.gen, lang, locale.BootJSON(lang))
+	warm := ""
+	if w.warm {
+		warm = "window.__warm=true;"
+	}
+	return fmt.Sprintf("window.__role=%q;window.__gen=%d;%swindow.__lang=%q;window.__i18nBoot=%s;", w.role.String(), w.gen, warm, lang, locale.BootJSON(lang))
 }
 
 func (w *Window) closeBrowser() {

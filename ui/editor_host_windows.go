@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"errors"
 	"sync"
 	"syscall"
 	"unsafe"
@@ -36,6 +37,10 @@ func (h *EditorHost) Log() []string {
 	return append([]string(nil), h.log...)
 }
 
+// SetWarm switches the warm editor on or off and WarmReady reports an adoptable one (self-test).
+func (h *EditorHost) SetWarm(on bool) { h.Events().SetWarm(on) }
+func (h *EditorHost) WarmReady() bool { return h.Events().WarmReady() }
+
 func (h *EditorHost) ResetLog() { h.mu.Lock(); h.log = nil; h.mu.Unlock() }
 
 func (h *EditorHost) Post(f func())     { h.U.Post(f) }
@@ -54,9 +59,19 @@ func (h *EditorHost) RevealMain() { h.rec("revealMain"); h.U.RevealMain() }
 
 func (h *EditorHost) HideMain(gen uint64) { h.rec("hideMain"); h.U.HideMainForEditor(gen) }
 
-func (h *EditorHost) CreateEditor() (uint64, error) {
+func (h *EditorHost) CreateEditor() (uint64, error) { return h.create(false) }
+
+func (h *EditorHost) CreateWarmEditor() (uint64, error) { return h.create(true) }
+
+func (h *EditorHost) AdoptEditor(gen uint64) bool { h.rec("adopt"); return h.U.AdoptEditorWindow(gen) }
+
+func (h *EditorHost) create(warm bool) (uint64, error) {
+	if warm && h.Fixture != nil && h.Fixture() != "" {
+		return 0, errors.New("no warm editor in fixture mode")
+	}
 	ev := h.Events()
 	o := webview.EditorOptions{
+		Warm:    warm,
 		Title:   locale.T("native.editorTitle"),
 		OnReady: func(w *webview.Window) { ev.WindowReady(w.Gen()) },
 		OnFailed: func(w *webview.Window, err error) {
@@ -87,7 +102,11 @@ func (h *EditorHost) CreateEditor() (uint64, error) {
 	if err != nil {
 		return gen, err
 	}
-	h.rec("create")
+	if warm {
+		h.rec("createWarm")
+	} else {
+		h.rec("create")
+	}
 	return gen, nil
 }
 
@@ -126,8 +145,10 @@ var _ bridge.EditorHost = (*EditorHost)(nil)
 
 // ApplyLanguage updates an existing editor title. UI thread only; no new open-path RPC.
 func (h *EditorHost) ApplyLanguage() {
-	if w := h.U.Editor(); w != nil && w.HWND() != 0 {
-		title := syscall.StringToUTF16Ptr(locale.T("native.editorTitle"))
-		win.SendMessage(win.HWND(w.HWND()), win.WM_SETTEXT, 0, uintptr(unsafe.Pointer(title)))
+	for _, w := range []*webview.Window{h.U.Editor(), h.U.WarmWindow()} { // the warm window too: it is adopted later
+		if w != nil && w.HWND() != 0 {
+			title := syscall.StringToUTF16Ptr(locale.T("native.editorTitle"))
+			win.SendMessage(win.HWND(w.HWND()), win.WM_SETTEXT, 0, uintptr(unsafe.Pointer(title)))
+		}
 	}
 }

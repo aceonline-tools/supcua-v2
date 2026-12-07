@@ -100,7 +100,7 @@ func TestEveryContractEventHasEmitterName(t *testing.T) {
 	have := map[string]bool{webview.EvMainEnabled: true} // native host event, not emitted by bridge
 	for _, n := range []string{EvState, EvScriptsChanged, EvSettingsChanged, EvSaveFailed, EvCaptureHotkey, EvCaptureKey,
 		EvCaptureMouse, EvCaptureEnded, EvEditorReset, EvUpdateAvailable, EvUpdateProgress, EvUpdateFailed, EvNavGoto, EvAppClosing, EvSettingsCaptureHotkey, EvSettingsCaptureEnded,
-		evEditorCloseRequested, evEditorMeasureRequest, evEditorMeasureAbort, evEditorWindowFailed, evEditorWindowClosed} {
+		evEditorCloseRequested, evEditorMeasureRequest, evEditorAttach, evEditorMeasureAbort, evEditorWindowFailed, evEditorWindowClosed} {
 		have[n] = true
 	}
 	for _, name := range typesBlock(t, "Events") {
