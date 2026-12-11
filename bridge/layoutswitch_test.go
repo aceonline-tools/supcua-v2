@@ -1,6 +1,9 @@
 package bridge
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 func TestLayoutSwitchGestureValues(t *testing.T) {
 	for v, want := range map[string]string{"1": "alt+shift", "2": "ctrl+shift", "3": "", "4": "grave", "": "", "9": "", " 2 ": "ctrl+shift"} {
@@ -15,19 +18,23 @@ func TestResolveLayoutSwitch(t *testing.T) {
 		name    string
 		values  map[string]string
 		layouts int
-		want    string
+		want    []string
 	}{
-		{"nothing set, several layouts: Windows default", map[string]string{}, 2, "alt+shift"},
-		{"single layout: nothing to switch", map[string]string{"Language Hotkey": "2"}, 1, ""},
-		{"language hotkey wins", map[string]string{"Language Hotkey": "2", "Layout Hotkey": "1", "Hotkey": "1"}, 2, "ctrl+shift"},
-		{"language none is final", map[string]string{"Language Hotkey": "3", "Layout Hotkey": "2"}, 3, ""},
-		{"layout hotkey when no language value", map[string]string{"Layout Hotkey": "4"}, 2, "grave"},
-		{"legacy hotkey", map[string]string{"Hotkey": "2"}, 2, "ctrl+shift"},
-		{"legacy none", map[string]string{"Hotkey": "3"}, 2, ""},
+		{"nothing set, several layouts: Windows default", map[string]string{}, 2, []string{"alt+shift"}},
+		{"single layout: nothing to switch", map[string]string{"Language Hotkey": "2"}, 1, nil},
+		{"both active, independent", map[string]string{"Language Hotkey": "1", "Layout Hotkey": "2", "Hotkey": "4"}, 2, []string{"alt+shift", "ctrl+shift"}},
+		{"same gesture twice is listed once", map[string]string{"Language Hotkey": "2", "Layout Hotkey": "2"}, 2, []string{"ctrl+shift"}},
+		{"language none does not mask layout", map[string]string{"Language Hotkey": "3", "Layout Hotkey": "2"}, 3, []string{"ctrl+shift"}},
+		{"layout none does not mask language", map[string]string{"Language Hotkey": "4", "Layout Hotkey": "3"}, 3, []string{"grave"}},
+		{"both none", map[string]string{"Language Hotkey": "3", "Layout Hotkey": "3"}, 3, nil},
+		{"only layout present", map[string]string{"Layout Hotkey": "4"}, 2, []string{"grave"}},
+		{"legacy hotkey when both absent", map[string]string{"Hotkey": "2"}, 2, []string{"ctrl+shift"}},
+		{"legacy ignored when one is present", map[string]string{"Language Hotkey": "3", "Hotkey": "2"}, 2, nil},
+		{"legacy none", map[string]string{"Hotkey": "3"}, 2, nil},
 	}
 	for _, c := range cases {
-		if got := resolveLayoutSwitch(c.values, c.layouts); got != c.want {
-			t.Errorf("%s: got %q want %q", c.name, got, c.want)
+		if got := resolveLayoutSwitch(c.values, c.layouts); !reflect.DeepEqual(got, c.want) {
+			t.Errorf("%s: got %v want %v", c.name, got, c.want)
 		}
 	}
 }

@@ -168,7 +168,7 @@ func (r *receiver) tryForeground() bool {
 		if fg, _, _ := pGetForeground.Call(); fg == r.hwnd {
 			return true
 		}
-		sendKeys(dn(vkLAlt), up(vkLAlt))
+		sendKeys(nil, dn(vkLAlt), up(vkLAlt))
 		pSetForeground.Call(r.hwnd)
 		time.Sleep(100 * time.Millisecond)
 	}
@@ -195,7 +195,13 @@ type keyEv struct {
 func dn(vk uint16) keyEv { return keyEv{vk, false} }
 func up(vk uint16) keyEv { return keyEv{vk, true} }
 
-func sendKeys(evs ...keyEv) {
+// sendKeys injects the events one SendInput call each. With a non-nil t, every call must report that
+// it injected exactly one event, otherwise the test fails (an ignored refusal would make a negative
+// test pass for the wrong reason).
+func sendKeys(t testing.TB, evs ...keyEv) {
+	if t != nil {
+		t.Helper()
+	}
 	for _, e := range evs {
 		in := keyInput{typ: 1, vk: e.vk}
 		if e.up {
@@ -204,7 +210,10 @@ func sendKeys(evs ...keyEv) {
 		if e.vk == vkRight || e.vk == vkRCtrl || e.vk == vkRAlt || e.vk == vkLWin || e.vk == vkRWin {
 			in.flags |= 0x0001 // KEYEVENTF_EXTENDEDKEY
 		}
-		pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
+		n, _, err := pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
+		if n != 1 && t != nil {
+			t.Fatalf("SendInput vk %#x up=%v injected %d events: %v", e.vk, e.up, n, err)
+		}
 		time.Sleep(25 * time.Millisecond)
 	}
 }
@@ -241,9 +250,9 @@ func newRig(t *testing.T) *rig {
 	})
 	t.Cleanup(func() {
 		for _, vk := range allModVKs {
-			sendKeys(up(vk))
+			sendKeys(nil, up(vk))
 		}
-		sendKeys(up(vkW), up(vkF8), up(vkF9), up(vkRight))
+		sendKeys(nil, up(vkW), up(vkF8), up(vkF9), up(vkRight))
 	})
 	m := hotkey.NewManager()
 	go m.ListenForHotkeys()
@@ -293,6 +302,40 @@ func (g *rig) waitCount(name string, want int) bool {
 }
 
 func settle() { time.Sleep(450 * time.Millisecond) }
+
+// focus requires the receiver to be the foreground window before a step.
+func (g *rig) focus() {
+	g.t.Helper()
+	if !g.rcv.tryForeground() {
+		g.t.Fatal("receiver lost the foreground")
+	}
+}
+
+// send injects the events with the receiver verified as foreground first.
+func (g *rig) send(evs ...keyEv) {
+	g.t.Helper()
+	g.focus()
+	sendKeys(g.t, evs...)
+}
+
+// registerControl registers the positive control chord RCtrl+RShift (disjoint from every subject
+// chord, which are left-sided) and proves the hook delivers it now. control() can be called again
+// after a negative scenario: if the hook died meanwhile, the test fails.
+func (g *rig) registerControl() {
+	g.t.Helper()
+	g.chord("control", "rctrl", "rshift")
+	g.control()
+}
+
+func (g *rig) control() {
+	g.t.Helper()
+	before := g.count("control")
+	g.send(dn(vkRCtrl), dn(vkRShift), up(vkRShift), up(vkRCtrl))
+	if !g.waitCount("control", before+1) {
+		g.t.Fatal("positive control RCtrl+RShift did not fire: the hook is not delivering")
+	}
+	settle()
+}
 
 // foregroundInfo reports the foreground window's class and executable base name.
 func foregroundInfo() (hwnd uintptr, class, exe string) {

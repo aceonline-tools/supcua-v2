@@ -70,7 +70,7 @@ jobs:
       - name: Modifier-only hotkey integration (low-level hooks + SendInput + receiver window; includes the Win experiment, read the WINEXP lines)
         env:
           SUPCUA_INTEGRATION: "1"
-        run: go test -v -count=1 -tags supcua_integration -run 'TestModOnlyTapFiresWhileReceiverHasFocus|TestModOnlyChordNotFiredWithMainKeyAndComboStillFires|TestModOnlyChordNotFiredWithArrowKey|TestModOnlyThirdModifierDoesNotFireTwoModifierBinding|TestModOnlyFiresWithAlreadyHeldWASD|TestModOnlyFreshKeyDuringGestureCancels|TestModOnlyLegacyHotkeysUnaffectedWithChordsRegistered|TestModOnlyUnregisterRemovesHooks|TestModOnlyWinExperiment' ./integration/modonly
+        run: go test -v -count=1 -tags supcua_integration -run 'TestModOnlyTapFiresWhileReceiverHasFocus|TestModOnlyChordNotFiredWithMainKeyAndComboStillFires|TestModOnlyChordNotFiredWithArrowKey|TestModOnlyThirdModifierDoesNotFireTwoModifierBinding|TestModOnlyFiresWithAlreadyHeldWASD|TestModOnlyFreshKeyDuringGestureCancels|TestModOnlyLegacyHotkeysUnaffectedWithChordsRegistered|TestModOnlyUnregisterSilencesBinding|TestModOnlyWinExperiment' ./integration/modonly
 
   stress:
     if: github.event_name == 'workflow_dispatch' && inputs.stress

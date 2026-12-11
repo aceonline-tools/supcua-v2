@@ -16,18 +16,35 @@ func layoutSwitchGesture(v string) string {
 	return ""
 }
 
-// resolveLayoutSwitch picks the active gesture from the registry values (absent keys are not in the
-// map). Precedence: "Language Hotkey", "Layout Hotkey", legacy "Hotkey"; the first present value
-// decides, so an explicit "3" (none) is final. With no value at all Windows uses Alt+Shift, but
-// only when more than one layout is installed; with fewer there is nothing to switch.
-func resolveLayoutSwitch(values map[string]string, layouts int) string {
+// resolveLayoutSwitch returns every active switching gesture. "Language Hotkey" (input language) and
+// "Layout Hotkey" (layout within a language) are independent, so both can be active at once; the
+// legacy "Hotkey" is read only when both are absent. With no value at all Windows uses Alt+Shift, but
+// only when more than one layout is installed; with fewer there is nothing to switch. The list has
+// no duplicates and is empty when no gesture is active.
+func resolveLayoutSwitch(values map[string]string, layouts int) []string {
 	if layouts < 2 {
-		return ""
+		return nil
 	}
-	for _, name := range []string{"Language Hotkey", "Layout Hotkey", "Hotkey"} {
-		if v, ok := values[name]; ok {
-			return layoutSwitchGesture(v)
+	names := []string{"Language Hotkey", "Layout Hotkey"}
+	_, hasLang := values["Language Hotkey"]
+	_, hasLayout := values["Layout Hotkey"]
+	if !hasLang && !hasLayout {
+		if _, ok := values["Hotkey"]; !ok {
+			return []string{"alt+shift"}
+		}
+		names = []string{"Hotkey"}
+	}
+	var out []string
+	seen := map[string]bool{}
+	for _, n := range names {
+		v, ok := values[n]
+		if !ok {
+			continue
+		}
+		if g := layoutSwitchGesture(v); g != "" && !seen[g] {
+			seen[g] = true
+			out = append(out, g)
 		}
 	}
-	return "alt+shift"
+	return out
 }

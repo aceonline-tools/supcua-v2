@@ -222,6 +222,7 @@ type ChordEvent struct {
 	Down     bool
 	Mouse    bool
 	Injected bool
+	Time     uint32 // LL hook event time in ms (GetTickCount domain); the engine uses it to age held keys
 }
 
 type chordBinding struct {
@@ -242,8 +243,9 @@ type chordBinding struct {
 // non-empty set of held sides, but never for a sided one (`lctrl`): the other side is an outside
 // modifier and kills it.
 type ChordDetector struct {
-	// InjectedAsPhysical makes injected events count as physical. Tests only; production never sets it.
-	InjectedAsPhysical bool
+	// injectedAsPhysical makes injected events count as physical. Set only from _test files and the
+	// supcua_integration-tagged seam; production code, config and flags cannot reach it.
+	injectedAsPhysical bool
 
 	mu       sync.Mutex
 	bindings map[int]*chordBinding
@@ -330,7 +332,7 @@ func (d *ChordDetector) killAllLocked() {
 func (d *ChordDetector) Feed(ev ChordEvent) []int {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	injected := ev.Injected && !d.InjectedAsPhysical
+	injected := ev.Injected && !d.injectedAsPhysical
 	mod, isMod := chordVKs[ev.VK]
 	if ev.Mouse {
 		isMod = false

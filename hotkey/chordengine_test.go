@@ -30,21 +30,25 @@ func (f *fakeTransport) uninstall() { f.uninstalls.Add(1) }
 
 type engRig struct {
 	e     *chordEngine
+	ft    *fakeTransport
 	snaps atomic.Int32
 	held  atomic.Pointer[[]uint32]
 	mu    sync.Mutex
 	fired []int
 }
 
-func newEngRig(t *testing.T) *engRig {
-	r := &engRig{}
-	r.e = newChordEngine(&fakeTransport{}, func() []uint32 {
+// newEngRig builds an engine WITHOUT a dispatcher goroutine: tests step it with process(), which is
+// exactly what the dispatcher does, so ordering is deterministic.
+func newEngRig(size int) *engRig {
+	r := &engRig{ft: &fakeTransport{}}
+	r.e = newChordEngineSized(r.ft, func() []uint32 {
 		r.snaps.Add(1)
 		if p := r.held.Load(); p != nil {
 			return *p
 		}
 		return nil
-	})
+	}, size)
+	r.e.clock = func() uint32 { return 0 }
 	r.e.dispatch = func(id int, _ uint64, cb HotkeyCallback) {
 		r.mu.Lock()
 		r.fired = append(r.fired, id)
@@ -53,22 +57,39 @@ func newEngRig(t *testing.T) *engRig {
 	return r
 }
 
-// add registers without starting the dispatcher goroutine, so tests drive drain() deterministically.
-func (r *engRig) add(t *testing.T, mods ...string) int {
-	id := r.e.nextID
-	r.e.nextID++
-	if err := r.e.det.Add(id, model.Hotkey{Modifiers: mods}); err != nil {
-		t.Fatal(err)
-	}
-	r.e.callbacks[id] = func(int, uint64) {}
-	return id
+func (r *engRig) do(c *chordCtl) chordReply {
+	c.reply = make(chan chordReply, 1)
+	r.e.process(chordMsg{ctl: c})
+	return <-c.reply
 }
+
+func (r *engRig) add(t *testing.T, mods ...string) int {
+	t.Helper()
+	rep := r.do(&chordCtl{kind: ctlRegister, hk: model.Hotkey{Modifiers: mods}, cb: func(int, uint64) {}})
+	if rep.err != nil {
+		t.Fatal(rep.err)
+	}
+	return rep.id
+}
+
+func (r *engRig) ctl(k ctlKind, on bool) { r.e.process(chordMsg{ctl: &chordCtl{kind: k, on: on}}) }
 
 func (r *engRig) feed(evs ...ChordEvent) {
 	for _, ev := range evs {
-		r.e.push(ev)
+		r.e.process(chordMsg{ev: ev})
 	}
-	r.e.drain()
+}
+
+// pump drains the channel like the dispatcher does.
+func (r *engRig) pump() {
+	for {
+		select {
+		case m := <-r.e.in:
+			r.e.process(m)
+		default:
+			return
+		}
+	}
 }
 
 func (r *engRig) take() []int {
@@ -79,182 +100,287 @@ func (r *engRig) take() []int {
 	return out
 }
 
-func kd(vk uint32) ChordEvent { return ChordEvent{VK: vk, Down: true} }
-func ku(vk uint32) ChordEvent { return ChordEvent{VK: vk} }
+func kd(vk, at uint32) ChordEvent { return ChordEvent{VK: vk, Down: true, Time: at} }
+func ku(vk, at uint32) ChordEvent { return ChordEvent{VK: vk, Time: at} }
+
+func gesture(at uint32) []ChordEvent {
+	return []ChordEvent{kd(vkLCtl, at), kd(vkLShf, at+10), ku(vkLShf, at+20), ku(vkLCtl, at+30)}
+}
 
 func TestEngineFiresOnRelease(t *testing.T) {
-	r := newEngRig(t)
+	r := newEngRig(64)
 	id := r.add(t, "lctrl", "lshift")
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.feed(gesture(100)...)
 	if got := r.take(); len(got) != 1 || got[0] != id {
 		t.Fatalf("fired %v, want [%d]", got, id)
 	}
 }
 
 func TestQueueOverflowInvalidatesAndResets(t *testing.T) {
-	r := newEngRig(t)
+	r := newEngRig(2)
 	r.add(t, "lctrl", "lshift")
-	r.e.limit = 2
-	// the third event (LShift up) is lost; the final release alone must not fire
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
-	if r.e.resets.Load() != 1 {
-		t.Fatalf("resets %d, want 1 (Reset after the overflow Invalidate)", r.e.resets.Load())
+	base := r.snaps.Load()
+	for _, ev := range gesture(100) { // the channel holds 2: the last two events are lost
+		r.e.push(ev)
+	}
+	if !r.e.overflow.Load() {
+		t.Fatal("overflow flag not raised")
+	}
+	r.pump()
+	if r.snaps.Load() != base+1 {
+		t.Fatalf("resets %d, want 1 (Invalidate then Reset(snapshot))", r.snaps.Load()-base)
 	}
 	if got := r.take(); len(got) != 0 {
 		t.Fatalf("fired %v after overflow", got)
 	}
-	r.e.limit = chordQueueLimit
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.feed(gesture(500)...)
 	if got := r.take(); len(got) != 1 {
-		t.Fatalf("detector did not recover after overflow: %v", got)
+		t.Fatalf("no recovery after overflow: %v", got)
 	}
 }
 
 func TestOverflowSnapshotWithModifiersHeldStaysDirtyUntilNeutral(t *testing.T) {
-	r := newEngRig(t)
+	r := newEngRig(1)
 	r.add(t, "lctrl", "lshift")
-	r.e.limit = 1
 	held := []uint32{vkLCtl, vkLShf}
 	r.held.Store(&held)
-	r.feed(kd(vkLCtl), kd(vkLShf)) // second one overflows
-	r.e.limit = chordQueueLimit
-	r.feed(ku(vkLShf), ku(vkLCtl))
+	r.e.push(kd(vkLCtl, 1))
+	r.e.push(kd(vkLShf, 2)) // lost
+	r.pump()
+	r.held.Store(nil)
+	r.feed(ku(vkLShf, 3), ku(vkLCtl, 4))
 	if got := r.take(); len(got) != 0 {
 		t.Fatalf("fired %v for a gesture that began before the resync", got)
 	}
 }
 
 func TestRegistrationCountInstallsAndUninstallsHooks(t *testing.T) {
-	ft := &fakeTransport{}
-	e := newChordEngine(ft, func() []uint32 { return nil })
-	hk := model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}
-	cb := func(int, uint64) {}
-	if ft.installs.Load() != 0 {
+	r := newEngRig(64)
+	if r.ft.installs.Load() != 0 {
 		t.Fatal("hook installed before any registration")
 	}
-	a, err := e.register(hk, cb)
-	if err != nil || !IsChordID(a) {
-		t.Fatalf("register: id %d err %v", a, err)
+	a := r.add(t, "lctrl", "lshift")
+	b := r.add(t, "lctrl", "lalt")
+	if !IsChordID(a) || r.ft.installs.Load() != 1 {
+		t.Fatalf("id %d installs %d, want chord id and 1 install", a, r.ft.installs.Load())
 	}
-	b, _ := e.register(model.Hotkey{Modifiers: []string{"lctrl", "lalt"}}, cb)
-	if ft.installs.Load() != 1 {
-		t.Fatalf("installs %d after two registrations, want 1", ft.installs.Load())
+	if rep := r.do(&chordCtl{kind: ctlUnregister, id: a}); rep.err != nil || r.ft.uninstalls.Load() != 0 {
+		t.Fatalf("hook removed with a binding left (uninstalls %d, err %v)", r.ft.uninstalls.Load(), rep.err)
 	}
-	if !e.unregister(a) || ft.uninstalls.Load() != 0 {
-		t.Fatalf("hook removed with a binding left (uninstalls %d)", ft.uninstalls.Load())
+	if rep := r.do(&chordCtl{kind: ctlUnregister, id: b}); rep.err != nil || r.ft.uninstalls.Load() != 1 {
+		t.Fatalf("hook not removed with no bindings (uninstalls %d)", r.ft.uninstalls.Load())
 	}
-	if !e.unregister(b) || ft.uninstalls.Load() != 1 {
-		t.Fatalf("hook not removed with no bindings (uninstalls %d)", ft.uninstalls.Load())
-	}
-	if e.unregister(b) {
+	if rep := r.do(&chordCtl{kind: ctlUnregister, id: b}); rep.err == nil {
 		t.Fatal("double unregister reported success")
 	}
-	if _, err := e.register(hk, cb); err != nil || ft.installs.Load() != 2 {
-		t.Fatalf("re-register did not reinstall: %v installs %d", err, ft.installs.Load())
+	r.add(t, "lctrl", "lshift")
+	if r.ft.installs.Load() != 2 {
+		t.Fatalf("re-register did not reinstall: %d", r.ft.installs.Load())
 	}
-	e.unregister(e.nextID - 1)
+	r.do(&chordCtl{kind: ctlUnregisterAll})
+	if r.ft.uninstalls.Load() != 2 {
+		t.Fatalf("UnregisterAll left the hooks: %d", r.ft.uninstalls.Load())
+	}
 }
 
-func TestRegisterRejectsNonChordAndInstallFailure(t *testing.T) {
-	ft := &fakeTransport{}
-	e := newChordEngine(ft, func() []uint32 { return nil })
-	if _, err := e.register(model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f9"}, nil); err == nil {
+func TestRegisterFailureLeavesNothingBehind(t *testing.T) {
+	r := newEngRig(64)
+	rep := r.do(&chordCtl{kind: ctlRegister, hk: model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f9"}, cb: nil})
+	if rep.err == nil {
 		t.Fatal("combo accepted as chord")
 	}
-	ft.fail = ErrChordUnsupported
-	if _, err := e.register(model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, func(int, uint64) {}); err == nil {
-		t.Fatal("install failure not reported")
-	}
-	if len(e.callbacks) != 0 || e.installed {
-		t.Fatal("failed install left state behind")
+	r.ft.fail = ErrChordUnsupported
+	rep = r.do(&chordCtl{kind: ctlRegister, hk: model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, cb: func(int, uint64) {}})
+	if rep.err == nil || len(r.e.callbacks) != 0 || r.e.installed {
+		t.Fatalf("failed install left state behind: %v", rep.err)
 	}
 }
 
 func TestMuteInvalidatesResetsAndDropsFires(t *testing.T) {
-	r := newEngRig(t)
+	r := newEngRig(64)
 	r.add(t, "lctrl", "lshift")
-	r.e.setMuted(true)
-	r.e.drain()
-	if r.e.resets.Load() != 1 {
-		t.Fatalf("mute did not Reset(snapshot): %d", r.e.resets.Load())
+	base := r.snaps.Load()
+	r.ctl(ctlMute, true)
+	if r.snaps.Load() != base+1 {
+		t.Fatal("mute did not Reset(snapshot)")
 	}
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.feed(gesture(100)...)
 	if got := r.take(); len(got) != 0 {
 		t.Fatalf("fired while muted: %v", got)
 	}
-	// a gesture begun while muted must not fire after the unmute
-	r.feed(kd(vkLCtl), kd(vkLShf))
-	r.e.setMuted(false)
-	r.feed(ku(vkLShf), ku(vkLCtl))
+	r.feed(kd(vkLCtl, 200), kd(vkLShf, 210)) // begun while muted
+	r.ctl(ctlMute, false)
+	if r.snaps.Load() != base+2 {
+		t.Fatal("unmute did not Reset(snapshot)")
+	}
+	r.feed(ku(vkLShf, 220), ku(vkLCtl, 230))
 	if got := r.take(); len(got) != 0 {
 		t.Fatalf("gesture spanning the unmute fired: %v", got)
 	}
-	if r.e.resets.Load() != 2 {
-		t.Fatalf("unmute did not Reset(snapshot): %d", r.e.resets.Load())
-	}
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.feed(gesture(400)...)
 	if got := r.take(); len(got) != 1 {
 		t.Fatalf("no recovery after unmute: %v", got)
 	}
 }
 
-func TestBlockedBehavesLikeMute(t *testing.T) {
-	r := newEngRig(t)
+func TestBlockedBehavesLikeMuteAndNests(t *testing.T) {
+	r := newEngRig(64)
 	r.add(t, "lctrl", "lshift")
-	r.e.setBlocked(true)
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.ctl(ctlBlock, true)
+	r.ctl(ctlBlock, true)
+	r.ctl(ctlBlock, false)
+	r.feed(gesture(100)...)
 	if got := r.take(); len(got) != 0 {
-		t.Fatalf("fired while blocked: %v", got)
+		t.Fatalf("fired with a block still open: %v", got)
 	}
-	r.e.setBlocked(true) // nests
-	r.e.setBlocked(false)
-	if r.e.active() {
-		t.Fatal("nested block released early")
-	}
-	r.e.setBlocked(false)
-	r.e.drain()
-	if r.e.resets.Load() < 2 {
-		t.Fatalf("block transitions must Reset(snapshot): %d", r.e.resets.Load())
-	}
-	r.feed(kd(vkLCtl), kd(vkLShf), ku(vkLShf), ku(vkLCtl))
+	r.ctl(ctlBlock, false)
+	r.feed(gesture(300)...)
 	if got := r.take(); len(got) != 1 {
 		t.Fatalf("no recovery after block: %v", got)
 	}
 }
 
-func TestStaleHeldKeyIsCorrectedAtGestureStart(t *testing.T) {
-	r := newEngRig(t)
+// A mute or block transition at every point of a batch: nothing fires across it.
+func TestTransitionAtEveryPointOfABatchNeverFiresAcrossIt(t *testing.T) {
+	for _, kind := range []ctlKind{ctlMute, ctlBlock} {
+		g := gesture(100)
+		for k := 0; k <= len(g); k++ {
+			r := newEngRig(64)
+			r.add(t, "lctrl", "lshift")
+			for i, ev := range g {
+				if i == k {
+					r.ctl(kind, true)
+				}
+				r.feed(ev)
+			}
+			if k == len(g) {
+				r.ctl(kind, true)
+			}
+			want := 0
+			if k == len(g) {
+				want = 1 // the whole gesture finished before the transition
+			}
+			if got := r.take(); len(got) != want {
+				t.Errorf("kind %d, close at %d: fired %v, want %d", kind, k, got, want)
+			}
+		}
+		for k := 0; k <= len(g); k++ { // opening transition at k, closed at the end
+			r := newEngRig(64)
+			r.add(t, "lctrl", "lshift")
+			r.ctl(kind, true)
+			for i, ev := range g {
+				if i == k {
+					r.ctl(kind, false)
+				}
+				r.feed(ev)
+			}
+			want := 0
+			if k == 0 {
+				want = 1 // the gesture began after the gate opened
+			}
+			if got := r.take(); len(got) != want {
+				t.Errorf("kind %d, open at %d: fired %v, want %d", kind, k, got, want)
+			}
+		}
+	}
+}
+
+func TestStaleHeldKeyIsAgedOutAtGestureStart(t *testing.T) {
+	r := newEngRig(64)
 	r.add(t, "lctrl", "lshift")
-	held := []uint32{vkKeyW}
-	r.held.Store(&held)
-	r.feed(kd(vkKeyW)) // W down seen; its key-up is then lost (elevated window had focus)
-	r.held.Store(nil)
-	r.feed(kd(vkLCtl), kd(vkLShf), kd(vkKeyW), ku(vkKeyW), ku(vkLShf), ku(vkLCtl))
+	// W down at t=0; its key-up is lost. The queued gesture comes much later with a fresh W.
+	r.feed(kd(vkKeyW, 0))
+	r.feed(kd(vkLCtl, 5000), kd(vkLShf, 5010), kd(vkKeyW, 5020), ku(vkKeyW, 5030), ku(vkLShf, 5040), ku(vkLCtl, 5050))
 	if got := r.take(); len(got) != 0 {
 		t.Fatalf("fresh W after a stale one did not cancel: %v", got)
 	}
 }
 
-func TestHeldKeyStillPhysicallyDownDoesNotTaint(t *testing.T) {
-	r := newEngRig(t)
+func TestStillRepeatingHeldKeyDoesNotTaint(t *testing.T) {
+	r := newEngRig(64)
 	id := r.add(t, "lctrl", "lshift")
-	held := []uint32{vkKeyW}
-	r.held.Store(&held)
-	r.feed(kd(vkKeyW))
-	r.feed(kd(vkLCtl), kd(vkLShf), kd(vkKeyW), ku(vkLShf), ku(vkLCtl))
+	r.feed(kd(vkKeyW, 0), kd(vkKeyW, 4900)) // repeating
+	r.feed(kd(vkLCtl, 5000), kd(vkLShf, 5010), kd(vkKeyW, 5020), ku(vkLShf, 5040), ku(vkLCtl, 5050))
 	if got := r.take(); len(got) != 1 || got[0] != id {
-		t.Fatalf("held W tainted the gesture: %v", got)
+		t.Fatalf("held, repeating W tainted the gesture: %v", got)
 	}
 }
 
-func TestDispatchRunsOffTheCaller(t *testing.T) {
-	e := newChordEngine(&fakeTransport{}, func() []uint32 { return nil })
-	done := make(chan struct{})
-	e.dispatch(1, 0, func(int, uint64) { close(done) })
-	select {
-	case <-done:
-	case <-time.After(time.Second):
-		t.Fatal("callback not run")
+func TestFenceBlocksFiresUntilResync(t *testing.T) {
+	r := newEngRig(64)
+	r.add(t, "lctrl", "lshift")
+	r.ctl(ctlFence, false)
+	r.feed(gesture(100)...)
+	if got := r.take(); len(got) != 0 {
+		t.Fatalf("fired while fenced: %v", got)
+	}
+	r.feed(gesture(300)...)
+	if got := r.take(); len(got) != 0 {
+		t.Fatalf("fired while fenced (second gesture): %v", got)
+	}
+	r.ctl(ctlResync, false)
+	r.feed(gesture(500)...)
+	if got := r.take(); len(got) != 1 {
+		t.Fatalf("no fire after resync: %v", got)
+	}
+}
+
+func TestPushDoesNotAllocate(t *testing.T) {
+	r := newEngRig(8)
+	ev := kd(vkLCtl, 1)
+	if n := testing.AllocsPerRun(100, func() {
+		r.e.push(ev)
+		select {
+		case <-r.e.in:
+		default:
+		}
+	}); n != 0 {
+		t.Fatalf("push allocated %v times with room in the channel", n)
+	}
+	for i := 0; i < 8; i++ {
+		r.e.push(ev)
+	}
+	if n := testing.AllocsPerRun(100, func() { r.e.push(ev) }); n != 0 {
+		t.Fatalf("overflow path allocated %v times", n)
+	}
+	if !r.e.overflow.Load() {
+		t.Fatal("overflow flag not raised")
+	}
+}
+
+// The dispatcher goroutine for real, under -race: producers, mute toggles and a binding churn.
+func TestDispatcherGoroutineUnderConcurrency(t *testing.T) {
+	ft := &fakeTransport{}
+	e := newChordEngine(ft, func() []uint32 { return nil })
+	var fired atomic.Int32
+	e.dispatch = func(int, uint64, HotkeyCallback) { fired.Add(1) }
+	defer e.close()
+	id, err := e.register(model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, func(int, uint64) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		for i := uint32(0); i < 200; i++ {
+			for _, ev := range gesture(i * 100) {
+				e.push(ev)
+			}
+		}
+	}()
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 50; i++ {
+			e.setMuted(true)
+			e.setMuted(false)
+			e.setBlocked(true)
+			e.setBlocked(false)
+		}
+	}()
+	wg.Wait()
+	if !e.unregister(id) || ft.uninstalls.Load() != 1 {
+		t.Fatal("unregister did not remove the hook")
 	}
 }
 
@@ -277,5 +403,139 @@ func TestSnapshotVKsSkipsMouseAndGenericModifiers(t *testing.T) {
 	got := snapshotVKs(func(vk uint32) bool { return down[vk] })
 	if len(got) != 2 || got[0] != 0x57 || got[1] != 0xA2 {
 		t.Fatalf("snapshot %v", got)
+	}
+}
+
+func TestRepeatWindowMs(t *testing.T) {
+	cases := []struct{ delay, speed, want uint32 }{
+		{0, 31, 433}, {1, 31, 683}, {3, 31, 1183}, {1, 0, 1050}, {3, 0, 1200}, {9, 99, 1183},
+	}
+	for _, c := range cases {
+		if got := repeatWindowMs(c.delay, c.speed); got != c.want {
+			t.Errorf("delay %d speed %d: got %d want %d", c.delay, c.speed, got, c.want)
+		}
+	}
+}
+
+func TestMaskBitsAndMouseSwap(t *testing.T) {
+	if chordMaskBit(0xA2) != 1<<2 || chordMaskBit(0x01) != 1<<8 || chordMaskBit(0x06) != 1<<12 || chordMaskBit(0x57) != 0 {
+		t.Fatal("mask bits")
+	}
+	if swapMouseBits(1<<8) != 1<<9 || swapMouseBits(1<<9|1<<2) != 1<<8|1<<2 || swapMouseBits(1<<10) != 1<<10 {
+		t.Fatal("swap")
+	}
+}
+
+// ---- supervisor ----
+
+type supRig struct {
+	e         *chordEngine
+	s         *chordSupervisor
+	mirror    atomic.Uint32
+	async     atomic.Uint32
+	live      atomic.Bool
+	reinstall atomic.Int32
+	failNext  atomic.Bool
+	health    atomic.Value
+}
+
+func newSupRig(t *testing.T) *supRig {
+	g := &supRig{}
+	g.live.Store(true)
+	g.e = newChordEngine(&fakeTransport{}, func() []uint32 { return nil })
+	g.e.dispatch = func(int, uint64, HotkeyCallback) {}
+	g.s = &chordSupervisor{
+		e: g.e, tick: 5 * time.Millisecond, backoffMin: 10 * time.Millisecond, backoffMax: 40 * time.Millisecond,
+		mirror: g.mirror.Load, async: g.async.Load, seq: func() uint64 { return 0 }, live: g.live.Load,
+		reinstall: func(stop <-chan struct{}) error {
+			g.reinstall.Add(1)
+			if g.failNext.Load() {
+				return errChordEngineClosed
+			}
+			return nil
+		},
+	}
+	g.health.Store("")
+	fn := func(r string) { g.health.Store(r) }
+	g.e.health.Store(&fn)
+	t.Cleanup(func() { g.s.stop(); g.e.close() })
+	return g
+}
+
+func waitFor(t *testing.T, what string, cond func() bool) {
+	t.Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		if cond() {
+			return
+		}
+		time.Sleep(2 * time.Millisecond)
+	}
+	t.Fatalf("timed out waiting for %s", what)
+}
+
+func TestSupervisorStopIsBoundedWhileRecoveryIsParked(t *testing.T) {
+	g := newSupRig(t)
+	g.live.Store(false)
+	parked, release := make(chan struct{}), make(chan struct{})
+	g.s.beforeReinstall = func() { close(parked); <-release }
+	g.s.start()
+	<-parked
+	done := make(chan struct{})
+	go func() { g.s.stop(); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(chordStopTimeout + time.Second):
+		t.Fatal("stop hung with the watchdog parked right before the re-install")
+	}
+	close(release)
+	time.Sleep(50 * time.Millisecond)
+	if n := g.reinstall.Load(); n != 0 {
+		t.Fatalf("re-install ran %d times after shutdown began", n)
+	}
+}
+
+func TestSupervisorFencesBeforeReinstallAndStaysFencedOnFailure(t *testing.T) {
+	g := newSupRig(t)
+	var fired atomic.Int32
+	g.e.dispatch = func(int, uint64, HotkeyCallback) { fired.Add(1) }
+	if _, err := g.e.register(model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, func(int, uint64) {}); err != nil {
+		t.Fatal(err)
+	}
+	g.failNext.Store(true)
+	g.live.Store(false)
+	g.s.start()
+	waitFor(t, "unavailable report", func() bool { return g.health.Load() == ReasonChordHookUnavailable })
+	for _, ev := range gesture(100) {
+		g.e.push(ev)
+	}
+	time.Sleep(60 * time.Millisecond)
+	if fired.Load() != 0 {
+		t.Fatal("fired while the hooks were unavailable")
+	}
+	if g.reinstall.Load() < 2 {
+		t.Fatalf("no retry with backoff: %d attempts", g.reinstall.Load())
+	}
+	g.failNext.Store(false)
+	waitFor(t, "recovery report", func() bool { return g.health.Load() == "" })
+	for _, ev := range gesture(1000) {
+		g.e.push(ev)
+	}
+	waitFor(t, "fire after resync", func() bool { return fired.Load() == 1 })
+}
+
+func TestSupervisorDetectsMouseHookLossAlone(t *testing.T) {
+	g := newSupRig(t)
+	g.async.Store(1 << 8) // left button down according to the OS; the mouse hook saw nothing
+	g.s.start()
+	waitFor(t, "recovery of a mouse-only loss", func() bool { return g.reinstall.Load() >= 1 })
+
+	h := newSupRig(t)
+	h.mirror.Store(1<<8 | 1<<2)
+	h.async.Store(1<<8 | 1<<2)
+	h.s.start()
+	time.Sleep(60 * time.Millisecond)
+	if h.reinstall.Load() != 0 {
+		t.Fatal("re-installed with matching state")
 	}
 }

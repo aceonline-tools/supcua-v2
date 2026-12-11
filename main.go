@@ -469,6 +469,13 @@ func main() {
 		}
 	})
 	router := newHotkeyRouter(hotkeyManager, appController, hotkeyFails.set)
+	hotkeyManager.SetChordHealthObserver(func(reason string) {
+		if reason == "" {
+			hotkeyFails.set("chord-hook", nil)
+			return
+		}
+		hotkeyFails.set("chord-hook", []bridge.HotkeyFailure{{Kind: "app", Field: "chord_hook", Code: bridge.CodeHotkeyRegisterFail, Reason: reason}})
+	})
 	if policy.RegisterHotkeys {
 		scriptHotkeys = newScriptHotkeySet(appController.IsGlobalActive, router)
 		scriptHotkeys.Defer() // registered off the UI thread by startup, after the pump runs

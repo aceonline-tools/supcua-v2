@@ -45,3 +45,22 @@ func snapshotVKs(isDown func(vk uint32) bool) []uint32 {
 	}
 	return held
 }
+
+// repeatWindowMs converts SPI_GETKEYBOARDDELAY (0..3 -> 250..1000 ms) and SPI_GETKEYBOARDSPEED
+// (0..31 -> 2.5..30 repeats per second) to the window after which a held key that has produced no
+// down/repeat event is considered released: delay + one repeat period + 150 ms margin, capped at 1.2 s.
+func repeatWindowMs(delay, speed uint32) uint32 {
+	if delay > 3 {
+		delay = 3
+	}
+	if speed > 31 {
+		speed = 31
+	}
+	d := 250 + 250*delay
+	period := 10000 / (25 + speed*275/31) // ms between repeats: 400 at speed 0, 33 at 31
+	w := d + period + 150
+	if w > 1200 {
+		w = 1200
+	}
+	return w
+}

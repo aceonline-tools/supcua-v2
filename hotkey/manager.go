@@ -77,6 +77,17 @@ func (m *Manager) SetSuspended(on bool) {
 	m.chords.setMuted(on)
 }
 
+// SetChordHealthObserver registers fn, called with ReasonChordHookUnavailable while the low-level
+// hooks cannot be re-installed (modifier-only hotkeys fire nothing then) and with "" once they are
+// back. It runs on the hook supervisor goroutine.
+func (m *Manager) SetChordHealthObserver(fn func(reason string)) {
+	if fn == nil {
+		m.chords.health.Store(nil)
+		return
+	}
+	m.chords.health.Store(&fn)
+}
+
 // SetInputBlocked marks a keyboard/mouse lock or a key capture as active (calls nest). Those hooks
 // swallow physical input, so legacy hotkeys cannot fire meanwhile; modifier-only hotkeys are held
 // to the same rule: nothing fires while blocked, and the state is resynced at every transition.
@@ -115,6 +126,8 @@ func NewManager() *Manager {
 	}
 	m.chords = newChordEngine(&winChordTransport{}, func() []uint32 { return snapshotVKs(keyIsDown) })
 	m.chords.epoch = m.stamp
+	m.chords.clock = tickCount
+	m.chords.staleAge = keyboardRepeatWindow
 	m.previewRun.install = installPreviewHook(&m.polls.mask)
 	m.previewRun.handle = func(ev previewEvent) {
 		m.polls.key(ev.vk, ev.down, m.pollMute.muted(), m.stamp)
@@ -186,10 +199,10 @@ func (m *Manager) UnregisterAll() {
 		ids = append(ids, id)
 	}
 	m.mu.RUnlock()
-	ids = append(ids, m.chords.ids()...)
 	for _, id := range ids {
 		m.Unregister(id)
 	}
+	m.chords.unregisterAll()
 }
 
 // registerOnListener performs one registration. It runs only on the ListenForHotkeys thread,

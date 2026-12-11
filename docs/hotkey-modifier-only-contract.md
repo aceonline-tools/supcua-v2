@@ -126,34 +126,64 @@ swallowed as before). Behaviour change: Ctrl+Win released with no key no longer 
 
 ## Windows transport (M2)
 
-Code: `hotkey/chordengine.go` (platform-neutral engine), `hotkey/chordhook_windows.go` (hooks),
-`hotkey/chordvk.go`, `hotkey/chordprune.go`.
+Code: `hotkey/chordengine.go` (ordered stream and dispatcher, platform neutral), `hotkey/chordsuper.go` (health
+supervisor, platform neutral), `hotkey/chordhook_windows.go` (the hooks), `hotkey/chordvk.go`, `hotkey/chordprune.go`.
 
-- **Hooks.** One locked OS thread with a message pump installs `WH_KEYBOARD_LL` and `WH_MOUSE_LL` only while
-  at least one chord is registered (0 -> 1 installs, 1 -> 0 removes). With no chord binding there is no hook and
-  no behaviour change. The callbacks copy the event, push it to a bounded queue, call `CallNextHookEx` and never
-  swallow or block. Mouse moves and wheel are dropped in the callback. Key downs, ups, auto-repeats and mouse
-  button downs/ups are delivered. `LLKHF_INJECTED` / `LLMHF_INJECTED` set `Injected`.
-- **Sided VKs.** The hook reports sided modifier VKs. A generic VK (0x10-0x12) is mapped by `SidedModifierVK`:
-  Shift by scan code 0x36 (right) else left; Ctrl/Alt by the extended flag (right) else left.
-- **Queue and overflow.** Capacity 4096. A full queue drops the event and raises a flag; the dispatcher then
-  discards the queue, calls `Invalidate`, then `Reset(snapshot)`. Nothing fires until the modifiers are neutral.
-- **Snapshot.** `Reset(snapshot)` follows every `Invalidate`: a one-time `GetAsyncKeyState` scan of VK 0x08-0xFE
-  (no mouse buttons, no generic modifiers). Taken on install, re-install, overflow, mute/suspend change and
-  lock/capture begin and end.
-- **Stale held keys.** On every neutral -> first-modifier-down transition the engine scans the keys and drops from
-  the detector's held set any key not physically down (`ChordDetector.PruneHeldKeys`; removes only, never adds).
-  A key-up lost while an elevated window had focus therefore cannot make a later fresh press look like a repeat.
-- **Dispatch.** Fired ids run their callbacks on a new goroutine, off the hook thread and the dispatcher; the
-  epoch is read at detection.
-- **Mute/suspend.** `Manager.SetSuspended` also mutes chords: fires are dropped while muted, and every change does
-  `Invalidate` + `Reset(snapshot)`, so a gesture begun during a mute never fires after it.
-- **Health.** Windows silently removes an LL hook that exceeds `LowLevelHooksTimeout`. A 500 ms watchdog compares
-  the modifier state the hook saw (all events, injected included) with `GetAsyncKeyState` of the eight modifier
-  VKs. A mismatch with no event in between that persists for two ticks (about 1 s), or a hook that failed to
-  re-install, makes the hook thread unhook and re-hook, followed by `Invalidate` + `Reset(snapshot)`. The watchdog
-  is skipped while muted or blocked. Limit: a hook removed while no modifier is held and no gesture runs is
-  noticed at the next modifier press; that first gesture is dropped, never mis-fired.
+### One ordered stream, one owner
+
+- The hook callbacks (`WH_KEYBOARD_LL`, `WH_MOUSE_LL`, one locked thread with its own pump) copy the event
+  (`VK, Down, Mouse, Injected`, LL `time`) and do a non-blocking `select/default` send of that fixed-size value into a
+  preallocated channel (4096), then `CallNextHookEx`. No lock, no allocation, never swallow. A full channel sets an
+  atomic overflow flag. Mouse moves and wheel are dropped in the callback; key downs, ups, repeats and mouse button
+  downs/ups are sent. `LLKHF_INJECTED` / `LLMHF_INJECTED` set `Injected`.
+- Every control change is a message in the same channel: mute/suspend, block begin/end, register, unregister, fence,
+  resync. The overflow flag is checked by the dispatcher before each message.
+- One dispatcher goroutine owns the detector, the callbacks, the gate counters and the fence. The fire decision and the
+  gate check happen there, at processing time; callbacks are then launched (`go cb`) off the hook thread. There is no
+  cached gate and no cross-goroutine gate read. **A transition takes effect at the point the dispatcher processes it**:
+  events queued before it are judged under the old gate, events after it under the new one, and every transition does
+  `Invalidate` + `Reset(snapshot)`, so no gesture fires across one.
+- Overflow: the dispatcher discards what is queued (still applying control messages), then `Invalidate` +
+  `Reset(snapshot)`. Nothing fires until the modifiers are neutral.
+- Snapshot: a one-time `GetAsyncKeyState` scan of VK 0x08-0xFE (no mouse buttons, no generic modifiers), after every
+  `Invalidate`: install, re-install, overflow, mute/suspend change, lock/capture begin and end, resync.
+- Hooks exist only while at least one chord is registered (0 -> 1 installs, 1 -> 0 removes and discards queued events).
+  Without chord bindings there is no hook and no behaviour change. Generic modifier VKs (0x10-0x12) map to sided ones
+  with `SidedModifierVK` (Shift by scan code 0x36, Ctrl/Alt by the extended flag, left when ambiguous).
+- Chord ids come from their own range (`IsChordID`, >= 2^30). `Manager.SetSuspended` mutes chords like the polled
+  bare-modifier hotkeys (fires are dropped; each change resyncs).
+
+### Stale held keys
+
+A lost key-up must not make a later fresh press look like an auto-repeat. The engine records the LL time of the last
+down/repeat of each held non-modifier key. At every neutral -> first-modifier-down event it forgets every key whose last
+down/repeat is older than the keyboard repeat window: `SPI_GETKEYBOARDDELAY` (250-1000 ms) + one repeat period
+(`SPI_GETKEYBOARDSPEED`) + 150 ms, capped at 1.2 s. A key that is held and still repeating survives. Mouse buttons
+have no repeats: any button down during a gesture is fresh and cancels, and a pre-held button sends no new down, so no
+held-button tracking exists. The rule errs toward not firing: a key that is held but has stopped repeating (Windows
+repeats only the last key pressed) is forgotten, and its next repeat then cancels the gesture. **Residual:** a key-up
+lost within the repeat window just before a gesture is not corrected; a fresh press of that key is then treated as a
+repeat.
+
+### Health: fence first
+
+A 500 ms supervisor compares the state the hook saw (modifiers and the five mouse buttons, injected events included)
+with `GetAsyncKeyState` (left/right mouse bits swapped when `SM_SWAPBUTTON` is set). A mismatch with no event in
+between that persists for two ticks (about 1 s), or hooks that are not live, starts a recovery in this order:
+
+1. FENCE + `Invalidate` is sent into the stream before the hooks are touched; while fenced the dispatcher fires nothing.
+2. The hook thread unhooks and re-hooks.
+3. On success: `Reset(snapshot)`, then UNFENCE.
+4. On failure: stay fenced, report `chord_hook_unavailable` (below) and retry with exponential backoff (1 s up to 30 s).
+
+The check is skipped while a lock or capture is active (those hooks may legitimately hide events). Limit: a hook
+removed while no key is held and no gesture runs is noticed at the next press; that first gesture is dropped, never
+mis-fired. Failure reporting: `Manager.SetChordHealthObserver` -> `main.go` -> `hotkey_failures` with source
+`chord-hook`: `{kind: "app", field: "chord_hook", code: "HOTKEY_REGISTER_FAILED", reason: "chord_hook_unavailable"}`,
+cleared when the hooks are back.
+
+Shutdown: the transport takes its state under its mutex, releases it, then joins: the supervisor first (so no
+re-install is posted afterwards; its waits are all cancelable), then the hook thread (quit post checked, bounded join).
 
 ### Locks and capture
 
@@ -167,23 +197,25 @@ injected input through, so only physical input is blocked.
 Rule: modifier-only availability equals legacy availability, so chords do **not** fire during a lock or capture.
 Hook order depends on install time, so the chord hook cannot rely on the lock hook being ahead of it. The engine is
 therefore "blocked" (`Manager.SetInputBlocked`, nested) from before the lock/capture hook goes in until after it is
-gone: events are still tracked, fires are dropped, and each transition does `Invalidate` + `Reset(snapshot)`. Seam:
+gone: events are still tracked, fires are dropped, and each transition resyncs. Seam:
 `executor.SetInputBlockObserver` and `webview.SetCaptureObserver`, wired in `main.go`. Capture blocks for the whole
 recording session, which can be stricter than legacy while another window is foreground; it never fires wrongly.
 
 ### Injected input
 
 Production: injected modifiers never arm a gesture and an injected fresh key/button cancels one. The integration
-tests set `InjectedAsPhysical` through `Manager.SetChordInjectedAsPhysical`, which exists only in builds with
-`-tags supcua_integration` (`hotkey/chordtestseam_windows.go`); production binaries, config and flags cannot reach it.
+tests set the detector's unexported `injectedAsPhysical` through `Manager.SetChordInjectedAsPhysical`, which exists
+only in builds with `-tags supcua_integration` (`hotkey/chordtestseam_windows.go`); production binaries, config and
+flags cannot reach it, and the field is set from nowhere else except `_test.go` files.
 
 ### Win
 
 `allowWinModifierOnly` stays `false` (`bridge/format.go`). `TestModOnlyWinExperiment` injects LWin+LShift and
-LCtrl+LWin in every press and release order with the hook live (not swallowing), compares the foreground
-window class and executable before and after, and runs a bare LWin tap as a positive control. It logs `WINEXP`
-lines (combination, press order, release order, shellUI yes/no, control yes/no) and a `WINEXP VERDICT` line. It never
-fails on the outcome. Enabling Win chords is a one-line change made from that CI log.
+LCtrl+LWin in every press and release order with the hook live (not swallowing), samples the foreground window
+(class and exe) every 50 ms for 1 s per probe, and runs a bare LWin tap as a positive control. Each `WINEXP` line gives
+the combination, press order, release order, whether the chord was delivered, and whether shell UI was seen. The final
+`WINEXP VERDICT` is `safe` only if the control was detected AND every probe delivered its chord AND no shell UI was
+seen; `unsafe` if shell UI was seen anywhere; otherwise `inconclusive`. It never fails on the outcome.
 
 ### Elevation
 
@@ -197,9 +229,12 @@ works. Not worked around: no polling fallback (it could not see fresh keys, so i
 
 ## Layout-switch advisory (M2)
 
-`SettingsDTO.os_layout_switch` (`settings.get`; omitted when empty): `"ctrl+shift" | "alt+shift" | "grave" | ""`.
-It names the Windows gesture that switches the input language/layout, which can disturb a Ctrl+Shift or Alt+Shift
-chord. Read from `HKCU\Keyboard Layout\Toggle`, values `Language Hotkey`, `Layout Hotkey`, then legacy `Hotkey`;
-the first one present decides (1 = Alt+Shift, 2 = Ctrl+Shift, 4 = grave accent, 3 or anything else = none). If none is
-present Windows defaults to Alt+Shift. With fewer than two installed layouts (`GetKeyboardLayoutList`) the value is
-`""`, since nothing can be switched. Non-Windows: `""`. Mapping: `bridge/layoutswitch.go`.
+`SettingsDTO.os_layout_switch` (`settings.get`): a list of the active Windows input-switching gestures, each one of
+`"alt+shift" | "ctrl+shift" | "grave"`, in the order language then layout, without duplicates. **Absent (omitted) means
+none**, which is also what a non-Windows build returns; the field is `omitempty`. It names gestures that can disturb a
+Ctrl+Shift or Alt+Shift chord. Read from `HKCU\Keyboard Layout\Toggle`: `Language Hotkey` (input language) and
+`Layout Hotkey` (layout within a language) are read independently and both can be active; the legacy `Hotkey` is read
+only when both are absent. Values: 1 = Alt+Shift, 2 = Ctrl+Shift, 4 = grave accent, 3 or anything else = none (one
+value being 3 never masks the other). If no value is present Windows defaults to Alt+Shift. With fewer than two
+installed layouts (`GetKeyboardLayoutList`) the list is empty. Residual: the mapping is not validated on real Windows
+10/11 installs. Mapping: `bridge/layoutswitch.go`.

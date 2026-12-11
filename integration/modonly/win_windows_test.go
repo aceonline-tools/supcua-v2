@@ -8,81 +8,96 @@ import (
 	"time"
 )
 
-// TestModOnlyWinExperiment is an experiment, not a gate: it never fails on its outcome. It injects
-// chords containing Win with the chord hook live and detects whether the Windows shell took the
-// foreground (Start menu, search, ...). A positive control (a bare Win tap) shows whether the
-// detection can see the Start menu on this runner. Read the WINEXP lines in the log.
+// TestModOnlyWinExperiment is an experiment, not a gate: it never fails on its outcome (only on a
+// broken harness: SendInput refused, receiver without focus). It injects chords containing Win with
+// the chord hook live (not swallowing) and watches whether the Windows shell takes the foreground
+// (Start menu, search, ...), sampling the foreground window repeatedly over each probe. A positive
+// control, a bare LWin tap, shows whether this runner can see the Start menu at all. Read the WINEXP
+// lines; the final one is safe, unsafe or inconclusive:
+//
+//	safe          the control was detected AND every probe delivered its chord AND no shell UI was seen
+//	unsafe        shell UI was seen in at least one probe
+//	inconclusive  anything else (control not detected, a probe did not deliver, or focus was lost)
 func TestModOnlyWinExperiment(t *testing.T) {
 	g := newRig(t)
+	g.registerControl()
 	g.chord("lwin+lshift", "lwin", "lshift")
 	g.chord("lctrl+lwin", "lctrl", "lwin")
 
-	recover := func() {
-		sendKeys(dn(vkEsc), up(vkEsc))
+	recover := func() bool {
+		sendKeys(nil, dn(vkEsc), up(vkEsc))
 		time.Sleep(300 * time.Millisecond)
+		return g.rcv.tryForeground()
+	}
+	// probe injects seq and samples the foreground every 50 ms for 1 s.
+	probe := func(seq ...keyEv) (opened bool, seen string) {
 		if !g.rcv.tryForeground() {
-			t.Log("WINEXP note: receiver could not regain foreground")
+			t.Fatal("receiver could not take the foreground before a probe")
 		}
-	}
-	probe := func(seq ...keyEv) (opened bool, class, exe string) {
-		_, c0, e0 := foregroundInfo()
-		sendKeys(seq...)
-		time.Sleep(900 * time.Millisecond)
-		hwnd, c1, e1 := foregroundInfo()
-		opened = hwnd != g.rcv.hwnd || c1 != c0 || e1 != e0
-		return opened, c1, e1
+		sendKeys(t, seq...)
+		seenSet := map[string]bool{}
+		for i := 0; i < 20; i++ {
+			hwnd, c, e := foregroundInfo()
+			if hwnd != g.rcv.hwnd {
+				opened = true
+				seenSet[c+"/"+e] = true
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
+		var list []string
+		for k := range seenSet {
+			list = append(list, k)
+		}
+		return opened, strings.Join(list, ",")
 	}
 
-	controlOpened, cc, ce := probe(dn(vkLWin), up(vkLWin))
-	t.Logf("WINEXP control=bare-LWin-tap shellUI=%s fg=%s/%s", yn(controlOpened), cc, ce)
-	recover()
+	controlOpened, cseen := probe(dn(vkLWin), up(vkLWin))
+	t.Logf("WINEXP control=bare-LWin-tap shellUI=%s fg=%q", yn(controlOpened), cseen)
+	regained := recover()
 
-	type run struct {
-		name       string
-		pressWin   string
-		releaseWin string
-		seq        []keyEv
-	}
-	var runs []run
+	anyOpened, allDelivered := false, true
 	for _, c := range []struct {
 		name string
-		a, b uint16
-		winA bool
-	}{
-		{"LWin+LShift", vkLWin, vkLShift, true},
-		{"LCtrl+LWin", vkLCtrl, vkLWin, false},
-	} {
+		win  uint16
+		oth  uint16
+	}{{"lwin+lshift", vkLWin, vkLShift}, {"lctrl+lwin", vkLWin, vkLCtrl}} {
 		for _, pressWinFirst := range []bool{true, false} {
 			for _, releaseWinFirst := range []bool{true, false} {
-				win, other := c.b, c.a
-				if c.winA {
-					win, other = c.a, c.b
-				}
-				first, second := other, win
+				first, second := c.oth, c.win
 				if pressWinFirst {
-					first, second = win, other
+					first, second = c.win, c.oth
 				}
-				rel1, rel2 := other, win
+				rel1, rel2 := c.oth, c.win
 				if releaseWinFirst {
-					rel1, rel2 = win, other
+					rel1, rel2 = c.win, c.oth
 				}
-				r := run{name: c.name, pressWin: map[bool]string{true: "win-first", false: "win-last"}[pressWinFirst],
-					releaseWin: map[bool]string{true: "win-first", false: "win-last"}[releaseWinFirst]}
-				r.seq = []keyEv{dn(first), dn(second), up(rel1), up(rel2)}
-				runs = append(runs, r)
+				before := g.count(c.name)
+				opened, seen := probe(dn(first), dn(second), up(rel1), up(rel2))
+				delivered := g.count(c.name) - before
+				anyOpened = anyOpened || opened
+				allDelivered = allDelivered && delivered == 1
+				t.Logf("WINEXP combo=%s press=%s release=%s delivered=%d shellUI=%s fg=%q",
+					c.name, order(pressWinFirst), order(releaseWinFirst), delivered, yn(opened), seen)
+				regained = recover() && regained
 			}
 		}
 	}
-	anyOpened := false
-	for _, r := range runs {
-		opened, c, e := probe(r.seq...)
-		anyOpened = anyOpened || opened
-		t.Logf("WINEXP combo=%s press=%s release=%s shellUI=%s fg=%s/%s chordFired=%d",
-			r.name, r.pressWin, r.releaseWin, yn(opened), c, e, g.count(strings.ToLower(r.name)))
-		recover()
+	verdict := "inconclusive"
+	switch {
+	case anyOpened:
+		verdict = "unsafe"
+	case controlOpened && allDelivered && regained:
+		verdict = "safe"
 	}
-	t.Logf("WINEXP VERDICT control=%s anyComboOpenedShellUI=%s safe_to_enable_win_chords=%s",
-		yn(controlOpened), yn(anyOpened), yn(controlOpened && !anyOpened))
+	t.Logf("WINEXP VERDICT %s (control=%s allProbesDelivered=%s anyShellUI=%s focusAlwaysRegained=%s)",
+		verdict, yn(controlOpened), yn(allDelivered), yn(anyOpened), yn(regained))
+}
+
+func order(winFirst bool) string {
+	if winFirst {
+		return "win-first"
+	}
+	return "win-last"
 }
 
 func yn(b bool) string {

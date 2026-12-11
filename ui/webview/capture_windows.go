@@ -108,19 +108,19 @@ func notifyCapture(on bool) {
 	}
 }
 
-func startObservedCapture(isActive func() bool, onKey func(KeyEvent) bool, emitAlt bool) (stop func(), err error) {
+func startObservedCapture(isActive func() bool, onKey func(KeyEvent) bool, emitAlt bool) (func(), error) {
 	if activeKeySession.Load() != nil {
 		return nil, ErrCaptureActive
 	}
 	notifyCapture(true)
-	stop, err = startKeyCapture(isActive, onKey, emitAlt)
+	inner, err := startKeyCapture(isActive, onKey, emitAlt)
 	if err != nil {
 		notifyCapture(false)
 		return nil, err
 	}
 	var once sync.Once
 	return func() {
-		stop()
+		inner()
 		once.Do(func() { notifyCapture(false) })
 	}, nil
 }

@@ -237,7 +237,7 @@ func TestChordInvalidateAndResetRecovery(t *testing.T) {
 
 func TestChordInjectedAsPhysical(t *testing.T) {
 	det := NewChordDetector()
-	det.InjectedAsPhysical = true
+	det.injectedAsPhysical = true
 	det.Add(1, hk("", "lctrl", "lshift"))
 	ev := func(vk uint32, down bool) []int { return det.Feed(ChordEvent{VK: vk, Down: down, Injected: true}) }
 	ev(vLCtrl, true)

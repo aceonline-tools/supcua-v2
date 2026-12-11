@@ -2,4 +2,4 @@
 
 package bridge
 
-func osLayoutSwitch() string { return "" }
+func osLayoutSwitch() []string { return nil }
