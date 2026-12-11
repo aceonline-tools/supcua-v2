@@ -37,12 +37,12 @@ export interface HotkeyFailure {
   kind: 'script' | 'app';
   scriptId?: string;
   name?: string;
-  field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey' | SettingsHotkeyField;
+  field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey' | 'chord_hook' | SettingsHotkeyField;
   hotkey: Hotkey | null;
   display: string;
   code: 'HOTKEY_REGISTER_FAILED' | 'HOTKEY_CONFLICT';
-  /** "overlap": registered, but one gesture also fires `also` (modifier-only hotkeys already on disk). Absent for an OS refusal. */
-  reason?: 'overlap';
+  /** "chord_hook_unavailable": field is "chord_hook", the keyboard hook for modifier-only hotkeys is down. "overlap": registered, but one gesture also fires `also` (modifier-only hotkeys already on disk). Absent for an OS refusal. */
+  reason?: 'overlap' | 'chord_hook_unavailable';
   also?: HotkeyRef;
 }
 

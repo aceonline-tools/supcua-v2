@@ -3189,5 +3189,17 @@
  "settings.hotkeyScriptOverlapFull": {
   "en": "That hotkey overlaps the {field} hotkey “{hotkey}” of script “{name}”: one press would fire both. Change that script first. The previous hotkey is kept.",
   "vi": "Hotkey này chồng lấn với hotkey {field} “{hotkey}” của kịch bản “{name}”: một lần bấm sẽ kích hoạt cả hai. Hãy đổi hotkey của kịch bản đó trước. Hotkey cũ được giữ nguyên."
+ },
+ "main.hotkeyChordHookDown": {
+  "en": "Modifier-only hotkeys are paused: the keyboard hook is unavailable; retrying.",
+  "vi": "Hotkey chỉ gồm phím bổ trợ đang tạm dừng: không dùng được hook bàn phím; đang thử lại.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyNotAllowed": {
+  "en": "Can't use this",
+  "vi": "Không dùng được",
+  "tight": true
  }
 }

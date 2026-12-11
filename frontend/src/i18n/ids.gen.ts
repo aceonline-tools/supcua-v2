@@ -317,6 +317,7 @@ export interface MsgParams {
   'main.globalToggle': {};
   'main.hotkeyAlsoApp': { field: string | number; hotkey: string | number };
   'main.hotkeyAlsoScript': { field: string | number; hotkey: string | number; name: string | number };
+  'main.hotkeyChordHookDown': {};
   'main.hotkeyFailApp': { field: string | number; hotkey: string | number };
   'main.hotkeyFailMore': { n: number };
   'main.hotkeyFailScript': { field: string | number; hotkey: string | number; name: string | number };
@@ -386,6 +387,7 @@ export interface MsgParams {
   'settings.hotkeyInUseOsFull': {};
   'settings.hotkeyInvalid': {};
   'settings.hotkeyInvalidFull': {};
+  'settings.hotkeyNotAllowed': {};
   'settings.hotkeyRecording': {};
   'settings.hotkeyRecordingCombo': {};
   'settings.hotkeyRestoreFailed': {};

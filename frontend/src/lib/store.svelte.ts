@@ -529,7 +529,7 @@ export class AppStore {
       await this.loadSettings().catch(() => {});
       if (e instanceof ApiError && e.code === 'INVALID_SETTING') {
         const field = e.body.field;
-        const other = e.body.reason ? undefined : this.appOverlap(field, patch);
+        const other = e.body.reason ? undefined : this.appOverlap(patch);
         if (other) return { ok: false, field, code: 'HOTKEY_CONFLICT', conflict: { name: '', field: other.field, hotkey: other.display, app: true } };
         return { ok: false, field, code: e.code, reason: e.body.reason };
       }
@@ -545,13 +545,17 @@ export class AppStore {
   }
 
   /** Settings validation reports a fixed-vs-fixed overlap as a bare INVALID_SETTING; name the app hotkey it overlaps (equal hotkeys stay generic). */
-  private appOverlap(field: string | undefined, patch: SettingsPatch): { field: string; display: string } | null {
-    const value = (patch as Record<string, unknown>)[field ?? ''];
-    const mine = typeof value === 'string' ? parseHotkey(value) : null;
-    if (!mine || !this.settings) return null;
-    for (const f of ['global_hotkey', 'overlay_hotkey', 'capture_hotkey'] as const) {
-      const theirs = f === field ? null : parseHotkey(this.settings[f]);
-      if (theirs && overlapsOnly(mine, theirs)) return { field: f, display: this.settings[f] };
+  private appOverlap(patch: SettingsPatch): { field: string; display: string } | null {
+    if (!this.settings) return null;
+    const fields = ['global_hotkey', 'overlay_hotkey', 'capture_hotkey'] as const;
+    const patched = fields.filter((f) => typeof patch[f] === 'string');
+    for (const mine of patched) {
+      const a = parseHotkey(patch[mine]!);
+      for (const f of fields) {
+        const eff = patch[f] ?? this.settings[f];
+        const b = f === mine ? null : parseHotkey(eff);
+        if (a && b && overlapsOnly(a, b)) return { field: f, display: eff };
+      }
     }
     return null;
   }

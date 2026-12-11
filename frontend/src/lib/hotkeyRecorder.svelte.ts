@@ -106,7 +106,7 @@ export class HotkeyRecorder {
           : { short: 'settings.hotkeyScriptConflict', full: 'settings.hotkeyScriptConflictFull', params };
       } else if (res.code === 'INVALID_SETTING' && reasonMsg(res.reason)) {
         const id = reasonMsg(res.reason)!;
-        this.error = { short: id, full: id, detail: true };
+        this.error = { short: 'settings.hotkeyNotAllowed', full: id, detail: true };
       } else {
         this.error = res.code === 'BUSY' ? MSGS.inProgress : res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
       }

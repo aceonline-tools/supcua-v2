@@ -74,6 +74,7 @@ export function seedFromQuery(search: string): MockSeed {
     { kind: 'script', scriptId: 's4', name: 'Collect loot', field: 'toggle_hotkey', hotkey: { modifiers: ['lctrl', 'lshift'], key: '' }, display: 'lctrl + lshift', code: 'HOTKEY_CONFLICT', reason: 'overlap', also: { kind: 'app', field: 'global_hotkey', display: 'ctrl + shift' } },
     { kind: 'app', field: 'global_hotkey', hotkey: { modifiers: ['ctrl', 'shift'], key: '' }, display: 'ctrl + shift', code: 'HOTKEY_CONFLICT', reason: 'overlap', also: { kind: 'script', scriptId: 's4', name: 'Collect loot', field: 'toggle_hotkey', display: 'lctrl + lshift' } },
   ];
+  if (q.get('failures') === 'chord_hook') seed.state.hotkey_failures = [{ kind: 'app', field: 'chord_hook', hotkey: null, display: '', code: 'HOTKEY_REGISTER_FAILED', reason: 'chord_hook_unavailable' }];
   const pr = q.get('procs');
   if (pr === 'empty') seed.processes = { rows: [], truncated: false };
   else if (pr === 'error') seed.processes = 'error';
@@ -559,8 +560,10 @@ export class MockBackend implements Transport {
             if (reason) throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k, reason });
           } else if (!/^((Ctrl|Alt|Shift|Win) \+ )*[A-Za-z0-9;=,./`\[\]\\'-]+$/.test(v) || (v.length > 1 && !/^(F\d{1,2}|[LR](Ctrl|Shift|Alt)|Esc|Space|Enter|Tab|[A-Za-z]+)$/.test(v.split(' + ').pop() ?? '')))
             throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
-          const clash = hk.find((o) => { const a = parseHotkey(patch[o] ?? st.settings[o]), b = parseHotkey(v); return o !== k && !!a && !!b && hotkeysConflict(a, b); });
-          if (clash) throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
+          // bridge/settings.go: pairs in fixed order over the effective values; the later field of the pair is reported
+          const eff = hk.map((o) => parseHotkey(patch[o] ?? st.settings[o]));
+          const later = hk.find((_, j) => eff[j] && eff.slice(0, j).some((p) => p && hotkeysConflict(p, eff[j]!)));
+          if (later) throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: later });
           const mine = parseHotkey(v);
           const clash2 = st.scripts.flatMap((x) => { const b = this.body(x.id); return this.active(b).map((f) => ({ x, f, h: b[f] })); }).find((e) => e.h && !!mine && hotkeysConflict(mine, e.h));
           if (clash2) throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'Hotkey conflict', field: k, conflicts: [{ scriptId: clash2.x.id, name: clash2.x.name, field: clash2.f, hotkey: clash2.h! }] });

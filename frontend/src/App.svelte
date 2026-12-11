@@ -25,11 +25,11 @@
   let hideFail = $state(false);
   let failSeq = $state(0);
   const FAIL_SHOWN = 3;
-  const failLabel = (f: { field: (typeof failures)[number]['field'] }) => t(({ toggle_hotkey: 'editor.saveToggleHotkey', start_hotkey: 'editor.saveStartHotkey', stop_hotkey: 'editor.saveStopHotkey', global_hotkey: 'settings.globalHotkey', overlay_hotkey: 'settings.overlayHotkey', capture_hotkey: 'settings.captureHotkey' } as const)[f.field]);
+  const failLabel = (f: { field: (typeof failures)[number]['field'] }) => t(({ toggle_hotkey: 'editor.saveToggleHotkey', start_hotkey: 'editor.saveStartHotkey', stop_hotkey: 'editor.saveStopHotkey', global_hotkey: 'settings.globalHotkey', overlay_hotkey: 'settings.overlayHotkey', capture_hotkey: 'settings.captureHotkey', chord_hook: 'settings.hotkeyNotAllowed' } as const)[f.field]);
   const alsoText = (a: NonNullable<(typeof failures)[number]['also']>) => a.kind === 'script'
     ? t('main.hotkeyAlsoScript', { name: a.name ?? '', field: failLabel(a), hotkey: a.display })
     : t('main.hotkeyAlsoApp', { field: failLabel(a), hotkey: a.display });
-  const failText = (f: (typeof failures)[number]) => f.reason === 'overlap' && f.also
+  const failText = (f: (typeof failures)[number]) => f.field === 'chord_hook' ? t('main.hotkeyChordHookDown') : f.reason === 'overlap' && f.also
     ? (f.kind === 'script' ? t('main.hotkeyOverlapScript', { name: f.name ?? '', field: failLabel(f), hotkey: f.display, other: alsoText(f.also) }) : t('main.hotkeyOverlapApp', { field: failLabel(f), hotkey: f.display, other: alsoText(f.also) }))
     : f.kind === 'script'
     ? t('main.hotkeyFailScript', { name: f.name ?? '', field: failLabel(f), hotkey: f.display })

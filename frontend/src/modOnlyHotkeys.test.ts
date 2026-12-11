@@ -118,6 +118,8 @@ describe('Settings recorder with chords', () => {
     await mountSettings();
     await hold('global_hotkey', ['ControlLeft', 'MetaLeft']);
     expect(q('error-global_hotkey')!.textContent).toBe("Win can't be part of a modifier-only hotkey");
+    expect(host.querySelectorAll('[role="alert"]')).toHaveLength(1);
+    expect(host.querySelector('.hk-rec-err')!.textContent).toBe("Can't use this");
     expect(store.settings?.global_hotkey).toBe('rctrl');
   });
   it('names the overlapping fixed hotkey when two app hotkeys overlap', async () => {
@@ -126,6 +128,23 @@ describe('Settings recorder with chords', () => {
     await hold('capture_hotkey', ['ShiftLeft']);
     expect(host.textContent).toContain('Overlaps Overlay hotkey');
     expect(q('error-capture_hotkey')!.textContent).toContain('overlaps the Overlay hotkey “lctrl + lshift”');
+  });
+  it('names the overlap whichever field Go reports: the earlier field recorded last', async () => {
+    await mountSettings();
+    await hold('capture_hotkey', ['ShiftLeft']);
+    expect(store.settings?.capture_hotkey).toBe('lshift');
+    await hold('global_hotkey', ['ControlLeft', 'ShiftLeft']);
+    expect(mock.calls.filter((c) => c.method === 'settings.update').at(-1)).toBeTruthy();
+    expect(q('error-global_hotkey')!.textContent).toContain('overlaps the Capture hotkey “lshift”');
+    expect(host.textContent).toContain('Overlaps Capture hotkey');
+    expect(store.settings?.global_hotkey).toBe('rctrl');
+  });
+  it('mock reports the later field of an overlapping pair, like bridge/settings.go', async () => {
+    await mountSettings();
+    await store.updateSettings({ capture_hotkey: 'lshift' });
+    const r = await store.updateSettings({ global_hotkey: 'lctrl + lshift' });
+    expect(r).toMatchObject({ ok: false, code: 'HOTKEY_CONFLICT', conflict: { field: 'capture_hotkey', hotkey: 'lshift', app: true } });
+    await expect(mock.call('settings.update', { patch: { global_hotkey: 'lctrl + lshift' } })).rejects.toMatchObject({ body: { field: 'capture_hotkey' } });
   });
   for (const [reason, text] of [
     ['modifier_only_win_disabled', "Win can't be part of a modifier-only hotkey"],
@@ -211,6 +230,25 @@ describe('overlap banner', () => {
     expect(t).toContain('Global hotkey ctrl + shift also fires script “Collect loot” Toggle hotkey lctrl + lshift.');
     expect(t).toContain('Overlay hotkey win + o is in use by another app');
     expect(t).not.toContain('Collect loot”: Toggle hotkey lctrl + lshift is in use');
+  });
+});
+
+describe('chord hook failure banner', () => {
+  it('renders the paused message in en and vi, not "in use"', async () => {
+    vi.useFakeTimers();
+    const host = document.createElement('div'); document.body.replaceChildren(host);
+    const store = new AppStore(createClient(new MockBackend(defaultSeed())));
+    const init = store.init();
+    const cmp = mount(App, { target: host, props: { store, copy: async () => {} } });
+    await vi.advanceTimersByTimeAsync(60_000); await init;
+    store.state = { ...store.state!, hotkey_failures: [{ kind: 'app', field: 'chord_hook', hotkey: null, display: '', code: 'HOTKEY_REGISTER_FAILED', reason: 'chord_hook_unavailable' }] as never };
+    flushSync();
+    const el = () => host.querySelector('[data-testid="hotkey-failures"]')!.textContent!;
+    expect(el()).toContain('Modifier-only hotkeys are paused: the keyboard hook is unavailable; retrying.');
+    expect(el()).not.toContain('in use by another app');
+    i18n.set('vi'); flushSync();
+    expect(el()).toContain('tạm dừng');
+    unmount(cmp); vi.useRealTimers();
   });
 });
 

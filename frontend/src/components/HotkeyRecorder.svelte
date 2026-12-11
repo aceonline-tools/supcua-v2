@@ -35,7 +35,7 @@
   </div>
   <div class="ctl hk-rec hk-set">
     <span class="hk-rec-value kc-badge" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
-      role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? msg(rec.error.full) : undefined}>
+      role={rec.error && !rec.error.detail ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? msg(rec.error.full) : undefined}>
       {#if rec.recording}<span class="accent">{t('settings.hotkeyRecordingCombo')}</span>
       {:else if rec.error}<span class="err hk-rec-err">{msg(rec.error.short)}</span>
       {:else}<Keycaps fit strokes={strokesOfLabel(value, t('common.none'))} placeholder={t('common.notSet')} />{/if}
