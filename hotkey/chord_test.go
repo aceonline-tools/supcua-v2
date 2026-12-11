@@ -125,7 +125,13 @@ func TestChordDetector(t *testing.T) {
 		{"3 mods cancels 2 (shift released first)", map[int]model.Hotkey{1: cs}, nil, -1, []step{d(vLCtrl), d(vLShift), d(vLAlt), u(vLShift), u(vLAlt), u(vLCtrl)}},
 		{"3rd modifier first then others: no instant equals", map[int]model.Hotkey{1: cs}, nil, -1, []step{d(vLAlt), d(vLCtrl), d(vLShift), u(vLAlt), u(vLCtrl), u(vLShift)}},
 		{"partial release and re-press fires once", map[int]model.Hotkey{1: cs}, nil, -1, []step{d(vLCtrl), d(vLShift), u(vLShift), d(vLShift), u(vLShift), u(vLCtrl, 1), d(vLCtrl), u(vLCtrl)}},
-		{"pre-held key at start", map[int]model.Hotkey{1: cs}, []uint32{vA}, -1, []step{d(vLCtrl), d(vLShift), u(vLShift), u(vLCtrl), u(vA), d(vLCtrl), d(vLShift), u(vLShift), u(vLCtrl, 1)}},
+		{"pre-held key at start is not fresh", map[int]model.Hotkey{1: cs}, []uint32{vA}, -1, []step{d(vLCtrl), d(vLShift), u(vLShift), u(vLCtrl, 1), u(vA)}},
+		{"release-first exact: generic, ctrl release order 1", map[int]model.Hotkey{1: gcs}, nil, -1, []step{d(vLCtrl), d(vRCtrl), d(vLShift), u(vRCtrl), u(vLShift), u(vLCtrl, 1)}},
+		{"release-first exact: generic, ctrl release order 2", map[int]model.Hotkey{1: gcs}, nil, -1, []step{d(vLCtrl), d(vRCtrl), d(vLShift), u(vLCtrl), u(vLShift), u(vRCtrl, 1)}},
+		{"both ctrl sides then shift is exact the moment shift goes down", map[int]model.Hotkey{1: gcs}, nil, -1, []step{d(vLCtrl), d(vRCtrl), d(vLShift), u(vLShift), u(vRCtrl), u(vLCtrl, 1)}},
+		{"three-family generic reached via both sides", map[int]model.Hotkey{1: hk("", "ctrl", "alt", "shift")}, nil, -1, []step{d(vLCtrl), d(vRCtrl), d(vLAlt), d(vLShift), u(vRCtrl), u(vLAlt), u(vLShift), u(vLCtrl, 1)}},
+		{"killed by an outside modifier stays dead when the set later matches on release", map[int]model.Hotkey{1: gcs}, nil, -1, []step{d(vLCtrl), d(vLAlt), d(vLShift), u(vLAlt), u(vLShift), u(vLCtrl)}},
+		{"killed sided binding stays dead after the other side is released", map[int]model.Hotkey{1: cs}, nil, -1, []step{d(vLCtrl), d(vRCtrl), d(vLShift), u(vRCtrl), u(vLShift), u(vLCtrl)}},
 		{"pre-held modifier at start", map[int]model.Hotkey{1: cs}, []uint32{vLCtrl}, -1, []step{d(vLShift), u(vLShift), u(vLCtrl), d(vLCtrl), d(vLShift), u(vLCtrl), u(vLShift, 1)}},
 		{"invalidation mid-gesture", map[int]model.Hotkey{1: cs}, nil, 2, []step{d(vLCtrl), d(vLShift), u(vLShift), u(vLCtrl), d(vLCtrl), d(vLShift), u(vLShift), u(vLCtrl, 1)}},
 		{"injected modifier does not arm", map[int]model.Hotkey{1: cs}, nil, -1, []step{inj(d(vLCtrl)), inj(d(vLShift)), inj(u(vLShift)), inj(u(vLCtrl))}},
@@ -169,6 +175,63 @@ func TestChordDetector(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestChordInvalidateAndResetRecovery(t *testing.T) {
+	tap := func(det *ChordDetector) []int {
+		det.Feed(ChordEvent{VK: vLCtrl, Down: true})
+		det.Feed(ChordEvent{VK: vLShift, Down: true})
+		det.Feed(ChordEvent{VK: vLShift})
+		return det.Feed(ChordEvent{VK: vLCtrl})
+	}
+	mk := func() *ChordDetector {
+		det := NewChordDetector()
+		det.Add(1, hk("", "lctrl", "lshift"))
+		return det
+	}
+	det := mk()
+	det.Feed(ChordEvent{VK: vA, Down: true})
+	det.Invalidate()
+	det.Reset([]uint32{vA})
+	if got := tap(det); !reflect.DeepEqual(got, []int{1}) {
+		t.Fatalf("W held across Invalidate+Reset: %v", got)
+	}
+	// repeats and the release of the seeded key never cancel
+	det.Feed(ChordEvent{VK: vLCtrl, Down: true})
+	det.Feed(ChordEvent{VK: vA, Down: true})
+	det.Feed(ChordEvent{VK: vLShift, Down: true})
+	det.Feed(ChordEvent{VK: vA})
+	det.Feed(ChordEvent{VK: vLShift})
+	if got := det.Feed(ChordEvent{VK: vLCtrl}); !reflect.DeepEqual(got, []int{1}) {
+		t.Fatalf("seeded key repeat/release: %v", got)
+	}
+
+	// a lost W key-up corrected by a snapshot without W: a fresh W down cancels
+	det = mk()
+	det.Feed(ChordEvent{VK: vA, Down: true})
+	det.Invalidate()
+	det.Reset(nil)
+	det.Feed(ChordEvent{VK: vLCtrl, Down: true})
+	det.Feed(ChordEvent{VK: vLShift, Down: true})
+	det.Feed(ChordEvent{VK: vA, Down: true})
+	det.Feed(ChordEvent{VK: vLShift})
+	if got := det.Feed(ChordEvent{VK: vLCtrl}); len(got) != 0 {
+		t.Fatalf("fresh W after a corrected snapshot must cancel: %v", got)
+	}
+
+	// Invalidate mid-gesture: nothing fires until the modifiers are back to neutral, W still held
+	det = mk()
+	det.Feed(ChordEvent{VK: vA, Down: true})
+	det.Feed(ChordEvent{VK: vLCtrl, Down: true})
+	det.Feed(ChordEvent{VK: vLShift, Down: true})
+	det.Invalidate()
+	det.Feed(ChordEvent{VK: vLShift})
+	if got := det.Feed(ChordEvent{VK: vLCtrl}); len(got) != 0 {
+		t.Fatalf("invalidated gesture fired: %v", got)
+	}
+	if got := tap(det); !reflect.DeepEqual(got, []int{1}) {
+		t.Fatalf("next gesture with W still held: %v", got)
 	}
 }
 

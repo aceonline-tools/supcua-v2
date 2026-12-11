@@ -67,10 +67,19 @@ at that final release, iff all hold:
    and pressed again during the gesture, is fresh and cancels. The detector tracks held non-modifier
    keys continuously, also while neutral; `Reset(held)` seeds them;
 4. no invalidation (`Invalidate`: event loss, lock/capture transition, mute/suspend, hook restart).
-   After one, or after `Reset(held)` with keys down, nothing fires until a fresh neutral.
+   After one, or after `Reset(held)` with modifiers down, nothing fires until the **modifiers** are
+   back to neutral; held non-modifier keys do not delay recovery.
 
-After `Invalidate` or `Reset`, the detector is Dirty until every key (modifier or not) is up, so a
-key held at that moment delays the next valid gesture until it is released.
+Exact match: a generic binding member matches any non-empty set of held sides of its family, so
+LCtrl+RCtrl+LShift equals generic `ctrl+shift` the moment LShift goes down; a sided member matches
+only that side held alone (the other side is an outside modifier and kills it). The match is also
+re-evaluated after each modifier release while the gesture is still running; `hit` is sticky and the
+binding fires only on the final release, and only if it was never killed.
+
+Recovery: `Invalidate` keeps the last known held non-modifier set. **M2 must call `Reset(snapshot)`
+right after every `Invalidate`**, with a one-time key-state scan; Reset replaces the held set. Keys
+in the snapshot are pre-held (not fresh): their repeats and release are ignored. Dirty ends when the
+modifiers are neutral; a lost key-up is corrected by the snapshot.
 
 Partial release + re-press stays one gesture. Auto-repeats are ignored. Both sides of one family held
 (LCtrl+RCtrl+LShift): a generic `ctrl+shift` stays alive (and fired if it matched earlier); a sided

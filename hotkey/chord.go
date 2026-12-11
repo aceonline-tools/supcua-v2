@@ -275,15 +275,18 @@ func (d *ChordDetector) Remove(id int) {
 }
 
 // Invalidate marks the stream untrustworthy (event loss/overflow, lock or capture transition,
-// mute/suspend change, hook restart): nothing fires until a fresh neutral.
+// mute/suspend change, hook restart): nothing fires until the modifiers are back to neutral. The
+// held non-modifier set is kept as last known; M2 calls Reset(snapshot) right after, which replaces it.
 func (d *ChordDetector) Invalidate() {
 	d.mu.Lock()
 	d.dirtyLocked()
+	d.clearIfNeutralLocked()
 	d.mu.Unlock()
 }
 
-// Reset reseeds the state from the keys really down now (startup, hook restart). Anything held
-// means "not neutral" until everything is up.
+// Reset reseeds the state from the keys really down now (startup, or after Invalidate). Modifiers
+// held mean "not neutral" until they are all up. Non-modifier keys in the snapshot are pre-held, not
+// fresh: they never cancel a gesture (their repeats and release are ignored).
 func (d *ChordDetector) Reset(heldVKs []uint32) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -307,7 +310,7 @@ func (d *ChordDetector) dirtyLocked() {
 }
 
 func (d *ChordDetector) neutralLocked() bool {
-	return len(d.mods) == 0 && len(d.keys) == 0 && d.mouse == 0
+	return len(d.mods) == 0
 }
 
 func (d *ChordDetector) clearIfNeutralLocked() {
@@ -404,25 +407,33 @@ func (d *ChordDetector) modDownLocked(vk uint32, m ChordMod) {
 	}
 }
 
+// exactLocked: the held modifiers equal the binding's set. A generic binding member matches any
+// non-empty set of held sides of its family (LCtrl+RCtrl counts as "ctrl" held); a sided member
+// matches only that side held alone. Every held family must be a member of the binding.
 func (d *ChordDetector) exactLocked(b *chordBinding) bool {
 	var held [numFamilies][]byte
+	families := 0
 	for vk := range d.mods {
 		m := chordVKs[vk]
+		if len(held[m.Fam]) == 0 {
+			families++
+		}
 		held[m.Fam] = append(held[m.Fam], m.Side)
 	}
-	for f := range held {
-		if len(held[f]) > 1 {
-			return false
-		}
+	if families != len(b.mods) {
+		return false
 	}
-	n := 0
 	for _, bm := range b.mods {
-		if len(held[bm.Fam]) != 1 || !sideCompat(bm.Side, held[bm.Fam][0]) {
+		if len(held[bm.Fam]) == 0 {
 			return false
 		}
-		n++
+		for _, side := range held[bm.Fam] {
+			if !sideCompat(bm.Side, side) {
+				return false
+			}
+		}
 	}
-	return n == len(d.mods)
+	return true
 }
 
 func (d *ChordDetector) modUpLocked(vk uint32) []int {
@@ -431,6 +442,11 @@ func (d *ChordDetector) modUpLocked(vk uint32) []int {
 	}
 	delete(d.mods, vk)
 	if len(d.mods) > 0 {
+		for _, b := range d.bindings {
+			if b.alive && d.exactLocked(b) {
+				b.hit = true // an exact match first reached on a release; hit stays sticky
+			}
+		}
 		return nil
 	}
 	var fired []int
