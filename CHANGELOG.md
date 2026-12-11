@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.17.0...v1.17.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **settings:** tidy hotkey rows — helper and advisory text under the label, combo hint only when empty ([#105](https://github.com/aceonline-tools/supcua-v2/issues/105)) ([ea8c0cf](https://github.com/aceonline-tools/supcua-v2/commit/ea8c0cf07c7d8c50ca403d616745ff3f57a9c86b))
+
 ## [1.17.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.16.1...v1.17.0) (2026-12-11)
 
 
