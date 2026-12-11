@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"errors"
 	"log"
 	"math"
 	"os"
@@ -231,26 +232,27 @@ func (b *Bridge) settingsUpdate(p struct {
 			undo[i]()
 		}
 	}
+	var fixedTx HotkeyTx
 	if len(rebinds) > 0 {
 		if b.d.Host == nil {
 			return nil, newErr(CodeHotkeyRegisterFail)
 		}
-		if batch, ok := b.d.Host.(BatchRebinder); ok {
-			news, olds := map[string]model.Hotkey{}, map[string]model.Hotkey{}
+		if fr, ok := b.d.Host.(FixedReserver); ok {
+			news := map[string]model.Hotkey{}
 			for _, i := range rebinds {
-				news[hotkeys[i].kind], olds[hotkeys[i].kind] = *hotkeys[i].dst, hotkeys[i].old
+				news[hotkeys[i].kind] = *hotkeys[i].dst
 				immediate = append(immediate, hotkeys[i].field)
 			}
-			if err := batch.RebindHotkeys(news); err != nil {
+			tx, err := fr.ReserveFixed(news)
+			if err != nil {
 				log.Printf("bridge: rebind failed: %v", err)
-				return nil, failCode(CodeHotkeyRegisterFail)
-			}
-			undo = append(undo, func() {
-				if err := batch.RebindHotkeys(olds); err != nil {
-					log.Printf("bridge: restoring the hotkeys failed: %v", err)
-					restoreFailed = true
+				if errors.Is(err, ErrHotkeyBusy) {
+					return nil, newErr(CodeBusy)
 				}
-			})
+				return nil, newErr(CodeHotkeyRegisterFail)
+			}
+			fixedTx = tx
+			undo = append(undo, tx.Abort)
 		} else {
 			for _, i := range rebinds {
 				h := hotkeys[i]
@@ -285,6 +287,9 @@ func (b *Bridge) settingsUpdate(p struct {
 		log.Printf("bridge: persist settings failed: %v", err)
 		rollback()
 		return nil, failCode(CodeSaveFailed)
+	}
+	if fixedTx != nil {
+		fixedTx.Commit() // persisted: publish the new fixed hotkeys and release the old combos
 	}
 	b.refreshOverlay(true)
 	ev := settingsChangedEvent{Fields: append(append([]string{}, immediate...), restart...)}

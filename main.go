@@ -466,22 +466,13 @@ func main() {
 			br.SetHotkeyFailures(list)
 		}
 	})
+	router := newHotkeyRouter(hotkeyManager, appController, hotkeyFails.set)
 	if policy.RegisterHotkeys {
-		scriptHotkeys = newScriptHotkeySet(
-			appController.IsGlobalActive,
-			nil,
-			hotkeyManager.Unregister,
-		)
-		scriptHotkeys.reg = hotkeyManager
-		scriptHotkeys.plan = func(scripts []model.Script) map[string]reg {
-			return planScriptBindings(appController, hotkeyManager, scripts, scriptHotkeys.scriptByID)
-		}
-		scriptHotkeys.report = func(list []bridge.HotkeyFailure) { hotkeyFails.set("script", list) }
+		scriptHotkeys = newScriptHotkeySet(appController.IsGlobalActive, router)
 		scriptHotkeys.Defer() // registered off the UI thread by startup, after the pump runs
 		hotkeySet = scriptHotkeys
 	}
-	fixed := newFixedHotkeys(hotkeyManager, policy.RegisterHotkeys)
-	fixed.fails = hotkeyFails
+	fixed := newFixedHotkeysOn(router, policy.RegisterHotkeys)
 
 	var tray *ui.TrayIcon
 	overlayCtl := &ui.OverlayController{Controller: appController, Config: configService}
@@ -638,7 +629,7 @@ func main() {
 	}
 	host.OnExit = quitApp
 	host.Rebind = fixed.rebind
-	host.RebindAll = fixed.rebindAll
+	host.Reserve = fixed.reserve
 
 	br = bridge.New(bridge.Deps{
 		OnLanguageChanged: func() {

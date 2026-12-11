@@ -14,6 +14,9 @@ type KeyEvent struct {
 	// PreHeld: the key was already down when the capture session began (its key-down never went
 	// through the hook), so its release and auto-repeats belong to the OS, not to the capture.
 	PreHeld bool
+	// Gen identifies the tracker generation (bumped whenever the tracker resets or reseeds, e.g. on
+	// focus loss). Per-press bookkeeping from an older generation no longer applies.
+	Gen uint64
 }
 
 const (
@@ -121,6 +124,7 @@ func (m *ModState) Held() Held {
 type keyTracker struct {
 	mods     ModState
 	pre      map[uint32]bool
+	gen      uint64
 	needSeed bool
 	emitAlt  bool // also deliver Alt key events (still swallowed); off for the editor's captures
 }
@@ -132,6 +136,7 @@ func newKeyTracker(probe func(vk uint32) bool) *keyTracker {
 }
 
 func (t *keyTracker) seed(probe func(vk uint32) bool) {
+	t.gen++
 	t.mods.Seed(probe)
 	t.pre = map[uint32]bool{}
 	for _, vk := range seedVKs {
@@ -154,6 +159,7 @@ func (t *keyTracker) process(vk uint32, wParam uintptr, active bool, probe func(
 	if !active {
 		t.mods.Reset()
 		t.pre = nil
+		t.gen++
 		t.needSeed = true
 		return hookResult{}
 	}
@@ -178,6 +184,6 @@ func (t *keyTracker) process(vk uint32, wParam uintptr, active bool, probe func(
 		delete(t.pre, vk)
 	}
 	return hookResult{SwallowAlt: isAlt, Emit: true, Event: KeyEvent{
-		VK: vk, Down: down, Ctrl: async(0x11), Shift: async(0x10), Alt: async(0x12), Held: t.mods.Held(), PreHeld: pre,
+		VK: vk, Down: down, Ctrl: async(0x11), Shift: async(0x10), Alt: async(0x12), Held: t.mods.Held(), PreHeld: pre, Gen: t.gen,
 	}}
 }

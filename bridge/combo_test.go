@@ -20,12 +20,16 @@ func (t fakeTx) Abort()  { t.p.aborts++ }
 type reserverHotkeys struct {
 	fakeHotkeys
 	busy            map[string]bool
+	err             error
 	reserved        [][]model.Script
 	commits, aborts int
 }
 
 func (p *reserverHotkeys) Reserve(next []model.Script) (HotkeyTx, error) {
 	p.reserved = append(p.reserved, next)
+	if p.err != nil {
+		return nil, p.err
+	}
 	for _, s := range next {
 		for _, f := range activeHotkeyFields(s) {
 			if f.hotkey != nil && s.Enabled && p.busy[DisplayHotkey(*f.hotkey)] {
@@ -208,45 +212,76 @@ func TestHotkeyFailuresAreInState(t *testing.T) {
 	}
 }
 
-type batchHost struct {
+type reserveHost struct {
 	*fakeHost
-	batches []map[string]model.Hotkey
-	fail    bool
+	reserved []map[string]model.Hotkey
+	err      error
+	tx       *countTx
 }
 
-func (h *batchHost) RebindHotkeys(c map[string]model.Hotkey) error {
-	h.batches = append(h.batches, c)
-	if h.fail && len(h.batches) == 1 {
-		return errors.New("refused")
+type countTx struct{ commits, aborts int }
+
+func (t *countTx) Commit() { t.commits++ }
+func (t *countTx) Abort()  { t.aborts++ }
+
+func (h *reserveHost) ReserveFixed(c map[string]model.Hotkey) (HotkeyTx, error) {
+	h.reserved = append(h.reserved, c)
+	if h.err != nil {
+		return nil, h.err
 	}
-	return nil
+	h.tx = &countTx{}
+	return h.tx, nil
 }
 
-func TestSettingsSwapOfTwoFixedHotkeysIsOneBatch(t *testing.T) {
+func TestSettingsSwapOfTwoFixedHotkeysIsOneReservationCommittedAfterPersist(t *testing.T) {
 	r, _ := comboRig(t)
-	bh := &batchHost{fakeHost: r.host}
-	r.b.d.Host = bh
+	h := &reserveHost{fakeHost: r.host}
+	r.b.d.Host = h
 	cfg := r.cfg.Get()
 	patch := `{"patch":{"global_hotkey":"` + DisplayHotkey(cfg.OverlayHotkey) + `","overlay_hotkey":"` + DisplayHotkey(cfg.GlobalHotkey) + `"}}`
 	if _, err := r.call(t, "settings.update", patch); err != nil {
 		t.Fatal(err)
 	}
-	if len(bh.batches) != 1 || len(bh.batches[0]) != 2 || len(r.host.rebinds) != 0 {
-		t.Fatalf("batches %+v single rebinds %v", bh.batches, r.host.rebinds)
+	if len(h.reserved) != 1 || len(h.reserved[0]) != 2 || len(r.host.rebinds) != 0 || h.tx.commits != 1 || h.tx.aborts != 0 {
+		t.Fatalf("reserved %+v rebinds %v tx %+v", h.reserved, r.host.rebinds, h.tx)
 	}
-	got := r.cfg.Get()
-	if got.GlobalHotkey.Key != "o" || got.OverlayHotkey.Key != "rctrl" {
+	if got := r.cfg.Get(); got.GlobalHotkey.Key != "o" || got.OverlayHotkey.Key != "rctrl" {
 		t.Fatalf("persisted %+v %+v", got.GlobalHotkey, got.OverlayHotkey)
 	}
 }
 
-func TestSettingsBatchFailureRollsBackAndPersistsNothing(t *testing.T) {
+func TestSettingsPersistFailureAbortsTheReservationAndKeepsTheOldValues(t *testing.T) {
 	r, _ := comboRig(t)
-	bh := &batchHost{fakeHost: r.host, fail: true}
-	r.b.d.Host = bh
-	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + f9","overlay_hotkey":"ctrl + f10"}}`)
-	wantCode(t, err, CodeHotkeyRegisterFail)
-	if r.cfg.Get().GlobalHotkey.Key != "rctrl" || r.cfg.Get().OverlayHotkey.Key != "o" {
+	h := &reserveHost{fakeHost: r.host}
+	r.b.d.Host = h
+	r.per.fail = true
+	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + f9"}}`)
+	wantCode(t, err, CodeSaveFailed)
+	if h.tx == nil || h.tx.aborts != 1 || h.tx.commits != 0 {
+		t.Fatalf("tx %+v", h.tx)
+	}
+	if r.cfg.Get().GlobalHotkey.Key != "rctrl" {
 		t.Fatal("persisted value changed")
+	}
+}
+
+func TestSettingsRefusalAndBusyAreStructured(t *testing.T) {
+	r, _ := comboRig(t)
+	h := &reserveHost{fakeHost: r.host, err: &ReserveError{Field: "global_hotkey", Err: errors.New("taken")}}
+	r.b.d.Host = h
+	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + f9"}}`)
+	wantCode(t, err, CodeHotkeyRegisterFail)
+	h.err = ErrHotkeyBusy
+	_, err = r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + f9"}}`)
+	wantCode(t, err, CodeBusy)
+}
+
+func TestScriptSaveWhileAnotherReservationIsOpenIsBusy(t *testing.T) {
+	r, p := comboRig(t, script("a", "A", "", true))
+	p.err = ErrHotkeyBusy
+	sc := withHotkeys(script("a", "A", "", true), "toggle", hkp("f9", "alt"), nil, nil)
+	wantCode(t, saveScript(t, r, sc, false), CodeBusy)
+	if len(r.store.queued) != 0 {
+		t.Fatal("nothing may be persisted")
 	}
 }

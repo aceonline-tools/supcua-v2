@@ -133,3 +133,22 @@ func TestWinReleaseIsSwallowedOnlyWhenItsPressWas(t *testing.T) {
 		}
 	}
 }
+
+// A focus loss resets the tracker: a Win press swallowed before it must not make the release of a
+// Win that was released and pressed again outside the capture get swallowed.
+func TestWinGateForgetsPressesAcrossAFocusReset(t *testing.T) {
+	for name, mk := range map[string]func(*hkSink) func(webview.KeyEvent) bool{
+		"settings": func(s *hkSink) func(webview.KeyEvent) bool { return settingsHotkeyHandler(s, comboName) },
+		"script":   func(s *hkSink) func(webview.KeyEvent) bool { return hotkeyCaptureHandler(s, comboName, isMod) },
+	} {
+		seq := []webview.RawKey{
+			d(lwin),                                 // swallowed press
+			{Blur: true, HeldAfter: []uint32{lwin}}, // focus lost; the user released and pressed Win elsewhere
+			u(lwin),                                 // release after refocus: it belongs to the OS
+		}
+		got := webview.ReplayKeys(true, nil, seq, mk(&hkSink{}))
+		if !got[0] || got[2] {
+			t.Errorf("%s: press swallowed %v, post-reset release swallowed %v (want true, false)", name, got[0], got[2])
+		}
+	}
+}

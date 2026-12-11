@@ -31,8 +31,8 @@ type Host struct {
 	OnUpdateReady func(d updater.Downloaded)
 	// Rebind re-registers a fixed hotkey (global/overlay) and restores the previous one on failure.
 	Rebind func(kind string, hk model.Hotkey) error
-	// RebindAll applies several fixed-hotkey changes as one all-or-nothing batch.
-	RebindAll func(changes map[string]model.Hotkey) error
+	// Reserve stages fixed-hotkey changes as a transaction (bridge.FixedReserver).
+	Reserve func(changes map[string]model.Hotkey) (bridge.HotkeyTx, error)
 
 	// Offers is the update offer shared with the bridge and the startup check.
 	Offers *updater.OfferStore
@@ -63,12 +63,12 @@ func (h *Host) BootInfo() bridge.BootState {
 	return bridge.BootState{Mode: h.Mode, Version: h.Version, Macs: macs, RuntimeVersion: h.RuntimeVersion, Elevated: h.Elevated}
 }
 
-// RebindHotkeys implements bridge.BatchRebinder.
-func (h *Host) RebindHotkeys(changes map[string]model.Hotkey) error {
-	if h.RebindAll == nil {
-		return errors.New("hotkey rebinding unavailable")
+// ReserveFixed implements bridge.FixedReserver.
+func (h *Host) ReserveFixed(changes map[string]model.Hotkey) (bridge.HotkeyTx, error) {
+	if h.Reserve == nil {
+		return nil, errors.New("hotkey rebinding unavailable")
 	}
-	return h.RebindAll(changes)
+	return h.Reserve(changes)
 }
 
 func (h *Host) RebindHotkey(kind string, hk model.Hotkey) error {

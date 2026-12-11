@@ -416,6 +416,9 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		if err != nil {
 			var re *ReserveError
 			log.Printf("bridge: hotkey reservation refused: %v", err)
+			if errors.Is(err, ErrHotkeyBusy) {
+				return fail(newErr(CodeBusy))
+			}
 			e := newErr(CodeHotkeyRegisterFail)
 			if errors.As(err, &re) && re.ScriptID == script.ID {
 				e.Field = re.Field

@@ -4,6 +4,10 @@ package webview
 type RawKey struct {
 	VK   uint32
 	Down bool
+	// Blur marks a focus loss instead of a key: the capture goes inactive (VK/Down are ignored)
+	// and HeldAfter is what is physically held when it becomes active again.
+	Blur      bool
+	HeldAfter []uint32
 }
 
 // ReplayKeys feeds raw key messages through the same tracker the WH_KEYBOARD_LL hook uses
@@ -21,6 +25,14 @@ func ReplayKeys(emitAlt bool, held []uint32, seq []RawKey, onKey func(KeyEvent) 
 	t.emitAlt = emitAlt
 	out := make([]bool, len(seq))
 	for i, k := range seq {
+		if k.Blur {
+			t.process(0, 0, false, probe, none)
+			isHeld = map[uint32]bool{}
+			for _, vk := range k.HeldAfter {
+				isHeld[vk] = true
+			}
+			continue
+		}
 		msg := uintptr(wmKeyUp)
 		if k.Down {
 			msg = wmKeyDown

@@ -22,7 +22,9 @@ Storage is unchanged: `{"modifiers": [...], "key": "..."}`. Legacy records (miss
 - Disabled scripts still reserve their hotkeys for conflict checks (existing policy); they are never registered with the OS.
 - A binding that was already configured and merely failed at startup does not block later saves; it is retried and stays in `hotkey_failures`.
 - With global hotkeys inactive nothing is registered, so save-time OS refusals cannot be detected; they surface in `hotkey_failures` on reactivation.
-- `settings.update` with several fixed hotkeys (e.g. swapping two) is applied as one all-or-nothing batch.
+- All hotkey changes (script saves and `settings.update`) go through one transaction: new combos are registered first, the change is persisted while the old registrations are still held, then the old combos are released. Moving or swapping combos between owners never touches the OS. A failure at any step leaves the full previous state live and persisted.
+- Only one hotkey transaction can be open: a second `editor.save`/`settings.update` meanwhile fails with `BUSY` (retry).
+- Best-effort: another application grabbing a combo within the milliseconds of a save window is reported in `hotkey_failures`, not prevented.
 - Win key events: capture swallows a Win key-up only if it swallowed the matching key-down; a Win already held when capture began is left to the OS.
 
 ## Startup / reactivation failures

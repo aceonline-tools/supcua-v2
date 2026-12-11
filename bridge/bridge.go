@@ -73,6 +73,9 @@ type HotkeyTx interface {
 	Abort()  // release the reservation; the previous registrations stay live
 }
 
+// ErrHotkeyBusy is returned by Reserve while another reservation is open.
+var ErrHotkeyBusy = errors.New("another hotkey change is in progress")
+
 // ReserveError says which script field's hotkey the OS refused.
 type ReserveError struct {
 	ScriptID string
@@ -119,11 +122,11 @@ type Overlay interface {
 	ApplyStyle(style model.OverlayStyle, x, y int) (int, int, error)
 }
 
-// BatchRebinder is optionally implemented by a Host: RebindHotkeys applies several fixed-hotkey
-// changes as one all-or-nothing batch (a swap of two hotkeys needs it), keeping the full previous
-// set live on failure.
-type BatchRebinder interface {
-	RebindHotkeys(changes map[string]model.Hotkey) error
+// FixedReserver is optionally implemented by a Host: ReserveFixed stages new fixed hotkeys (several
+// at once, a swap included) as a HotkeyTx. Settings persists, then Commits; any failure Aborts and
+// the previous hotkeys stay registered and desired.
+type FixedReserver interface {
+	ReserveFixed(changes map[string]model.Hotkey) (HotkeyTx, error)
 }
 
 // Hotkey kinds accepted by Host.RebindHotkey.
