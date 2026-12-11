@@ -11,7 +11,7 @@ let host: HTMLElement;
 let cmp: ReturnType<typeof mount> | undefined;
 
 const settle = async () => { for (let i = 0; i < 8; i++) { await new Promise((r) => setTimeout(r, 0)); flushSync(); } };
-const row = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`)!.closest('.field-wrap') as HTMLElement;
+const row = (label: string) => host.querySelector<HTMLElement>(`[aria-label="${label}"]`)!.closest('.setting-row') as HTMLElement;
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label="Capture ${label}"]`)!;
 const value = (label: string) => row(label).querySelector('.hk-rec-value')!.querySelector('[data-keycaps]')?.getAttribute('data-keycaps') ?? row(label).querySelector('.hk-rec-value')!.textContent!.replace(/\s+/g, ' ').trim();
 const key = (type: 'keydown' | 'keyup', code: string, k = code, init: KeyboardEventInit = {}) =>

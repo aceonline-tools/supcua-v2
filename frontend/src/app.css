@@ -282,6 +282,11 @@ button.switch:has(>.icon){display:block}
 .hk-more{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:18px;min-height:18px;padding:0;border:0;border-radius:3px;background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;box-shadow:-6px 0 6px var(--surface)}
 .kc-pop{position:fixed;z-index:90;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);white-space:nowrap}
 .hk-cellbox{position:relative;display:block;min-width:0}
-.hk-hint{margin:4px 0 0;font-size:11px;line-height:14px;max-width:300px;text-align:right}
-.hk-advisory{color:var(--warn,var(--accent))}
+.hk-rec-text{flex:1 1 0;min-width:120px}
+.hk-rec{flex:0 1 auto;min-width:0;max-width:calc(100% - 120px - var(--gap))}
+.hk-rec-value{flex:0 1 auto;min-width:0}
+.hk-rec-btn{flex:none}
+.setting-row p.hk-hint{font-size:11px;line-height:14px;margin-top:2px}
+.setting-row p.hk-advisory{display:flex;gap:4px;align-items:flex-start;font-size:11px;line-height:14px;margin-top:2px;color:var(--warn,var(--accent))}
+.hk-advisory .icon{flex:none;margin-top:1px}
 .hk-fail{display:block}
