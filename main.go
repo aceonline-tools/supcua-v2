@@ -469,15 +469,14 @@ func main() {
 	if policy.RegisterHotkeys {
 		scriptHotkeys = newScriptHotkeySet(
 			appController.IsGlobalActive,
-			func(scripts []model.Script) []int {
-				ids, failures := registerScriptHotkeysReport(appController, hotkeyManager, scripts)
-				hotkeyFails.set("script", failures)
-				return ids
-			},
+			nil,
 			hotkeyManager.Unregister,
 		)
-		scriptHotkeys.probe = probeHotkey(hotkeyManager)
-		scriptHotkeys.cleared = func() { hotkeyFails.set("script", nil) }
+		scriptHotkeys.reg = hotkeyManager
+		scriptHotkeys.plan = func(scripts []model.Script) map[string]reg {
+			return planScriptBindings(appController, hotkeyManager, scripts, scriptHotkeys.scriptByID)
+		}
+		scriptHotkeys.report = func(list []bridge.HotkeyFailure) { hotkeyFails.set("script", list) }
 		scriptHotkeys.Defer() // registered off the UI thread by startup, after the pump runs
 		hotkeySet = scriptHotkeys
 	}
@@ -639,6 +638,7 @@ func main() {
 	}
 	host.OnExit = quitApp
 	host.Rebind = fixed.rebind
+	host.RebindAll = fixed.rebindAll
 
 	br = bridge.New(bridge.Deps{
 		OnLanguageChanged: func() {

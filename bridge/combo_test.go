@@ -9,23 +9,36 @@ import (
 	"github.com/yanmad27/supcua-v2/model"
 )
 
-type proberHotkeys struct {
+type fakeTx struct {
+	p *reserverHotkeys
+}
+
+func (t fakeTx) Commit() { t.p.commits++ }
+func (t fakeTx) Abort()  { t.p.aborts++ }
+
+// reserverHotkeys is a HotkeySet whose Reserve refuses combos listed in busy.
+type reserverHotkeys struct {
 	fakeHotkeys
-	busy   map[string]bool
-	probed []string
+	busy            map[string]bool
+	reserved        [][]model.Script
+	commits, aborts int
 }
 
-func (p *proberHotkeys) Probe(hk model.Hotkey) error {
-	p.probed = append(p.probed, DisplayHotkey(hk))
-	if p.busy[DisplayHotkey(hk)] {
-		return errors.New("held by another app")
+func (p *reserverHotkeys) Reserve(next []model.Script) (HotkeyTx, error) {
+	p.reserved = append(p.reserved, next)
+	for _, s := range next {
+		for _, f := range activeHotkeyFields(s) {
+			if f.hotkey != nil && s.Enabled && p.busy[DisplayHotkey(*f.hotkey)] {
+				return nil, &ReserveError{ScriptID: s.ID, Field: f.name, Err: errors.New("held by another app")}
+			}
+		}
 	}
-	return nil
+	return fakeTx{p}, nil
 }
 
-func comboRig(t *testing.T, sc ...model.Script) (*rig, *proberHotkeys) {
+func comboRig(t *testing.T, sc ...model.Script) (*rig, *reserverHotkeys) {
 	r := newRig(t, sc...)
-	p := &proberHotkeys{busy: map[string]bool{}}
+	p := &reserverHotkeys{busy: map[string]bool{}}
 	r.b.d.Hotkeys = p
 	return r, p
 }
@@ -136,30 +149,36 @@ func TestScriptVsOtherScriptNormalizedEqual(t *testing.T) {
 	}
 }
 
-func TestOSHeldComboRejectsSaveAndKeepsPreviousValue(t *testing.T) {
+func TestOSRefusalRejectsSaveBeforePersistAndKeepsPreviousValue(t *testing.T) {
 	old := withHotkeys(script("a", "A", "", true), "toggle", hkp("f8", "ctrl"), nil, nil)
 	r, p := comboRig(t, old)
 	p.busy["win + f9"] = true
 	next := withHotkeys(script("a", "A", "", true), "toggle", hkp("f9", "win"), nil, nil)
-	wantCode(t, saveScript(t, r, next, false), CodeHotkeyRegisterFail)
-	got := r.b.scripts[0]
-	if got.ToggleHotkey == nil || got.ToggleHotkey.Key != "f8" {
+	e := wantCode(t, saveScript(t, r, next, false), CodeHotkeyRegisterFail)
+	if e.Field != "toggle_hotkey" {
+		t.Fatalf("field %q", e.Field)
+	}
+	if got := r.b.scripts[0]; got.ToggleHotkey == nil || got.ToggleHotkey.Key != "f8" {
 		t.Fatalf("previous binding lost: %+v", got.ToggleHotkey)
 	}
-	if len(r.store.queued) != 0 {
-		t.Fatalf("nothing may be persisted on a failed replacement")
+	if len(r.store.queued) != 0 || p.commits != 0 || len(p.lists) != 0 {
+		t.Fatalf("nothing may be persisted or synced: queued %d commits %d syncs %d", len(r.store.queued), p.commits, len(p.lists))
 	}
 }
 
-func TestProbeSkipsCombosTheAppAlreadyHolds(t *testing.T) {
-	old := withHotkeys(script("a", "A", "", true), "toggle", hkp("f8", "ctrl"), nil, nil)
-	r, p := comboRig(t, old)
-	p.busy["ctrl + f8"] = true // held by us, so the OS would refuse a second registration
-	if err := saveScript(t, r, old, false); err != nil {
-		t.Fatalf("re-saving an unchanged binding must not probe it: %v", err)
+func TestReservationCommitsAfterPersistAndAbortsWhenPersistFails(t *testing.T) {
+	r, p := comboRig(t, script("a", "A", "", true))
+	ok := withHotkeys(script("a", "A", "", true), "toggle", hkp("f9", "alt"), nil, nil)
+	if err := saveScript(t, r, ok, false); err != nil || p.commits != 1 || p.aborts != 0 {
+		t.Fatalf("err %v commits %d aborts %d", err, p.commits, p.aborts)
 	}
-	if len(p.probed) != 0 {
-		t.Fatalf("probed %v", p.probed)
+	r.store.failIDs = map[string]bool{"a": true}
+	again := withHotkeys(script("a", "A", "", true), "toggle", hkp("f10", "alt"), nil, nil)
+	if err := saveScript(t, r, again, false); err == nil {
+		t.Fatal("a failed disk write must fail the save")
+	}
+	if p.commits != 1 || p.aborts != 1 {
+		t.Fatalf("a failed persist must release the reservation: commits %d aborts %d", p.commits, p.aborts)
 	}
 }
 
@@ -186,5 +205,48 @@ func TestHotkeyFailuresAreInState(t *testing.T) {
 	r.b.SetHotkeyFailures(nil)
 	if len(r.b.currentState().HotkeyFailures) != 0 {
 		t.Fatal("not cleared")
+	}
+}
+
+type batchHost struct {
+	*fakeHost
+	batches []map[string]model.Hotkey
+	fail    bool
+}
+
+func (h *batchHost) RebindHotkeys(c map[string]model.Hotkey) error {
+	h.batches = append(h.batches, c)
+	if h.fail && len(h.batches) == 1 {
+		return errors.New("refused")
+	}
+	return nil
+}
+
+func TestSettingsSwapOfTwoFixedHotkeysIsOneBatch(t *testing.T) {
+	r, _ := comboRig(t)
+	bh := &batchHost{fakeHost: r.host}
+	r.b.d.Host = bh
+	cfg := r.cfg.Get()
+	patch := `{"patch":{"global_hotkey":"` + DisplayHotkey(cfg.OverlayHotkey) + `","overlay_hotkey":"` + DisplayHotkey(cfg.GlobalHotkey) + `"}}`
+	if _, err := r.call(t, "settings.update", patch); err != nil {
+		t.Fatal(err)
+	}
+	if len(bh.batches) != 1 || len(bh.batches[0]) != 2 || len(r.host.rebinds) != 0 {
+		t.Fatalf("batches %+v single rebinds %v", bh.batches, r.host.rebinds)
+	}
+	got := r.cfg.Get()
+	if got.GlobalHotkey.Key != "o" || got.OverlayHotkey.Key != "rctrl" {
+		t.Fatalf("persisted %+v %+v", got.GlobalHotkey, got.OverlayHotkey)
+	}
+}
+
+func TestSettingsBatchFailureRollsBackAndPersistsNothing(t *testing.T) {
+	r, _ := comboRig(t)
+	bh := &batchHost{fakeHost: r.host, fail: true}
+	r.b.d.Host = bh
+	_, err := r.call(t, "settings.update", `{"patch":{"global_hotkey":"ctrl + f9","overlay_hotkey":"ctrl + f10"}}`)
+	wantCode(t, err, CodeHotkeyRegisterFail)
+	if r.cfg.Get().GlobalHotkey.Key != "rctrl" || r.cfg.Get().OverlayHotkey.Key != "o" {
+		t.Fatal("persisted value changed")
 	}
 }

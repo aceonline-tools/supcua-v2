@@ -25,6 +25,30 @@ func keyMods(ctrl, shift, alt, win bool) []string {
 	return mods
 }
 
+// winGate decides Win key events for a capture: the Win key is never delivered to Windows while
+// recording (a tap would open Start), but a key-up is swallowed only if capture swallowed the
+// matching key-down. A Win already held when the capture began (PreHeld) is entirely the OS's:
+// its repeats and its release pass, so the OS never sees an unbalanced pair.
+type winGate map[uint32]bool
+
+func isWinVK(vk uint32) bool { return vk == 0x5B || vk == 0x5C }
+
+// swallow reports whether ev (a Win key event) must be swallowed.
+func (g winGate) swallow(ev webview.KeyEvent) bool {
+	if ev.Down {
+		if ev.PreHeld {
+			return false
+		}
+		g[ev.VK] = true
+		return true
+	}
+	if g[ev.VK] {
+		delete(g, ev.VK)
+		return true
+	}
+	return false
+}
+
 // comboMods is the modifier set of a captured combo in canonical order: the hook-tracked state
 // (the only one that sees Alt and Win, which the hook swallows) merged with the async flags.
 func comboMods(ev webview.KeyEvent) []string {
@@ -34,9 +58,10 @@ func comboMods(ev webview.KeyEvent) []string {
 // hotkeyCaptureHandler is the script editor's hotkey capture callback: a non-modifier, nameable key
 // down reports the combo with every held modifier (Win included); modifier events pass through.
 func hotkeyCaptureHandler(sink bridge.CaptureSink, name func(vk uint32) string, isModifier func(vk uint32) bool) func(webview.KeyEvent) bool {
+	gate := winGate{}
 	return func(ev webview.KeyEvent) bool {
-		if ev.VK == 0x5B || ev.VK == 0x5C { // swallow Win down so a Win+key capture never opens Start; the up passes
-			return ev.Down
+		if isWinVK(ev.VK) {
+			return gate.swallow(ev)
 		}
 		if !ev.Down || isModifier(ev.VK) {
 			return false
@@ -123,7 +148,11 @@ func (t *modTap) up(vk uint32, noneHeld bool) (name string, tapped bool) {
 // never swallowed (the hook swallows Alt itself); every other key is, so it never reaches the page.
 func settingsHotkeyHandler(sink bridge.CaptureSink, name func(vk uint32) string) func(webview.KeyEvent) bool {
 	tap := newModTap()
+	gate := winGate{}
 	return func(ev webview.KeyEvent) bool {
+		if isWinVK(ev.VK) {
+			return gate.swallow(ev)
+		}
 		if _, isMod := sidedModifierNames[ev.VK]; isMod || ev.VK == 0x10 || ev.VK == 0x11 || ev.VK == 0x12 {
 			if ev.Down {
 				tap.down(ev.VK, heldCategories(ev.Held))

@@ -48,11 +48,6 @@ var bareModifierVKCodes = map[uint32]bool{
 // read on the listener thread when the press was detected.
 type HotkeyCallback func(hotkeyID int, epoch uint64)
 
-type unregRequest struct {
-	id    int
-	reply chan error
-}
-
 // Manager handles global hotkey registration and dispatching on Windows.
 // All Win32 calls happen on a single locked OS thread.
 type Manager struct {
@@ -162,9 +157,7 @@ func (m *Manager) Register(hotkey model.Hotkey, callback HotkeyCallback) (int, e
 
 // Unregister sends an unregistration request to the listener goroutine.
 func (m *Manager) Unregister(hotkeyID int) error {
-	reply := make(chan error, 1)
-	m.unregisterCh <- unregRequest{id: hotkeyID, reply: reply}
-	return <-reply
+	return unregisterBounded(m.unregisterCh, hotkeyID, RegisterTimeout)
 }
 
 // UnregisterAll removes all registered hotkeys.

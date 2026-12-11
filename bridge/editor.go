@@ -2,6 +2,7 @@ package bridge
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"sort"
@@ -381,11 +382,6 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		e.Field = conflicts[0].ownField
 		return fail(e)
 	}
-	if !ignore {
-		if e := b.probeScriptHotkeys(script); e != nil {
-			return fail(e)
-		}
-	}
 	changed := []model.Script{script}
 	if len(conflicts) > 0 {
 		cleared := map[string]int{}
@@ -402,6 +398,36 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		for _, i := range cleared {
 			changed = append(changed, others[i])
 		}
+	}
+
+	var hkTx HotkeyTx
+	if res, ok := b.d.Hotkeys.(HotkeyReserver); ok && !ignore {
+		b.mu.Lock()
+		next := append([]model.Script(nil), b.scripts...)
+		b.mu.Unlock()
+		for _, c := range changed {
+			if i := indexOfScript(next, c.ID); i >= 0 {
+				next[i] = c
+			} else {
+				next = append(next, c)
+			}
+		}
+		tx, err := res.Reserve(next)
+		if err != nil {
+			var re *ReserveError
+			log.Printf("bridge: hotkey reservation refused: %v", err)
+			e := newErr(CodeHotkeyRegisterFail)
+			if errors.As(err, &re) && re.ScriptID == script.ID {
+				e.Field = re.Field
+			}
+			return fail(e)
+		}
+		hkTx = tx
+		defer func() {
+			if hkTx != nil {
+				hkTx.Abort() // not persisted: the previous bindings stay live
+			}
+		}()
 	}
 
 	b.at("commit")
@@ -466,6 +492,10 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		sess.publishLocked()
 	}
 	b.mu.Unlock()
+	if hkTx != nil {
+		hkTx.Commit() // persisted: release the replaced registrations
+		hkTx = nil
+	}
 	b.emit(EvScriptsChanged, revResult{rev})
 	return saveResult{Script: script, Rev: rev, SavedRev: o.rev}, nil
 }
@@ -733,47 +763,11 @@ func (b *Bridge) captureStop(p stopParam) (any, error) {
 	return empty{}, nil
 }
 
-// probeScriptHotkeys asks the OS whether each new active hotkey of an enabled script is free. A
-// hotkey already held by this app (any script's active field before this save, or a fixed hotkey)
-// is skipped: the OS would refuse it for the app's own registration. A refusal rejects the save,
-// before anything is committed, so the previous binding and persisted value stay.
-func (b *Bridge) probeScriptHotkeys(script model.Script) *Error {
-	prober, ok := b.d.Hotkeys.(HotkeyProber)
-	if !ok || !script.Enabled {
-		return nil
-	}
-	b.mu.Lock()
-	var held []model.Hotkey
-	for _, s := range b.scripts {
-		for _, f := range activeHotkeyFields(s) {
-			if f.hotkey != nil {
-				held = append(held, *f.hotkey)
-			}
+func indexOfScript(list []model.Script, id string) int {
+	for i := range list {
+		if list[i].ID == id {
+			return i
 		}
 	}
-	b.mu.Unlock()
-	for _, f := range b.appHotkeyFields() {
-		held = append(held, *f.hotkey)
-	}
-	for _, f := range activeHotkeyFields(script) {
-		if f.hotkey == nil || b.heldBy(held, *f.hotkey) {
-			continue
-		}
-		if err := prober.Probe(*f.hotkey); err != nil {
-			log.Printf("bridge: hotkey %s unavailable: %v", DisplayHotkey(*f.hotkey), err)
-			e := newErr(CodeHotkeyRegisterFail)
-			e.Field = f.name
-			return e
-		}
-	}
-	return nil
-}
-
-func (b *Bridge) heldBy(held []model.Hotkey, hk model.Hotkey) bool {
-	for _, h := range held {
-		if b.checker.HotkeysEqual(h, hk) {
-			return true
-		}
-	}
-	return false
+	return -1
 }

@@ -133,30 +133,69 @@ func (f *fixedHotkeys) count() int {
 }
 
 func (f *fixedHotkeys) rebind(kind string, hk model.Hotkey) error {
+	return f.rebindAll(map[string]model.Hotkey{kind: hk})
+}
+
+func (f *fixedHotkeys) boundFor(kind string) func(int) {
+	return func(id int) {
+		if pv := f.pv[kind]; pv != nil {
+			if b, ok := f.mgr.(previewBinder); ok {
+				b.SetPreview(id, *pv)
+			}
+		}
+	}
+}
+
+// rebindAll applies several fixed-hotkey changes as one batch (a swap of two hotkeys included):
+// every new combo is registered before the replaced ones are released, and on any refusal what
+// was registered is released again and every previous binding is live again, so the full old set
+// survives. Desired values change only on success.
+func (f *fixedHotkeys) rebindAll(changes map[string]model.Hotkey) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	cb := f.cb[kind]
-	if kind == bridge.HotkeyCapture || !f.on || cb == nil || f.pending || f.stopped {
-		f.cur[kind] = hk
-		return nil
+	live := map[string]reg{}
+	want := map[string]reg{}
+	applied := map[string]model.Hotkey{}
+	for kind, hk := range changes {
+		applied[kind] = hk
 	}
-	oldID := f.ids[kind]
-	if hk.Key != "" {
-		// Register the new binding first: a failure leaves the old OS registration untouched.
-		id, err := f.mgr.Register(hk, cb)
-		if err != nil {
-			return err
+	for _, kind := range f.order {
+		cb := f.cb[kind]
+		if kind == bridge.HotkeyCapture || !f.on || cb == nil || f.pending || f.stopped {
+			if hk, ok := applied[kind]; ok { // nothing registered for it: only the desired value moves
+				f.cur[kind] = hk
+				delete(applied, kind)
+			}
+			continue
 		}
-		f.ids[kind] = id
-	} else {
+		if id := f.ids[kind]; id != 0 {
+			live[kind] = reg{id: id, hk: f.cur[kind], cb: cb, bound: f.boundFor(kind), field: fixedFields[kind]}
+		}
+		hk := f.cur[kind]
+		if next, ok := applied[kind]; ok {
+			hk = next
+		}
+		if hk.Key != "" {
+			want[kind] = reg{hk: hk, cb: cb, bound: f.boundFor(kind), field: fixedFields[kind]}
+		}
+	}
+	tx, _, err := buildTx(f.mgr, live, want, func(kind string) bool { _, changed := applied[kind]; return changed })
+	if err != nil {
+		for kind, l := range live {
+			f.ids[kind] = l.id // early-released bindings were re-registered under new ids
+		}
+		return err
+	}
+	tx.Commit()
+	for kind := range live {
 		f.ids[kind] = 0
 	}
-	if oldID != 0 {
-		if err := f.mgr.Unregister(oldID); err != nil {
-			log.Printf("warning: could not release the old %s hotkey: %v", kind, err)
-		}
+	for kind, n := range tx.next {
+		f.ids[kind] = n.id
 	}
-	f.cur[kind] = hk
-	f.reportLocked(kind, false)
+	for kind, hk := range applied {
+		f.cur[kind] = hk
+		f.reportLocked(kind, tx.next[kind].id == 0 && hk.Key != "")
+	}
 	return nil
 }

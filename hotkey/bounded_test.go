@@ -107,3 +107,20 @@ func TestRegisterBoundedTimesOutWhenListenerNeverStarted(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 }
+
+func TestUnregisterBoundedReturnsWhenListenerIsStuck(t *testing.T) {
+	full := make(chan unregRequest) // nobody receives: the queue is stuck
+	start := time.Now()
+	if err := unregisterBounded(full, 1, 30*time.Millisecond); err != ErrRegisterTimeout || time.Since(start) > time.Second {
+		t.Fatalf("err %v after %v", err, time.Since(start))
+	}
+	taken := make(chan unregRequest, 1) // queued but never answered
+	if err := unregisterBounded(taken, 1, 30*time.Millisecond); err != ErrRegisterTimeout {
+		t.Fatalf("unanswered: %v", err)
+	}
+	ok := make(chan unregRequest, 1)
+	go func() { r := <-ok; r.reply <- nil }()
+	if err := unregisterBounded(ok, 1, time.Second); err != nil {
+		t.Fatalf("answered: %v", err)
+	}
+}

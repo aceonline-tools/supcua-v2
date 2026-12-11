@@ -14,9 +14,16 @@ Storage is unchanged: `{"modifiers": [...], "key": "..."}`. Legacy records (miss
 | `editor.save`: combo equals another script's active field | `HOTKEY_CONFLICT` | own field | `[{scriptId,name,field,hotkey}]` (kind absent); `overrideConflicts` may clear them |
 | two fields of the same script equal | `HOTKEY_CONFLICT` | the later own field | `[{kind:"self",scriptId,...}]`; override does not resolve it |
 | script field equals a fixed hotkey | `HOTKEY_CONFLICT` | own field | `[{kind:"app",field:"global_hotkey"\|"overlay_hotkey"\|"capture_hotkey",hotkey}]`; override does not resolve it |
-| `editor.save`: OS refuses the combo (another app / reserved by Windows), enabled scripts only | `HOTKEY_REGISTER_FAILED` | own field | none; nothing is persisted, previous binding stays |
+| `editor.save`: OS refuses a new or changed combo (another app / reserved by Windows) of an enabled script, incl. re-enabling a disabled one | `HOTKEY_REGISTER_FAILED` | own field | none; the new combos are really registered first, nothing is persisted, every previous binding stays live |
 | `settings.update`: fixed hotkey equals an active script hotkey | `HOTKEY_CONFLICT` | `global_hotkey`… | `[{scriptId,name,field,hotkey}]` |
 | `settings.update`: OS refuses / restore failed | `HOTKEY_REGISTER_FAILED` / `HOTKEY_RESTORE_FAILED` | – | previous binding and persisted value kept |
+
+## Notes
+- Disabled scripts still reserve their hotkeys for conflict checks (existing policy); they are never registered with the OS.
+- A binding that was already configured and merely failed at startup does not block later saves; it is retried and stays in `hotkey_failures`.
+- With global hotkeys inactive nothing is registered, so save-time OS refusals cannot be detected; they surface in `hotkey_failures` on reactivation.
+- `settings.update` with several fixed hotkeys (e.g. swapping two) is applied as one all-or-nothing batch.
+- Win key events: capture swallows a Win key-up only if it swallowed the matching key-down; a Win already held when capture began is left to the OS.
 
 ## Startup / reactivation failures
 `StateDTO.hotkey_failures?: [{kind:"script"|"app", scriptId?, name?, field, hotkey, display, code:"HOTKEY_REGISTER_FAILED"}]`

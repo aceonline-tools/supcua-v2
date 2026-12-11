@@ -99,10 +99,37 @@ func TestCaptureModifierHeldBeforeRecordingIsIncluded(t *testing.T) {
 	}
 }
 
-func TestScriptCaptureSwallowsWinDownOnly(t *testing.T) {
+func TestScriptCaptureSwallowsCapturedWinPair(t *testing.T) {
 	s := &hkSink{}
 	got := webview.ReplayKeys(false, nil, []webview.RawKey{d(lwin), d(vkF9), u(vkF9), u(lwin)}, hotkeyCaptureHandler(s, comboName, isMod))
-	if want := []bool{true, true, false, false}; !reflect.DeepEqual(got, want) {
+	if want := []bool{true, true, false, true}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("swallow %v want %v", got, want)
+	}
+}
+
+func TestWinReleaseIsSwallowedOnlyWhenItsPressWas(t *testing.T) {
+	for name, mk := range map[string]func(*hkSink) func(webview.KeyEvent) bool{
+		"settings": func(s *hkSink) func(webview.KeyEvent) bool { return settingsHotkeyHandler(s, comboName) },
+		"script":   func(s *hkSink) func(webview.KeyEvent) bool { return hotkeyCaptureHandler(s, comboName, isMod) },
+	} {
+		// Win pressed during capture: both its down and its up stay away from Windows.
+		got := webview.ReplayKeys(true, nil, []webview.RawKey{d(lwin), d(vkF9), u(vkF9), u(lwin)}, mk(&hkSink{}))
+		if !got[0] || !got[3] {
+			t.Errorf("%s: press/release of a captured Win must both be swallowed: %v", name, got)
+		}
+		// Win already held when capture began: its release reaches Windows (no stuck key).
+		s := &hkSink{}
+		got = webview.ReplayKeys(true, []uint32{lwin}, []webview.RawKey{d(lwin), d(vkF9), u(vkF9), u(lwin)}, mk(s))
+		if got[0] || got[3] {
+			t.Errorf("%s: pre-held Win must pass its repeat and release: %v", name, got)
+		}
+		if len(s.got) != 1 || !reflect.DeepEqual(s.got[0], hk("f9", "win")) {
+			t.Errorf("%s: pre-held Win still counts as a modifier: %+v", name, s.got)
+		}
+		// Right Win independent of the left one.
+		got = webview.ReplayKeys(true, []uint32{lwin}, []webview.RawKey{d(rwin), u(rwin), u(lwin)}, mk(&hkSink{}))
+		if !got[0] || !got[1] || got[2] {
+			t.Errorf("%s: sides are tracked separately: %v", name, got)
+		}
 	}
 }

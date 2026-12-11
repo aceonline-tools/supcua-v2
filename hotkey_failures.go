@@ -66,21 +66,9 @@ func (l *hotkeyFailureLog) set(source string, list []bridge.HotkeyFailure) {
 }
 
 func failuresEqual(a, b bridge.HotkeyFailure) bool {
-	return a.Kind == b.Kind && a.ScriptID == b.ScriptID && a.Field == b.Field && a.Display == b.Display && a.Code == b.Code
+	return a.Kind == b.Kind && a.ScriptID == b.ScriptID && a.Name == b.Name && a.Field == b.Field && a.Display == b.Display && a.Code == b.Code
 }
 
 func newFailure(kind, scriptID, name, field string, hk model.Hotkey) bridge.HotkeyFailure {
 	return bridge.HotkeyFailure{Kind: kind, ScriptID: scriptID, Name: name, Field: field, Hotkey: hk, Display: bridge.DisplayHotkey(hk), Code: bridge.CodeHotkeyRegisterFail}
-}
-
-// probeHotkey asks the OS whether hk is free by registering and releasing it at once, on the
-// listener thread through the normal Register/Unregister requests.
-func probeHotkey(reg hotkeyRegistry) func(model.Hotkey) error {
-	return func(hk model.Hotkey) error {
-		id, err := reg.Register(hk, func(int, uint64) {})
-		if err != nil {
-			return err
-		}
-		return reg.Unregister(id)
-	}
 }

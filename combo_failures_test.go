@@ -108,16 +108,3 @@ func TestFailedComboRebindKeepsPreviousBinding(t *testing.T) {
 		t.Fatalf("desired hotkey changed: %+v", f.cur[bridge.HotkeyOverlay])
 	}
 }
-
-func TestProbeHotkeyReleasesWhatItRegisters(t *testing.T) {
-	reg := &failingRegistry{fakeRegistry: newFakeRegistry(), failKey: "f9"}
-	if err := probeHotkey(reg)(combo("f8", "alt")); err != nil || len(reg.keys()) != 0 {
-		t.Fatalf("free probe: %v live %v", err, reg.keys())
-	}
-	if err := probeHotkey(reg)(combo("f9", "win")); err == nil {
-		t.Fatal("a refused combo must report an error")
-	}
-	if (&scriptHotkeySet{}).Probe(combo("f9")) != nil {
-		t.Fatal("without a probe every hotkey is free")
-	}
-}

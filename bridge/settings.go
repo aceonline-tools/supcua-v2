@@ -231,25 +231,44 @@ func (b *Bridge) settingsUpdate(p struct {
 			undo[i]()
 		}
 	}
-	for _, i := range rebinds {
-		h := hotkeys[i]
+	if len(rebinds) > 0 {
 		if b.d.Host == nil {
-			rollback()
 			return nil, newErr(CodeHotkeyRegisterFail)
 		}
-		if err := b.d.Host.RebindHotkey(h.kind, *h.dst); err != nil {
-			log.Printf("bridge: rebind %s failed: %v", h.kind, err)
-			rollback()
-			return nil, failCode(CodeHotkeyRegisterFail)
-		}
-		host, kind, old := b.d.Host, h.kind, h.old
-		undo = append(undo, func() {
-			if err := host.RebindHotkey(kind, old); err != nil {
-				log.Printf("bridge: restoring the %s hotkey failed: %v", kind, err)
-				restoreFailed = true
+		if batch, ok := b.d.Host.(BatchRebinder); ok {
+			news, olds := map[string]model.Hotkey{}, map[string]model.Hotkey{}
+			for _, i := range rebinds {
+				news[hotkeys[i].kind], olds[hotkeys[i].kind] = *hotkeys[i].dst, hotkeys[i].old
+				immediate = append(immediate, hotkeys[i].field)
 			}
-		})
-		immediate = append(immediate, h.field)
+			if err := batch.RebindHotkeys(news); err != nil {
+				log.Printf("bridge: rebind failed: %v", err)
+				return nil, failCode(CodeHotkeyRegisterFail)
+			}
+			undo = append(undo, func() {
+				if err := batch.RebindHotkeys(olds); err != nil {
+					log.Printf("bridge: restoring the hotkeys failed: %v", err)
+					restoreFailed = true
+				}
+			})
+		} else {
+			for _, i := range rebinds {
+				h := hotkeys[i]
+				if err := b.d.Host.RebindHotkey(h.kind, *h.dst); err != nil {
+					log.Printf("bridge: rebind %s failed: %v", h.kind, err)
+					rollback()
+					return nil, failCode(CodeHotkeyRegisterFail)
+				}
+				host, kind, old := b.d.Host, h.kind, h.old
+				undo = append(undo, func() {
+					if err := host.RebindHotkey(kind, old); err != nil {
+						log.Printf("bridge: restoring the %s hotkey failed: %v", kind, err)
+						restoreFailed = true
+					}
+				})
+				immediate = append(immediate, h.field)
+			}
+		}
 	}
 	if next.OverlayEnabled != cfg.OverlayEnabled {
 		if err := b.setOverlayEnabled(next.OverlayEnabled); err != nil {

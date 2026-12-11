@@ -83,3 +83,27 @@ func registerBounded(ch chan<- *regRequest, hk model.Hotkey, cb HotkeyCallback, 
 	<-req.done // state is reqDone: the listener closes it immediately after the CAS
 	return req.res.id, req.res.err
 }
+
+type unregRequest struct {
+	id    int
+	reply chan error
+}
+
+// unregisterBounded queues a release for the listener and returns within d in all cases (the
+// reply channel is buffered, so a late answer never blocks the listener).
+func unregisterBounded(ch chan<- unregRequest, id int, d time.Duration) error {
+	reply := make(chan error, 1)
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case ch <- unregRequest{id: id, reply: reply}:
+	case <-timer.C:
+		return ErrRegisterTimeout
+	}
+	select {
+	case err := <-reply:
+		return err
+	case <-timer.C:
+		return ErrRegisterTimeout
+	}
+}

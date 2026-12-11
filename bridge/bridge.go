@@ -67,10 +67,28 @@ type HotkeySet interface {
 	SetScripts(scripts []model.Script)
 }
 
-// HotkeyProber is optionally implemented by a HotkeySet that can ask the OS whether a hotkey is
-// free (registering and releasing it at once). Probe returns nil when it is free.
-type HotkeyProber interface {
-	Probe(hk model.Hotkey) error
+// HotkeyTx is an open hotkey reservation (see HotkeyReserver).
+type HotkeyTx interface {
+	Commit() // adopt the reservation and release the replaced registrations
+	Abort()  // release the reservation; the previous registrations stay live
+}
+
+// ReserveError says which script field's hotkey the OS refused.
+type ReserveError struct {
+	ScriptID string
+	Field    string
+	Err      error
+}
+
+func (e *ReserveError) Error() string { return "hotkey reservation refused: " + e.Err.Error() }
+func (e *ReserveError) Unwrap() error { return e.Err }
+
+// HotkeyReserver is optionally implemented by a HotkeySet. Reserve really registers the new or
+// changed hotkeys of the script list that is about to be saved, while the old registrations stay
+// live. On a refusal it returns a *ReserveError and nothing changed. The caller persists, then
+// Commits (or Aborts when persisting failed).
+type HotkeyReserver interface {
+	Reserve(next []model.Script) (HotkeyTx, error)
 }
 
 // HotkeyMute mutes and restores all registered hotkeys without unregistering them.
@@ -99,6 +117,13 @@ type Overlay interface {
 	SetDraggable(draggable bool)
 	// ApplyStyle applies the style live and returns the effective (screen-clamped) position.
 	ApplyStyle(style model.OverlayStyle, x, y int) (int, int, error)
+}
+
+// BatchRebinder is optionally implemented by a Host: RebindHotkeys applies several fixed-hotkey
+// changes as one all-or-nothing batch (a swap of two hotkeys needs it), keeping the full previous
+// set live on failure.
+type BatchRebinder interface {
+	RebindHotkeys(changes map[string]model.Hotkey) error
 }
 
 // Hotkey kinds accepted by Host.RebindHotkey.
