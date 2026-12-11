@@ -40,7 +40,18 @@ export interface HotkeyFailure {
   field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey' | SettingsHotkeyField;
   hotkey: Hotkey | null;
   display: string;
-  code: 'HOTKEY_REGISTER_FAILED';
+  code: 'HOTKEY_REGISTER_FAILED' | 'HOTKEY_CONFLICT';
+  /** "overlap": registered, but one gesture also fires `also` (modifier-only hotkeys already on disk). Absent for an OS refusal. */
+  reason?: 'overlap';
+  also?: HotkeyRef;
+}
+
+export interface HotkeyRef {
+  kind: 'script' | 'app';
+  scriptId?: string;
+  name?: string;
+  field: HotkeyFailure['field'];
+  display: string;
 }
 
 /** Why the latest run ended when it failed (a stop is not a failure); code selects the message, detail fills it. */
@@ -125,6 +136,8 @@ export interface SettingsDTO {
   overlay_style: OverlayStyleDTO;
   language: LanguageSetting;
   editor_defaults: EditorDefaultsDTO;
+  /** The active Windows layout-switch gestures ("ctrl+shift", "alt+shift", "grave"); empty when none. */
+  os_layout_switch: string[];
 }
 
 export interface EditorDefaultsDTO { wait_ms: number; key_delay_ms: number; other_ms: number }
@@ -263,6 +276,8 @@ export interface ApiErrorBody {
   code: ErrorCode;
   message: string;
   field?: string;
+  /** Machine-readable cause of a HOTKEY_INVALID / INVALID_SETTING for a modifier-only hotkey. */
+  reason?: string;
   conflicts?: HotkeyConflict[];
 }
 

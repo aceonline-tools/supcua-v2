@@ -62,11 +62,11 @@ describe('Settings recorder', () => {
     btn('global_hotkey').click();
     flushSync();
     expect(q('hint-global_hotkey')).toBeNull();
-    expect(host.textContent).toContain('Press a key or combo, e.g. Ctrl+Shift+F9');
+    expect(host.textContent).toContain('Press a key, combo or modifiers');
     const h2 = document.createElement('div'); document.body.append(h2);
     const empty = mount(HotkeyRecorder, { target: h2, props: { label: 'Global hotkey', value: '', field: 'global_hotkey', api: store.api, save: async () => ({ ok: true }) as never } });
     flushSync();
-    expect(h2.querySelector('[data-testid="hint-global_hotkey"]')!.textContent).toContain('Ctrl+Shift+F9');
+    expect(h2.querySelector('[data-testid="hint-global_hotkey"]')!.textContent).toContain('just modifiers (e.g. Ctrl+Shift)');
     expect(h2.querySelector('.hk-rec [data-testid="hint-global_hotkey"]')).toBeNull();
     unmount(empty); h2.remove();
   });

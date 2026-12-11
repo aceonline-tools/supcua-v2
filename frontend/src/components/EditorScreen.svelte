@@ -90,7 +90,7 @@
   let toolbarEl = $state<HTMLElement>();
 
   $effect(() => { if (sc) ed.syncInline(ed.selected); });
-  const msg = $derived(ed.addingKey ? t('editor.addKeyPrompt') : ed.actionDialog && note.text && note.bad ? note.text : cutLabel || (ed.actionDialog && note.text) || (ed.hotkeyAdvisory ? t('hotkey.typingAdvisory', ed.hotkeyAdvisory) : t('editor.captureHint')));
+  const msg = $derived(ed.addingKey ? t('editor.addKeyPrompt') : ed.actionDialog && note.text && note.bad ? note.text : cutLabel || (ed.actionDialog && note.text) || (ed.hotkeyAdvisory ? t('hotkey.typingAdvisory', ed.hotkeyAdvisory) : ed.layoutAdvisory ? t('hotkey.layoutAdvisory', ed.layoutAdvisory) : t('editor.captureHint')));
   const fullText = $derived(ed.saveError ?? msg);
   let footEl = $state<HTMLElement>();
   let noteCut = $state(false);
@@ -390,7 +390,7 @@
           <button aria-label={t('editor.dismissSaveError')} onclick={() => ed.saveError = null}><Icon name="x" /></button>
         </div>
       {:else}
-        <span class="ea-note" class:advisory={!!ed.hotkeyAdvisory && !ed.actionDialog} data-testid="editor-note" data-ellipsis class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
+        <span class="ea-note" class:advisory={!!(ed.hotkeyAdvisory || ed.layoutAdvisory) && !ed.actionDialog} data-testid="editor-note" data-ellipsis class:bad={!!ed.actionDialog && note.bad} title={msg}>{msg}</span>
       {/if}
       <button class="ea-showall" class:off={!noteCut} disabled={!noteCut} tabindex={noteCut ? 0 : -1} aria-expanded={fullOpen} aria-controls="ea-full" onclick={() => (fullOpen = !fullOpen)}><Icon name="corner-down-left" size={12} />{t('editor.showAll')}</button>
       <button class="primary" onclick={() => ed.requestClose()}><Icon name="x" />{t('common.close')}</button>

@@ -51,5 +51,6 @@
   "src/components/HotkeyCell.svelte",
   "src/components/ShowAll.svelte",
   "src/components/OverlayStates.svelte",
-  "src/lib/scriptRefs.ts"
+  "src/lib/scriptRefs.ts",
+  "src/lib/chord.ts"
 ]

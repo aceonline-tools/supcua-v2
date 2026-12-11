@@ -73,6 +73,9 @@ export interface MsgParams {
   'editor.clickKey': {};
   'editor.conflictApp': { field: string | number; hotkey: string | number };
   'editor.conflictBody': { field: string | number; hotkey: string | number; name: string | number };
+  'editor.conflictOverlap': { field: string | number; hotkey: string | number; mine: string | number; name: string | number };
+  'editor.conflictOverlapApp': { field: string | number; hotkey: string | number; mine: string | number };
+  'editor.conflictOverlapSelf': { field: string | number; hotkey: string | number; mine: string | number };
   'editor.conflictOverride': { name: string | number };
   'editor.conflictSelf': { field: string | number; hotkey: string | number };
   'editor.createGroup': { name: string | number };
@@ -165,6 +168,8 @@ export interface MsgParams {
   'editor.saveHotkeyBusy': {};
   'editor.saveHotkeyConflict': { hotkey: string | number; label: string | number; name: string | number };
   'editor.saveHotkeyInvalid': { hotkey: string | number; label: string | number };
+  'editor.saveHotkeyOverlap': { hotkey: string | number; label: string | number; name: string | number; other: string | number };
+  'editor.saveHotkeyReason': { label: string | number; reason: string | number };
   'editor.saveHotkeyRegisterFailed': { hotkey: string | number; label: string | number };
   'editor.saveHotkeySelf': { hotkey: string | number; label: string | number };
   'editor.saveHotkeyUsed': { label: string | number };
@@ -272,6 +277,11 @@ export interface MsgParams {
   'error.update_failed': {};
   'error.update_failed.apply': {};
   'error.update_stale': {};
+  'hotkey.layoutAdvisory': { gesture: string | number };
+  'hotkey.reasonSameFamily': {};
+  'hotkey.reasonTooFew': {};
+  'hotkey.reasonUnknown': {};
+  'hotkey.reasonWinDisabled': {};
   'hotkey.typingAdvisory': { hotkey: string | number; key: string | number };
   'licence.machineAddress': {};
   'licence.title': {};
@@ -305,9 +315,13 @@ export interface MsgParams {
   'main.expandSidebar': {};
   'main.globalActive': {};
   'main.globalToggle': {};
+  'main.hotkeyAlsoApp': { field: string | number; hotkey: string | number };
+  'main.hotkeyAlsoScript': { field: string | number; hotkey: string | number; name: string | number };
   'main.hotkeyFailApp': { field: string | number; hotkey: string | number };
   'main.hotkeyFailMore': { n: number };
   'main.hotkeyFailScript': { field: string | number; hotkey: string | number; name: string | number };
+  'main.hotkeyOverlapApp': { field: string | number; hotkey: string | number; other: string | number };
+  'main.hotkeyOverlapScript': { field: string | number; hotkey: string | number; name: string | number; other: string | number };
   'main.hotkeySeparate': {};
   'main.hotkeyToggle': {};
   'main.keyboardLocked': {};
@@ -358,10 +372,13 @@ export interface MsgParams {
   'settings.gameFocus': {};
   'settings.globalHotkey': {};
   'settings.height': {};
+  'settings.hotkeyAppOverlap': { field: string | number };
+  'settings.hotkeyAppOverlapFull': { field: string | number; hotkey: string | number };
   'settings.hotkeyBusy': {};
   'settings.hotkeyBusyFull': {};
   'settings.hotkeyChangeBusy': {};
   'settings.hotkeyChangeBusyFull': {};
+  'settings.hotkeyElevationNote': {};
   'settings.hotkeyHint': {};
   'settings.hotkeyInUse': {};
   'settings.hotkeyInUseFull': {};
@@ -375,6 +392,8 @@ export interface MsgParams {
   'settings.hotkeyRestoreFailedFull': {};
   'settings.hotkeyScriptConflict': { name: string | number };
   'settings.hotkeyScriptConflictFull': { field: string | number; name: string | number };
+  'settings.hotkeyScriptOverlap': { name: string | number };
+  'settings.hotkeyScriptOverlapFull': { field: string | number; hotkey: string | number; name: string | number };
   'settings.install': {};
   'settings.installUpdate': {};
   'settings.installing': {};

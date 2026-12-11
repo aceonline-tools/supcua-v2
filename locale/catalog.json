@@ -2836,8 +2836,8 @@
   ]
  },
  "editor.captureHint": {
-  "en": "Press Capture, then a key or combo, e.g. Ctrl+Shift+F9.",
-  "vi": "Bấm Lấy rồi nhấn phím hoặc tổ hợp, vd Ctrl+Shift+F9.",
+  "en": "Press Capture, then a key, combo, or just modifiers (e.g. Ctrl+Shift) and release.",
+  "vi": "Bấm Lấy rồi nhấn phím, tổ hợp, hoặc chỉ phím bổ trợ (vd Ctrl+Shift) rồi thả.",
   "scope": [
    "web"
   ]
@@ -2964,15 +2964,15 @@
   ]
  },
  "settings.hotkeyHint": {
-  "en": "Click Capture, then press a key or a combination, e.g. Ctrl+Shift+F9.",
-  "vi": "Bấm Lấy rồi nhấn một phím hoặc tổ hợp phím, ví dụ Ctrl+Shift+F9.",
+  "en": "Click Capture, then press a key, a combination, or just modifiers (e.g. Ctrl+Shift) and release.",
+  "vi": "Bấm Lấy rồi nhấn một phím, một tổ hợp, hoặc chỉ các phím bổ trợ (vd Ctrl+Shift) rồi thả.",
   "scope": [
    "web"
   ]
  },
  "settings.hotkeyRecordingCombo": {
-  "en": "Press a key or combo, e.g. Ctrl+Shift+F9 (Esc to cancel)",
-  "vi": "Bấm phím hoặc tổ hợp, vd Ctrl+Shift+F9 (Esc để hủy)",
+  "en": "Press a key, combo or modifiers (Esc to cancel)",
+  "vi": "Bấm phím, tổ hợp hoặc phím bổ trợ (Esc để hủy)",
   "tight": true
  },
  "settings.hotkeyInUseOs": {
@@ -3071,5 +3071,123 @@
   "scope": [
    "web"
   ]
+ },
+ "editor.conflictOverlap": {
+  "en": "Hotkey “{mine}” overlaps the {field} hotkey “{hotkey}” of script “{name}”: one press would fire both.",
+  "vi": "Hotkey “{mine}” chồng lấn với hotkey {field} “{hotkey}” của kịch bản “{name}”: một lần bấm sẽ kích hoạt cả hai.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictOverlapApp": {
+  "en": "Hotkey “{mine}” overlaps the app’s {field} “{hotkey}”: one press would fire both. Choose a different hotkey.",
+  "vi": "Hotkey “{mine}” chồng lấn với {field} “{hotkey}” của ứng dụng: một lần bấm sẽ kích hoạt cả hai. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictOverlapSelf": {
+  "en": "Hotkey “{mine}” overlaps this script’s {field} hotkey “{hotkey}”: one press would fire both. Choose a different hotkey.",
+  "vi": "Hotkey “{mine}” chồng lấn với hotkey {field} “{hotkey}” của chính kịch bản này: một lần bấm sẽ kích hoạt cả hai. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveHotkeyOverlap": {
+  "en": "{label} {hotkey} overlaps {other} ({name}); one press would fire both. Choose another hotkey.",
+  "vi": "{label} {hotkey} chồng lấn với {other} ({name}); một lần bấm sẽ kích hoạt cả hai. Hãy chọn hotkey khác."
+ },
+ "editor.saveHotkeyReason": {
+  "en": "{label}: {reason}.",
+  "vi": "{label}: {reason}.",
+  "same": true,
+  "why": "Wrapper of two translated parts."
+ },
+ "hotkey.layoutAdvisory": {
+  "en": "Windows also uses {gesture} to switch keyboard layout; both will happen.",
+  "vi": "Windows cũng dùng {gesture} để đổi bố cục bàn phím; cả hai sẽ cùng xảy ra.",
+  "scope": [
+   "web"
+  ]
+ },
+ "hotkey.reasonSameFamily": {
+  "en": "Use two different modifiers, not both sides of the same one",
+  "vi": "Hãy dùng hai phím bổ trợ khác nhau, không phải hai bên của cùng một phím",
+  "scope": [
+   "web"
+  ]
+ },
+ "hotkey.reasonTooFew": {
+  "en": "A modifier-only hotkey needs at least two different modifiers",
+  "vi": "Hotkey chỉ gồm phím bổ trợ cần ít nhất hai phím bổ trợ khác nhau",
+  "scope": [
+   "web"
+  ]
+ },
+ "hotkey.reasonUnknown": {
+  "en": "That isn't a modifier key",
+  "vi": "Đó không phải là phím bổ trợ",
+  "scope": [
+   "web"
+  ]
+ },
+ "hotkey.reasonWinDisabled": {
+  "en": "Win can't be part of a modifier-only hotkey",
+  "vi": "Phím Win không thể là một phần của hotkey chỉ gồm phím bổ trợ",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyAlsoApp": {
+  "en": "{field} {hotkey}",
+  "vi": "{field} {hotkey}",
+  "scope": [
+   "web"
+  ],
+  "same": true,
+  "why": "Field label and hotkey only."
+ },
+ "main.hotkeyAlsoScript": {
+  "en": "script “{name}” {field} {hotkey}",
+  "vi": "kịch bản “{name}” {field} {hotkey}",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyOverlapApp": {
+  "en": "{field} {hotkey} also fires {other}.",
+  "vi": "{field} {hotkey} cũng kích hoạt {other}.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyOverlapScript": {
+  "en": "Script “{name}”: {field} {hotkey} also fires {other}.",
+  "vi": "Kịch bản “{name}”: {field} {hotkey} cũng kích hoạt {other}.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyAppOverlap": {
+  "en": "Overlaps {field}",
+  "vi": "Chồng lấn {field}",
+  "tight": true
+ },
+ "settings.hotkeyAppOverlapFull": {
+  "en": "That hotkey overlaps the {field} “{hotkey}”: one press would fire both. The previous hotkey is kept.",
+  "vi": "Hotkey này chồng lấn với {field} “{hotkey}”: một lần bấm sẽ kích hoạt cả hai. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyElevationNote": {
+  "en": "If your game runs as administrator, run supcua as administrator too, or modifier-only hotkeys can't see keys pressed in it.",
+  "vi": "Nếu game chạy với quyền quản trị, hãy chạy supcua với quyền quản trị, nếu không hotkey chỉ gồm phím bổ trợ sẽ không thấy phím bấm trong game."
+ },
+ "settings.hotkeyScriptOverlap": {
+  "en": "Overlaps script “{name}”",
+  "vi": "Chồng lấn kịch bản “{name}”",
+  "tight": true
+ },
+ "settings.hotkeyScriptOverlapFull": {
+  "en": "That hotkey overlaps the {field} hotkey “{hotkey}” of script “{name}”: one press would fire both. Change that script first. The previous hotkey is kept.",
+  "vi": "Hotkey này chồng lấn với hotkey {field} “{hotkey}” của kịch bản “{name}”: một lần bấm sẽ kích hoạt cả hai. Hãy đổi hotkey của kịch bản đó trước. Hotkey cũ được giữ nguyên."
  }
 }
