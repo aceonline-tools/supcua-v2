@@ -41,12 +41,13 @@ describe('chord format and display', () => {
     expect(overlap(chord(['lctrl', 'lshift']), { modifiers: ['ctrl'], key: 'k' })).toBe(false);
   });
   it('validates reasons in Go order', () => {
-    expect(chordReason(['lctrl', 'lwin'])).toBe('modifier_only_win_disabled');
+    expect(chordReason(['lctrl', 'lwin'])).toBeNull();
+    expect(chordReason(['rwin', 'lshift'])).toBeNull();
+    expect(chordReason(['lctrl', 'lwin'], false)).toBe('modifier_only_win_disabled');
     expect(chordReason(['lctrl', 'rctrl'])).toBe('modifier_only_same_family');
     expect(chordReason(['lctrl'])).toBe('modifier_only_too_few');
     expect(chordReason(['lctrl', 'foo'])).toBe('modifier_only_unknown_modifier');
-    expect(chordReason(['lctrl', 'lwin'], true)).toBeNull();
-  });
+      });
 });
 
 describe('layout-switch gesture', () => {
@@ -114,13 +115,12 @@ describe('Settings recorder with chords', () => {
     expect(q('advisory-global_hotkey')).toBeNull();
     expect(isBareTypable(chord(['lctrl', 'lshift']))).toBe(false);
   });
-  it('rejects Win with its message and keeps the previous hotkey', async () => {
+  it('accepts a Win chord with no error', async () => {
     await mountSettings();
     await hold('global_hotkey', ['ControlLeft', 'MetaLeft']);
-    expect(q('error-global_hotkey')!.textContent).toBe("Win can't be part of a modifier-only hotkey");
-    expect(host.querySelectorAll('[role="alert"]')).toHaveLength(1);
-    expect(host.querySelector('.hk-rec-err')!.textContent).toBe("Can't use this");
-    expect(store.settings?.global_hotkey).toBe('rctrl');
+    expect(q('error-global_hotkey')).toBeNull();
+    expect(host.querySelectorAll('[role="alert"]')).toHaveLength(0);
+    expect(store.settings?.global_hotkey).toBe('lctrl + lwin');
   });
   it('names the overlapping fixed hotkey when two app hotkeys overlap', async () => {
     await mountSettings();
@@ -202,7 +202,8 @@ describe('overlap conflicts in the script editor', () => {
     const { editorStore } = await import('./lib/test-editor');
     const app = await editorStore(mock, 's3');
     app.editor.script!.toggle_hotkey = chord(['lctrl', 'lwin']);
-    await expect(mock.call('editor.save', { sessionId: app.editor.sessionId, script: $state_snapshot(app.editor.script) })).rejects.toMatchObject({ code: 'HOTKEY_INVALID', body: { reason: 'modifier_only_win_disabled' } });
+    app.editor.script!.toggle_hotkey = chord(['lctrl', 'rctrl']);
+    await expect(mock.call('editor.save', { sessionId: app.editor.sessionId, script: $state_snapshot(app.editor.script) })).rejects.toMatchObject({ code: 'HOTKEY_INVALID', body: { reason: 'modifier_only_same_family' } });
   });
 });
 const $state_snapshot = <T,>(x: T): T => JSON.parse(JSON.stringify(x));

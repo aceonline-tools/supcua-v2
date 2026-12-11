@@ -14,7 +14,7 @@ still round-trips unchanged). A single bare modifier is the legacy `{"modifiers"
 
 - Tokens: `ctrl|alt|shift|win` (generic, either side) or `l|r` + family (sided).
 - Valid: >= 2 distinct families. Rejected: < 2 families, a family twice (`lctrl+rctrl`,
-  `ctrl+lctrl`), unknown token, and Win while `allowWinModifierOnly` is false (default; `bridge/format.go`).
+  `ctrl+lctrl`), unknown token, and Win only while `allowWinModifierOnly` is false (`bridge/format.go`; default `true`, mirrored by `ALLOW_WIN_MODIFIER_ONLY` in `frontend/src/lib/chord.ts`).
 - Normalised: lower case, canonical family order ctrl, alt, shift, win; sided/generic spelling kept.
 - Capture stores sided names. Parse/import accept generic ones.
 
@@ -225,12 +225,20 @@ flags cannot reach it, and the field is set from nowhere else except `_test.go` 
 
 ### Win
 
-`allowWinModifierOnly` stays `false` (`bridge/format.go`). `TestModOnlyWinExperiment` injects LWin+LShift and
+`allowWinModifierOnly` is `true` (`bridge/format.go`, frontend `ALLOW_WIN_MODIFIER_ONLY`), so chords containing Win are recorded, saved, conflict-checked and fired. Setting both to `false` restores the `modifier_only_win_disabled` rejection. `TestModOnlyWinExperiment` injects LWin+LShift and
 LCtrl+LWin in every press and release order with the hook live (not swallowing), samples the foreground window
 (class and exe) every 50 ms for 1 s per probe, and runs a bare LWin tap as a positive control. Each `WINEXP` line gives
 the combination, press order, release order, whether the chord was delivered, and whether shell UI was seen. The final
 `WINEXP VERDICT` is `safe` only if the control was detected AND every probe delivered its chord AND no shell UI was
 seen; `unsafe` if shell UI was seen anywhere; otherwise `inconclusive`. It never fails on the outcome.
+
+**Result (CI run 48722923733, commit 5bb4ca8):** the control (a bare LWin tap) opened shell UI (SearchHost). `lwin+lshift`
+and `lctrl+lwin` were each tried in all 4 press/release orders; every probe was delivered with `shellUI=no`.
+`WINEXP VERDICT safe`, which is why the switch is on.
+
+**Residual risk:** proven on the CI Windows image only, not on a user's Win 10/11 desktop (shell version, Start
+replacements, third-party Win-key handlers may differ). Only LWin was probed; RWin goes through the same hook and
+family logic but has no experiment of its own. If Start opens in the field, set both switches to `false`.
 
 ### Elevation
 

@@ -51,9 +51,10 @@ var modifierOrder = []string{"ctrl", "alt", "shift", "win"}
 // against the manager vocabulary. It reports false for an unusable hotkey.
 func normalizeHotkey(hk *model.Hotkey) bool { return normalizeHotkeyErr(hk) == nil }
 
-// allowWinModifierOnly gates modifier-only hotkeys that include Win until the Windows hook is proven
-// against shell behaviour (Start menu, Win+key shortcuts). Tests flip it.
-var allowWinModifierOnly = false
+// allowWinModifierOnly gates modifier-only hotkeys that include Win. On since the Windows experiment
+// (docs/hotkey-modifier-only-contract.md, "Win") found no shell UI; false restores
+// modifier_only_win_disabled. Tests flip it.
+var allowWinModifierOnly = true
 
 var errHotkeyInvalid = errors.New("hotkey invalid")
 

@@ -24,8 +24,11 @@ export function parseMod(name: string): Mod | null {
 /** An empty key with at least one modifier token; whether it is valid is chordReason's call. */
 export const isChord = (h: Hotkey | null | undefined): h is Hotkey => !!h && h.key.trim() === '' && h.modifiers.length > 0;
 
-/** Same order of checks as ParseChordMods; Win is rejected while allowWin is false (the default). */
-export function chordReason(mods: readonly string[], allowWin = false): ChordReason | null {
+/** Mirrors allowWinModifierOnly in bridge/format.go; keep the two equal. */
+export const ALLOW_WIN_MODIFIER_ONLY = true;
+
+/** Same order of checks as ParseChordMods; Win is rejected while allowWin is false. */
+export function chordReason(mods: readonly string[], allowWin = ALLOW_WIN_MODIFIER_ONLY): ChordReason | null {
   const seen = new Set<Family>();
   for (const raw of mods) {
     const m = parseMod(raw);

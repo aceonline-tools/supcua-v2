@@ -43,8 +43,6 @@ func TestParseAndDisplayChords(t *testing.T) {
 func TestChordParseRejections(t *testing.T) {
 	for _, c := range []struct{ in, reason string }{
 		{"lctrl + rctrl", ReasonModOnlySameFamily},
-		{"lctrl + lwin", ReasonModOnlyWinDisabled},
-		{"ctrl + win", ReasonModOnlyWinDisabled},
 		{"ctrl + ", ReasonModOnlyTooFew},
 	} {
 		_, err := parseHotkeyErr(c.in)
@@ -52,10 +50,18 @@ func TestChordParseRejections(t *testing.T) {
 			t.Errorf("%q: err %v reason %q want %q", c.in, err, chordReason(err), c.reason)
 		}
 	}
-	allowWinModifierOnly = true
-	defer func() { allowWinModifierOnly = false }()
 	if hk, ok := ParseHotkey("lctrl + lwin"); !ok || !reflect.DeepEqual(hk.Modifiers, []string{"lctrl", "lwin"}) {
 		t.Fatalf("win chord when enabled: %+v %v", hk, ok)
+	}
+	if hk, ok := ParseHotkey("rwin + lshift"); !ok || !reflect.DeepEqual(hk.Modifiers, []string{"lshift", "rwin"}) && !reflect.DeepEqual(hk.Modifiers, []string{"rwin", "lshift"}) {
+		t.Fatalf("rwin chord: %+v %v", hk, ok)
+	}
+	allowWinModifierOnly = false
+	defer func() { allowWinModifierOnly = true }()
+	for _, in := range []string{"lctrl + lwin", "ctrl + win"} {
+		if _, err := parseHotkeyErr(in); err == nil || chordReason(err) != ReasonModOnlyWinDisabled {
+			t.Errorf("%q with the switch off: %v", in, err)
+		}
 	}
 }
 
@@ -118,13 +124,22 @@ func TestChordSaveValidationAndPersistence(t *testing.T) {
 		{chordHK("lctrl", "rctrl"), ReasonModOnlySameFamily},
 		{chordHK("ctrl", "lctrl"), ReasonModOnlySameFamily},
 		{chordHK("lctrl"), ReasonModOnlyTooFew},
-		{chordHK("ctrl", "win"), ReasonModOnlyWinDisabled},
 	} {
 		sc := withHotkeys(script("a", "A", "", true), "toggle", c.hk, nil, nil)
 		e := wantCode(t, saveScript(t, r, sc, false), CodeHotkeyInvalid)
 		if e.Field != "toggle_hotkey" || e.Reason != c.reason {
 			t.Errorf("%+v: field %q reason %q want %q", c.hk, e.Field, e.Reason, c.reason)
 		}
+	}
+	winSc := withHotkeys(script("a", "A", "", true), "toggle", chordHK("alt", "win"), nil, nil)
+	if err := saveScript(t, r, winSc, false); err != nil {
+		t.Fatalf("win chord save: %v", err)
+	}
+	allowWinModifierOnly = false
+	e := wantCode(t, saveScript(t, r, winSc, false), CodeHotkeyInvalid)
+	allowWinModifierOnly = true
+	if e.Field != "toggle_hotkey" || e.Reason != ReasonModOnlyWinDisabled {
+		t.Errorf("switch off: field %q reason %q", e.Field, e.Reason)
 	}
 	legacy := withHotkeys(script("a", "A", "", true), "toggle", &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "lshift"}, nil, nil)
 	if err := saveScript(t, r, legacy, false); err != nil {
@@ -204,7 +219,9 @@ func TestChordConflictsAndValidationInSettingsUpdate(t *testing.T) {
 	if e := wantCode(t, err, CodeInvalidSetting); e.Reason != ReasonModOnlySameFamily || e.Field != "global_hotkey" {
 		t.Fatalf("%+v", e)
 	}
+	allowWinModifierOnly = false
 	_, err = r.call(t, "settings.update", `{"patch":{"global_hotkey":"lctrl + lwin"}}`)
+	allowWinModifierOnly = true
 	if e := wantCode(t, err, CodeInvalidSetting); e.Reason != ReasonModOnlyWinDisabled {
 		t.Fatalf("%+v", e)
 	}
@@ -218,4 +235,9 @@ func TestChordConflictsAndValidationInSettingsUpdate(t *testing.T) {
 	if got := r.cfg.Get().OverlayHotkey; !reflect.DeepEqual(got.Modifiers, []string{"lalt", "lshift"}) || got.Key != "" {
 		t.Fatalf("persisted %+v", got)
 	}
+	if _, err = r.call(t, "settings.update", `{"patch":{"global_hotkey":"lctrl + lwin"}}`); err != nil {
+		t.Fatalf("win chord accepted: %v", err)
+	}
+	_, err = r.call(t, "settings.update", `{"patch":{"overlay_hotkey":"ctrl + win"}}`)
+	wantCode(t, err, CodeInvalidSetting)
 }
