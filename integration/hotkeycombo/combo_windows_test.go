@@ -36,6 +36,7 @@ type rig struct {
 	rcv     *receiver
 	scripts []model.Script
 	fired   atomic.Int32
+	stopped atomic.Int32 // stop-hotkey callbacks that found the script running and stopped it
 }
 
 func typeA(id string, start model.Hotkey, stop *model.Hotkey) model.Script {
@@ -81,6 +82,7 @@ func (g *rig) register(s model.Script) {
 	if s.StopHotkey != nil {
 		if _, err := g.m.Register(*s.StopHotkey, func(_ int, epoch uint64) {
 			if g.c.GetRunningScriptID() == s.ID {
+				g.stopped.Add(1)
 				g.c.StopRunningScriptFromHotkey(epoch)
 			}
 		}); err != nil {
@@ -122,6 +124,17 @@ func assertCleanA(t *testing.T, r *receiver) {
 	}
 }
 
+// releaseModifiersOnExit registers a cleanup that key-ups every Ctrl/Shift/Alt/Win key, so a failed
+// assertion cannot leave a modifier stuck on the shared runner desktop. Call it BEFORE any key-down.
+func releaseModifiersOnExit(t *testing.T) {
+	t.Helper()
+	t.Cleanup(func() {
+		for _, vk := range []uint16{0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, 0x5B, 0x5C} {
+			sendKeys(up(vk))
+		}
+	})
+}
+
 func assertNoModifierStuck(t *testing.T) {
 	t.Helper()
 	eventually(t, "all modifiers up in GetAsyncKeyState", 2*time.Second, func() bool { return len(anyModifierDown()) == 0 })
@@ -137,6 +150,7 @@ var (
 func TestComboFiresWhileReceiverHasFocus(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
 	g := newRig(t, rcv, typeA("combo", ctrlShiftF9, nil))
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9), up(vkLShift), up(vkLCtrl))
 	eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
@@ -151,6 +165,7 @@ func TestComboFiresWhileReceiverHasFocus(t *testing.T) {
 func TestHeldModifiersDoNotLeakIntoScriptInput(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
 	g := newRig(t, rcv, typeA("held", ctrlShiftF9, nil))
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
 	eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
@@ -185,12 +200,21 @@ func TestLegacySingleKeyHotkeyRunsWithoutWaiting(t *testing.T) {
 func TestStopDuringModifierWaitInjectsNothing(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
 	stop := ctrlShiftF11
 	g := newRig(t, rcv, typeA("cancel", ctrlShiftF9, &stop))
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
 	eventually(t, "waiting on the modifiers", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "cancel" })
+	stopAt := time.Now()
 	tap(vkF11) // Ctrl+Shift+F11 while still held: the stop hotkey
-	eventually(t, "run ended by stop", 3*time.Second, func() bool { return idle(g) })
+	eventually(t, "stop hotkey callback stopped the waiting run", 2*time.Second, func() bool { return g.stopped.Load() == 1 })
+	eventually(t, "run ended well before the 3s cap", time.Second, func() bool { return idle(g) })
+	if d := time.Since(stopAt); d > time.Second {
+		t.Fatalf("stop took %v; the cap (3s) must not be what ended the wait", d)
+	}
+	if code := g.c.Snapshot().LastErrorCode; code != "" {
+		t.Fatalf("stop must be silent, got LastErrorCode=%q (modifiers_held means the cap ended it)", code)
+	}
 	sendKeys(up(vkLShift), up(vkLCtrl))
 	always(t, "nothing typed after stop and release", 800*time.Millisecond, func() bool {
 		return len(rcv.chars()) == 0 && len(rcv.keyDowns(vkLetterA)) == 0 && idle(g)
@@ -215,6 +239,7 @@ func TestSavedComboFiresAfterReload(t *testing.T) {
 		t.Fatalf("combo did not survive save/load: %+v", loaded[0].StartHotkey)
 	}
 	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
 	g := newRig(t, rcv, loaded...)
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9), up(vkLShift), up(vkLCtrl))
 	eventually(t, "restored combo fired", 3*time.Second, func() bool { return g.fired.Load() == 1 })
