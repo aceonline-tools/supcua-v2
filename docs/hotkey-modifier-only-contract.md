@@ -225,20 +225,14 @@ flags cannot reach it, and the field is set from nowhere else except `_test.go` 
 
 ### Win
 
-`allowWinModifierOnly` is `true` (`bridge/format.go`, frontend `ALLOW_WIN_MODIFIER_ONLY`), so chords containing Win are recorded, saved, conflict-checked and fired. Setting both to `false` restores the `modifier_only_win_disabled` rejection. `TestModOnlyWinExperiment` injects LWin+LShift and
-LCtrl+LWin in every press and release order with the hook live (not swallowing), samples the foreground window
-(class and exe) every 50 ms for 1 s per probe, and runs a bare LWin tap as a positive control. Each `WINEXP` line gives
-the combination, press order, release order, whether the chord was delivered, and whether shell UI was seen. The final
-`WINEXP VERDICT` is `safe` only if the control was detected AND every probe delivered its chord AND no shell UI was
-seen; `unsafe` if shell UI was seen anywhere; otherwise `inconclusive`. It never fails on the outcome.
+`allowWinModifierOnly` is `true` (`bridge/format.go`, frontend `ALLOW_WIN_MODIFIER_ONLY`), so chords containing Win are recorded, saved, conflict-checked and fired. Setting both to `false` restores the `modifier_only_win_disabled` rejection. `TestModOnlyWinExperiment` injects, with the hook live (not swallowing), LWin and RWin each with LShift, LCtrl and LAlt (6 chords) plus `lctrl+lshift+lwin`, each in all 4 press/release orders (Win pressed first/last x released first/last): 28 probes, about 40 s, plus a bare LWin tap as a positive control. A foreground sampler (class, exe, hwnd every 20 ms) runs concurrently from before the first injected event until 800 ms after the last, and the modifier state is checked right after each probe, before any recovery. Each `WINEXP` line gives the combination, press order, release order, delivery count, `shellUI`/`fgChanged` (the foreground was not the receiver at any sample), the foreground windows seen (class/exe, offset, count) and `modsDown`. The final `WINEXP VERDICT` is `safe` only if the control was detected AND every probe delivered its chord AND no shell UI was seen AND no modifier was left down; `unsafe` if shell UI was seen or a modifier stuck anywhere; otherwise `inconclusive`. It never fails on the outcome; the scenario-end stuck-modifier assertion (before corrective cleanup) applies to every `TestModOnly*` test.
 
-**Result (CI run 48722923733, commit 5bb4ca8):** the control (a bare LWin tap) opened shell UI (SearchHost). `lwin+lshift`
-and `lctrl+lwin` were each tried in all 4 press/release orders; every probe was delivered with `shellUI=no`.
-`WINEXP VERDICT safe`, which is why the switch is on.
+**Result (CI run 48722923733, commit 5bb4ca8, old probe set):** the control opened shell UI (SearchHost); only `lwin+lshift` and `lctrl+lwin` were probed (4 orders each), all delivered with `shellUI=no`, `WINEXP VERDICT safe`. That run did not cover RWin, Alt+Win or 3-modifier Win chords.
+
+**Result (extended probe set):** pending run.
 
 **Residual risk:** proven on the CI Windows image only, not on a user's Win 10/11 desktop (shell version, Start
-replacements, third-party Win-key handlers may differ). Only LWin was probed; RWin goes through the same hook and
-family logic but has no experiment of its own. If Start opens in the field, set both switches to `false`.
+replacements, third-party Win-key handlers may differ). If Start opens in the field, set both switches to `false`.
 
 ### Elevation
 

@@ -241,7 +241,7 @@ export class MockBackend implements Transport {
         if (this.tapHeld.size === 0) { this.chordCodes.clear(); this.chordTaint = false; }
         if (!this.tapHeld.has(code)) this.tapPending = this.tapHeld.size === 0 ? code : null;
         this.tapHeld.add(code);
-        this.chordCodes.add(code);
+        if (this.tapHeld.size > this.chordCodes.size) this.chordCodes = new Set(this.tapHeld);
         return;
       }
       this.tapHeld.delete(code);

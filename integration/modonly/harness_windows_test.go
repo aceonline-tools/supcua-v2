@@ -237,17 +237,13 @@ type rig struct {
 	cnt map[string]int
 }
 
-// newRig registers, BEFORE any key can go down: (1) the assertion that every modifier VK is up when
-// the test ends, then (2) the release-everything cleanup, so (2) runs first.
+// newRig registers the cleanups BEFORE any key can go down. They run last-registered-first, so the
+// neutral-state assertion runs first (it sees exactly what the scenario left behind), then the hooks
+// are unregistered, then the release-everything recovery repairs whatever is still down.
 func newRig(t *testing.T) *rig {
 	t.Helper()
 	requireIntegration(t)
 	rcv := newReceiver(t)
-	t.Cleanup(func() {
-		if down := modsDown(); len(down) != 0 {
-			t.Errorf("modifier VKs still down after the test: %#x", down)
-		}
-	})
 	t.Cleanup(func() {
 		for _, vk := range allModVKs {
 			sendKeys(nil, up(vk))
@@ -259,6 +255,11 @@ func newRig(t *testing.T) *rig {
 	m.SetChordInjectedAsPhysical(true)
 	g := &rig{t: t, m: m, rcv: rcv, cnt: map[string]int{}}
 	t.Cleanup(m.UnregisterAll)
+	t.Cleanup(func() {
+		if down := modsDown(); len(down) != 0 {
+			t.Errorf("modifier VKs still down at the end of the scenario, before corrective cleanup: %#x", down)
+		}
+	})
 	return g
 }
 

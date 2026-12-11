@@ -202,11 +202,25 @@ describe('overlap conflicts in the script editor', () => {
     const { editorStore } = await import('./lib/test-editor');
     const app = await editorStore(mock, 's3');
     app.editor.script!.toggle_hotkey = chord(['lctrl', 'lwin']);
+    const win = await mock.call('editor.save', { sessionId: app.editor.sessionId, script: $state_snapshot(app.editor.script) });
+    expect(win).toBeDefined();
     app.editor.script!.toggle_hotkey = chord(['lctrl', 'rctrl']);
     await expect(mock.call('editor.save', { sessionId: app.editor.sessionId, script: $state_snapshot(app.editor.script) })).rejects.toMatchObject({ code: 'HOTKEY_INVALID', body: { reason: 'modifier_only_same_family' } });
   });
 });
 const $state_snapshot = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+
+describe('mock host capture records the maximal simultaneous set', () => {
+  it('Ctrl↓ Shift↓ Ctrl↑ Alt↓ Shift↑ Alt↑ records ctrl+shift, not three families', async () => {
+    const mock = new MockBackend();
+    const seen: Array<{ modifiers: string[] }> = [];
+    mock.subscribe((name, p) => { if (name === 'settings.capture.hotkey') seen.push((p as { hotkey: { modifiers: string[] } }).hotkey); });
+    await mock.call('settings.capture.start', { field: 'global_hotkey' });
+    const m = { ctrl: false, alt: false, shift: false };
+    for (const [code, down] of [['ControlLeft', true], ['ShiftLeft', true], ['ControlLeft', false], ['AltLeft', true], ['ShiftLeft', false], ['AltLeft', false]] as const) mock.hostKey(code, down, m);
+    expect(seen).toEqual([{ modifiers: ['lctrl', 'lshift'], key: '' }]);
+  });
+});
 
 describe('overlap banner', () => {
   let host: HTMLElement; let cmp: ReturnType<typeof mount>; let store: AppStore;
