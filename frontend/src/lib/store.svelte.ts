@@ -529,7 +529,7 @@ export class AppStore {
         if (c && c.name) return { ok: false, code: e.code, conflict: { name: c.name, field: c.field } };
         return { ok: false, code: e.code };
       }
-      if (e instanceof ApiError && (e.code === 'HOTKEY_REGISTER_FAILED' || e.code === 'HOTKEY_RESTORE_FAILED')) return { ok: false, code: e.code }; // shown inline by the recorder
+      if (e instanceof ApiError && (e.code === 'HOTKEY_REGISTER_FAILED' || e.code === 'HOTKEY_RESTORE_FAILED' || e.code === 'BUSY')) return { ok: false, code: e.code }; // shown inline by the recorder
       this.error = toErrorRef(e);
       return { ok: false };
     }

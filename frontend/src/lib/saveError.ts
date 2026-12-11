@@ -15,6 +15,7 @@ export function saveErrorMessage(error: unknown, script: Script): string {
   const hotkey = field === 'toggle_hotkey' ? script.toggle_hotkey : field === 'start_hotkey' ? script.start_hotkey : field === 'stop_hotkey' ? script.stop_hotkey : null;
   switch (error.code) {
     case 'HOTKEY_INVALID': return t('editor.saveHotkeyInvalid', { label, hotkey: formatHotkey(hotkey) });
+    case 'BUSY': return t('editor.saveHotkeyBusy');
     case 'HOTKEY_REGISTER_FAILED': return t('editor.saveHotkeyRegisterFailed', { label, hotkey: formatHotkey(hotkey) });
     case 'HOTKEY_CONFLICT': {
       const conflict = error.body.conflicts?.[0];

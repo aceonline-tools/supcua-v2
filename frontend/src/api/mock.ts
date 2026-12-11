@@ -134,6 +134,8 @@ function labelOf(sc: Script): string {
 export class MockBackend implements Transport {
   readonly calls: { method: string; params: unknown }[] = [];
   failSaveFor = new Set<string>();
+  /** A hotkey transaction is open: settings.update and editor.save fail with BUSY. */
+  hotkeyBusy = false;
   /** Script IDs each saved script runs through Script rows (the real host derives them from the saved actions). */
   refs = new Map<string, string[]>();
   private seed: MockSeed;
@@ -433,6 +435,7 @@ export class MockBackend implements Transport {
       }
       case 'editor.save': {
         this.requireSession(p.sessionId);
+        if (this.hotkeyBusy) throw new ApiError({ code: 'BUSY', message: 'busy' });
         const sc = p.script as Script;
         const name = sc.name.trim();
         if (!name) throw new ApiError({ code: 'NAME_EMPTY', message: 'Name required' });
@@ -501,6 +504,7 @@ export class MockBackend implements Transport {
       }
       case 'settings.get': return { ...st.settings, collapsed_groups: st.collapsed };
       case 'settings.update': {
+        if (this.hotkeyBusy && Object.keys(p.patch as object).some((k) => k.endsWith('_hotkey'))) throw new ApiError({ code: 'BUSY', message: 'busy' });
         const patch = p.patch as Partial<SettingsDTO>;
         for (const [k, v] of Object.entries(patch)) {
           if (k === 'key_press_duration_ms' && !(Number.isInteger(v) && (v as number) > 0 && (v as number) <= 1000))

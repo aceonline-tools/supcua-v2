@@ -3055,5 +3055,21 @@
   "scope": [
    "web"
   ]
+ },
+ "settings.hotkeyChangeBusy": {
+  "en": "Another change in progress",
+  "vi": "Đang có thay đổi khác",
+  "tight": true
+ },
+ "settings.hotkeyChangeBusyFull": {
+  "en": "Another hotkey change is in progress. Try again in a moment. The previous hotkey is kept.",
+  "vi": "Đang có thay đổi hotkey khác. Hãy thử lại sau giây lát. Hotkey cũ được giữ nguyên."
+ },
+ "editor.saveHotkeyBusy": {
+  "en": "Another hotkey change is in progress. Try saving again.",
+  "vi": "Đang có thay đổi hotkey khác. Hãy thử lưu lại.",
+  "scope": [
+   "web"
+  ]
  }
 }

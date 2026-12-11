@@ -8,11 +8,12 @@ import { parseHotkey } from './format';
 // Ids, not text, so a language switch re-renders a retained error: the short text goes in the field box
 // (one ellipsized line), the full sentence in its tooltip.
 export type RecorderMessage = { short: MsgId; full: MsgId; params?: Record<string, string | number> };
-export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy', RecorderMessage> = {
+export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy' | 'inProgress', RecorderMessage> = {
   invalid: { short: 'settings.hotkeyInvalid', full: 'settings.hotkeyInvalidFull' },
   register: { short: 'settings.hotkeyInUseOs', full: 'settings.hotkeyInUseOsFull' },
   restore: { short: 'settings.hotkeyRestoreFailed', full: 'settings.hotkeyRestoreFailedFull' },
   busy: { short: 'settings.hotkeyBusy', full: 'settings.hotkeyBusyFull' },
+  inProgress: { short: 'settings.hotkeyChangeBusy', full: 'settings.hotkeyChangeBusyFull' },
 };
 
 /**
@@ -91,7 +92,7 @@ export class HotkeyRecorder {
       } else if (res.code === 'HOTKEY_CONFLICT' && res.conflict) {
         this.error = { short: 'settings.hotkeyScriptConflict', full: 'settings.hotkeyScriptConflictFull', params: res.conflict };
       } else {
-        this.error = res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
+        this.error = res.code === 'BUSY' ? MSGS.inProgress : res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
       }
     } finally {
       this.busy = false;

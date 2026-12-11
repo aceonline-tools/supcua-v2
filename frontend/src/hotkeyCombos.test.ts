@@ -194,3 +194,34 @@ describe('Settings conflict result', () => {
     expect(await store.updateSettings({ global_hotkey: 'Ctrl + K' })).toMatchObject({ ok: false, code: 'HOTKEY_CONFLICT', conflict: { name: 'Heal', field: 'start_hotkey' } });
   });
 });
+
+describe('BUSY (another hotkey change in flight)', () => {
+  it('Settings recorder shows a retry message, not "invalid"', async () => {
+    const mock = new MockBackend(); const store = new AppStore(createClient(mock));
+    await store.init(); await store.loadSettings();
+    const host = document.createElement('div'); document.body.append(host);
+    const cmp = mount(Settings, { target: host, props: { store } });
+    flushSync();
+    mock.hotkeyBusy = true;
+    host.querySelector<HTMLButtonElement>('[data-testid="capture-global_hotkey"]')!.click(); await settle();
+    key('keydown', 'F8', 'F8'); key('keyup', 'F8', 'F8'); await settle();
+    expect(host.textContent).toContain('Another change in progress');
+    expect(host.textContent).not.toContain('Invalid or already used');
+    expect(store.error).toBeNull();
+    unmount(cmp); host.remove();
+  });
+  it('editor save toast says another hotkey change is in progress', () => {
+    expect(saveErrorMessage(new ApiError({ code: 'BUSY', message: 'x' }), {} as Script)).toContain('Another hotkey change is in progress');
+  });
+  it('the real EditorStore surfaces BUSY from editor.save as that toast', async () => {
+    const { editorStore } = await import('./lib/test-editor');
+    const mock = new MockBackend();
+    const app = await editorStore(mock, 's3');
+    mock.hotkeyBusy = true;
+    app.editor.markDirty();
+    const closing = app.editor.guard();
+    await vi.waitFor(() => expect(app.editor.saveError).toContain('Another hotkey change is in progress'));
+    app.editor.keepEditing();
+    await closing;
+  });
+});

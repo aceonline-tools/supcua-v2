@@ -162,6 +162,7 @@ export interface MsgParams {
   'editor.saveFileFailed': {};
   'editor.saveHotkey': {};
   'editor.saveHotkeyApp': { hotkey: string | number; label: string | number; other: string | number };
+  'editor.saveHotkeyBusy': {};
   'editor.saveHotkeyConflict': { hotkey: string | number; label: string | number; name: string | number };
   'editor.saveHotkeyInvalid': { hotkey: string | number; label: string | number };
   'editor.saveHotkeyRegisterFailed': { hotkey: string | number; label: string | number };
@@ -359,6 +360,8 @@ export interface MsgParams {
   'settings.height': {};
   'settings.hotkeyBusy': {};
   'settings.hotkeyBusyFull': {};
+  'settings.hotkeyChangeBusy': {};
+  'settings.hotkeyChangeBusyFull': {};
   'settings.hotkeyHint': {};
   'settings.hotkeyInUse': {};
   'settings.hotkeyInUseFull': {};
