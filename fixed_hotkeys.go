@@ -32,6 +32,28 @@ type fixedHotkeys struct {
 	cur     map[string]model.Hotkey
 	cb      map[string]hotkey.HotkeyCallback
 	pv      map[string]*hotkey.Preview
+	fails   *hotkeyFailureLog
+	failed  map[string]bool
+}
+
+var fixedFields = map[string]string{bridge.HotkeyGlobal: "global_hotkey", bridge.HotkeyOverlay: "overlay_hotkey", bridge.HotkeyCapture: "capture_hotkey"}
+
+// reportLocked republishes which fixed hotkeys are currently refused by the OS.
+func (f *fixedHotkeys) reportLocked(kind string, failed bool) {
+	if f.fails == nil {
+		return
+	}
+	if f.failed == nil {
+		f.failed = map[string]bool{}
+	}
+	f.failed[kind] = failed
+	var list []bridge.HotkeyFailure
+	for _, k := range f.order {
+		if f.failed[k] {
+			list = append(list, newFailure("app", "", "", fixedFields[k], f.cur[k]))
+		}
+	}
+	f.fails.set("app", list)
 }
 
 func newFixedHotkeys(mgr hotkeyRegistry, on bool) *fixedHotkeys {
@@ -46,9 +68,11 @@ func (f *fixedHotkeys) registerLocked(kind string) {
 	id, err := f.mgr.Register(hk, f.cb[kind])
 	if err != nil {
 		log.Printf("warning: failed to register %s hotkey: %v", kind, err)
+		f.reportLocked(kind, true)
 		return
 	}
 	f.ids[kind] = id
+	f.reportLocked(kind, false)
 	if pv := f.pv[kind]; pv != nil {
 		if b, ok := f.mgr.(previewBinder); ok {
 			b.SetPreview(id, *pv)
@@ -133,5 +157,6 @@ func (f *fixedHotkeys) rebind(kind string, hk model.Hotkey) error {
 		}
 	}
 	f.cur[kind] = hk
+	f.reportLocked(kind, false)
 	return nil
 }

@@ -55,6 +55,21 @@ type StateDTO struct {
 	MouseLocked    bool          `json:"mouse_locked"`
 	KeyboardLocked bool          `json:"keyboard_locked"`
 	LastError      *RunErrorDTO  `json:"last_error,omitempty"`
+	// HotkeyFailures lists hotkeys that could not be registered with the OS at startup or on
+	// reactivation (held by another app or reserved by Windows). Absent when all are registered.
+	HotkeyFailures []HotkeyFailure `json:"hotkey_failures,omitempty"`
+}
+
+// HotkeyFailure is one hotkey the OS refused. Kind is "script" (ScriptID/Name set) or "app"
+// (a fixed hotkey; Field is global_hotkey, overlay_hotkey or capture_hotkey).
+type HotkeyFailure struct {
+	Kind     string       `json:"kind"`
+	ScriptID string       `json:"scriptId,omitempty"`
+	Name     string       `json:"name,omitempty"`
+	Field    string       `json:"field"`
+	Hotkey   model.Hotkey `json:"hotkey"`
+	Display  string       `json:"display"`
+	Code     string       `json:"code"` // HOTKEY_REGISTER_FAILED
 }
 
 // RunErrorDTO is why the latest run ended when it failed; Code selects the localised message, Detail fills it.
@@ -147,7 +162,11 @@ type SettingsUpdateResult struct {
 	State           StateDTO `json:"state"`
 }
 
+// HotkeyConflict names what a hotkey collides with. Kind is empty for another script, "self" for
+// another field of the same script (ScriptID is that script), "app" for a fixed app hotkey
+// (ScriptID and Name empty; Field is global_hotkey, overlay_hotkey or capture_hotkey).
 type HotkeyConflict struct {
+	Kind     string       `json:"kind,omitempty"`
 	ScriptID string       `json:"scriptId"`
 	Name     string       `json:"name"`
 	Field    string       `json:"field"`

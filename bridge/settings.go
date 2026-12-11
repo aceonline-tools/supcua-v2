@@ -170,6 +170,11 @@ func (b *Bridge) settingsUpdate(p struct {
 			}
 		}
 	}
+	for _, i := range rebinds {
+		if e := b.scriptHotkeyClash(hotkeys[i].field, *hotkeys[i].dst); e != nil {
+			return nil, e
+		}
+	}
 	if patch.KeyPressDurationMs != nil {
 		if *patch.KeyPressDurationMs < 1 || *patch.KeyPressDurationMs > 1000 {
 			return nil, invalidSetting("key_press_duration_ms")
@@ -578,4 +583,22 @@ func (b *Bridge) persistOverlayPosition() {
 		return
 	}
 	b.emit(EvSettingsChanged, settingsChangedEvent{Fields: []string{"overlay_style"}})
+}
+
+// scriptHotkeyClash rejects a fixed hotkey equal to an active script hotkey, whether or not the
+// script hotkeys are currently registered.
+func (b *Bridge) scriptHotkeyClash(field string, hk model.Hotkey) *Error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for _, s := range b.scripts {
+		for _, f := range activeHotkeyFields(s) {
+			if f.hotkey != nil && b.checker.HotkeysEqual(hk, *f.hotkey) {
+				e := newErr(CodeHotkeyConflict)
+				e.Field = field
+				e.Conflicts = []HotkeyConflict{{ScriptID: s.ID, Name: s.Name, Field: f.name, Hotkey: *f.hotkey}}
+				return e
+			}
+		}
+	}
+	return nil
 }

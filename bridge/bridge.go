@@ -67,6 +67,12 @@ type HotkeySet interface {
 	SetScripts(scripts []model.Script)
 }
 
+// HotkeyProber is optionally implemented by a HotkeySet that can ask the OS whether a hotkey is
+// free (registering and releasing it at once). Probe returns nil when it is free.
+type HotkeyProber interface {
+	Probe(hk model.Hotkey) error
+}
+
 // HotkeyMute mutes and restores all registered hotkeys without unregistering them.
 type HotkeyMute interface {
 	SetSuspended(on bool)
@@ -172,6 +178,8 @@ func uiCallTimeoutForTest(d time.Duration) func() {
 
 // Bridge implements the API contract.
 type Bridge struct {
+	hkFailMu   sync.Mutex
+	hkFailures []HotkeyFailure
 	procFlight processFlight
 	d          Deps
 	emitter    Emitter
@@ -387,6 +395,9 @@ func (b *Bridge) stateDTO(s status.Snapshot) StateDTO {
 		Theme:        themeOf(cfg),
 		AutoActive:   AutoActiveDTO{Enabled: cfg.AutoActiveEnabled, ProcessName: cfg.AutoActiveProcessName},
 	}
+	b.hkFailMu.Lock()
+	dto.HotkeyFailures = append([]HotkeyFailure(nil), b.hkFailures...)
+	b.hkFailMu.Unlock()
 	if s.LastErrorCode != "" {
 		dto.LastError = &RunErrorDTO{Script: s.LastErrorScript, Code: s.LastErrorCode, Detail: s.LastErrorDetail}
 	}
@@ -406,6 +417,15 @@ func themeOf(cfg model.AppConfig) string {
 }
 
 func (b *Bridge) currentState() StateDTO { return b.stateDTO(b.d.Controller.Snapshot()) }
+
+// SetHotkeyFailures replaces the list of hotkeys the OS refused (startup, reactivation) and
+// pushes it to the page in the state event. An empty list clears it.
+func (b *Bridge) SetHotkeyFailures(list []HotkeyFailure) {
+	b.hkFailMu.Lock()
+	b.hkFailures = append([]HotkeyFailure(nil), list...)
+	b.hkFailMu.Unlock()
+	b.NotifyStateChanged()
+}
 
 // NotifyStateChanged re-emits the state event (e.g. after an executor lock changes).
 func (b *Bridge) NotifyStateChanged() { b.emit(EvState, b.currentState()) }

@@ -1,0 +1,26 @@
+# Hotkey combo contract (backend ↔ frontend)
+
+Storage is unchanged: `{"modifiers": [...], "key": "..."}`. Legacy records (missing/null/empty
+`modifiers`, single key) load and register as before.
+
+- Canonical modifiers, in order: `ctrl`, `alt`, `shift`, `win` (input is case-insensitive; duplicates collapse; unknown modifiers → `HOTKEY_INVALID` / `INVALID_SETTING`).
+- Display string (settings API, `capture.hotkey`/`settings.capture.hotkey` `display`): `"ctrl + shift + f9"`; parsed back by `ParseHotkey`.
+- Capture events now include `win` in `hotkey.modifiers` (Settings and script capture). A bare Win tap is not recordable.
+- `MOD_NOREPEAT` is applied only when at least one modifier is present.
+
+## Errors (structured `Error{code,message,field,conflicts[]}`)
+| When | code | field | conflicts |
+|---|---|---|---|
+| `editor.save`: combo equals another script's active field | `HOTKEY_CONFLICT` | own field | `[{scriptId,name,field,hotkey}]` (kind absent); `overrideConflicts` may clear them |
+| two fields of the same script equal | `HOTKEY_CONFLICT` | the later own field | `[{kind:"self",scriptId,...}]`; override does not resolve it |
+| script field equals a fixed hotkey | `HOTKEY_CONFLICT` | own field | `[{kind:"app",field:"global_hotkey"\|"overlay_hotkey"\|"capture_hotkey",hotkey}]`; override does not resolve it |
+| `editor.save`: OS refuses the combo (another app / reserved by Windows), enabled scripts only | `HOTKEY_REGISTER_FAILED` | own field | none; nothing is persisted, previous binding stays |
+| `settings.update`: fixed hotkey equals an active script hotkey | `HOTKEY_CONFLICT` | `global_hotkey`… | `[{scriptId,name,field,hotkey}]` |
+| `settings.update`: OS refuses / restore failed | `HOTKEY_REGISTER_FAILED` / `HOTKEY_RESTORE_FAILED` | – | previous binding and persisted value kept |
+
+## Startup / reactivation failures
+`StateDTO.hotkey_failures?: [{kind:"script"|"app", scriptId?, name?, field, hotkey, display, code:"HOTKEY_REGISTER_FAILED"}]`
+arrives in `app state` (`state` event and `state.get`); absent/empty when everything is registered.
+
+## T2 (frontend) must
+Render `kind` ("self"/"app") conflicts, `hotkey_failures`, and add catalogue text (`error.*` entries are owned by locale/, not touched here). The recorder itself needs no key handling: capture is host-side.

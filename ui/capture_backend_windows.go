@@ -31,27 +31,7 @@ func (c *CaptureBackend) Start(mode bridge.CaptureMode, pick model.Hotkey, sink 
 	defer c.mu.Unlock()
 	switch mode {
 	case bridge.CaptureHotkey:
-		stop, err := webview.StartKeyCapture(webview.ForegroundIs(c.HWND), func(ev webview.KeyEvent) bool {
-			if !ev.Down || isModifierVK(ev.VK) {
-				return false
-			}
-			name := vkCodeToName(ev.VK)
-			if name == "" {
-				return false
-			}
-			mods := []string{}
-			if ev.Ctrl {
-				mods = append(mods, "ctrl")
-			}
-			if ev.Shift {
-				mods = append(mods, "shift")
-			}
-			if ev.Alt || ev.Held.Alt { // the hook swallows Alt, so only the tracked state sees it
-				mods = append(mods, "alt")
-			}
-			sink.Hotkey(model.Hotkey{Modifiers: mods, Key: name})
-			return true
-		})
+		stop, err := webview.StartKeyCapture(webview.ForegroundIs(c.HWND), hotkeyCaptureHandler(sink, vkCodeToName, isModifierVK))
 		if err != nil {
 			return err
 		}

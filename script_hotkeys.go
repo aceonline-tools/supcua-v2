@@ -4,6 +4,7 @@ import (
 	"log"
 	"sync"
 
+	"github.com/yanmad27/supcua-v2/bridge"
 	"github.com/yanmad27/supcua-v2/hotkey"
 	"github.com/yanmad27/supcua-v2/model"
 )
@@ -31,6 +32,8 @@ type scriptHotkeySet struct {
 	stopped    bool // shutdown: never register again
 	touched    bool // SetScripts was called (the list is newer than any startup snapshot)
 	isActive   func() bool
+	probe      func(model.Hotkey) error
+	cleared    func() // every registration was released: refusals recorded for them no longer apply
 	register   func(scripts []model.Script) []int
 	unregister func(id int) error
 }
@@ -43,6 +46,14 @@ func newScriptHotkeySet(isActive func() bool, register func([]model.Script) []in
 	return &scriptHotkeySet{isActive: isActive, register: register, unregister: unregister}
 }
 
+// Probe reports whether the OS would accept hk (bridge.HotkeyProber); without a probe it is free.
+func (s *scriptHotkeySet) Probe(hk model.Hotkey) error {
+	if s.probe == nil {
+		return nil
+	}
+	return s.probe(hk)
+}
+
 func (s *scriptHotkeySet) clearLocked() {
 	for _, id := range s.ids {
 		if err := s.unregister(id); err != nil {
@@ -50,6 +61,9 @@ func (s *scriptHotkeySet) clearLocked() {
 		}
 	}
 	s.ids = nil
+	if s.cleared != nil {
+		s.cleared()
+	}
 }
 
 // Reconcile aligns registrations with the current global active state; it is
@@ -144,7 +158,23 @@ func registerScriptHotkeys(
 	hotkeyManager hotkeyRegistrar,
 	scripts []model.Script,
 ) []int {
+	ids, _ := registerScriptHotkeysReport(appController, hotkeyManager, scripts)
+	return ids
+}
+
+// registerScriptHotkeysReport registers every enabled script's active hotkeys and also returns the
+// ones the OS (or the key vocabulary) refused, so the caller can show them instead of only logging.
+func registerScriptHotkeysReport(
+	appController scriptRunner,
+	hotkeyManager hotkeyRegistrar,
+	scripts []model.Script,
+) ([]int, []bridge.HotkeyFailure) {
 	var registeredIDs []int
+	var failures []bridge.HotkeyFailure
+	fail := func(sc model.Script, field string, hk model.Hotkey, err error) {
+		log.Printf("warning: failed to register %s for script %s: %v", field, sc.Name, err)
+		failures = append(failures, newFailure("script", sc.ID, sc.Name, field, hk))
+	}
 
 	for _, script := range scripts {
 		if !script.Enabled {
@@ -163,7 +193,7 @@ func registerScriptHotkeys(
 					}
 				})
 				if err != nil {
-					log.Printf("warning: failed to register toggle hotkey for script %s: %v", currentScript.Name, err)
+					fail(currentScript, "toggle_hotkey", *script.ToggleHotkey, err)
 				} else {
 					registeredIDs = append(registeredIDs, id)
 					bindStopPreview(hotkeyManager, appController, id, currentScript.ID)
@@ -175,7 +205,7 @@ func registerScriptHotkeys(
 					appController.StartScriptFromHotkey(currentScript, epoch)
 				})
 				if err != nil {
-					log.Printf("warning: failed to register start hotkey for script %s: %v", currentScript.Name, err)
+					fail(currentScript, "start_hotkey", *script.StartHotkey, err)
 				} else {
 					registeredIDs = append(registeredIDs, id)
 				}
@@ -187,7 +217,7 @@ func registerScriptHotkeys(
 					}
 				})
 				if err != nil {
-					log.Printf("warning: failed to register stop hotkey for script %s: %v", currentScript.Name, err)
+					fail(currentScript, "stop_hotkey", *script.StopHotkey, err)
 				} else {
 					registeredIDs = append(registeredIDs, id)
 					bindStopPreview(hotkeyManager, appController, id, currentScript.ID)
@@ -195,7 +225,7 @@ func registerScriptHotkeys(
 			}
 		}
 	}
-	return registeredIDs
+	return registeredIDs, failures
 }
 
 type previewBinder interface {

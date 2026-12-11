@@ -79,6 +79,9 @@ func TestCapturedHotkeysParseFormatSaveReload(t *testing.T) {
 					t.Fatal(e)
 				}
 				r := newRig(t, sc)
+				_ = r.cfg.Update(func(c *model.AppConfig) { // the sweep is about script keys, not the fixed ones
+					c.GlobalHotkey, c.CaptureHotkey, c.OverlayHotkey = model.Hotkey{Key: "f13"}, model.Hotkey{Key: "f14"}, model.Hotkey{Key: "f15"}
+				})
 				sid, _ := openEditor(t, r, sc.ID)
 				r.mustCall(t, "editor.save", mustJSON(map[string]any{"sessionId": sid, "script": sc}))
 				store := storage.NewScriptStore(t.TempDir())

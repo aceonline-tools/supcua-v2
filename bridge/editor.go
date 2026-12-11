@@ -3,6 +3,7 @@ package bridge
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"sort"
 	"strings"
 	"sync"
@@ -372,13 +373,18 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	if !ignore { // close-time flush: keep duplicate hotkeys as is and touch no other script
 		conflicts = b.findConflicts(script, others)
 	}
-	if len(conflicts) > 0 && !override {
+	if len(conflicts) > 0 && (!override || unresolvable(conflicts)) {
 		e := newErr(CodeHotkeyConflict)
 		for _, conflict := range conflicts {
 			e.Conflicts = append(e.Conflicts, conflict.HotkeyConflict)
 		}
 		e.Field = conflicts[0].ownField
 		return fail(e)
+	}
+	if !ignore {
+		if e := b.probeScriptHotkeys(script); e != nil {
+			return fail(e)
+		}
 	}
 	changed := []model.Script{script}
 	if len(conflicts) > 0 {
@@ -464,6 +470,21 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	return saveResult{Script: script, Rev: rev, SavedRev: o.rev}, nil
 }
 
+// Conflict kinds that "override" cannot resolve: the other side is not another script's field.
+const (
+	ConflictSelf = "self"
+	ConflictApp  = "app"
+)
+
+func unresolvable(conflicts []scriptHotkeyConflict) bool {
+	for _, c := range conflicts {
+		if c.Kind != "" {
+			return true
+		}
+	}
+	return false
+}
+
 type scriptHotkeyConflict struct {
 	HotkeyConflict
 	ownField string
@@ -481,21 +502,48 @@ func activeHotkeyFields(script model.Script) []scriptHotkeyField {
 	return []scriptHotkeyField{{"toggle_hotkey", script.ToggleHotkey}}
 }
 
-// findConflicts records the matched own field and checks only active fields on both scripts.
+// appHotkeyFields are the fixed app hotkeys, which always take part in conflict checks.
+func (b *Bridge) appHotkeyFields() []scriptHotkeyField {
+	cfg := b.d.Config.Get()
+	return []scriptHotkeyField{
+		{"global_hotkey", &cfg.GlobalHotkey}, {"overlay_hotkey", &cfg.OverlayHotkey}, {"capture_hotkey", &cfg.CaptureHotkey},
+	}
+}
+
+// findConflicts records the matched own field and checks only active fields on both scripts. It
+// also reports two fields of the same script holding one combo (Kind "self") and a script field
+// equal to a fixed app hotkey (Kind "app"); neither can be resolved by clearing another script.
 func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scriptHotkeyConflict {
 	var out []scriptHotkeyConflict
-	for _, mine := range activeHotkeyFields(script) {
-		if mine.hotkey == nil {
+	mine := activeHotkeyFields(script)
+	for i, own := range mine {
+		if own.hotkey == nil {
 			continue
 		}
 		for _, other := range others {
 			for _, theirs := range activeHotkeyFields(other) {
-				if theirs.hotkey != nil && b.checker.HotkeysEqual(*mine.hotkey, *theirs.hotkey) {
+				if theirs.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *theirs.hotkey) {
 					out = append(out, scriptHotkeyConflict{
 						HotkeyConflict: HotkeyConflict{ScriptID: other.ID, Name: other.Name, Field: theirs.name, Hotkey: *theirs.hotkey},
-						ownField:       mine.name,
+						ownField:       own.name,
 					})
 				}
+			}
+		}
+		for _, later := range mine[i+1:] {
+			if later.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *later.hotkey) {
+				out = append(out, scriptHotkeyConflict{
+					HotkeyConflict: HotkeyConflict{Kind: ConflictSelf, ScriptID: script.ID, Name: script.Name, Field: own.name, Hotkey: *own.hotkey},
+					ownField:       later.name,
+				})
+			}
+		}
+		for _, app := range b.appHotkeyFields() {
+			if app.hotkey.Key != "" && b.checker.HotkeysEqual(*own.hotkey, *app.hotkey) {
+				out = append(out, scriptHotkeyConflict{
+					HotkeyConflict: HotkeyConflict{Kind: ConflictApp, Field: app.name, Hotkey: *app.hotkey},
+					ownField:       own.name,
+				})
 			}
 		}
 	}
@@ -683,4 +731,49 @@ func (b *Bridge) captureStop(p stopParam) (any, error) {
 	}
 	b.capture.End(EndStopped)
 	return empty{}, nil
+}
+
+// probeScriptHotkeys asks the OS whether each new active hotkey of an enabled script is free. A
+// hotkey already held by this app (any script's active field before this save, or a fixed hotkey)
+// is skipped: the OS would refuse it for the app's own registration. A refusal rejects the save,
+// before anything is committed, so the previous binding and persisted value stay.
+func (b *Bridge) probeScriptHotkeys(script model.Script) *Error {
+	prober, ok := b.d.Hotkeys.(HotkeyProber)
+	if !ok || !script.Enabled {
+		return nil
+	}
+	b.mu.Lock()
+	var held []model.Hotkey
+	for _, s := range b.scripts {
+		for _, f := range activeHotkeyFields(s) {
+			if f.hotkey != nil {
+				held = append(held, *f.hotkey)
+			}
+		}
+	}
+	b.mu.Unlock()
+	for _, f := range b.appHotkeyFields() {
+		held = append(held, *f.hotkey)
+	}
+	for _, f := range activeHotkeyFields(script) {
+		if f.hotkey == nil || b.heldBy(held, *f.hotkey) {
+			continue
+		}
+		if err := prober.Probe(*f.hotkey); err != nil {
+			log.Printf("bridge: hotkey %s unavailable: %v", DisplayHotkey(*f.hotkey), err)
+			e := newErr(CodeHotkeyRegisterFail)
+			e.Field = f.name
+			return e
+		}
+	}
+	return nil
+}
+
+func (b *Bridge) heldBy(held []model.Hotkey, hk model.Hotkey) bool {
+	for _, h := range held {
+		if b.checker.HotkeysEqual(h, hk) {
+			return true
+		}
+	}
+	return false
 }
