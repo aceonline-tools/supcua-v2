@@ -160,3 +160,4 @@ html[data-measure] .ea .list{flex:none;height:calc(var(--ea-row)*17)}
 .ea-keys.sep .kc-val{flex:0 1 auto;min-width:0}
 .ea-keys.sep>.kc+.lbl{margin-left:12px}
 .ea-keys .kc-val{min-width:0}
+.ea-note.advisory{color:var(--warn,var(--accent))}

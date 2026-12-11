@@ -2,9 +2,14 @@
   import { t } from '../i18n';
   import Icon from './Icon.svelte';
   import { FIELD_LABEL, type EditorStore } from '../lib/editor.svelte';
+  import type { MsgId } from '../i18n';
   import { formatHotkey } from '../lib/format';
   let { ed }: { ed: EditorStore } = $props();
   let yes = $state<HTMLButtonElement>();
+  // Self/app conflicts cannot be overridden: the dialog only informs, and the hotkey must change.
+  const blocked = $derived(!!ed.conflicts?.some((c) => c.kind === 'self' || c.kind === 'app'));
+  const APP_FIELD = { global_hotkey: 'settings.globalHotkey', overlay_hotkey: 'settings.overlayHotkey', capture_hotkey: 'settings.captureHotkey' } as const;
+  const fieldLabel = (f: string) => t((FIELD_LABEL as Record<string, MsgId>)[f] ?? (APP_FIELD as Record<string, MsgId>)[f] ?? 'editor.saveHotkey');
   $effect(() => { if (ed.conflicts) yes?.focus(); });
 </script>
 
@@ -13,14 +18,24 @@
     <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="hc-title">
       <div class="dialog-title" id="hc-title">{t('editor.hotkeyConflict')}</div>
       <div class="dialog-body">
-        {#each ed.conflicts as c (c.scriptId + c.field)}
-          <p>{t('editor.conflictBody', { hotkey: formatHotkey(c.hotkey), field: t(FIELD_LABEL[c.field]), name: c.name })}</p>
-          <p class="muted">{t('editor.conflictOverride', { name: c.name })}</p>
+        {#each ed.conflicts as c (`${c.kind ?? 'script'}|${c.scriptId ?? ''}|${c.field}`)}
+          {#if c.kind === 'self'}
+            <p data-conflict="self">{t('editor.conflictSelf', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field) })}</p>
+          {:else if c.kind === 'app'}
+            <p data-conflict="app">{t('editor.conflictApp', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field) })}</p>
+          {:else}
+            <p data-conflict="script">{t('editor.conflictBody', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field), name: c.name ?? '' })}</p>
+            {#if !blocked}<p class="muted">{t('editor.conflictOverride', { name: c.name ?? '' })}</p>{/if}
+          {/if}
         {/each}
       </div>
       <div class="dialog-footer">
-        <button bind:this={yes} class="primary" onclick={() => ed.resolveConflict(true)}><Icon name="check" />{t('common.yes')}</button>
-        <button onclick={() => ed.resolveConflict(false)}><Icon name="x" />{t('common.no')}</button>
+        {#if blocked}
+          <button bind:this={yes} class="primary" onclick={() => ed.resolveConflict(false)}><Icon name="check" />{t('common.ok')}</button>
+        {:else}
+          <button bind:this={yes} class="primary" onclick={() => ed.resolveConflict(true)}><Icon name="check" />{t('common.yes')}</button>
+          <button onclick={() => ed.resolveConflict(false)}><Icon name="x" />{t('common.no')}</button>
+        {/if}
       </div>
     </div>
   </div>

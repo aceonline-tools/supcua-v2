@@ -1,6 +1,6 @@
 import { ApiError, type Client } from '../api/client';
-import { errorMessage, i18n, parseLocale, toErrorRef, type ErrorRef } from '../i18n';
-import { EditorStore, type EditorHost } from './editor.svelte';
+import { errorMessage, i18n, parseLocale, t, toErrorRef, type ErrorRef } from '../i18n';
+import { EditorStore, FIELD_LABEL, type EditorHost } from './editor.svelte';
 import { OVERLAY_DEFAULTS } from './overlayStyle';
 import type { PageRole } from './role';
 import type {
@@ -35,6 +35,8 @@ export interface SettingResult {
   ok: boolean;
   field?: string;
   code?: string;
+  /** HOTKEY_CONFLICT from settings.update: the script (and its field label) that owns the hotkey. */
+  conflict?: { name: string; field: string };
 }
 
 const EDITOR_STAGES = ['create', 'timeout', 'measure', 'renderer', 'embed', 'reveal'];
@@ -522,6 +524,11 @@ export class AppStore {
     } catch (e) {
       await this.loadSettings().catch(() => {});
       if (e instanceof ApiError && e.code === 'INVALID_SETTING') return { ok: false, field: e.body.field, code: e.code };
+      if (e instanceof ApiError && e.code === 'HOTKEY_CONFLICT') {
+        const c = e.body.conflicts?.[0];
+        if (c && c.name) return { ok: false, code: e.code, conflict: { name: c.name, field: t(FIELD_LABEL[c.field as keyof typeof FIELD_LABEL] ?? 'editor.saveHotkey') } };
+        return { ok: false, code: e.code };
+      }
       if (e instanceof ApiError && (e.code === 'HOTKEY_REGISTER_FAILED' || e.code === 'HOTKEY_RESTORE_FAILED')) return { ok: false, code: e.code }; // shown inline by the recorder
       this.error = toErrorRef(e);
       return { ok: false };

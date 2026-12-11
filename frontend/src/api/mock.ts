@@ -163,7 +163,7 @@ export class MockBackend implements Transport {
       const feed = (down: boolean) => (e: KeyboardEvent) => {
         if (!this.settingsCap) return;
         e.preventDefault();
-        this.hostKey(e.code, down, { ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey }, e.key);
+        this.hostKey(e.code, down, { ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, win: e.metaKey }, e.key);
       };
       window.addEventListener('keydown', feed(true), true);
       window.addEventListener('keyup', feed(false), true);
@@ -212,7 +212,7 @@ export class MockBackend implements Transport {
     ControlLeft: 'LCtrl', ControlRight: 'RCtrl', ShiftLeft: 'LShift', ShiftRight: 'RShift', AltLeft: 'LAlt', AltRight: 'RAlt',
   };
 
-  hostKey(code: string, down: boolean, mods: { ctrl: boolean; alt: boolean; shift: boolean }, key = ''): void {
+  hostKey(code: string, down: boolean, mods: { ctrl: boolean; alt: boolean; shift: boolean; win?: boolean }, key = ''): void {
     const cap = this.settingsCap;
     if (!cap) return;
     const sided = MockBackend.SIDED[code];
@@ -233,7 +233,7 @@ export class MockBackend implements Transport {
     this.tapHeld.add(code);
     this.tapPending = null;
     const name = key.length === 1 ? key.toUpperCase() : /^F\d+$/.test(key) ? key : key === 'Escape' ? 'Escape' : key;
-    const modifiers = [mods.ctrl && 'ctrl', mods.alt && 'alt', mods.shift && 'shift'].filter(Boolean) as string[];
+    const modifiers = [mods.ctrl && 'ctrl', mods.alt && 'alt', mods.shift && 'shift', mods.win && 'win'].filter(Boolean) as string[];
     const display = [...modifiers.map((m) => m[0].toUpperCase() + m.slice(1)), name === 'Escape' ? 'Esc' : name].join(' + ');
     this.push('settings.capture.hotkey', { capture_id: cap.id, field: cap.field, hotkey: { modifiers, key: name.toLowerCase() === 'escape' ? 'escape' : name.toLowerCase() }, display });
   }
@@ -298,6 +298,13 @@ export class MockBackend implements Transport {
 
   private conflicts(sc: Script): HotkeyConflict[] {
     const out: HotkeyConflict[] = [];
+    const mineAll = FIELDS.map(([, f]) => [f, sc[f]] as const).filter(([, h]) => !!h);
+    mineAll.forEach(([f, h], i) => {
+      const dup = mineAll.slice(0, i).find(([, o]) => formatHotkey(o) === formatHotkey(h));
+      if (dup) out.push({ kind: 'self', scriptId: sc.id, name: sc.name, field: dup[0], hotkey: h! });
+      for (const af of ['global_hotkey', 'overlay_hotkey', 'capture_hotkey'] as const)
+        if (this.seed.settings[af].toLowerCase() === formatHotkey(h)) out.push({ kind: 'app', field: af, hotkey: h! });
+    });
     for (const other of this.seed.scripts) {
       if (other.id === sc.id) continue;
       const ob = this.body(other.id);
@@ -426,10 +433,12 @@ export class MockBackend implements Transport {
         if (st.scripts.some((x) => x.id !== sc.id && x.name.toLowerCase() === name.toLowerCase())) throw new ApiError({ code: 'NAME_TAKEN', message: 'Name taken' });
         const conflicts = this.conflicts(sc);
         if (conflicts.length && !p.overrideConflicts && !p.ignore_conflicts) throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'Hotkey conflict', conflicts });
-        for (const c of p.overrideConflicts ? conflicts : []) {
-          const ob = this.body(c.scriptId);
-          ob[c.field] = null;
-          this.find(c.scriptId).hotkey_label = labelOf(ob);
+        const taken = FIELDS.map(([, f]) => sc[f]).find((h) => h && this.takenByOtherApp.has(formatHotkey(h).replace(/(^|\s\+\s)(\w)/g, (m) => m.toUpperCase())));
+        if (taken && sc.enabled) throw new ApiError({ code: 'HOTKEY_REGISTER_FAILED', message: 'could not register hotkey', field: FIELDS.find(([, f]) => sc[f] === taken)?.[1] });
+        for (const c of p.overrideConflicts ? conflicts.filter((x) => !x.kind && x.scriptId) : []) {
+          const ob = this.body(c.scriptId!);
+          ob[c.field as keyof typeof ob] = null as never;
+          this.find(c.scriptId!).hotkey_label = labelOf(ob);
         }
         const id = sc.id || `s${this.nextId++}`;
         if (scriptReaches([...st.scripts.filter((x) => x.id !== id).map((x) => ({ id: x.id, name: x.name, refs: this.refs.get(x.id) ?? [] })), { id, name, refs: scriptRefs(sc.actions) }], id, id)) throw new ApiError({ code: 'SCRIPT_CYCLE', message: 'Script cycle' });
@@ -501,7 +510,7 @@ export class MockBackend implements Transport {
         for (const k of hk) {
           const v = patch[k];
           if (v === undefined) continue;
-          if (!/^((Ctrl|Alt|Shift) \+ )*[A-Za-z0-9;=,./`\[\]\\'-]+$/.test(v) || (v.length > 1 && !/^(F\d{1,2}|[LR](Ctrl|Shift|Alt)|Esc|Space|Enter|Tab|[A-Za-z]+)$/.test(v.split(' + ').pop() ?? '')))
+          if (!/^((Ctrl|Alt|Shift|Win) \+ )*[A-Za-z0-9;=,./`\[\]\\'-]+$/.test(v) || (v.length > 1 && !/^(F\d{1,2}|[LR](Ctrl|Shift|Alt)|Esc|Space|Enter|Tab|[A-Za-z]+)$/.test(v.split(' + ').pop() ?? '')))
             throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
           const clash = hk.find((o) => o !== k && (patch[o] ?? st.settings[o]).toLowerCase() === v.toLowerCase());
           if (clash) throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });

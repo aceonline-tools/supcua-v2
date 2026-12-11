@@ -5,6 +5,8 @@ import { t } from '../i18n';
 
 const fields: Record<string, 'editor.saveToggleHotkey' | 'editor.saveStartHotkey' | 'editor.saveStopHotkey'> = { toggle_hotkey: 'editor.saveToggleHotkey', start_hotkey: 'editor.saveStartHotkey', stop_hotkey: 'editor.saveStopHotkey' };
 
+const APP_FIELD: Record<string, 'settings.globalHotkey' | 'settings.overlayHotkey' | 'settings.captureHotkey'> = { global_hotkey: 'settings.globalHotkey', overlay_hotkey: 'settings.overlayHotkey', capture_hotkey: 'settings.captureHotkey' };
+
 // Stable codes and fields select the message; backend English is never parsed or exposed.
 export function saveErrorMessage(error: unknown, script: Script): string {
   if (!(error instanceof ApiError)) return t('editor.saveNoReply');
@@ -13,9 +15,12 @@ export function saveErrorMessage(error: unknown, script: Script): string {
   const hotkey = field === 'toggle_hotkey' ? script.toggle_hotkey : field === 'start_hotkey' ? script.start_hotkey : field === 'stop_hotkey' ? script.stop_hotkey : null;
   switch (error.code) {
     case 'HOTKEY_INVALID': return t('editor.saveHotkeyInvalid', { label, hotkey: formatHotkey(hotkey) });
+    case 'HOTKEY_REGISTER_FAILED': return t('editor.saveHotkeyRegisterFailed', { label, hotkey: formatHotkey(hotkey) });
     case 'HOTKEY_CONFLICT': {
       const conflict = error.body.conflicts?.[0];
-      return conflict ? t('editor.saveHotkeyConflict', { label, hotkey: formatHotkey(hotkey ?? conflict.hotkey), name: conflict.name }) : t('editor.saveHotkeyUsed', { label });
+      if (conflict?.kind === 'self') return t('editor.saveHotkeySelf', { label, hotkey: formatHotkey(hotkey ?? conflict.hotkey) });
+      if (conflict?.kind === 'app') return t('editor.saveHotkeyApp', { label, hotkey: formatHotkey(hotkey ?? conflict.hotkey), other: t(APP_FIELD[conflict.field] ?? 'editor.saveHotkey') });
+      return conflict ? t('editor.saveHotkeyConflict', { label, hotkey: formatHotkey(hotkey ?? conflict.hotkey), name: conflict.name ?? '' }) : t('editor.saveHotkeyUsed', { label });
     }
     case 'NAME_EMPTY': return t('editor.saveNameEmpty');
     case 'NAME_TAKEN': return t('editor.saveNameTaken');

@@ -1,3 +1,4 @@
+import { isBareTypable } from './hotkeyAdvice';
 import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
 import { describeEditorAction } from './format';
 import { pickableScripts, type ScriptRefInfo } from './scriptRefs';
@@ -374,6 +375,7 @@ export class EditorStore {
   }
 
   startCapture(field: HotkeyField): Promise<void> {
+    this.hotkeyAdvisory = null;
     this.dropPending();
     return this.requestStart('hotkey', field, (sessionId) => this.api.call('capture.hotkey.start', { sessionId, field }));
   }
@@ -593,7 +595,11 @@ export class EditorStore {
     this.app.error = { code: 'INTERNAL', field: 'editorReset' };
   }
 
+  /** Non-blocking: the last recorded hotkey is a bare letter/digit that also fires while typing in game chat. */
+  hotkeyAdvisory = $state<{ hotkey: string; key: string } | null>(null);
+
   clearHotkey(field: HotkeyField): void {
+    this.hotkeyAdvisory = null;
     if (!this.script) return;
     this.script[`${field}_hotkey` as const] = null;
     this.markDirty();
@@ -603,6 +609,7 @@ export class EditorStore {
     if (!this.script || this.curKind !== 'hotkey' || this.capturing !== field || this.capturingOp !== this.curOp) return;
     if (!hotkey || hotkey.key.toLowerCase() === 'esc' || hotkey.key.toLowerCase() === 'escape') { void this.cancelCapture(); return; }
     this.script[`${field}_hotkey` as const] = hotkey;
+    this.hotkeyAdvisory = isBareTypable(hotkey) ? { hotkey: hotkey.key.toUpperCase(), key: hotkey.key.toUpperCase() } : null;
     this.capturing = null;
     this.capturingOp = null;
     this.markDirty();
