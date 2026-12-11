@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.16.1...v1.17.0) (2026-12-11)
+
+
+### Features
+
+* combo global hotkeys (Ctrl/Alt/Shift/Win + key) with conflict reporting and modifier-release guard ([#103](https://github.com/aceonline-tools/supcua-v2/issues/103)) ([0774a7c](https://github.com/aceonline-tools/supcua-v2/commit/0774a7cd61e42ad4e46d802c3110fcab29a74bce))
+
 ## [1.16.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.16.0...v1.16.1) (2026-12-07)
 
 
