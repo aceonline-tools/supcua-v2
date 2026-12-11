@@ -236,7 +236,8 @@ type chordBinding struct {
 // A gesture runs from the first modifier down (nothing modifier-wise held) to the last modifier up.
 // A binding fires once at that final release iff its modifier set was held exactly at some instant
 // ("hit"), and it stayed "alive": no modifier outside its set went down, no key or mouse button went
-// down (or was already down when the gesture began), no invalidation. Two same-family modifiers
+// down during it (one already down when it began does not count, nor do its repeats and release; one
+// released and pressed again does), no invalidation. Two same-family modifiers
 // held at once (LCtrl+RCtrl) are never an exact match for a one-per-family binding, but do not kill
 // a binding that covers the family.
 type ChordDetector struct {
@@ -341,17 +342,21 @@ func (d *ChordDetector) Feed(ev ChordEvent) []int {
 		}
 		return d.modUpLocked(ev.VK)
 	case ev.Down:
-		if injected && len(d.mods) == 0 {
-			return nil // injected input outside a physical gesture is invisible
-		}
-		d.killAllLocked()
-		if !injected {
-			if ev.Mouse {
-				d.mouse++
-			} else {
-				d.keys[ev.VK] = true
+		if injected {
+			if len(d.mods) > 0 {
+				d.killAllLocked() // an injected fresh down cancels an armed physical gesture
 			}
+			return nil
 		}
+		if !ev.Mouse && d.keys[ev.VK] {
+			return nil // auto-repeat of a key that is already down: not fresh
+		}
+		if ev.Mouse {
+			d.mouse++
+		} else {
+			d.keys[ev.VK] = true
+		}
+		d.killAllLocked() // a fresh down while no gesture runs is harmless: alive is reset at gesture start
 	default:
 		if injected {
 			return nil
@@ -373,7 +378,7 @@ func (d *ChordDetector) modDownLocked(vk uint32, m ChordMod) {
 		return // auto-repeat
 	}
 	if len(d.mods) == 0 { // a new gesture begins
-		born := !d.dirty && len(d.keys) == 0 && d.mouse == 0
+		born := !d.dirty // keys/buttons already down do not taint: only a fresh down does
 		for _, b := range d.bindings {
 			b.alive, b.hit = born, false
 		}

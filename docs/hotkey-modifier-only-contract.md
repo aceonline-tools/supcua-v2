@@ -61,9 +61,16 @@ at that final release, iff all hold:
 
 1. at some instant the held modifiers equalled its set exactly (sides match, generic matches either);
 2. no modifier outside its set went down;
-3. no non-modifier key or mouse button went down, **or was already down when the gesture began**;
+3. no **fresh** non-modifier key-down or mouse-button-down happened during it. A key or button already
+   down when the gesture began (a player holding W, or a mouse button) does not taint it; its
+   auto-repeat key-downs and its release are ignored. A key that was up at the start, or one released
+   and pressed again during the gesture, is fresh and cancels. The detector tracks held non-modifier
+   keys continuously, also while neutral; `Reset(held)` seeds them;
 4. no invalidation (`Invalidate`: event loss, lock/capture transition, mute/suspend, hook restart).
    After one, or after `Reset(held)` with keys down, nothing fires until a fresh neutral.
+
+After `Invalidate` or `Reset`, the detector is Dirty until every key (modifier or not) is up, so a
+key held at that moment delays the next valid gesture until it is released.
 
 Partial release + re-press stays one gesture. Auto-repeats are ignored. Both sides of one family held
 (LCtrl+RCtrl+LShift): a generic `ctrl+shift` stays alive (and fired if it matched earlier); a sided
@@ -73,6 +80,9 @@ key/button while a physical gesture is armed cancels it; outside a gesture they 
 here; the hook reports sided VKs. Bindings added mid-gesture do not fire for it.
 
 States: Neutral, Armed (gesture running), Dirty (until everything is up, never fires).
+Transport requirement (M2): the hook must deliver non-modifier key-**ups** and auto-**repeat**
+key-downs as well as first downs, and mouse-button downs and ups; the held set and the fresh/repeat
+distinction depend on them. A lost key-up is an event loss: call `Invalidate`.
 Events: `Feed(ChordEvent{VK, Down, Mouse, Injected}) []int` returns fired ids.
 
 ## Manager seam (M2 implements)
