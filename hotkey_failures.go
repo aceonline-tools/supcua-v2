@@ -66,7 +66,7 @@ func (l *hotkeyFailureLog) set(source string, list []bridge.HotkeyFailure) {
 }
 
 func failuresEqual(a, b bridge.HotkeyFailure) bool {
-	return a.Kind == b.Kind && a.ScriptID == b.ScriptID && a.Name == b.Name && a.Field == b.Field && a.Display == b.Display && a.Code == b.Code
+	return a.Kind == b.Kind && a.ScriptID == b.ScriptID && a.Name == b.Name && a.Field == b.Field && a.Display == b.Display && a.Code == b.Code && a.Reason == b.Reason && ((a.Also == nil) == (b.Also == nil)) && (a.Also == nil || *a.Also == *b.Also)
 }
 
 func newFailure(kind, scriptID, name, field string, hk model.Hotkey) bridge.HotkeyFailure {

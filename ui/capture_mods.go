@@ -65,11 +65,19 @@ func comboMods(ev webview.KeyEvent) []string {
 // down reports the combo with every held modifier (Win included); modifier events pass through.
 func hotkeyCaptureHandler(sink bridge.CaptureSink, name func(vk uint32) string, isModifier func(vk uint32) bool) func(webview.KeyEvent) bool {
 	gate := &winGate{}
+	chord := newChordRec()
 	return func(ev webview.KeyEvent) bool {
-		if isWinVK(ev.VK) {
-			return gate.swallow(ev)
+		if isWinVK(ev.VK) || isModifier(ev.VK) {
+			if hk, ok := chord.mod(ev.VK, ev.Down, ev.Held); ok {
+				sink.Hotkey(hk)
+			}
+			if isWinVK(ev.VK) {
+				return gate.swallow(ev)
+			}
+			return false
 		}
-		if !ev.Down || isModifier(ev.VK) {
+		chord.key(ev.VK, ev.Down)
+		if !ev.Down {
 			return false
 		}
 		key := name(ev.VK)
@@ -148,6 +156,120 @@ func (t *modTap) up(vk uint32, noneHeld bool) (name string, tapped bool) {
 	return name, tapped
 }
 
+// chordNames maps every sided modifier VK (Win included) to its hotkey name and family index in
+// canonical order (ctrl, alt, shift, win).
+var chordNames = map[uint32]struct {
+	fam  int
+	name string
+}{
+	0xA2: {0, "lctrl"}, 0xA3: {0, "rctrl"}, 0xA4: {1, "lalt"}, 0xA5: {1, "ralt"},
+	0xA0: {2, "lshift"}, 0xA1: {2, "rshift"}, 0x5B: {3, "lwin"}, 0x5C: {3, "rwin"},
+}
+
+// chordRec recognises a modifier-only chord: two or more modifier families held together, every
+// one released, and no other key down in between. It reports the sided names. The chord is exactly
+// the set of modifiers pressed during the gesture, so a gesture that wandered (Ctrl+Shift, then
+// Shift released and Alt pressed) or doubled a family (LCtrl then RCtrl) records nothing, as does a
+// modifier that was already held when recording began (its side is unknown).
+type chordRec struct {
+	down, ever, best map[uint32]bool
+	keys             map[uint32]bool
+	tainted          bool
+}
+
+func newChordRec() *chordRec {
+	return &chordRec{down: map[uint32]bool{}, ever: map[uint32]bool{}, best: map[uint32]bool{}, keys: map[uint32]bool{}}
+}
+
+func chordFamilies(set map[uint32]bool) int {
+	var seen [4]bool
+	n := 0
+	for vk := range set {
+		if f := chordNames[vk].fam; !seen[f] {
+			seen[f] = true
+			n++
+		}
+	}
+	return n
+}
+
+func (c *chordRec) reset() {
+	clear(c.down)
+	clear(c.ever)
+	clear(c.best)
+	c.tainted = false
+}
+
+// key observes a non-modifier key transition.
+func (c *chordRec) key(vk uint32, down bool) {
+	if !down {
+		delete(c.keys, vk)
+		return
+	}
+	c.keys[vk] = true
+	if len(c.down) > 0 {
+		c.tainted = true
+	}
+}
+
+// mod observes a sided modifier transition; held is the hook-tracked state after it. It returns the
+// recorded chord on the release that leaves nothing held.
+func (c *chordRec) mod(vk uint32, down bool, held webview.Held) (model.Hotkey, bool) {
+	info, ok := chordNames[vk]
+	if !ok {
+		return model.Hotkey{}, false
+	}
+	if down {
+		if c.down[vk] {
+			return model.Hotkey{}, false
+		}
+		if len(c.down) == 0 {
+			c.reset()
+			c.tainted = len(c.keys) > 0
+		}
+		for fam, on := range [4]bool{held.Ctrl, held.Alt, held.Shift, held.Win} {
+			if !on || fam == info.fam {
+				continue
+			}
+			observed := false
+			for d := range c.down {
+				observed = observed || chordNames[d].fam == fam
+			}
+			if !observed {
+				c.tainted = true
+			}
+		}
+		c.down[vk], c.ever[vk] = true, true
+		if chordFamilies(c.down) > chordFamilies(c.best) {
+			c.best = map[uint32]bool{}
+			for d := range c.down {
+				c.best[d] = true
+			}
+		}
+		return model.Hotkey{}, false
+	}
+	delete(c.down, vk)
+	noneHeld := !held.Ctrl && !held.Shift && !held.Alt && !held.Win
+	if !noneHeld {
+		return model.Hotkey{}, false
+	}
+	defer c.reset()
+	if c.tainted || len(c.best) != len(c.ever) || chordFamilies(c.ever) < 2 || chordFamilies(c.ever) != len(c.ever) {
+		return model.Hotkey{}, false
+	}
+	names := make([]string, 4)
+	for v := range c.ever {
+		names[chordNames[v].fam] = chordNames[v].name
+	}
+	out := []string{}
+	for _, n := range names {
+		if n != "" {
+			out = append(out, n)
+		}
+	}
+	return model.Hotkey{Modifiers: out, Key: ""}, true
+}
+
 // settingsHotkeyHandler is the Settings recorder's key callback. A non-modifier key down reports
 // the combo with the modifiers held at that moment (Esc included: the page treats a bare Escape as
 // cancel); a modifier tapped alone reports itself, with its side, on release. Modifier events are
@@ -155,11 +277,23 @@ func (t *modTap) up(vk uint32, noneHeld bool) (name string, tapped bool) {
 func settingsHotkeyHandler(sink bridge.CaptureSink, name func(vk uint32) string) func(webview.KeyEvent) bool {
 	tap := newModTap()
 	gate := &winGate{}
+	chord := newChordRec()
 	return func(ev webview.KeyEvent) bool {
 		if isWinVK(ev.VK) {
+			if hk, ok := chord.mod(ev.VK, ev.Down, ev.Held); ok {
+				sink.Hotkey(hk)
+			}
+			if ev.Down { // a Win press is part of a combo/chord: it cancels a pending single-modifier tap
+				tap.down(ev.VK, heldCategories(ev.Held))
+			} else {
+				tap.up(ev.VK, false)
+			}
 			return gate.swallow(ev)
 		}
 		if _, isMod := sidedModifierNames[ev.VK]; isMod || ev.VK == 0x10 || ev.VK == 0x11 || ev.VK == 0x12 {
+			if hk, ok := chord.mod(ev.VK, ev.Down, ev.Held); ok {
+				sink.Hotkey(hk)
+			}
 			if ev.Down {
 				tap.down(ev.VK, heldCategories(ev.Held))
 			} else if n, ok := tap.up(ev.VK, !ev.Held.Ctrl && !ev.Held.Shift && !ev.Held.Alt && !ev.Held.Win); ok {
@@ -167,6 +301,7 @@ func settingsHotkeyHandler(sink bridge.CaptureSink, name func(vk uint32) string)
 			}
 			return false
 		}
+		chord.key(ev.VK, ev.Down)
 		if !ev.Down {
 			tap.up(ev.VK, false)
 			return true

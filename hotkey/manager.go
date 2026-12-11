@@ -292,3 +292,9 @@ func (m *Manager) fire(id int, epoch uint64, cb HotkeyCallback) {
 	log.Printf("hotkey fired: id=%d", id)
 	cb(id, epoch)
 }
+
+// RegisterChord registers a modifier-only binding. The low-level hook transport (M2) replaces this
+// placeholder; chords never go through RegisterHotKey.
+func (m *Manager) RegisterChord(hk model.Hotkey, cb HotkeyCallback) (int, error) {
+	return 0, ErrChordUnsupported
+}

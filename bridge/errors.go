@@ -3,7 +3,10 @@ package bridge
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"strings"
+
+	"github.com/yanmad27/supcua-v2/hotkey"
 )
 
 // Error codes (contract §9). Messages are fixed strings: never Go error text or type names.
@@ -60,6 +63,7 @@ type Error struct {
 	Code      string           `json:"code"`
 	Message   string           `json:"message"`
 	Field     string           `json:"field,omitempty"`
+	Reason    string           `json:"reason,omitempty"`
 	Conflicts []HotkeyConflict `json:"conflicts,omitempty"`
 }
 
@@ -102,4 +106,26 @@ func decode[P any](raw json.RawMessage, required ...string) (P, error) {
 		return p, badRequest()
 	}
 	return p, nil
+}
+
+// Machine-readable Error.Reason values for invalid modifier-only hotkeys.
+const (
+	ReasonModOnlyWinDisabled = "modifier_only_win_disabled"
+	ReasonModOnlySameFamily  = "modifier_only_same_family"
+	ReasonModOnlyTooFew      = "modifier_only_too_few"
+	ReasonModOnlyUnknown     = "modifier_only_unknown_modifier"
+)
+
+func chordReason(err error) string {
+	switch {
+	case errors.Is(err, hotkey.ErrChordWinDisabled):
+		return ReasonModOnlyWinDisabled
+	case errors.Is(err, hotkey.ErrChordSameFamily):
+		return ReasonModOnlySameFamily
+	case errors.Is(err, hotkey.ErrChordTooFew):
+		return ReasonModOnlyTooFew
+	case errors.Is(err, hotkey.ErrChordUnknown):
+		return ReasonModOnlyUnknown
+	}
+	return ""
 }

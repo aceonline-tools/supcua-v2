@@ -6,6 +6,8 @@ import (
 	"github.com/yanmad27/supcua-v2/model"
 )
 
+// A registry that also implements hotkey.ChordRegistry handles modifier-only bindings; the Windows
+// Manager does (M2 supplies the hook), and a registry without it refuses them.
 type hotkeyRegistry interface {
 	Register(model.Hotkey, hotkey.HotkeyCallback) (int, error)
 	Unregister(int) error
