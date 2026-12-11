@@ -461,18 +461,18 @@ func main() {
 	// Hotkeys. Script hotkeys are the only way scripts start, so the self-test never builds them.
 	var scriptHotkeys *scriptHotkeySet
 	var hotkeySet bridge.HotkeySet
+	hotkeyFails := newHotkeyFailureLog(func(list []bridge.HotkeyFailure) {
+		if br != nil {
+			br.SetHotkeyFailures(list)
+		}
+	})
+	router := newHotkeyRouter(hotkeyManager, appController, hotkeyFails.set)
 	if policy.RegisterHotkeys {
-		scriptHotkeys = newScriptHotkeySet(
-			appController.IsGlobalActive,
-			func(scripts []model.Script) []int {
-				return registerScriptHotkeys(appController, hotkeyManager, scripts)
-			},
-			hotkeyManager.Unregister,
-		)
+		scriptHotkeys = newScriptHotkeySet(appController.IsGlobalActive, router)
 		scriptHotkeys.Defer() // registered off the UI thread by startup, after the pump runs
 		hotkeySet = scriptHotkeys
 	}
-	fixed := newFixedHotkeys(hotkeyManager, policy.RegisterHotkeys)
+	fixed := newFixedHotkeysOn(router, policy.RegisterHotkeys)
 
 	var tray *ui.TrayIcon
 	overlayCtl := &ui.OverlayController{Controller: appController, Config: configService}
@@ -629,6 +629,7 @@ func main() {
 	}
 	host.OnExit = quitApp
 	host.Rebind = fixed.rebind
+	host.Reserve = fixed.reserve
 
 	br = bridge.New(bridge.Deps{
 		OnLanguageChanged: func() {

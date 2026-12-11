@@ -92,35 +92,35 @@ func TestFixedHotkeysStopForbidsLateRegistration(t *testing.T) {
 func scriptsNamed(names ...string) []model.Script {
 	var out []model.Script
 	for _, n := range names {
-		out = append(out, model.Script{ID: n, Name: n, Enabled: true})
+		out = append(out, tScript(n, true, &model.Hotkey{Key: n}))
 	}
 	return out
 }
 
-func deferredSet(f *fakeOS, active bool) *scriptHotkeySet {
+func deferredSet(f *osSim, active bool) *scriptHotkeySet {
 	var st atomic.Bool
 	st.Store(active)
-	s := newScriptHotkeySet(st.Load, f.register, f.unregister)
+	s := newScriptHotkeySet(st.Load, newHotkeyRouter(f, &fakeRunner{}, nil))
 	s.Defer()
 	return s
 }
 
 func TestScriptSaveOrDeleteBeforeStartupWinsOverTheSnapshot(t *testing.T) {
-	f := &fakeOS{live: map[int]bool{}}
+	f := newOSSim()
 	s := deferredSet(f, true)
 	snapshot := scriptsNamed("a", "b", "c")
 	s.SetScripts(scriptsNamed("a", "d")) // user deleted b,c and added d before startup finished
-	if len(f.live) != 0 {
+	if len(f.combos()) != 0 {
 		t.Fatal("registered before Start")
 	}
 	s.Start(func() []model.Script { return snapshot })
-	if s.Count() != 2 || len(f.live) != 2 {
-		t.Fatalf("count=%d live=%d, want the 2 current scripts", s.Count(), len(f.live))
+	if s.Count() != 2 || len(f.combos()) != 2 {
+		t.Fatalf("count=%d live=%d, want the 2 current scripts", s.Count(), len(f.combos()))
 	}
 }
 
 func TestStartupUsesLoaderWhenNothingNewerExists(t *testing.T) {
-	f := &fakeOS{live: map[int]bool{}}
+	f := newOSSim()
 	s := deferredSet(f, true)
 	loaded := 0
 	s.Start(func() []model.Script { loaded++; return scriptsNamed("a", "b", "c") }) // seed failed: re-list
@@ -130,33 +130,33 @@ func TestStartupUsesLoaderWhenNothingNewerExists(t *testing.T) {
 }
 
 func TestStartupSkipsLoaderWhenAScriptSetWasAlreadyRecorded(t *testing.T) {
-	f := &fakeOS{live: map[int]bool{}}
+	f := newOSSim()
 	s := deferredSet(f, true)
 	s.SetScripts(scriptsNamed("a"))
 	s.Start(func() []model.Script { t.Error("stale loader used"); return nil })
 }
 
 func TestScriptHotkeysStopForbidsRegistrationDuringTeardown(t *testing.T) {
-	f := &fakeOS{live: map[int]bool{}}
+	f := newOSSim()
 	s := deferredSet(f, true)
 	s.Stop()
 	s.Start(func() []model.Script { return scriptsNamed("a") })
 	s.SetScripts(scriptsNamed("a"))
 	s.Reconcile()
-	if len(f.live) != 0 || s.Count() != 0 {
-		t.Fatalf("registered after Stop: %v", f.live)
+	if len(f.combos()) != 0 || s.Count() != 0 {
+		t.Fatalf("registered after Stop: %v", f.combos())
 	}
 }
 
 func TestDeferredReconcileRegistersNothingUntilStart(t *testing.T) {
-	f := &fakeOS{live: map[int]bool{}}
+	f := newOSSim()
 	var st atomic.Bool
-	s := newScriptHotkeySet(st.Load, f.register, f.unregister)
+	s := newScriptHotkeySet(st.Load, newHotkeyRouter(f, &fakeRunner{}, nil))
 	s.Defer()
 	s.SetScripts(scriptsNamed("a"))
 	st.Store(true)
 	s.Reconcile()
-	if len(f.live) != 0 {
+	if len(f.combos()) != 0 {
 		t.Fatal("Reconcile registered before Start")
 	}
 	s.Start(nil)

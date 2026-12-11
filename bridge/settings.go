@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"errors"
 	"log"
 	"math"
 	"os"
@@ -170,6 +171,11 @@ func (b *Bridge) settingsUpdate(p struct {
 			}
 		}
 	}
+	for _, i := range rebinds {
+		if e := b.scriptHotkeyClash(hotkeys[i].field, *hotkeys[i].dst); e != nil {
+			return nil, e
+		}
+	}
 	if patch.KeyPressDurationMs != nil {
 		if *patch.KeyPressDurationMs < 1 || *patch.KeyPressDurationMs > 1000 {
 			return nil, invalidSetting("key_press_duration_ms")
@@ -226,25 +232,45 @@ func (b *Bridge) settingsUpdate(p struct {
 			undo[i]()
 		}
 	}
-	for _, i := range rebinds {
-		h := hotkeys[i]
+	var fixedTx HotkeyTx
+	if len(rebinds) > 0 {
 		if b.d.Host == nil {
-			rollback()
 			return nil, newErr(CodeHotkeyRegisterFail)
 		}
-		if err := b.d.Host.RebindHotkey(h.kind, *h.dst); err != nil {
-			log.Printf("bridge: rebind %s failed: %v", h.kind, err)
-			rollback()
-			return nil, failCode(CodeHotkeyRegisterFail)
-		}
-		host, kind, old := b.d.Host, h.kind, h.old
-		undo = append(undo, func() {
-			if err := host.RebindHotkey(kind, old); err != nil {
-				log.Printf("bridge: restoring the %s hotkey failed: %v", kind, err)
-				restoreFailed = true
+		if fr, ok := b.d.Host.(FixedReserver); ok {
+			news := map[string]model.Hotkey{}
+			for _, i := range rebinds {
+				news[hotkeys[i].kind] = *hotkeys[i].dst
+				immediate = append(immediate, hotkeys[i].field)
 			}
-		})
-		immediate = append(immediate, h.field)
+			tx, err := fr.ReserveFixed(news)
+			if err != nil {
+				log.Printf("bridge: rebind failed: %v", err)
+				if errors.Is(err, ErrHotkeyBusy) {
+					return nil, newErr(CodeBusy)
+				}
+				return nil, newErr(CodeHotkeyRegisterFail)
+			}
+			fixedTx = tx
+			undo = append(undo, tx.Abort)
+		} else {
+			for _, i := range rebinds {
+				h := hotkeys[i]
+				if err := b.d.Host.RebindHotkey(h.kind, *h.dst); err != nil {
+					log.Printf("bridge: rebind %s failed: %v", h.kind, err)
+					rollback()
+					return nil, failCode(CodeHotkeyRegisterFail)
+				}
+				host, kind, old := b.d.Host, h.kind, h.old
+				undo = append(undo, func() {
+					if err := host.RebindHotkey(kind, old); err != nil {
+						log.Printf("bridge: restoring the %s hotkey failed: %v", kind, err)
+						restoreFailed = true
+					}
+				})
+				immediate = append(immediate, h.field)
+			}
+		}
 	}
 	if next.OverlayEnabled != cfg.OverlayEnabled {
 		if err := b.setOverlayEnabled(next.OverlayEnabled); err != nil {
@@ -261,6 +287,9 @@ func (b *Bridge) settingsUpdate(p struct {
 		log.Printf("bridge: persist settings failed: %v", err)
 		rollback()
 		return nil, failCode(CodeSaveFailed)
+	}
+	if fixedTx != nil {
+		fixedTx.Commit() // persisted: publish the new fixed hotkeys and release the old combos
 	}
 	b.refreshOverlay(true)
 	ev := settingsChangedEvent{Fields: append(append([]string{}, immediate...), restart...)}
@@ -578,4 +607,22 @@ func (b *Bridge) persistOverlayPosition() {
 		return
 	}
 	b.emit(EvSettingsChanged, settingsChangedEvent{Fields: []string{"overlay_style"}})
+}
+
+// scriptHotkeyClash rejects a fixed hotkey equal to an active script hotkey, whether or not the
+// script hotkeys are currently registered.
+func (b *Bridge) scriptHotkeyClash(field string, hk model.Hotkey) *Error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for _, s := range b.scripts {
+		for _, f := range activeHotkeyFields(s) {
+			if f.hotkey != nil && b.checker.HotkeysEqual(hk, *f.hotkey) {
+				e := newErr(CodeHotkeyConflict)
+				e.Field = field
+				e.Conflicts = []HotkeyConflict{{ScriptID: s.ID, Name: s.Name, Field: f.name, Hotkey: *f.hotkey}}
+				return e
+			}
+		}
+	}
+	return nil
 }

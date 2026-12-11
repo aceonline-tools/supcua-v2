@@ -2,7 +2,9 @@ package bridge
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"log"
 	"sort"
 	"strings"
 	"sync"
@@ -372,7 +374,7 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 	if !ignore { // close-time flush: keep duplicate hotkeys as is and touch no other script
 		conflicts = b.findConflicts(script, others)
 	}
-	if len(conflicts) > 0 && !override {
+	if len(conflicts) > 0 && (!override || unresolvable(conflicts)) {
 		e := newErr(CodeHotkeyConflict)
 		for _, conflict := range conflicts {
 			e.Conflicts = append(e.Conflicts, conflict.HotkeyConflict)
@@ -396,6 +398,39 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		for _, i := range cleared {
 			changed = append(changed, others[i])
 		}
+	}
+
+	var hkTx HotkeyTx
+	if res, ok := b.d.Hotkeys.(HotkeyReserver); ok && !ignore {
+		b.mu.Lock()
+		next := append([]model.Script(nil), b.scripts...)
+		b.mu.Unlock()
+		for _, c := range changed {
+			if i := indexOfScript(next, c.ID); i >= 0 {
+				next[i] = c
+			} else {
+				next = append(next, c)
+			}
+		}
+		tx, err := res.Reserve(next)
+		if err != nil {
+			var re *ReserveError
+			log.Printf("bridge: hotkey reservation refused: %v", err)
+			if errors.Is(err, ErrHotkeyBusy) {
+				return fail(newErr(CodeBusy))
+			}
+			e := newErr(CodeHotkeyRegisterFail)
+			if errors.As(err, &re) && re.ScriptID == script.ID {
+				e.Field = re.Field
+			}
+			return fail(e)
+		}
+		hkTx = tx
+		defer func() {
+			if hkTx != nil {
+				hkTx.Abort() // not persisted: the previous bindings stay live
+			}
+		}()
 	}
 
 	b.at("commit")
@@ -460,8 +495,27 @@ func (b *Bridge) saveScript(sess *editorSession, in model.Script, o saveOpts) (s
 		sess.publishLocked()
 	}
 	b.mu.Unlock()
+	if hkTx != nil {
+		hkTx.Commit() // persisted: release the replaced registrations
+		hkTx = nil
+	}
 	b.emit(EvScriptsChanged, revResult{rev})
 	return saveResult{Script: script, Rev: rev, SavedRev: o.rev}, nil
+}
+
+// Conflict kinds that "override" cannot resolve: the other side is not another script's field.
+const (
+	ConflictSelf = "self"
+	ConflictApp  = "app"
+)
+
+func unresolvable(conflicts []scriptHotkeyConflict) bool {
+	for _, c := range conflicts {
+		if c.Kind != "" {
+			return true
+		}
+	}
+	return false
 }
 
 type scriptHotkeyConflict struct {
@@ -481,21 +535,48 @@ func activeHotkeyFields(script model.Script) []scriptHotkeyField {
 	return []scriptHotkeyField{{"toggle_hotkey", script.ToggleHotkey}}
 }
 
-// findConflicts records the matched own field and checks only active fields on both scripts.
+// appHotkeyFields are the fixed app hotkeys, which always take part in conflict checks.
+func (b *Bridge) appHotkeyFields() []scriptHotkeyField {
+	cfg := b.d.Config.Get()
+	return []scriptHotkeyField{
+		{"global_hotkey", &cfg.GlobalHotkey}, {"overlay_hotkey", &cfg.OverlayHotkey}, {"capture_hotkey", &cfg.CaptureHotkey},
+	}
+}
+
+// findConflicts records the matched own field and checks only active fields on both scripts. It
+// also reports two fields of the same script holding one combo (Kind "self") and a script field
+// equal to a fixed app hotkey (Kind "app"); neither can be resolved by clearing another script.
 func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scriptHotkeyConflict {
 	var out []scriptHotkeyConflict
-	for _, mine := range activeHotkeyFields(script) {
-		if mine.hotkey == nil {
+	mine := activeHotkeyFields(script)
+	for i, own := range mine {
+		if own.hotkey == nil {
 			continue
 		}
 		for _, other := range others {
 			for _, theirs := range activeHotkeyFields(other) {
-				if theirs.hotkey != nil && b.checker.HotkeysEqual(*mine.hotkey, *theirs.hotkey) {
+				if theirs.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *theirs.hotkey) {
 					out = append(out, scriptHotkeyConflict{
 						HotkeyConflict: HotkeyConflict{ScriptID: other.ID, Name: other.Name, Field: theirs.name, Hotkey: *theirs.hotkey},
-						ownField:       mine.name,
+						ownField:       own.name,
 					})
 				}
+			}
+		}
+		for _, later := range mine[i+1:] {
+			if later.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *later.hotkey) {
+				out = append(out, scriptHotkeyConflict{
+					HotkeyConflict: HotkeyConflict{Kind: ConflictSelf, ScriptID: script.ID, Name: script.Name, Field: own.name, Hotkey: *own.hotkey},
+					ownField:       later.name,
+				})
+			}
+		}
+		for _, app := range b.appHotkeyFields() {
+			if app.hotkey.Key != "" && b.checker.HotkeysEqual(*own.hotkey, *app.hotkey) {
+				out = append(out, scriptHotkeyConflict{
+					HotkeyConflict: HotkeyConflict{Kind: ConflictApp, Field: app.name, Hotkey: *app.hotkey},
+					ownField:       own.name,
+				})
 			}
 		}
 	}
@@ -683,4 +764,13 @@ func (b *Bridge) captureStop(p stopParam) (any, error) {
 	}
 	b.capture.End(EndStopped)
 	return empty{}, nil
+}
+
+func indexOfScript(list []model.Script, id string) int {
+	for i := range list {
+		if list[i].ID == id {
+			return i
+		}
+	}
+	return -1
 }

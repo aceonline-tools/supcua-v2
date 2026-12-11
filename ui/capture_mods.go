@@ -25,6 +25,62 @@ func keyMods(ctrl, shift, alt, win bool) []string {
 	return mods
 }
 
+// winGate decides Win key events for a capture: the Win key is never delivered to Windows while
+// recording (a tap would open Start), but a key-up is swallowed only if capture swallowed the
+// matching key-down. A Win already held when the capture began (PreHeld) is entirely the OS's:
+// its repeats and its release pass, so the OS never sees an unbalanced pair.
+type winGate struct {
+	gen     uint64
+	swalled map[uint32]bool
+}
+
+func isWinVK(vk uint32) bool { return vk == 0x5B || vk == 0x5C }
+
+// swallow reports whether ev (a Win key event) must be swallowed.
+func (g *winGate) swallow(ev webview.KeyEvent) bool {
+	if g.swalled == nil || ev.Gen != g.gen { // a tracker reset/reseed: earlier presses no longer count
+		g.swalled, g.gen = map[uint32]bool{}, ev.Gen
+	}
+	if ev.Down {
+		if ev.PreHeld {
+			return false
+		}
+		g.swalled[ev.VK] = true
+		return true
+	}
+	if g.swalled[ev.VK] {
+		delete(g.swalled, ev.VK)
+		return true
+	}
+	return false
+}
+
+// comboMods is the modifier set of a captured combo in canonical order: the hook-tracked state
+// (the only one that sees Alt and Win, which the hook swallows) merged with the async flags.
+func comboMods(ev webview.KeyEvent) []string {
+	return keyMods(ev.Ctrl || ev.Held.Ctrl, ev.Shift || ev.Held.Shift, ev.Alt || ev.Held.Alt, ev.Held.Win)
+}
+
+// hotkeyCaptureHandler is the script editor's hotkey capture callback: a non-modifier, nameable key
+// down reports the combo with every held modifier (Win included); modifier events pass through.
+func hotkeyCaptureHandler(sink bridge.CaptureSink, name func(vk uint32) string, isModifier func(vk uint32) bool) func(webview.KeyEvent) bool {
+	gate := &winGate{}
+	return func(ev webview.KeyEvent) bool {
+		if isWinVK(ev.VK) {
+			return gate.swallow(ev)
+		}
+		if !ev.Down || isModifier(ev.VK) {
+			return false
+		}
+		key := name(ev.VK)
+		if key == "" {
+			return false
+		}
+		sink.Hotkey(model.Hotkey{Modifiers: comboMods(ev), Key: key})
+		return true
+	}
+}
+
 // keyCaptureHandler is the key-mode capture callback: each key-down is forwarded with the
 // session-tracked modifier state (ev.Held), never the async flags, which are stale while the
 // hook swallows modifier presses. Returning true swallows the key (also keeps Tab from moving focus).
@@ -98,7 +154,11 @@ func (t *modTap) up(vk uint32, noneHeld bool) (name string, tapped bool) {
 // never swallowed (the hook swallows Alt itself); every other key is, so it never reaches the page.
 func settingsHotkeyHandler(sink bridge.CaptureSink, name func(vk uint32) string) func(webview.KeyEvent) bool {
 	tap := newModTap()
+	gate := &winGate{}
 	return func(ev webview.KeyEvent) bool {
+		if isWinVK(ev.VK) {
+			return gate.swallow(ev)
+		}
 		if _, isMod := sidedModifierNames[ev.VK]; isMod || ev.VK == 0x10 || ev.VK == 0x11 || ev.VK == 0x12 {
 			if ev.Down {
 				tap.down(ev.VK, heldCategories(ev.Held))
@@ -116,16 +176,7 @@ func settingsHotkeyHandler(sink bridge.CaptureSink, name func(vk uint32) string)
 		if key == "" {
 			return true
 		}
-		mods := []string{}
-		if ev.Ctrl || ev.Held.Ctrl {
-			mods = append(mods, "ctrl")
-		}
-		if ev.Alt || ev.Held.Alt {
-			mods = append(mods, "alt")
-		}
-		if ev.Shift || ev.Held.Shift {
-			mods = append(mods, "shift")
-		}
+		mods := comboMods(ev)
 		sink.Hotkey(model.Hotkey{Modifiers: mods, Key: key})
 		return true
 	}

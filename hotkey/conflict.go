@@ -46,9 +46,14 @@ func canonicalKey(key string) string {
 }
 
 func normalizeModifiers(modifierList []string) []string {
-	normalized := make([]string, len(modifierList))
-	for index, modifierName := range modifierList {
-		normalized[index] = strings.ToLower(modifierName)
+	seen := map[string]bool{}
+	normalized := make([]string, 0, len(modifierList))
+	for _, modifierName := range modifierList {
+		name := strings.ToLower(strings.TrimSpace(modifierName))
+		if !seen[name] {
+			seen[name] = true
+			normalized = append(normalized, name)
+		}
 	}
 	sort.Strings(normalized)
 	return normalized

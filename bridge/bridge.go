@@ -67,6 +67,33 @@ type HotkeySet interface {
 	SetScripts(scripts []model.Script)
 }
 
+// HotkeyTx is an open hotkey reservation (see HotkeyReserver).
+type HotkeyTx interface {
+	Commit() // adopt the reservation and release the replaced registrations
+	Abort()  // release the reservation; the previous registrations stay live
+}
+
+// ErrHotkeyBusy is returned by Reserve while another reservation is open.
+var ErrHotkeyBusy = errors.New("another hotkey change is in progress")
+
+// ReserveError says which script field's hotkey the OS refused.
+type ReserveError struct {
+	ScriptID string
+	Field    string
+	Err      error
+}
+
+func (e *ReserveError) Error() string { return "hotkey reservation refused: " + e.Err.Error() }
+func (e *ReserveError) Unwrap() error { return e.Err }
+
+// HotkeyReserver is optionally implemented by a HotkeySet. Reserve really registers the new or
+// changed hotkeys of the script list that is about to be saved, while the old registrations stay
+// live. On a refusal it returns a *ReserveError and nothing changed. The caller persists, then
+// Commits (or Aborts when persisting failed).
+type HotkeyReserver interface {
+	Reserve(next []model.Script) (HotkeyTx, error)
+}
+
 // HotkeyMute mutes and restores all registered hotkeys without unregistering them.
 type HotkeyMute interface {
 	SetSuspended(on bool)
@@ -93,6 +120,13 @@ type Overlay interface {
 	SetDraggable(draggable bool)
 	// ApplyStyle applies the style live and returns the effective (screen-clamped) position.
 	ApplyStyle(style model.OverlayStyle, x, y int) (int, int, error)
+}
+
+// FixedReserver is optionally implemented by a Host: ReserveFixed stages new fixed hotkeys (several
+// at once, a swap included) as a HotkeyTx. Settings persists, then Commits; any failure Aborts and
+// the previous hotkeys stay registered and desired.
+type FixedReserver interface {
+	ReserveFixed(changes map[string]model.Hotkey) (HotkeyTx, error)
 }
 
 // Hotkey kinds accepted by Host.RebindHotkey.
@@ -172,6 +206,8 @@ func uiCallTimeoutForTest(d time.Duration) func() {
 
 // Bridge implements the API contract.
 type Bridge struct {
+	hkFailMu   sync.Mutex
+	hkFailures []HotkeyFailure
 	procFlight processFlight
 	d          Deps
 	emitter    Emitter
@@ -387,6 +423,9 @@ func (b *Bridge) stateDTO(s status.Snapshot) StateDTO {
 		Theme:        themeOf(cfg),
 		AutoActive:   AutoActiveDTO{Enabled: cfg.AutoActiveEnabled, ProcessName: cfg.AutoActiveProcessName},
 	}
+	b.hkFailMu.Lock()
+	dto.HotkeyFailures = append([]HotkeyFailure(nil), b.hkFailures...)
+	b.hkFailMu.Unlock()
 	if s.LastErrorCode != "" {
 		dto.LastError = &RunErrorDTO{Script: s.LastErrorScript, Code: s.LastErrorCode, Detail: s.LastErrorDetail}
 	}
@@ -406,6 +445,15 @@ func themeOf(cfg model.AppConfig) string {
 }
 
 func (b *Bridge) currentState() StateDTO { return b.stateDTO(b.d.Controller.Snapshot()) }
+
+// SetHotkeyFailures replaces the list of hotkeys the OS refused (startup, reactivation) and
+// pushes it to the page in the state event. An empty list clears it.
+func (b *Bridge) SetHotkeyFailures(list []HotkeyFailure) {
+	b.hkFailMu.Lock()
+	b.hkFailures = append([]HotkeyFailure(nil), list...)
+	b.hkFailMu.Unlock()
+	b.NotifyStateChanged()
+}
 
 // NotifyStateChanged re-emits the state event (e.g. after an executor lock changes).
 func (b *Bridge) NotifyStateChanged() { b.emit(EvState, b.currentState()) }

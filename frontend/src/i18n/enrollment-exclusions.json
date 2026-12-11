@@ -62,5 +62,9 @@
   {
     "file": "src/lib/progressDisplay.ts",
     "reason": "Native overlay progress model mirror: numeric easing only; no rendered strings."
+  },
+  {
+    "file": "src/lib/hotkeyAdvice.ts",
+    "reason": "Pure predicate on a hotkey; no rendered UI strings."
   }
 ]

@@ -74,10 +74,27 @@ func (s *SelfTest) settingsHotkeySuite() {
 		return got, true
 	}
 
-	if got, sent := record("Global hotkey", "ctrl + alt + f8", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}); sent {
+	// Ctrl+Alt+F8 is held by the script the editor suite recovered ("E1c Hung Draft"), so the Global
+	// hotkey takes Ctrl+Alt+F9, which no editor suite assigns.
+	if got, sent := record("Global hotkey", "ctrl + alt + f9", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f9"}); sent {
 		cfg := saved("global_hotkey")
-		s.hkstep(`Ctrl+Alt+F8 via SendInput is recorded as "ctrl + alt + f8"`, got == "ctrl + alt + f8" && cfg == "ctrl + alt + f8",
+		s.hkstep(`Ctrl+Alt+F9 via SendInput is recorded as "ctrl + alt + f9"`, got == "ctrl + alt + f9" && cfg == "ctrl + alt + f9",
 			fmt.Sprintf("field=%q saved global_hotkey=%q", got, cfg))
+	}
+	if s.e1cScriptID != "" { // the editor suite ran: its force-closed draft was recovered into a script holding Ctrl+Alt+F8
+		if begin("Capture hotkey") {
+			if err := SendHotkey(model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: "f8"}); err != nil {
+				s.hkstep("script-held combo: SendInput", false, "input was not sent: "+err.Error())
+			} else {
+				var got string
+				waitFor(5*time.Second, func() bool { got = field("Capture hotkey"); return strings.HasPrefix(got, "Used by script") })
+				cfg := saved("capture_hotkey")
+				s.hkstep(`a combo held by a script is refused with "Used by script" and not saved`, strings.HasPrefix(got, "Used by script") && cfg == "p",
+					fmt.Sprintf("field=%q saved capture_hotkey=%q", got, cfg))
+			}
+		} else {
+			s.hkstep("script-held combo: start recording Capture hotkey", false, "the Capture button did not enter the recording state")
+		}
 	}
 	// Global is no longer RCtrl, so RCtrl is a valid, distinct value for the Capture hotkey (default "P").
 	if got, sent := record("Capture hotkey", "rctrl", model.Hotkey{Key: "rctrl"}); sent {

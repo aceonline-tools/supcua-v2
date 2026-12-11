@@ -1,9 +1,6 @@
 package main
 
 import (
-	"log"
-	"sync"
-
 	"github.com/yanmad27/supcua-v2/bridge"
 	"github.com/yanmad27/supcua-v2/hotkey"
 	"github.com/yanmad27/supcua-v2/model"
@@ -14,124 +11,91 @@ type hotkeyRegistry interface {
 	Unregister(int) error
 }
 
-// fixedHotkeys owns the global and overlay hotkey registrations and re-binds them with
-// restore-on-failure (bridge.Host.RebindHotkey).
+// fixedHotkeys is the fixed-app-hotkey side of the hotkey router.
 //
 // Startup is deferred: add only records the desired hotkey and callback; start (off the UI
-// thread, after the pump runs) registers whatever is desired at that moment. A rebind that
-// lands before start just updates the desired hotkey, so startup can never re-apply an older
-// value. stop (shutdown) forbids any further registration.
+// thread, after the pump runs) registers whatever is desired at that moment. A change that lands
+// before start just updates the desired hotkey, so startup can never re-apply an older value.
 type fixedHotkeys struct {
-	mu      sync.Mutex
-	mgr     hotkeyRegistry
+	r       *hotkeyRouter
 	on      bool
 	pending bool
-	stopped bool
-	order   []string
-	ids     map[string]int
-	cur     map[string]model.Hotkey
-	cb      map[string]hotkey.HotkeyCallback
-	pv      map[string]*hotkey.Preview
 }
 
 func newFixedHotkeys(mgr hotkeyRegistry, on bool) *fixedHotkeys {
-	return &fixedHotkeys{mgr: mgr, on: on, pending: on, ids: map[string]int{}, cur: map[string]model.Hotkey{}, cb: map[string]hotkey.HotkeyCallback{}, pv: map[string]*hotkey.Preview{}}
+	return newFixedHotkeysOn(newHotkeyRouter(mgr, nil, nil), on)
 }
 
-func (f *fixedHotkeys) registerLocked(kind string) {
-	hk := f.cur[kind]
-	if !f.on || hk.Key == "" || f.ids[kind] != 0 {
-		return
-	}
-	id, err := f.mgr.Register(hk, f.cb[kind])
-	if err != nil {
-		log.Printf("warning: failed to register %s hotkey: %v", kind, err)
-		return
-	}
-	f.ids[kind] = id
-	if pv := f.pv[kind]; pv != nil {
-		if b, ok := f.mgr.(previewBinder); ok {
-			b.SetPreview(id, *pv)
-		}
-	}
+func newFixedHotkeysOn(r *hotkeyRouter, on bool) *fixedHotkeys {
+	return &fixedHotkeys{r: r, on: on, pending: on}
 }
 
-// setPreview attaches a key-down overlay preview to kind's hotkey (used when it is a bare modifier).
+func (f *fixedHotkeys) liveLocked() bool { return f.on && !f.pending }
+
 func (f *fixedHotkeys) setPreview(kind string, p hotkey.Preview) {
-	f.mu.Lock()
-	f.pv[kind] = &p
-	f.mu.Unlock()
+	f.r.mu.Lock()
+	defer f.r.mu.Unlock()
+	f.r.mutateLocked(func(st *state) { d := st.fixed[kind]; d.pv = &p; st.fixed[kind] = d }, false)
 }
 
 func (f *fixedHotkeys) add(kind string, hk model.Hotkey, cb hotkey.HotkeyCallback) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if _, known := f.cb[kind]; !known {
-		f.order = append(f.order, kind)
-	}
-	f.cur[kind], f.cb[kind] = hk, cb
-	if f.pending || f.stopped {
-		return
-	}
-	f.registerLocked(kind)
+	f.r.mu.Lock()
+	defer f.r.mu.Unlock()
+	live := f.liveLocked()
+	f.r.mutateLocked(func(st *state) {
+		d := st.fixed[kind]
+		d.hk, d.cb = hk, cb
+		st.fixed[kind], st.fixedLive = d, live
+	}, false)
 }
 
 // start registers the latest desired hotkeys and ends the deferred phase.
 func (f *fixedHotkeys) start() {
-	f.mu.Lock()
-	defer f.mu.Unlock()
+	f.r.mu.Lock()
+	defer f.r.mu.Unlock()
 	f.pending = false
-	if f.stopped {
-		return
-	}
-	for _, kind := range f.order {
-		f.registerLocked(kind)
-	}
+	live := f.liveLocked()
+	f.r.mutateLocked(func(st *state) { st.fixedLive = live }, false)
 }
 
-// stop forbids further registrations; it waits for one in flight (bounded by hotkey.RegisterTimeout).
+// stop forbids further registration (shutdown).
 func (f *fixedHotkeys) stop() {
-	f.mu.Lock()
-	f.stopped = true
-	f.mu.Unlock()
+	f.r.mu.Lock()
+	f.r.frozen = true
+	f.r.mu.Unlock()
 }
 
-func (f *fixedHotkeys) count() int {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	n := 0
-	for _, id := range f.ids {
-		if id != 0 {
-			n++
+func (f *fixedHotkeys) count() int { return f.r.countOwners("app") }
+
+// desired is the committed value of a fixed hotkey.
+func (f *fixedHotkeys) desired(kind string) model.Hotkey {
+	f.r.mu.Lock()
+	defer f.r.mu.Unlock()
+	return f.r.cur.fixed[kind].hk
+}
+
+// reserve stages new values for fixed hotkeys (several at once: a swap included). They are
+// published, and the old combos released, only on Commit.
+func (f *fixedHotkeys) reserve(changes map[string]model.Hotkey) (bridge.HotkeyTx, error) {
+	f.r.mu.Lock()
+	defer f.r.mu.Unlock()
+	live := f.liveLocked()
+	return f.r.reserveLocked(func(st *state) {
+		for kind, hk := range changes {
+			d := st.fixed[kind]
+			d.hk = hk
+			st.fixed[kind] = d
 		}
-	}
-	return n
+		st.fixedLive = live
+	})
 }
 
+// rebind changes one fixed hotkey at once (reserve + commit).
 func (f *fixedHotkeys) rebind(kind string, hk model.Hotkey) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	cb := f.cb[kind]
-	if kind == bridge.HotkeyCapture || !f.on || cb == nil || f.pending || f.stopped {
-		f.cur[kind] = hk
-		return nil
+	tx, err := f.reserve(map[string]model.Hotkey{kind: hk})
+	if err != nil {
+		return err
 	}
-	oldID := f.ids[kind]
-	if hk.Key != "" {
-		// Register the new binding first: a failure leaves the old OS registration untouched.
-		id, err := f.mgr.Register(hk, cb)
-		if err != nil {
-			return err
-		}
-		f.ids[kind] = id
-	} else {
-		f.ids[kind] = 0
-	}
-	if oldID != 0 {
-		if err := f.mgr.Unregister(oldID); err != nil {
-			log.Printf("warning: could not release the old %s hotkey: %v", kind, err)
-		}
-	}
-	f.cur[kind] = hk
+	tx.Commit()
 	return nil
 }

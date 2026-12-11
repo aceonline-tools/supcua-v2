@@ -29,6 +29,18 @@ export interface StateDTO {
   mouse_locked: boolean;
   keyboard_locked: boolean;
   last_error?: RunErrorDTO;
+  hotkey_failures?: HotkeyFailure[];
+}
+
+/** A hotkey the OS refused at startup or reactivation (another app owns it, or Windows reserves it). */
+export interface HotkeyFailure {
+  kind: 'script' | 'app';
+  scriptId?: string;
+  name?: string;
+  field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey' | SettingsHotkeyField;
+  hotkey: Hotkey | null;
+  display: string;
+  code: 'HOTKEY_REGISTER_FAILED';
 }
 
 /** Why the latest run ended when it failed (a stop is not a failure); code selects the message, detail fills it. */
@@ -225,10 +237,12 @@ export interface EditorSession {
 export type CloseDecision = 'saved' | 'discard' | 'cancel';
 export type MeasureReply = { next: 'show' | 'remeasure'; token?: number; cssW?: number };
 
+/** kind absent: another script's active hotkey; "self": another field of the same script; "app": a fixed app hotkey (field is then a settings field). */
 export interface HotkeyConflict {
-  scriptId: string;
-  name: string;
-  field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey';
+  kind?: 'self' | 'app';
+  scriptId?: string;
+  name?: string;
+  field: 'toggle_hotkey' | 'start_hotkey' | 'stop_hotkey' | SettingsHotkeyField;
   hotkey: Hotkey;
 }
 

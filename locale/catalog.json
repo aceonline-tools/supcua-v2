@@ -68,8 +68,7 @@
   "en": "OK",
   "vi": "OK",
   "same": true,
-  "why": "identical in Vietnamese UI",
-  "pending": "retired-by-list-first-editor"
+  "why": "identical in Vietnamese UI"
  },
  "common.pressKeys": {
   "en": "Press keys… (Esc to cancel)",
@@ -2048,11 +2047,13 @@
  "settings.hotkeyInUse": {
   "en": "In use by another app",
   "vi": "Ứng dụng khác đang dùng",
-  "tight": true
+  "tight": true,
+  "pending": "superseded-by-hotkey-combos"
  },
  "settings.hotkeyInUseFull": {
   "en": "Could not register that hotkey; another app may be using it. The previous hotkey is kept.",
-  "vi": "Không đăng ký được hotkey này; có thể ứng dụng khác đang dùng. Hotkey cũ được giữ nguyên."
+  "vi": "Không đăng ký được hotkey này; có thể ứng dụng khác đang dùng. Hotkey cũ được giữ nguyên.",
+  "pending": "superseded-by-hotkey-combos"
  },
  "settings.hotkeyInvalid": {
   "en": "Invalid or already used",
@@ -2066,7 +2067,8 @@
  "settings.hotkeyRecording": {
   "en": "Press a key… (Esc to cancel)",
   "vi": "Bấm một phím… (Esc để hủy)",
-  "tight": true
+  "tight": true,
+  "pending": "superseded-by-hotkey-combos"
  },
  "settings.hotkeyRestoreFailed": {
   "en": "Could not restore old hotkey",
@@ -2834,8 +2836,8 @@
   ]
  },
  "editor.captureHint": {
-  "en": "Press Capture, then your shortcut.",
-  "vi": "Bấm Lấy rồi nhấn tổ hợp phím.",
+  "en": "Press Capture, then a key or combo, e.g. Ctrl+Shift+F9.",
+  "vi": "Bấm Lấy rồi nhấn phím hoặc tổ hợp, vd Ctrl+Shift+F9.",
   "scope": [
    "web"
   ]
@@ -2957,6 +2959,115 @@
  "editor.keyDelayApart": {
   "en": "{ms} ms apart",
   "vi": "cách {ms} ms",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyHint": {
+  "en": "Click Capture, then press a key or a combination, e.g. Ctrl+Shift+F9.",
+  "vi": "Bấm Lấy rồi nhấn một phím hoặc tổ hợp phím, ví dụ Ctrl+Shift+F9.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyRecordingCombo": {
+  "en": "Press a key or combo, e.g. Ctrl+Shift+F9 (Esc to cancel)",
+  "vi": "Bấm phím hoặc tổ hợp, vd Ctrl+Shift+F9 (Esc để hủy)",
+  "tight": true
+ },
+ "settings.hotkeyInUseOs": {
+  "en": "In use by another app or reserved by Windows",
+  "vi": "Ứng dụng khác đang dùng hoặc Windows giữ riêng",
+  "tight": true
+ },
+ "settings.hotkeyInUseOsFull": {
+  "en": "Could not register that hotkey: another app is using it or Windows reserves it. The previous hotkey is kept.",
+  "vi": "Không đăng ký được hotkey này: ứng dụng khác đang dùng hoặc Windows giữ riêng. Hotkey cũ được giữ nguyên."
+ },
+ "settings.hotkeyScriptConflict": {
+  "en": "Used by script “{name}”",
+  "vi": "Kịch bản “{name}” đang dùng",
+  "tight": true
+ },
+ "settings.hotkeyScriptConflictFull": {
+  "en": "That hotkey is already used by the {field} hotkey of script “{name}”. Change that script first. The previous hotkey is kept.",
+  "vi": "Hotkey này đã được dùng làm hotkey {field} của kịch bản “{name}”. Hãy đổi hotkey của kịch bản đó trước. Hotkey cũ được giữ nguyên."
+ },
+ "hotkey.typingAdvisory": {
+  "en": "“{hotkey}” is a plain key, so it also fires while you type in game chat. Consider a combo, e.g. Ctrl+{key}.",
+  "vi": "“{hotkey}” là phím đơn nên cũng kích hoạt khi bạn gõ trong khung chat của game. Hãy cân nhắc tổ hợp, vd Ctrl+{key}.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictSelf": {
+  "en": "Hotkey “{hotkey}” is already used by this script’s {field} hotkey. Choose a different hotkey.",
+  "vi": "Hotkey “{hotkey}” đã được dùng làm hotkey {field} của chính kịch bản này. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.conflictApp": {
+  "en": "Hotkey “{hotkey}” is reserved for the app’s {field} and cannot be used by a script. Choose a different hotkey.",
+  "vi": "Hotkey “{hotkey}” được dành cho {field} của ứng dụng nên kịch bản không dùng được. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveHotkeyRegisterFailed": {
+  "en": "{label} {hotkey} is in use by another app or reserved by Windows. Choose another hotkey.",
+  "vi": "{label} {hotkey} đang được ứng dụng khác dùng hoặc Windows giữ riêng. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveHotkeySelf": {
+  "en": "{label} {hotkey} is already used by another hotkey of this script. Choose another hotkey.",
+  "vi": "{label} {hotkey} đã được dùng bởi hotkey khác của kịch bản này. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "editor.saveHotkeyApp": {
+  "en": "{label} {hotkey} is reserved for the app’s {other}. Choose another hotkey.",
+  "vi": "{label} {hotkey} được dành cho {other} của ứng dụng. Hãy chọn hotkey khác.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyFailScript": {
+  "en": "Script “{name}”: {field} {hotkey} is in use by another app or reserved by Windows, so it does not work.",
+  "vi": "Kịch bản “{name}”: {field} {hotkey} đang được ứng dụng khác dùng hoặc Windows giữ riêng nên không hoạt động.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyFailApp": {
+  "en": "{field} {hotkey} is in use by another app or reserved by Windows, so it does not work.",
+  "vi": "{field} {hotkey} đang được ứng dụng khác dùng hoặc Windows giữ riêng nên không hoạt động.",
+  "scope": [
+   "web"
+  ]
+ },
+ "main.hotkeyFailMore": {
+  "en": "…and {n} more hotkeys that could not be registered.",
+  "vi": "…và {n} hotkey khác không đăng ký được.",
+  "scope": [
+   "web"
+  ]
+ },
+ "settings.hotkeyChangeBusy": {
+  "en": "Another change in progress",
+  "vi": "Đang có thay đổi khác",
+  "tight": true
+ },
+ "settings.hotkeyChangeBusyFull": {
+  "en": "Another hotkey change is in progress. Try again in a moment. The previous hotkey is kept.",
+  "vi": "Đang có thay đổi hotkey khác. Hãy thử lại sau giây lát. Hotkey cũ được giữ nguyên."
+ },
+ "editor.saveHotkeyBusy": {
+  "en": "Another hotkey change is in progress. Try saving again.",
+  "vi": "Đang có thay đổi hotkey khác. Hãy thử lưu lại.",
   "scope": [
    "web"
   ]

@@ -27,11 +27,6 @@ var (
 )
 
 const (
-	modifierAlt   = 0x0001
-	modifierCtrl  = 0x0002
-	modifierShift = 0x0004
-	modifierWin   = 0x0008
-
 	wmHotkey = 0x0312
 	pmRemove = 0x0001
 )
@@ -52,11 +47,6 @@ var bareModifierVKCodes = map[uint32]bool{
 // HotkeyCallback is invoked when a registered hotkey is pressed; epoch is the EpochSource value
 // read on the listener thread when the press was detected.
 type HotkeyCallback func(hotkeyID int, epoch uint64)
-
-type unregRequest struct {
-	id    int
-	reply chan error
-}
 
 // Manager handles global hotkey registration and dispatching on Windows.
 // All Win32 calls happen on a single locked OS thread.
@@ -120,23 +110,6 @@ func NewManager() *Manager {
 	return m
 }
 
-func convertModifiersToFlags(modifierNames []string) uint32 {
-	var combinedFlags uint32
-	for _, modifierName := range modifierNames {
-		switch strings.ToLower(modifierName) {
-		case "alt":
-			combinedFlags |= modifierAlt
-		case "ctrl":
-			combinedFlags |= modifierCtrl
-		case "shift":
-			combinedFlags |= modifierShift
-		case "win":
-			combinedFlags |= modifierWin
-		}
-	}
-	return combinedFlags
-}
-
 // KeyNameToVirtualKeyCode converts a key name string to a Win32 virtual key code.
 func KeyNameToVirtualKeyCode(keyName string) uint32 {
 	return convertKeyNameToVirtualKeyCode(keyName)
@@ -184,9 +157,7 @@ func (m *Manager) Register(hotkey model.Hotkey, callback HotkeyCallback) (int, e
 
 // Unregister sends an unregistration request to the listener goroutine.
 func (m *Manager) Unregister(hotkeyID int) error {
-	reply := make(chan error, 1)
-	m.unregisterCh <- unregRequest{id: hotkeyID, reply: reply}
-	return <-reply
+	return unregisterBounded(m.unregisterCh, hotkeyID, RegisterTimeout)
 }
 
 // UnregisterAll removes all registered hotkeys.
@@ -207,7 +178,10 @@ func (m *Manager) UnregisterAll() {
 func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regReply {
 	id := m.nextID
 	m.nextID++
-	modFlags := convertModifiersToFlags(hk.Modifiers)
+	modFlags, err := RegisterFlags(hk)
+	if err != nil {
+		return regReply{0, fmt.Errorf("RegisterHotKey rejected %+v: %w", hk, err)}
+	}
 	vk := convertKeyNameToVirtualKeyCode(hk.Key)
 
 	// Bare modifier keys can't use RegisterHotKey — use GetAsyncKeyState polling.
@@ -219,9 +193,9 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	if registerThreadHook != nil {
 		registerThreadHook(currentThreadID())
 	}
-	ret, _, err := procRegisterHotKey.Call(0, uintptr(id), uintptr(modFlags), uintptr(vk))
+	ret, _, callErr := procRegisterHotKey.Call(0, uintptr(id), uintptr(modFlags), uintptr(vk))
 	if ret == 0 {
-		return regReply{0, fmt.Errorf("RegisterHotKey failed for %+v: %v", hk, err)}
+		return regReply{0, fmt.Errorf("RegisterHotKey failed for %+v: %v", hk, callErr)}
 	}
 	m.mu.Lock()
 	m.callbacks[id] = cb

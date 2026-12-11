@@ -55,8 +55,20 @@ type Controller struct {
 	// holdWake wakes the hold of the current run early when the user stops it (buffered, one token).
 	holdWake chan struct{}
 
+	// queuedGuards holds the modifier wait of hotkey-triggered scripts that sit in the queue (by ID).
+	queuedGuards map[string]launchGuard
+	// modifierWait tunes the pre-run wait for the trigger's modifiers (zero = production defaults).
+	modifierWait executor.ModifierWait
+
 	// OnStatusChange is kept as an adapter for existing callers; new code subscribes via Subscribe.
 	OnStatusChange StatusChangeCallback
+}
+
+// launchGuard is the pre-run modifier wait of a hotkey-triggered run: the modifiers to wait out
+// and the hotkey epoch the trigger was stamped with. A zero mask means no wait.
+type launchGuard struct {
+	mask  executor.ModMask
+	epoch uint64
 }
 
 // NewController creates a Controller with all dependencies.
@@ -318,7 +330,7 @@ func (appController *Controller) GetQueueLength() int {
 }
 
 // launchLocked starts a script immediately. Must be called with stateMutex held.
-func (appController *Controller) launchLocked(script model.Script) {
+func (appController *Controller) launchLocked(script model.Script, guard launchGuard) {
 	ctx, cancel := context.WithCancel(context.Background())
 	appController.runningScriptID = script.ID
 	appController.runningScriptName = toSnakeCase(script.Name)
@@ -331,11 +343,47 @@ func (appController *Controller) launchLocked(script model.Script) {
 	go func() {
 		defer appController.dequeueNext(wake)
 		resolve := snapshotResolver(source)
+		if err := appController.waitTriggerModifiers(ctx, script, guard, source); err != nil {
+			if ctx.Err() == nil && !errors.Is(err, context.Canceled) {
+				appController.reportRunError(script.Name, err)
+			}
+			return
+		}
 		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && ctx.Err() == nil && !errors.Is(err, context.Canceled) {
 			log.Printf("script run failed: id=%s name=%s: %v", script.ID, script.Name, err)
 			appController.reportRunError(script.Name, err)
 		}
 	}()
+}
+
+// waitTriggerModifiers holds the run until the hotkey's modifiers are physically up, before the
+// executor (and so any lock_keyboard hook or injected input) starts. It also ends on stop, a Settings
+// recording, and the script being disabled or deleted. It runs on the run goroutine, never on the
+// listener or UI thread.
+func (appController *Controller) waitTriggerModifiers(ctx context.Context, script model.Script, guard launchGuard, source func() []model.Script) error {
+	if guard.mask == 0 {
+		return nil
+	}
+	wait := appController.modifierWait
+	wait.Cancelled = func() bool {
+		if !appController.hotkeyAllowed(guard.epoch) {
+			return true
+		}
+		if source == nil {
+			return false
+		}
+		for _, s := range source() {
+			if s.ID == script.ID {
+				return !s.Enabled
+			}
+		}
+		return true
+	}
+	log.Printf("waiting for trigger modifiers to be released: id=%s name=%s mask=%04b", script.ID, script.Name, guard.mask)
+	start := time.Now()
+	err := executor.WaitModifiersReleased(ctx, guard.mask, wait)
+	log.Printf("modifier wait finished: id=%s waited=%s err=%v", script.ID, time.Since(start).Round(time.Millisecond), err)
+	return err
 }
 
 // reportRunError publishes a failed (not stopped) run so the UI can tell the user why it ended.
@@ -444,8 +492,10 @@ func (appController *Controller) drainQueueLocked() bool {
 		if !ok {
 			return false
 		}
+		guard := appController.queuedGuards[next.ID]
+		delete(appController.queuedGuards, next.ID)
 		if next.Enabled {
-			appController.launchLocked(next)
+			appController.launchLocked(next, guard)
 			return true
 		}
 	}
@@ -480,7 +530,8 @@ func (appController *Controller) popQueueLocked() (model.Script, bool) {
 
 // StartScriptFromHotkey is StartScript for a hotkey event stamped with epoch (see HotkeyEpoch).
 func (appController *Controller) StartScriptFromHotkey(script model.Script, epoch uint64) {
-	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) })
+	guard := launchGuard{mask: executor.ScriptTriggerMask(script), epoch: epoch}
+	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) }, guard)
 }
 
 // wakeHoldLocked cuts the current run's inter-script hold short. Must be called with stateMutex held.
@@ -502,7 +553,7 @@ func (appController *Controller) StopRunningScriptFromHotkey(epoch uint64) {
 		appController.stateMutex.Unlock()
 		return
 	}
-	appController.scriptQueue = nil
+	appController.scriptQueue, appController.queuedGuards = nil, nil
 	if appController.cancelRunningScript != nil {
 		appController.cancelRunningScript()
 		appController.stopping = true
@@ -515,11 +566,11 @@ func (appController *Controller) StopRunningScriptFromHotkey(epoch uint64) {
 
 // StartScript launches a script or queues it if one is already running.
 func (appController *Controller) StartScript(script model.Script) {
-	appController.startScript(script, func() bool { return true })
+	appController.startScript(script, func() bool { return true }, launchGuard{})
 }
 
 // startScript launches or queues script; allowed is evaluated with stateMutex held.
-func (appController *Controller) startScript(script model.Script, allowed func() bool) {
+func (appController *Controller) startScript(script model.Script, allowed func() bool, guard launchGuard) {
 	appController.stateMutex.RLock()
 	active, runningID := appController.globalActive, appController.runningScriptID
 	appController.stateMutex.RUnlock()
@@ -533,7 +584,14 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 	}
 	if appController.runningScriptID != "" || len(appController.scriptQueue) > 0 {
 		log.Printf("StartScript queued: id=%s name=%s queueLen=%d", script.ID, script.Name, len(appController.scriptQueue)+1)
+		before := len(appController.scriptQueue)
 		appController.enqueueLocked(script)
+		if guard.mask != 0 && len(appController.scriptQueue) > before {
+			if appController.queuedGuards == nil {
+				appController.queuedGuards = map[string]launchGuard{}
+			}
+			appController.queuedGuards[script.ID] = guard
+		}
 		resumed := appController.drainQueueLocked()
 		appController.stateMutex.Unlock()
 		if resumed {
@@ -541,7 +599,7 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 		}
 		return
 	}
-	appController.launchLocked(script)
+	appController.launchLocked(script, guard)
 	appController.stateMutex.Unlock()
 
 	appController.notify()
@@ -550,7 +608,7 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 // StopRunningScript cancels the currently running script and clears the queue.
 func (appController *Controller) StopRunningScript() {
 	appController.stateMutex.Lock()
-	appController.scriptQueue = nil
+	appController.scriptQueue, appController.queuedGuards = nil, nil
 	if appController.cancelRunningScript != nil {
 		appController.cancelRunningScript()
 		appController.stopping = true

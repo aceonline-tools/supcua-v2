@@ -2,15 +2,18 @@ import type { Client } from '../api/client';
 import type { SettingsHotkeyField } from '../api/types';
 import type { SettingResult } from './store.svelte';
 import type { MsgId } from '../i18n';
+import { isBareTypableDisplay } from './hotkeyAdvice';
+import { parseHotkey } from './format';
 
 // Ids, not text, so a language switch re-renders a retained error: the short text goes in the field box
 // (one ellipsized line), the full sentence in its tooltip.
-export type RecorderMessage = { short: MsgId; full: MsgId };
-export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy', RecorderMessage> = {
+export type RecorderMessage = { short: MsgId; full: MsgId; params?: Record<string, string | number> };
+export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy' | 'inProgress', RecorderMessage> = {
   invalid: { short: 'settings.hotkeyInvalid', full: 'settings.hotkeyInvalidFull' },
-  register: { short: 'settings.hotkeyInUse', full: 'settings.hotkeyInUseFull' },
+  register: { short: 'settings.hotkeyInUseOs', full: 'settings.hotkeyInUseOsFull' },
   restore: { short: 'settings.hotkeyRestoreFailed', full: 'settings.hotkeyRestoreFailedFull' },
   busy: { short: 'settings.hotkeyBusy', full: 'settings.hotkeyBusyFull' },
+  inProgress: { short: 'settings.hotkeyChangeBusy', full: 'settings.hotkeyChangeBusyFull' },
 };
 
 /**
@@ -22,6 +25,8 @@ export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy', RecorderM
 export class HotkeyRecorder {
   recording = $state(false);
   error = $state<RecorderMessage | null>(null);
+  /** Set after a bare letter/digit was saved: non-blocking, cleared on the next recording. */
+  advisory = $state<{ hotkey: string; key: string } | null>(null);
   private id: number | null = null;
   private busy = false;
   private starting = false;
@@ -45,6 +50,7 @@ export class HotkeyRecorder {
   async start(): Promise<void> {
     if (this.recording || this.busy) return;
     this.error = null;
+    this.advisory = null;
     this.busy = this.starting = true;
     this.cancelWhileStarting = false;
     this.recording = true;
@@ -81,8 +87,12 @@ export class HotkeyRecorder {
       await this.cancel(); // restores the muted hotkeys before anything is rebound
       if (bareEscape || !e.display) return;
       const res = await this.save(e.display);
-      if (!res.ok) {
-        this.error = res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
+      if (res.ok) {
+        if (isBareTypableDisplay(e.display)) this.advisory = { hotkey: e.display, key: (parseHotkey(e.display)?.key ?? e.display).toUpperCase() };
+      } else if (res.code === 'HOTKEY_CONFLICT' && res.conflict) {
+        this.error = { short: 'settings.hotkeyScriptConflict', full: 'settings.hotkeyScriptConflictFull', params: res.conflict };
+      } else {
+        this.error = res.code === 'BUSY' ? MSGS.inProgress : res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
       }
     } finally {
       this.busy = false;

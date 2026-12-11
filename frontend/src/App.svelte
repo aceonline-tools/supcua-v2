@@ -20,6 +20,16 @@
   const runFail = $derived(store.state?.last_error ?? null);
   const runKey = $derived(runFail ? `${runFail.script}|${runFail.code}|${runFail.detail}` : '');
   let hideRun = $state(false);
+  const failures = $derived(store.state?.hotkey_failures ?? []);
+  const failKey = $derived(failures.map((f) => `${f.kind}|${f.scriptId ?? ''}|${f.field}|${f.display}`).join(','));
+  let hideFail = $state(false);
+  let failSeq = $state(0);
+  const FAIL_SHOWN = 3;
+  const failLabel = (f: (typeof failures)[number]) => t(({ toggle_hotkey: 'editor.saveToggleHotkey', start_hotkey: 'editor.saveStartHotkey', stop_hotkey: 'editor.saveStopHotkey', global_hotkey: 'settings.globalHotkey', overlay_hotkey: 'settings.overlayHotkey', capture_hotkey: 'settings.captureHotkey' } as const)[f.field]);
+  const failText = (f: (typeof failures)[number]) => f.kind === 'script'
+    ? t('main.hotkeyFailScript', { name: f.name ?? '', field: failLabel(f), hotkey: f.display })
+    : t('main.hotkeyFailApp', { field: failLabel(f), hotkey: f.display });
+  $effect(() => { if (failKey) { hideFail = false; failSeq = ++seq; } });
   let runSeq = $state(0);
   const runFailText = $derived(!runFail ? '' : runFail.code === 'missing_script' ? t('main.runFailMissing', { script: runFail.script })
     : runFail.code === 'script_cycle' ? t('main.runFailCycle', { script: runFail.script, detail: runFail.detail })
@@ -60,10 +70,16 @@
       {/if}
     </main>
   </div>
-  {#if store.error || showUnsaved || (runFail && !hideRun)}
+  {#if store.error || showUnsaved || (runFail && !hideRun) || (failures.length > 0 && !hideFail)}
     <div class="notices" role="region" aria-label={t('main.notifications')} bind:this={notices}>
       {#if showUnsaved}
         <div class="banner" role="alert" style:order={unsSeq}>{t('main.changesNotSaved', { n: failed })}<button onclick={() => (hideUnsaved = true)}><Icon name="x" />{t('common.dismiss')}</button></div>
+      {/if}
+      {#if failures.length > 0 && !hideFail}
+        <div class="banner" role="alert" data-testid="hotkey-failures" style:order={failSeq}>
+          <span>{#each failures.slice(0, FAIL_SHOWN) as f}<span class="hk-fail">{failText(f)}</span> {/each}{#if failures.length > FAIL_SHOWN}<span class="hk-fail">{t('main.hotkeyFailMore', { n: failures.length - FAIL_SHOWN })}</span>{/if}</span>
+          <button onclick={() => (hideFail = true)}><Icon name="x" />{t('common.dismiss')}</button>
+        </div>
       {/if}
       {#if runFail && !hideRun}
         <div class="banner" role="alert" style:order={runSeq}>{runFailText}<button onclick={() => (hideRun = true)}><Icon name="x" />{t('common.dismiss')}</button></div>
