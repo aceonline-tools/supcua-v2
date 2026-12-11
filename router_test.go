@@ -621,3 +621,78 @@ func TestFixedStartupRefusalIsReportedAndClearedByAGoodChange(t *testing.T) {
 	}
 	g.sink.wait(t, 0)
 }
+
+// The bridge's in-memory list already carries the failed edit when an unrelated change lands.
+func TestAbortNeverLetsTheFailedEditThroughAMixedDeferredList(t *testing.T) {
+	for name, mutateB := range map[string]func(b model.Script) []model.Script{
+		"delete": func(model.Script) []model.Script { return nil },
+		"disable": func(b model.Script) []model.Script {
+			b.Enabled = false
+			return []model.Script{b}
+		},
+	} {
+		g := newRouterRig(true)
+		a, b := tScript("a", true, hkc("f8", "ctrl")), tScript("b", true, hkc("f7", "alt"))
+		g.set.SetScripts([]model.Script{a, b})
+		editedA := tScript("a", true, hkc("f9", "ctrl"))
+		tx, err := g.set.Reserve([]model.Script{editedA, b})
+		if err != nil {
+			t.Fatal(err)
+		}
+		g.set.SetScripts(append([]model.Script{editedA}, mutateB(b)...)) // A's failed edit + the unrelated change
+		tx.Abort()
+		if !sameSet(g.os.combos(), "ctrl+f8") {
+			t.Fatalf("%s: want A on F8, B released, F9 never registered; got %v", name, g.os.combos())
+		}
+		g.os.press("ctrl+f8")
+		if len(g.run.starts) != 1 || g.run.starts[0] != "a" {
+			t.Fatalf("%s: %v", name, g.run.starts)
+		}
+	}
+}
+
+func TestOwnReleaseFailureOnAbortIsReportedAndRetriedBeforeTheNextChange(t *testing.T) {
+	g := newRouterRig(true)
+	g.set.SetScripts([]model.Script{tScript("a", true, hkc("f8", "ctrl"))})
+	next := []model.Script{tScript("a", true, hkc("f9", "ctrl"))}
+	tx, err := g.set.Reserve(next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.os.failUnreg["ctrl+f9"] = true
+	tx.Abort()
+	got := g.sink.wait(t, 1)
+	if got[0].Display != "ctrl + f9" || len(g.r.orphans) != 1 {
+		t.Fatalf("failures %+v orphans %d", got, len(g.r.orphans))
+	}
+	delete(g.os.failUnreg, "ctrl+f9")
+	tx, err = g.set.Reserve(next) // would be refused as "already registered" without the retry
+	if err != nil {
+		t.Fatalf("an orphan must not cause a false refusal: %v", err)
+	}
+	tx.Commit()
+	g.sink.wait(t, 0)
+	if len(g.r.orphans) != 0 || !sameSet(g.os.combos(), "ctrl+f9") {
+		t.Fatalf("orphans %d combos %v", len(g.r.orphans), g.os.combos())
+	}
+}
+
+func TestOwnReleaseFailureInPartialReserveRollbackIsReportedAndRetried(t *testing.T) {
+	g := newRouterRig(true)
+	g.set.SetScripts([]model.Script{tScript("a", true, hkc("f8", "ctrl"))})
+	g.os.otherApp["win+f10"] = true
+	g.os.failUnreg["ctrl+f9"] = true
+	bad := []model.Script{tScript("a", true, hkc("f8", "ctrl")), tScript("b", true, hkc("f9", "ctrl")), tScript("c", true, hkc("f10", "win"))}
+	reserveErr(t, g.set, bad) // ctrl+f9 registered, then win+f10 refused; rolling ctrl+f9 back fails
+	if got := g.sink.wait(t, 1); got[0].Display != "ctrl + f9" || len(g.r.orphans) != 1 {
+		t.Fatalf("failures %+v orphans %d", got, len(g.r.orphans))
+	}
+	delete(g.os.failUnreg, "ctrl+f9")
+	good := []model.Script{tScript("a", true, hkc("f8", "ctrl")), tScript("b", true, hkc("f9", "ctrl"))}
+	tx, err := g.set.Reserve(good)
+	if err != nil {
+		t.Fatalf("false refusal from an orphan: %v", err)
+	}
+	tx.Commit()
+	g.sink.wait(t, 0)
+}

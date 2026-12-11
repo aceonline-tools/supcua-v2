@@ -34,12 +34,13 @@ type hotkeyRouter struct {
 	runner scriptRunner
 	report func(kind string, list []bridge.HotkeyFailure)
 
-	cur    state
-	live   map[string]liveReg
-	routes atomic.Pointer[map[string]route]
-	tx     *rtx
-	queued []queuedMut
-	frozen bool // shutdown: nothing is registered or released any more
+	cur     state
+	live    map[string]liveReg
+	routes  atomic.Pointer[map[string]route]
+	tx      *rtx
+	queued  []queuedMut
+	orphans map[int]orphan // registrations the OS would not release; retried before the next change
+	frozen  bool           // shutdown: nothing is registered or released any more
 }
 
 type fixedDef struct {
@@ -74,6 +75,11 @@ type route struct {
 	pv    *hotkey.Preview
 }
 
+type orphan struct {
+	reg   liveReg
+	route route
+}
+
 type liveReg struct {
 	id int
 	hk model.Hotkey
@@ -87,7 +93,7 @@ type queuedMut struct {
 var fixedFields = map[string]string{bridge.HotkeyGlobal: "global_hotkey", bridge.HotkeyOverlay: "overlay_hotkey", bridge.HotkeyCapture: "capture_hotkey"}
 
 func newHotkeyRouter(reg hotkeyRegistry, runner scriptRunner, report func(string, []bridge.HotkeyFailure)) *hotkeyRouter {
-	r := &hotkeyRouter{reg: reg, runner: runner, report: report, cur: state{fixed: map[string]fixedDef{}}, live: map[string]liveReg{}}
+	r := &hotkeyRouter{reg: reg, runner: runner, report: report, cur: state{fixed: map[string]fixedDef{}}, live: map[string]liveReg{}, orphans: map[int]orphan{}}
 	empty := map[string]route{}
 	r.routes.Store(&empty)
 	return r
@@ -220,7 +226,8 @@ func (r *hotkeyRouter) beginLocked(next state, strict bool) (*rtx, error) {
 		id, err := r.reg.Register(w.hk, func(id int, epoch uint64) { r.dispatch(combo, id, epoch) })
 		if err != nil {
 			if _, was := old[k]; strict && !was {
-				tx.release(tx.added)
+				tx.release(tx.added, want)
+				r.republishLocked()
 				return nil, &bridge.ReserveError{ScriptID: w.owner.scriptID, Field: w.owner.field, Err: err}
 			}
 			log.Printf("warning: hotkey %s unavailable: %v", bridge.DisplayHotkey(w.hk), err)
@@ -231,16 +238,23 @@ func (r *hotkeyRouter) beginLocked(next state, strict bool) (*rtx, error) {
 	return tx, nil
 }
 
-// release unregisters regs (each call bounded) and returns the combos the OS did not release.
-func (t *rtx) release(regs map[string]liveReg) []string {
-	var failed []string
+// release unregisters regs (each call bounded). A registration the OS would not release becomes an
+// orphan: it is reported in hotkey_failures and retried before the next change.
+func (t *rtx) release(regs map[string]liveReg, routes map[string]route) {
 	for k, l := range regs {
 		if err := t.r.reg.Unregister(l.id); err != nil {
 			log.Printf("warning: could not release hotkey %s: %v", bridge.DisplayHotkey(l.hk), err)
-			failed = append(failed, k)
+			t.r.orphans[l.id] = orphan{reg: l, route: routes[k]}
 		}
 	}
-	return failed
+}
+
+func (r *hotkeyRouter) retryOrphansLocked() {
+	for id := range r.orphans {
+		if r.reg.Unregister(id) == nil {
+			delete(r.orphans, id)
+		}
+	}
 }
 
 func (r *hotkeyRouter) commitLocked(t *rtx) {
@@ -268,7 +282,8 @@ func (r *hotkeyRouter) commitLocked(t *rtx) {
 	}
 	r.cur, r.live = t.next, live
 	r.routes.Store(&routes)
-	r.publishLocked(t.want, live, t.release(dropped), prev)
+	t.release(dropped, prev)
+	r.publishLocked(t.want, live)
 }
 
 // bindPreview points a polled bare-modifier registration's key-down preview at its current owner.
@@ -284,9 +299,11 @@ func (r *hotkeyRouter) bindPreview(w route) {
 	b.SetPreview(w.id, pv)
 }
 
-// publishLocked reports the combos that are wanted but not registered, and the dropped ones the OS
+func (r *hotkeyRouter) republishLocked() { r.publishLocked(r.wantOf(r.cur), r.live) }
+
+// publishLocked reports the combos that are wanted but not registered, and the registrations the OS
 // would not release; neither stays in the live table, so no stale id is ever kept.
-func (r *hotkeyRouter) publishLocked(want map[string]route, live map[string]liveReg, unreleased []string, prev map[string]route) {
+func (r *hotkeyRouter) publishLocked(want map[string]route, live map[string]liveReg) {
 	if r.report == nil {
 		return
 	}
@@ -309,8 +326,13 @@ func (r *hotkeyRouter) publishLocked(want map[string]route, live map[string]live
 			add(want[k])
 		}
 	}
-	for _, k := range unreleased {
-		if rt, ok := prev[k]; ok {
+	ids := make([]int, 0, len(r.orphans))
+	for id := range r.orphans {
+		ids = append(ids, id)
+	}
+	sort.Ints(ids)
+	for _, id := range ids {
+		if rt := r.orphans[id].route; rt.owner.kind != "" {
 			add(rt)
 		}
 	}
@@ -327,6 +349,7 @@ func (r *hotkeyRouter) mutateLocked(fn func(*state), scriptList bool) {
 		r.queued = append(r.queued, queuedMut{fn, scriptList})
 		return
 	}
+	r.retryOrphansLocked()
 	next := r.cur.clone()
 	fn(&next)
 	tx, _ := r.beginLocked(next, false)
@@ -350,6 +373,7 @@ func (r *hotkeyRouter) reserveLocked(fn func(*state)) (bridge.HotkeyTx, error) {
 	if r.tx != nil {
 		return nil, bridge.ErrHotkeyBusy
 	}
+	r.retryOrphansLocked()
 	next := r.cur.clone()
 	fn(&next)
 	t, err := r.beginLocked(next, true)
@@ -371,20 +395,45 @@ func (h *txHandle) finish(commit bool) {
 	if commit {
 		r.commitLocked(h.t)
 	} else {
-		h.t.release(h.t.added)
+		h.t.release(h.t.added, h.t.want)
+		r.republishLocked()
 	}
 	q := r.queued
 	r.queued = nil
 	for _, m := range q {
-		if !commit && m.scriptList { // the failed save's own list is never applied; any other list is a real change
-			probe := r.cur.clone()
-			m.fn(&probe)
-			if reflect.DeepEqual(probe.scripts, h.t.next.scripts) {
-				continue
-			}
+		fn := m.fn
+		if !commit && m.scriptList { // never let the failed save's edits through, whatever else the list carries
+			fn = func(st *state) { m.fn(st); st.scripts = revertTxEdits(st.scripts, r.cur.scripts, h.t.next.scripts) }
 		}
-		r.mutateLocked(m.fn, m.scriptList)
+		r.mutateLocked(fn, m.scriptList)
 	}
+}
+
+// revertTxEdits is list with every script the failed tx changed (by ID) put back to its committed
+// version; a script the tx added is dropped, and a script absent from list stays absent.
+func revertTxEdits(list, committed, attempted []model.Script) []model.Script {
+	byID := func(l []model.Script) map[string]model.Script {
+		m := make(map[string]model.Script, len(l))
+		for _, sc := range l {
+			m[sc.ID] = sc
+		}
+		return m
+	}
+	old, att := byID(committed), byID(attempted)
+	changed := func(id string) bool {
+		o, hadOld := old[id]
+		a, hadAtt := att[id]
+		return hadOld != hadAtt || (hadOld && !reflect.DeepEqual(o, a))
+	}
+	out := make([]model.Script, 0, len(list))
+	for _, sc := range list {
+		if !changed(sc.ID) {
+			out = append(out, sc)
+		} else if o, ok := old[sc.ID]; ok {
+			out = append(out, o)
+		}
+	}
+	return out
 }
 
 func (h *txHandle) Commit() { h.finish(true) }
