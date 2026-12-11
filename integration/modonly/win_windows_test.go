@@ -18,6 +18,7 @@ type fgSampler struct {
 	done chan struct{}
 	mu   sync.Mutex
 	seen map[string]*fgSeen
+	once sync.Once
 }
 
 type fgSeen struct {
@@ -25,7 +26,7 @@ type fgSeen struct {
 	first time.Duration
 }
 
-func startFGSampler(rcv uintptr) *fgSampler {
+func startFGSampler(t *testing.T, rcv uintptr) *fgSampler {
 	s := &fgSampler{quit: make(chan struct{}), done: make(chan struct{}), seen: map[string]*fgSeen{}}
 	t0 := time.Now()
 	sample := func() {
@@ -42,6 +43,7 @@ func startFGSampler(rcv uintptr) *fgSampler {
 		s.mu.Unlock()
 	}
 	sample()
+	t.Cleanup(func() { s.stop() })
 	go func() {
 		defer close(s.done)
 		for {
@@ -56,11 +58,13 @@ func startFGSampler(rcv uintptr) *fgSampler {
 	return s
 }
 
-// stop ends sampling and reports whether the foreground ever left the receiver, plus a description of
+// stop ends sampling (idempotent; also registered as a cleanup so a t.Fatalf mid-probe cannot leak the goroutine) and reports whether the foreground ever left the receiver, plus a description of
 // each distinct foreground window seen (class/exe, first sample offset from injection start, count).
 func (s *fgSampler) stop() (changed bool, desc string) {
-	close(s.quit)
+	s.once.Do(func() { close(s.quit) })
 	<-s.done
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	var list []string
 	for k, v := range s.seen {
 		list = append(list, fmt.Sprintf("%s@+%dms×%d", k, v.first.Milliseconds(), v.n))
@@ -144,7 +148,7 @@ func TestModOnlyWinExperiment(t *testing.T) {
 		if !g.rcv.tryForeground() {
 			t.Fatal("receiver could not take the foreground before a probe")
 		}
-		s := startFGSampler(g.rcv.hwnd)
+		s := startFGSampler(t, g.rcv.hwnd)
 		sendKeys(t, seq...)
 		time.Sleep(800 * time.Millisecond)
 		changed, seen = s.stop()
