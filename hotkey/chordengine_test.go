@@ -17,16 +17,23 @@ const (
 type fakeTransport struct {
 	installs, uninstalls atomic.Int32
 	fail                 error
+	failUninstall        error
+	installGate          chan struct{} // non-nil: install parks the dispatcher until it is closed
+	installing           chan struct{}
 }
 
 func (f *fakeTransport) install(*chordEngine) error {
+	if f.installGate != nil {
+		close(f.installing)
+		<-f.installGate
+	}
 	if f.fail != nil {
 		return f.fail
 	}
 	f.installs.Add(1)
 	return nil
 }
-func (f *fakeTransport) uninstall() { f.uninstalls.Add(1) }
+func (f *fakeTransport) uninstall() error { f.uninstalls.Add(1); return f.failUninstall }
 
 type engRig struct {
 	e     *chordEngine
@@ -538,4 +545,142 @@ func TestSupervisorDetectsMouseHookLossAlone(t *testing.T) {
 	if h.reinstall.Load() != 0 {
 		t.Fatal("re-installed with matching state")
 	}
+}
+
+// ---- control ordering, fence acknowledgment, lifetime ownership, backoff ----
+
+func TestOverflowAppliesControlsInFIFOOrder(t *testing.T) {
+	r := newEngRig(8)
+	r.add(t, "lctrl", "lshift")
+	r.e.in <- chordMsg{ctl: &chordCtl{kind: ctlBlock, on: true}}
+	r.e.push(kd(vkLCtl, 1))
+	r.e.in <- chordMsg{ctl: &chordCtl{kind: ctlBlock, on: false}}
+	r.e.overflow.Store(true)
+	r.pump()
+	if r.e.blocked != 0 {
+		t.Fatalf("blocked = %d after a balanced block/unblock across an overflow, want 0", r.e.blocked)
+	}
+	r.feed(gesture(500)...)
+	if got := r.take(); len(got) != 1 {
+		t.Fatalf("fired %v after a balanced block pair, want one fire", got)
+	}
+
+	r.e.in <- chordMsg{ctl: &chordCtl{kind: ctlResync}}
+	r.e.in <- chordMsg{ctl: &chordCtl{kind: ctlFence}}
+	r.e.overflow.Store(true)
+	r.pump()
+	if !r.e.fenced {
+		t.Fatal("an older Resync lifted a newer Fence during overflow recovery")
+	}
+	r.feed(gesture(900)...)
+	if got := r.take(); len(got) != 0 {
+		t.Fatalf("fired %v while fenced", got)
+	}
+}
+
+func TestFenceIsAcknowledgedOnlyAfterTheDispatcherAppliedIt(t *testing.T) {
+	g := newSupRig(t)
+	ft := &fakeTransport{installGate: make(chan struct{}), installing: make(chan struct{})}
+	g.e.transport = ft
+	var release sync.Once
+	t.Cleanup(func() { release.Do(func() { close(ft.installGate) }) })
+	regDone := make(chan error, 1)
+	go func() {
+		_, err := g.e.register(model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, func(int, uint64) {})
+		regDone <- err
+	}()
+	<-ft.installing // the dispatcher is parked
+	g.live.Store(false)
+	g.s.start()
+	time.Sleep(80 * time.Millisecond)
+	if n := g.reinstall.Load(); n != 0 {
+		t.Fatalf("re-install began %d times while the dispatcher had not applied the fence", n)
+	}
+	release.Do(func() { close(ft.installGate) })
+	if err := <-regDone; err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, "re-install after the fence was applied", func() bool { return g.reinstall.Load() >= 1 })
+}
+
+func TestFenceWaitIsCancelledByStop(t *testing.T) {
+	ft := &fakeTransport{installGate: make(chan struct{}), installing: make(chan struct{})}
+	e := newChordEngine(ft, func() []uint32 { return nil })
+	var release sync.Once
+	t.Cleanup(func() { release.Do(func() { close(ft.installGate) }); e.close() })
+	go func() { _, _ = e.register(model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, func(int, uint64) {}) }()
+	<-ft.installing
+	stop := make(chan struct{})
+	res := make(chan error, 1)
+	go func() { res <- e.fence(stop) }()
+	close(stop)
+	select {
+	case err := <-res:
+		if err == nil {
+			t.Fatal("fence reported applied while the dispatcher was parked")
+		}
+	case <-time.After(time.Second):
+		t.Fatal("fence wait not cancelled by stop")
+	}
+}
+
+func TestHookLifetimeTimeoutBlocksTheNextInstallUntilExit(t *testing.T) {
+	var l chordLifetime
+	first := make(chan struct{})
+	if err := l.begin(first); err != nil {
+		t.Fatal(err)
+	}
+	if l.end(10 * time.Millisecond) {
+		t.Fatal("end confirmed a hook thread that has not exited")
+	}
+	if err := l.begin(make(chan struct{})); err == nil {
+		t.Fatal("a second hook lifetime started while the first was unconfirmed")
+	}
+	close(first)
+	second := make(chan struct{})
+	if err := l.begin(second); err != nil {
+		t.Fatalf("install refused after the old thread exited: %v", err)
+	}
+	close(second)
+	if !l.end(10 * time.Millisecond) {
+		t.Fatal("end did not confirm an exited thread")
+	}
+}
+
+func TestUninstallTimeoutIsReportedUnavailableAndRegisterFails(t *testing.T) {
+	r := newEngRig(64)
+	var health atomic.Value
+	health.Store("")
+	fn := func(s string) { health.Store(s) }
+	r.e.health.Store(&fn)
+	id := r.add(t, "lctrl", "lshift")
+	r.ft.failUninstall = errChordHookBusy
+	r.do(&chordCtl{kind: ctlUnregister, id: id})
+	if health.Load() != ReasonChordHookUnavailable {
+		t.Fatalf("unconfirmed teardown reported as %q, want %q", health.Load(), ReasonChordHookUnavailable)
+	}
+	r.ft.fail = errChordHookBusy
+	if rep := r.do(&chordCtl{kind: ctlRegister, hk: model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, cb: func(int, uint64) {}}); rep.err == nil {
+		t.Fatal("register succeeded while the old hook lifetime is unconfirmed")
+	}
+	r.ft.fail = nil
+	r.add(t, "lctrl", "lshift")
+	if health.Load() != "" {
+		t.Fatalf("health %q after a clean install, want cleared", health.Load())
+	}
+}
+
+func TestSupervisorBackoffAppliesWhileHooksLookLive(t *testing.T) {
+	g := newSupRig(t)
+	g.s.backoffMin, g.s.backoffMax = 60*time.Millisecond, 60*time.Millisecond
+	g.async.Store(1) // persistent mismatch, hooks report live
+	g.failNext.Store(true)
+	g.s.start()
+	time.Sleep(300 * time.Millisecond)
+	if n := g.reinstall.Load(); n < 1 || n > 6 {
+		t.Fatalf("%d re-install attempts in 300 ms with a 60 ms backoff while live() stayed true", n)
+	}
+	g.async.Store(0) // the mismatch is gone, but the fence from the failed recovery is still up
+	g.failNext.Store(false)
+	waitFor(t, "retry after a failure with live hooks", func() bool { return g.health.Load() == "" && g.reinstall.Load() > 1 })
 }

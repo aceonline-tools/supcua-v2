@@ -27,9 +27,11 @@ func IsChordID(id int) bool { return id >= chordIDBase }
 
 // chordTransport is the platform hook: install starts delivering events through e.push and runs the
 // health supervision; uninstall stops both. Both are called only from the dispatcher goroutine.
+// uninstall returns an error when the end of the hook lifetime could not be confirmed; the transport
+// then keeps owning that lifetime and refuses install until it has ended.
 type chordTransport interface {
 	install(e *chordEngine) error
-	uninstall()
+	uninstall() error
 }
 
 type ctlKind uint8
@@ -104,6 +106,7 @@ type chordEngine struct {
 	muted     int
 	blocked   int
 	fenced    bool
+	degraded  bool // an unconfirmed teardown was reported as unavailable
 	physMods  map[uint32]bool
 	lastSeen  map[uint32]uint32
 }
@@ -219,9 +222,22 @@ func (e *chordEngine) unregisterAll() {
 func (e *chordEngine) setMuted(on bool)   { _ = e.send(&chordCtl{kind: ctlMute, on: on}, nil) }
 func (e *chordEngine) setBlocked(on bool) { _ = e.send(&chordCtl{kind: ctlBlock, on: on}, nil) }
 
-// fence stops every fire until resync; the hook supervisor calls it BEFORE touching the hooks.
+// fence stops every fire until resync; the hook supervisor calls it BEFORE touching the hooks. It
+// returns once the dispatcher has APPLIED the fence (fenced set, detector invalidated), not when the
+// message was queued; stop or engine close abandons the wait.
 func (e *chordEngine) fence(stop <-chan struct{}) error {
-	return e.send(&chordCtl{kind: ctlFence}, stop)
+	c := &chordCtl{kind: ctlFence, reply: make(chan chordReply, 1)}
+	if err := e.send(c, stop); err != nil {
+		return err
+	}
+	select {
+	case <-c.reply:
+		return nil
+	case <-e.quit:
+		return errChordEngineClosed
+	case <-stop:
+		return errChordEngineClosed
+	}
 }
 
 // resync takes the snapshot, resets the detector from it and lifts the fence.
@@ -237,12 +253,15 @@ func (e *chordEngine) reportHealth(reason string) {
 
 // process handles one message. It runs only on the dispatcher goroutine (tests may call it directly
 // while no dispatcher runs).
+// On overflow every queued input event is discarded, but controls are still applied in strict FIFO
+// order: m (the oldest) first, then the queued ones, then one resync from a snapshot.
 func (e *chordEngine) process(m chordMsg) {
 	if e.overflow.Swap(false) {
-		e.recoverFromOverflow()
-		if m.ctl == nil {
-			return // the event is older than the snapshot
+		if m.ctl != nil {
+			e.applyCtl(m.ctl)
 		}
+		e.recoverFromOverflow()
+		return
 	}
 	if m.ctl != nil {
 		e.applyCtl(m.ctl)
@@ -296,6 +315,9 @@ func (e *chordEngine) applyCtl(c *chordCtl) {
 	case ctlFence:
 		e.fenced = true
 		e.det.Invalidate()
+		if c.reply != nil {
+			c.reply <- chordReply{}
+		}
 	case ctlResync:
 		e.resetNow()
 		e.fenced = false
@@ -340,6 +362,10 @@ func (e *chordEngine) doRegister(c *chordCtl) chordReply {
 		e.installed = true
 		e.fenced = false
 		e.resetNow()
+		if e.degraded {
+			e.degraded = false
+			e.reportHealth("")
+		}
 	}
 	e.nextID++
 	e.callbacks[id] = c.cb
@@ -351,7 +377,10 @@ func (e *chordEngine) drop(id int) {
 	delete(e.callbacks, id)
 	e.det.Remove(id)
 	if len(e.callbacks) == 0 && e.installed {
-		e.transport.uninstall()
+		if err := e.transport.uninstall(); err != nil {
+			e.degraded = true
+			e.reportHealth(ReasonChordHookUnavailable)
+		}
 		e.installed = false
 		e.fenced = false
 		for {

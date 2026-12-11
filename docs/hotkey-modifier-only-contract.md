@@ -171,10 +171,17 @@ A 500 ms supervisor compares the state the hook saw (modifiers and the five mous
 with `GetAsyncKeyState` (left/right mouse bits swapped when `SM_SWAPBUTTON` is set). A mismatch with no event in
 between that persists for two ticks (about 1 s), or hooks that are not live, starts a recovery in this order:
 
-1. FENCE + `Invalidate` is sent into the stream before the hooks are touched; while fenced the dispatcher fires nothing.
+1. FENCE + `Invalidate` is sent into the stream, and the supervisor waits until the dispatcher has APPLIED it
+   (acknowledged after `fenced` is set; the wait is cancelled by shutdown) before the hooks are touched; while fenced
+   the dispatcher fires nothing.
 2. The hook thread unhooks and re-hooks.
 3. On success: `Reset(snapshot)`, then UNFENCE.
 4. On failure: stay fenced, report `chord_hook_unavailable` (below) and retry with exponential backoff (1 s up to 30 s).
+   The failure is tracked on its own: every retry waits for the backoff, whether or not the hooks still look live
+   (a failed post or an unanswered re-install can leave them so), and a retry runs even with no new mismatch.
+
+Queue overflow discards every queued input event but never reorders controls: the dequeued message and then each
+queued control are applied in FIFO order, followed by one resync from a snapshot.
 
 The check is skipped while a lock or capture is active (those hooks may legitimately hide events). Limit: a hook
 removed while no key is held and no gesture runs is noticed at the next press; that first gesture is dropped, never
@@ -184,6 +191,10 @@ cleared when the hooks are back.
 
 Shutdown: the transport takes its state under its mutex, releases it, then joins: the supervisor first (so no
 re-install is posted afterwards; its waits are all cancelable), then the hook thread (quit post checked, bounded join).
+Each hook thread is one owned lifetime, and its supervisor can only reach that thread. If the join times out, the
+lifetime stays owned: the sink is cleared, the teardown is reported as `chord_hook_unavailable` (never as clean), and
+the next install (a new registration) fails until that thread has exited, so two hook threads never share the hook
+globals. The report is cleared by the next successful install.
 
 ### Locks and capture
 

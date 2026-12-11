@@ -162,14 +162,22 @@ func asyncMask() uint32 {
 }
 
 // winChordTransport installs the two LL hooks on one locked thread with its own message pump, and
-// runs the health supervisor. Hooks exist only between install and uninstall.
+// runs the health supervisor. Hooks exist only between install and uninstall. life owns the hook
+// thread: a thread whose exit was not confirmed blocks the next install, so the shared hook globals
+// always belong to at most one thread.
 type winChordTransport struct {
-	mu      sync.Mutex
+	life chordLifetime
+	mu   sync.Mutex
+	cur  *winChordRun
+}
+
+// winChordRun is one hook-thread lifetime. Its supervisor can only ever reach this thread.
+type winChordRun struct {
 	tid     uint32
 	exited  chan struct{}
 	reres   chan error
 	sup     *chordSupervisor
-	closing bool
+	closing atomic.Bool
 }
 
 func (t *winChordTransport) install(e *chordEngine) error {
@@ -179,6 +187,9 @@ func (t *winChordTransport) install(e *chordEngine) error {
 	}
 	rc := make(chan ready, 1)
 	exited := make(chan struct{})
+	if err := t.life.begin(exited); err != nil {
+		return err
+	}
 	reres := make(chan error, 1)
 	go func() {
 		runtime.LockOSThread()
@@ -223,63 +234,62 @@ func (t *winChordTransport) install(e *chordEngine) error {
 		<-exited
 		return res.err
 	}
-	sup := &chordSupervisor{
+	run := &winChordRun{tid: res.tid, exited: exited, reres: reres}
+	run.sup = &chordSupervisor{
 		e: e, tick: chordSuperTick,
 		mirror: chordMirror.Load, async: asyncMask, seq: chordEventSeq.Load, live: chordHooksLive.Load,
-		reinstall: t.reinstall,
+		reinstall: run.reinstall,
 	}
 	t.mu.Lock()
-	t.tid, t.exited, t.reres, t.sup, t.closing = res.tid, exited, reres, sup, false
+	t.cur = run
 	t.mu.Unlock()
-	sup.start()
+	run.sup.start()
 	return nil
 }
 
-// reinstall asks the hook thread to unhook and re-hook, and waits for its answer.
-func (t *winChordTransport) reinstall(stop <-chan struct{}) error {
-	t.mu.Lock()
-	tid, reres, closing := t.tid, t.reres, t.closing
-	t.mu.Unlock()
-	if closing {
+// reinstall asks this run's hook thread to unhook and re-hook, and waits for its answer.
+func (r *winChordRun) reinstall(stop <-chan struct{}) error {
+	if r.closing.Load() {
 		return errors.New("chord hooks are shutting down")
 	}
 	select { // drop a stale answer
-	case <-reres:
+	case <-r.reres:
 	default:
 	}
-	if r, _, err := procPostThreadMessage.Call(uintptr(tid), wmAppReinstall, 0, 0); r == 0 {
+	if ok, _, err := procPostThreadMessage.Call(uintptr(r.tid), wmAppReinstall, 0, 0); ok == 0 {
 		return err
 	}
+	tm := time.NewTimer(3 * time.Second)
+	defer tm.Stop()
 	select {
-	case err := <-reres:
+	case err := <-r.reres:
 		return err
 	case <-stop:
 		return errors.New("stopped")
-	case <-time.After(3 * time.Second):
+	case <-tm.C:
 		return errors.New("hook thread did not answer")
 	}
 }
 
-// uninstall takes its state under the mutex, releases it, then joins: the supervisor first (so no
-// re-install can be posted afterwards), then the hook thread, both bounded.
-func (t *winChordTransport) uninstall() {
+// uninstall takes the run under the mutex, releases it, then joins: the supervisor first (so no
+// re-install can be posted afterwards), then the hook thread, both bounded. A hook thread that did
+// not exit in time stays owned by t.life (install refuses until it has) and is reported as an error.
+func (t *winChordTransport) uninstall() error {
 	t.mu.Lock()
-	tid, exited, sup := t.tid, t.exited, t.sup
-	t.closing = true
-	t.exited, t.sup = nil, nil
+	run := t.cur
+	t.cur = nil
 	t.mu.Unlock()
-	if sup != nil {
-		sup.stop()
+	if run == nil {
+		return nil
 	}
-	if exited == nil {
-		return
+	run.closing.Store(true)
+	run.sup.stop()
+	if r, _, _ := procPostThreadMessage.Call(uintptr(run.tid), wmQuit, 0, 0); r == 0 {
+		chordSink.Store(nil) // callbacks must not reach the engine
 	}
-	if r, _, _ := procPostThreadMessage.Call(uintptr(tid), wmQuit, 0, 0); r == 0 {
-		chordSink.Store(nil) // thread already gone; callbacks must not reach the engine
-	}
-	select {
-	case <-exited:
-	case <-time.After(2 * time.Second):
+	if !t.life.end(2 * time.Second) {
 		chordSink.Store(nil)
+		return errChordHookBusy
 	}
+	return nil
 }

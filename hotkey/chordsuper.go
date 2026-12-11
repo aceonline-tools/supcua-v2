@@ -1,6 +1,7 @@
 package hotkey
 
 import (
+	"errors"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -97,6 +98,7 @@ func (s *chordSupervisor) loop() {
 	}
 	backoff := lo
 	var retryAt time.Time
+	failed := false // the last recovery failed: every retry waits for retryAt, whatever live() says
 	for {
 		select {
 		case <-s.stopCh:
@@ -106,8 +108,10 @@ func (s *chordSupervisor) loop() {
 		seq := s.seq()
 		need := false
 		switch {
-		case !s.live():
+		case failed:
 			need = !time.Now().Before(retryAt)
+		case !s.live():
+			need = true
 		case seq == lastSeq && !s.e.blockedHint.Load() && s.mirror() != s.async():
 			strikes++
 			need = strikes >= chordStrikes
@@ -120,10 +124,14 @@ func (s *chordSupervisor) loop() {
 		}
 		strikes = 0
 		if s.recover() {
-			backoff = lo
+			backoff, failed = lo, false
 			s.e.reportHealth("")
 			continue
 		}
+		if s.stopping.Load() {
+			return
+		}
+		failed = true
 		s.e.reportHealth(ReasonChordHookUnavailable)
 		retryAt = time.Now().Add(backoff)
 		if backoff *= 2; backoff > hi {
@@ -146,4 +154,51 @@ func (s *chordSupervisor) recover() bool {
 		return false
 	}
 	return s.e.resync(s.stopCh) == nil
+}
+
+var errChordHookBusy = errors.New("previous modifier-only hook thread has not exited")
+
+// chordLifetime owns one hook-thread lifetime at a time. A lifetime whose exit was not confirmed
+// (end timed out) stays owned: begin refuses a successor until it has exited, so two hook threads,
+// and their cleanup of the shared hook globals, never overlap.
+type chordLifetime struct {
+	mu     sync.Mutex
+	exited <-chan struct{}
+}
+
+func (l *chordLifetime) begin(exited <-chan struct{}) error {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.exited != nil {
+		select {
+		case <-l.exited:
+		default:
+			return errChordHookBusy
+		}
+	}
+	l.exited = exited
+	return nil
+}
+
+// end waits up to d for the current lifetime to exit and reports whether it did.
+func (l *chordLifetime) end(d time.Duration) bool {
+	l.mu.Lock()
+	ex := l.exited
+	l.mu.Unlock()
+	if ex == nil {
+		return true
+	}
+	t := time.NewTimer(d)
+	defer t.Stop()
+	select {
+	case <-ex:
+	case <-t.C:
+		return false
+	}
+	l.mu.Lock()
+	if l.exited == ex {
+		l.exited = nil
+	}
+	l.mu.Unlock()
+	return true
 }
