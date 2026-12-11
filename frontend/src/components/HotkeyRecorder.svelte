@@ -9,8 +9,8 @@
   import type { Client } from '../api/client';
   import type { SettingsHotkeyField } from '../api/types';
   import type { SettingResult } from '../lib/store.svelte';
-  let { label, value, field, api, save }: {
-    label: string; value: string; field: SettingsHotkeyField; api: Client;
+  let { label, desc, value, field, api, save }: {
+    label: string; desc?: string; value: string; field: SettingsHotkeyField; api: Client;
     save: (display: string) => Promise<SettingResult>;
   } = $props();
   const rec = new HotkeyRecorder(() => api, () => field, (d) => save(d));
@@ -18,8 +18,17 @@
   onDestroy(() => rec.dispose());
 </script>
 
-<div class="field-wrap">
-  <div class="ctl hk-rec">
+<div class="setting-row">
+  <div class="hk-rec-text">
+    <strong>{label}</strong>
+    {#if desc}<p>{desc}</p>{/if}
+    {#if rec.advisory}
+      <p class="hk-advisory" role="note" data-testid={`advisory-${field}`}><Icon name="shield-alert" size={12} /><span>{t('hotkey.typingAdvisory', rec.advisory)}</span></p>
+    {:else if !rec.error && !rec.recording && !value}
+      <p class="hk-hint" data-testid={`hint-${field}`}>{t('settings.hotkeyHint')}</p>
+    {/if}
+  </div>
+  <div class="ctl hk-rec hk-set">
     <span class="hk-rec-value kc-badge" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
       role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? msg(rec.error.full) : undefined}>
       {#if rec.recording}<span class="accent">{t('settings.hotkeyRecordingCombo')}</span>
@@ -31,9 +40,4 @@
       <Icon name="keyboard" size={14} />{t('common.capture')}
     </button>
   </div>
-  {#if rec.advisory}
-    <p class="hk-hint hk-advisory" role="note" data-testid={`advisory-${field}`}>{t('hotkey.typingAdvisory', rec.advisory)}</p>
-  {:else if !rec.recording && !rec.error}
-    <p class="hk-hint muted" data-testid={`hint-${field}`}>{t('settings.hotkeyHint')}</p>
-  {/if}
 </div>

@@ -9,6 +9,7 @@ import { strokesOfHotkey, strokesText } from './lib/keycaps';
 import { isBareTypable } from './lib/hotkeyAdvice';
 import { saveErrorMessage } from './lib/saveError';
 import type { HotkeyConflict, Script } from './api/types';
+import HotkeyRecorder from './components/HotkeyRecorder.svelte';
 import Settings from './components/Settings.svelte';
 import ConflictDialog from './components/ConflictDialog.svelte';
 import App from './App.svelte';
@@ -56,11 +57,26 @@ describe('Settings recorder', () => {
     await settle();
   };
 
-  it('shows the combo hint while idle', () => {
-    expect(q('hint-global_hotkey')!.textContent).toContain('Ctrl+Shift+F9');
+  it('shows the combo hint only for an empty hotkey, not while a combo is set or recording', () => {
+    expect(q('hint-global_hotkey')).toBeNull();
     btn('global_hotkey').click();
     flushSync();
+    expect(q('hint-global_hotkey')).toBeNull();
     expect(host.textContent).toContain('Press a key or combo, e.g. Ctrl+Shift+F9');
+    const h2 = document.createElement('div'); document.body.append(h2);
+    const empty = mount(HotkeyRecorder, { target: h2, props: { label: 'Global hotkey', value: '', field: 'global_hotkey', api: store.api, save: async () => ({ ok: true }) as never } });
+    flushSync();
+    expect(h2.querySelector('[data-testid="hint-global_hotkey"]')!.textContent).toContain('Ctrl+Shift+F9');
+    expect(h2.querySelector('.hk-rec [data-testid="hint-global_hotkey"]')).toBeNull();
+    unmount(empty); h2.remove();
+  });
+  it('puts the capture description and advisory under the label, not in the control column', async () => {
+    const row = btn('capture_hotkey').closest('.setting-row')!;
+    expect(row.querySelector('.hk-rec-text p')!.textContent).toContain('cursor');
+    await record('capture_hotkey', ['KeyS', 's']);
+    const adv = q('advisory-capture_hotkey')!;
+    expect(adv.closest('.hk-rec-text')).not.toBeNull();
+    expect(adv.closest('.hk-rec')).toBeNull();
   });
   it('records a Win combo and displays it', async () => {
     await record('global_hotkey', ['KeyG', 'g', { ctrlKey: true, metaKey: true }]);
