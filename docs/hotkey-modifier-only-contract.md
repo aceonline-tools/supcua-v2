@@ -191,10 +191,14 @@ cleared when the hooks are back.
 
 Shutdown: the transport takes its state under its mutex, releases it, then joins: the supervisor first (so no
 re-install is posted afterwards; its waits are all cancelable), then the hook thread (quit post checked, bounded join).
-Each hook thread is one owned lifetime, and its supervisor can only reach that thread. If the join times out, the
-lifetime stays owned: the sink is cleared, the teardown is reported as `chord_hook_unavailable` (never as clean), and
-the next install (a new registration) fails until that thread has exited, so two hook threads never share the hook
-globals. The report is cleared by the next successful install.
+Each hook thread is one owned lifetime, and its supervisor can only reach that thread; each re-install request carries
+a sequence number and a late answer to an abandoned request is discarded. If the join times out (or the quit could
+not be posted), the lifetime stays owned with its quit request: the sink is cleared, the teardown is reported as
+`chord_hook_unavailable` (never as clean), and every later uninstall or install attempt re-sends the quit and waits
+again, bounded. A new registration fails until that thread has exited, so two hook threads never share the hook
+globals. The report is cleared by the next successful install. A supervisor whose shutdown has begun reports
+nothing. Health reports are delivered on their own goroutine (latest value wins, order kept), never on the
+dispatcher or the supervisor, so an observer that blocks or calls back into the engine cannot stall them.
 
 ### Locks and capture
 

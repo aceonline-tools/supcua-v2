@@ -591,10 +591,17 @@ func TestFenceIsAcknowledgedOnlyAfterTheDispatcherAppliedIt(t *testing.T) {
 	}()
 	<-ft.installing // the dispatcher is parked
 	g.live.Store(false)
+	ticks := make(chan time.Time)
+	g.s.ticks = ticks
+	reached := make(chan struct{}, 8)
+	g.s.beforeReinstall = func() { reached <- struct{}{} }
 	g.s.start()
-	time.Sleep(80 * time.Millisecond)
-	if n := g.reinstall.Load(); n != 0 {
-		t.Fatalf("re-install began %d times while the dispatcher had not applied the fence", n)
+	ticks <- time.Time{}
+	waitFor(t, "fence queued behind the parked dispatcher", func() bool { return len(g.e.in) == 1 })
+	select { // the fence is queued but not applied: the recovery must still be waiting for its ack
+	case <-reached:
+		t.Fatal("re-install began while the dispatcher had not applied the fence")
+	case <-time.After(100 * time.Millisecond):
 	}
 	release.Do(func() { close(ft.installGate) })
 	if err := <-regDone; err != nil {
@@ -624,63 +631,216 @@ func TestFenceWaitIsCancelledByStop(t *testing.T) {
 	}
 }
 
+// fakeThread is a hook thread that exits on a successful quit request; failQuits makes that many
+// requests fail to be sent first.
+type fakeThread struct {
+	exited    chan struct{}
+	failQuits atomic.Int32
+	quits     atomic.Int32
+	once      sync.Once
+}
+
+func newFakeThread(failQuits int32) *fakeThread {
+	th := &fakeThread{exited: make(chan struct{})}
+	th.failQuits.Store(failQuits)
+	return th
+}
+
+func (th *fakeThread) quit() bool {
+	th.quits.Add(1)
+	if th.failQuits.Add(-1) >= 0 {
+		return false
+	}
+	th.once.Do(func() { close(th.exited) })
+	return true
+}
+
 func TestHookLifetimeTimeoutBlocksTheNextInstallUntilExit(t *testing.T) {
 	var l chordLifetime
-	first := make(chan struct{})
-	if err := l.begin(first); err != nil {
+	stuck := &fakeThread{exited: make(chan struct{})} // quit "succeeds" but the thread never exits
+	stuckQuit := func() bool { stuck.quits.Add(1); return true }
+	if err := l.begin(stuck.exited, stuckQuit, time.Millisecond); err != nil {
 		t.Fatal(err)
 	}
-	if l.end(10 * time.Millisecond) {
-		t.Fatal("end confirmed a hook thread that has not exited")
+	if l.retire(10 * time.Millisecond) {
+		t.Fatal("retire confirmed a hook thread that has not exited")
 	}
-	if err := l.begin(make(chan struct{})); err == nil {
+	if err := l.begin(make(chan struct{}), nil, 10*time.Millisecond); err == nil {
 		t.Fatal("a second hook lifetime started while the first was unconfirmed")
 	}
-	close(first)
-	second := make(chan struct{})
-	if err := l.begin(second); err != nil {
+	close(stuck.exited)
+	second := newFakeThread(0)
+	if err := l.begin(second.exited, second.quit, 10*time.Millisecond); err != nil {
 		t.Fatalf("install refused after the old thread exited: %v", err)
 	}
-	close(second)
-	if !l.end(10 * time.Millisecond) {
-		t.Fatal("end did not confirm an exited thread")
+	if !l.retire(10 * time.Millisecond) {
+		t.Fatal("retire did not confirm a thread that exited on quit")
 	}
+}
+
+func TestFailedQuitPostIsRetriedByTheNextAttempt(t *testing.T) {
+	var l chordLifetime
+	th := newFakeThread(1) // the first quit post fails; the thread stays alive
+	if err := l.begin(th.exited, th.quit, time.Millisecond); err != nil {
+		t.Fatal(err)
+	}
+	if l.retire(10 * time.Millisecond) {
+		t.Fatal("teardown confirmed although the quit post failed and the thread is alive")
+	}
+	next := newFakeThread(0)
+	if err := l.begin(next.exited, next.quit, 50*time.Millisecond); err != nil {
+		t.Fatalf("install still refused after the retried quit ended the old thread: %v", err)
+	}
+	if th.quits.Load() != 2 {
+		t.Fatalf("quit sent %d times, want 2 (failed post, then the retry)", th.quits.Load())
+	}
+}
+
+// lifeTransport is the engine-facing transport with a real chordLifetime over fake threads.
+type lifeTransport struct {
+	life    chordLifetime
+	threads []*fakeThread
+	failQ   int32
+}
+
+func (lt *lifeTransport) install(*chordEngine) error {
+	th := newFakeThread(lt.failQ)
+	if err := lt.life.begin(th.exited, th.quit, 10*time.Millisecond); err != nil {
+		return err
+	}
+	lt.threads = append(lt.threads, th)
+	return nil
+}
+
+func (lt *lifeTransport) uninstall() error {
+	if !lt.life.retire(10 * time.Millisecond) {
+		return errChordHookBusy
+	}
+	return nil
 }
 
 func TestUninstallTimeoutIsReportedUnavailableAndRegisterFails(t *testing.T) {
 	r := newEngRig(64)
+	lt := &lifeTransport{failQ: 1 << 20} // every quit post fails: the thread never exits
+	r.e.transport = lt
 	var health atomic.Value
 	health.Store("")
 	fn := func(s string) { health.Store(s) }
 	r.e.health.Store(&fn)
+	t.Cleanup(r.e.close)
 	id := r.add(t, "lctrl", "lshift")
-	r.ft.failUninstall = errChordHookBusy
 	r.do(&chordCtl{kind: ctlUnregister, id: id})
-	if health.Load() != ReasonChordHookUnavailable {
-		t.Fatalf("unconfirmed teardown reported as %q, want %q", health.Load(), ReasonChordHookUnavailable)
+	waitFor(t, "unavailable report", func() bool { return health.Load() == ReasonChordHookUnavailable })
+	hk := model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}
+	if rep := r.do(&chordCtl{kind: ctlRegister, hk: hk, cb: func(int, uint64) {}}); rep.err != errChordHookBusy {
+		t.Fatalf("register while the old hook thread is alive: err %v, want errChordHookBusy", rep.err)
 	}
-	r.ft.fail = errChordHookBusy
-	if rep := r.do(&chordCtl{kind: ctlRegister, hk: model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}, cb: func(int, uint64) {}}); rep.err == nil {
-		t.Fatal("register succeeded while the old hook lifetime is unconfirmed")
+	if len(lt.threads) != 1 {
+		t.Fatalf("%d hook threads started, want 1", len(lt.threads))
 	}
-	r.ft.fail = nil
+	lt.threads[0].failQuits.Store(0) // the next retried quit reaches the thread
 	r.add(t, "lctrl", "lshift")
-	if health.Load() != "" {
-		t.Fatalf("health %q after a clean install, want cleared", health.Load())
+	waitFor(t, "cleared report", func() bool { return health.Load() == "" })
+}
+
+func TestHealthObserverNeverStallsTheDispatcher(t *testing.T) {
+	lt := &lifeTransport{failQ: 1 << 20}
+	e := newChordEngine(lt, func() []uint32 { return nil })
+	e.dispatch = func(int, uint64, HotkeyCallback) {}
+	block := make(chan struct{})
+	entered := make(chan struct{}, 4)
+	fn := func(string) {
+		entered <- struct{}{}
+		e.unregisterAll() // re-enters the engine
+		<-block
+	}
+	e.health.Store(&fn)
+	t.Cleanup(func() { close(block); e.close() })
+	hk := model.Hotkey{Modifiers: []string{"lctrl", "lshift"}}
+	within := func(what string, f func()) {
+		t.Helper()
+		done := make(chan struct{})
+		go func() { f(); close(done) }()
+		select {
+		case <-done:
+		case <-time.After(time.Second):
+			t.Fatalf("%s stalled behind the health observer", what)
+		}
+	}
+	var id int
+	within("register", func() { id, _ = e.register(hk, func(int, uint64) {}) })
+	within("unregister (reports unavailable)", func() { e.unregister(id) })
+	<-entered
+	within("dispatch after the report", func() { _, _ = e.register(hk, func(int, uint64) {}) })
+}
+
+func TestStaleSupervisorDoesNotClearUnavailable(t *testing.T) {
+	for i := 0; i < 20; i++ { // resync after stop wins or loses its select at random; both must hold
+		g := newSupRig(t)
+		g.live.Store(false)
+		entered := make(chan struct{}, 1)
+		g.s.reinstall = func(<-chan struct{}) error {
+			entered <- struct{}{}
+			for !g.s.stopping.Load() {
+				time.Sleep(time.Millisecond)
+			}
+			return nil // the abandoned recovery "succeeds" after stop
+		}
+		g.s.start()
+		g.e.reportHealth(ReasonChordHookUnavailable) // e.g. an unconfirmed teardown
+		waitFor(t, "report delivered", func() bool { return g.health.Load() == ReasonChordHookUnavailable })
+		<-entered // the recovery is in flight when shutdown begins
+		g.s.stop()
+		time.Sleep(20 * time.Millisecond) // let a (wrong) report reach the observer
+		g.e.close()
+		if h := g.health.Load(); h != ReasonChordHookUnavailable {
+			t.Fatalf("run %d: a stale supervisor cleared the report to %q", i, h)
+		}
+	}
+}
+
+func TestReinstallReplyIsMatchedToItsRequest(t *testing.T) {
+	b := newChordReplyBox()
+	old := b.next()
+	b.answer(old, errChordHookBusy) // late answer to an abandoned request
+	cur := b.next()
+	if err := b.wait(cur, nil, 20*time.Millisecond); err != errChordReplyTimeout {
+		t.Fatalf("took %v (the answer to request %d) as the answer to request %d", err, old, cur)
+	}
+	b.answer(cur, nil)
+	if err := b.wait(cur, nil, time.Second); err != nil {
+		t.Fatalf("answer to request %d: %v", cur, err)
+	}
+	if err := b.wait(b.next(), nil, 10*time.Millisecond); err != errChordReplyTimeout {
+		t.Fatalf("unanswered request returned %v", err)
 	}
 }
 
 func TestSupervisorBackoffAppliesWhileHooksLookLive(t *testing.T) {
 	g := newSupRig(t)
-	g.s.backoffMin, g.s.backoffMax = 60*time.Millisecond, 60*time.Millisecond
+	g.s.backoffMin, g.s.backoffMax = time.Minute, time.Minute
+	ticks := make(chan time.Time)
+	var clock atomic.Int64
+	g.s.ticks = ticks
+	g.s.now = func() time.Time { return time.Unix(0, clock.Load()) }
+	tick := func(n int) { // unbuffered: the next send returns only after the previous tick was handled
+		for i := 0; i < n; i++ {
+			ticks <- time.Time{}
+		}
+	}
 	g.async.Store(1) // persistent mismatch, hooks report live
 	g.failNext.Store(true)
 	g.s.start()
-	time.Sleep(300 * time.Millisecond)
-	if n := g.reinstall.Load(); n < 1 || n > 6 {
-		t.Fatalf("%d re-install attempts in 300 ms with a 60 ms backoff while live() stayed true", n)
+	tick(50)
+	if n := g.reinstall.Load(); n != 1 {
+		t.Fatalf("%d re-install attempts within one backoff period while live() stayed true, want 1", n)
 	}
 	g.async.Store(0) // the mismatch is gone, but the fence from the failed recovery is still up
 	g.failNext.Store(false)
-	waitFor(t, "retry after a failure with live hooks", func() bool { return g.health.Load() == "" && g.reinstall.Load() > 1 })
+	clock.Add(int64(time.Minute))
+	tick(2)
+	if n := g.reinstall.Load(); n != 2 {
+		t.Fatalf("%d re-install attempts after the backoff elapsed, want 2", n)
+	}
+	waitFor(t, "recovery report", func() bool { return g.health.Load() == "" })
 }

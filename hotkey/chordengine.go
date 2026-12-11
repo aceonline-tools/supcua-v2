@@ -89,6 +89,13 @@ type chordEngine struct {
 	dispatch  func(id int, epoch uint64, cb HotkeyCallback)
 	health    atomic.Pointer[func(reason string)]
 
+	// health reports are handed to their own goroutine (latest value wins, order kept), so the
+	// observer never runs on the dispatcher or the supervisor and can neither stall nor re-enter them.
+	healthMu      sync.Mutex
+	healthPending *string
+	healthWake    chan struct{}
+	healthOnce    sync.Once
+
 	// advisory only: lets the watchdog skip its cross-check while input is blocked. Never read for
 	// a fire decision.
 	blockedHint atomic.Bool
@@ -117,19 +124,20 @@ func newChordEngine(t chordTransport, snapshot func() []uint32) *chordEngine {
 
 func newChordEngineSized(t chordTransport, snapshot func() []uint32, size int) *chordEngine {
 	return &chordEngine{
-		in:        make(chan chordMsg, size),
-		transport: t,
-		snapshot:  snapshot,
-		clock:     func() uint32 { return uint32(time.Now().UnixMilli()) },
-		staleAge:  func() uint32 { return 1200 },
-		dispatch:  func(id int, epoch uint64, cb HotkeyCallback) { go cb(id, epoch) },
-		quit:      make(chan struct{}),
-		done:      make(chan struct{}),
-		det:       NewChordDetector(),
-		callbacks: map[int]HotkeyCallback{},
-		nextID:    chordIDBase,
-		physMods:  map[uint32]bool{},
-		lastSeen:  map[uint32]uint32{},
+		in:         make(chan chordMsg, size),
+		transport:  t,
+		snapshot:   snapshot,
+		clock:      func() uint32 { return uint32(time.Now().UnixMilli()) },
+		staleAge:   func() uint32 { return 1200 },
+		dispatch:   func(id int, epoch uint64, cb HotkeyCallback) { go cb(id, epoch) },
+		quit:       make(chan struct{}),
+		healthWake: make(chan struct{}, 1),
+		done:       make(chan struct{}),
+		det:        NewChordDetector(),
+		callbacks:  map[int]HotkeyCallback{},
+		nextID:     chordIDBase,
+		physMods:   map[uint32]bool{},
+		lastSeen:   map[uint32]uint32{},
 	}
 }
 
@@ -245,9 +253,35 @@ func (e *chordEngine) resync(stop <-chan struct{}) error {
 	return e.send(&chordCtl{kind: ctlResync}, stop)
 }
 
+// reportHealth never blocks: it replaces any undelivered report and wakes the delivery goroutine.
 func (e *chordEngine) reportHealth(reason string) {
-	if p := e.health.Load(); p != nil {
-		(*p)(reason)
+	e.healthMu.Lock()
+	e.healthPending = &reason
+	e.healthMu.Unlock()
+	e.healthOnce.Do(func() { go e.deliverHealth() })
+	select {
+	case e.healthWake <- struct{}{}:
+	default:
+	}
+}
+
+func (e *chordEngine) deliverHealth() {
+	for {
+		select {
+		case <-e.healthWake:
+		case <-e.quit:
+			return
+		}
+		e.healthMu.Lock()
+		p := e.healthPending
+		e.healthPending = nil
+		e.healthMu.Unlock()
+		if p == nil {
+			continue
+		}
+		if fn := e.health.Load(); fn != nil {
+			(*fn)(*p)
+		}
 	}
 }
 

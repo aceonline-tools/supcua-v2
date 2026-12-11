@@ -56,8 +56,10 @@ type chordSupervisor struct {
 	live      func() bool
 	reinstall func(stop <-chan struct{}) error
 
-	beforeReinstall        func()        // tests only
-	backoffMin, backoffMax time.Duration // zero: chordBackoffMin / chordBackoffMax
+	beforeReinstall        func()           // tests only
+	ticks                  <-chan time.Time // tests only: replaces the ticker
+	now                    func() time.Time // tests only: replaces time.Now
+	backoffMin, backoffMax time.Duration    // zero: chordBackoffMin / chordBackoffMax
 
 	stopCh   chan struct{}
 	doneCh   chan struct{}
@@ -85,8 +87,15 @@ func (s *chordSupervisor) stop() {
 
 func (s *chordSupervisor) loop() {
 	defer close(s.doneCh)
-	t := time.NewTicker(s.tick)
-	defer t.Stop()
+	ticks, now := s.ticks, s.now
+	if ticks == nil {
+		t := time.NewTicker(s.tick)
+		defer t.Stop()
+		ticks = t.C
+	}
+	if now == nil {
+		now = time.Now
+	}
 	var lastSeq uint64
 	strikes := 0
 	lo, hi := s.backoffMin, s.backoffMax
@@ -103,13 +112,13 @@ func (s *chordSupervisor) loop() {
 		select {
 		case <-s.stopCh:
 			return
-		case <-t.C:
+		case <-ticks:
 		}
 		seq := s.seq()
 		need := false
 		switch {
 		case failed:
-			need = !time.Now().Before(retryAt)
+			need = !now().Before(retryAt)
 		case !s.live():
 			need = true
 		case seq == lastSeq && !s.e.blockedHint.Load() && s.mirror() != s.async():
@@ -123,17 +132,18 @@ func (s *chordSupervisor) loop() {
 			continue
 		}
 		strikes = 0
-		if s.recover() {
+		ok := s.recover()
+		if s.stopping.Load() {
+			return // an abandoned recovery reports nothing, success or failure
+		}
+		if ok {
 			backoff, failed = lo, false
 			s.e.reportHealth("")
 			continue
 		}
-		if s.stopping.Load() {
-			return
-		}
 		failed = true
 		s.e.reportHealth(ReasonChordHookUnavailable)
-		retryAt = time.Now().Add(backoff)
+		retryAt = now().Add(backoff)
 		if backoff *= 2; backoff > hi {
 			backoff = hi
 		}
@@ -159,46 +169,110 @@ func (s *chordSupervisor) recover() bool {
 var errChordHookBusy = errors.New("previous modifier-only hook thread has not exited")
 
 // chordLifetime owns one hook-thread lifetime at a time. A lifetime whose exit was not confirmed
-// (end timed out) stays owned: begin refuses a successor until it has exited, so two hook threads,
-// and their cleanup of the shared hook globals, never overlap.
+// stays owned together with its quit request: every later retire (the next uninstall or install
+// attempt) re-sends the quit and waits again, bounded. begin refuses a successor until the owned
+// thread has exited, so two hook threads, and their cleanup of the shared hook globals, never overlap.
 type chordLifetime struct {
 	mu     sync.Mutex
 	exited <-chan struct{}
+	quit   func() bool // asks the thread to exit; false: the request could not be sent
 }
 
-func (l *chordLifetime) begin(exited <-chan struct{}) error {
+// begin retires a still-owned lifetime (waiting up to d) and, once it has exited, takes ownership
+// of the new one.
+func (l *chordLifetime) begin(exited <-chan struct{}, quit func() bool, d time.Duration) error {
+	if !l.retire(d) {
+		return errChordHookBusy
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if l.exited != nil {
-		select {
-		case <-l.exited:
-		default:
-			return errChordHookBusy
-		}
+		return errChordHookBusy
 	}
-	l.exited = exited
+	l.exited, l.quit = exited, quit
 	return nil
 }
 
-// end waits up to d for the current lifetime to exit and reports whether it did.
-func (l *chordLifetime) end(d time.Duration) bool {
+// retire sends the owned thread its quit request (again, if an earlier one failed or went
+// unanswered) and waits up to d for it to exit. It reports whether no lifetime is owned anymore.
+func (l *chordLifetime) retire(d time.Duration) bool {
 	l.mu.Lock()
-	ex := l.exited
+	ex, quit := l.exited, l.quit
 	l.mu.Unlock()
 	if ex == nil {
 		return true
 	}
-	t := time.NewTimer(d)
-	defer t.Stop()
 	select {
 	case <-ex:
-	case <-t.C:
-		return false
+	default:
+		if quit != nil {
+			quit()
+		}
+		t := time.NewTimer(d)
+		defer t.Stop()
+		select {
+		case <-ex:
+		case <-t.C:
+			return false
+		}
 	}
 	l.mu.Lock()
 	if l.exited == ex {
-		l.exited = nil
+		l.exited, l.quit = nil, nil
 	}
 	l.mu.Unlock()
 	return true
+}
+
+// chordReplyBox carries the hook thread's answer to one re-install request. Each request has its
+// own sequence number; an answer to an earlier, abandoned request is discarded, never taken as the
+// answer to a later one.
+type chordReplyBox struct {
+	seq atomic.Uint64
+	ch  chan chordSeqReply
+}
+
+type chordSeqReply struct {
+	seq uint64
+	err error
+}
+
+func newChordReplyBox() *chordReplyBox { return &chordReplyBox{ch: make(chan chordSeqReply, 1)} }
+
+// next allocates the sequence number of a new request.
+func (b *chordReplyBox) next() uint64 { return b.seq.Add(1) }
+
+// answer is the hook thread's side: it never blocks and replaces an unread older answer.
+func (b *chordReplyBox) answer(seq uint64, err error) {
+	for {
+		select {
+		case b.ch <- chordSeqReply{seq, err}:
+			return
+		default:
+			select {
+			case <-b.ch:
+			default:
+			}
+		}
+	}
+}
+
+var errChordReplyTimeout = errors.New("hook thread did not answer")
+
+// wait returns the answer to request seq, discarding answers to other requests.
+func (b *chordReplyBox) wait(seq uint64, stop <-chan struct{}, d time.Duration) error {
+	t := time.NewTimer(d)
+	defer t.Stop()
+	for {
+		select {
+		case r := <-b.ch:
+			if r.seq == seq {
+				return r.err
+			}
+		case <-stop:
+			return errors.New("stopped")
+		case <-t.C:
+			return errChordReplyTimeout
+		}
+	}
 }

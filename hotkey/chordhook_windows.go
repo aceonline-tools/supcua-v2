@@ -175,7 +175,7 @@ type winChordTransport struct {
 type winChordRun struct {
 	tid     uint32
 	exited  chan struct{}
-	reres   chan error
+	replies *chordReplyBox
 	sup     *chordSupervisor
 	closing atomic.Bool
 }
@@ -187,10 +187,15 @@ func (t *winChordTransport) install(e *chordEngine) error {
 	}
 	rc := make(chan ready, 1)
 	exited := make(chan struct{})
-	if err := t.life.begin(exited); err != nil {
+	var tid atomic.Uint32
+	quit := func() bool {
+		r, _, _ := procPostThreadMessage.Call(uintptr(tid.Load()), wmQuit, 0, 0)
+		return r != 0
+	}
+	if err := t.life.begin(exited, quit, 200*time.Millisecond); err != nil {
 		return err
 	}
-	reres := make(chan error, 1)
+	replies := newChordReplyBox()
 	go func() {
 		runtime.LockOSThread()
 		defer close(exited)
@@ -204,7 +209,8 @@ func (t *winChordTransport) install(e *chordEngine) error {
 		chordMirror.Store(asyncMask())
 		chordSink.Store(e)
 		chordHooksLive.Store(true)
-		rc <- ready{tid: currentThreadID()}
+		tid.Store(currentThreadID())
+		rc <- ready{tid: tid.Load()}
 		for {
 			r, _, _ := procGetMessage.Call(uintptr(unsafe.Pointer(&msg[0])), 0, 0, 0)
 			if int32(r) <= 0 {
@@ -218,10 +224,7 @@ func (t *winChordTransport) install(e *chordEngine) error {
 					chordMirror.Store(asyncMask())
 					chordHooksLive.Store(true)
 				}
-				select {
-				case reres <- rerr:
-				default:
-				}
+				replies.answer(uint64(*(*uintptr)(unsafe.Pointer(&msg[16]))), rerr) // wParam: request seq
 			}
 		}
 		chordSink.Store(nil)
@@ -234,7 +237,7 @@ func (t *winChordTransport) install(e *chordEngine) error {
 		<-exited
 		return res.err
 	}
-	run := &winChordRun{tid: res.tid, exited: exited, reres: reres}
+	run := &winChordRun{tid: res.tid, exited: exited, replies: replies}
 	run.sup = &chordSupervisor{
 		e: e, tick: chordSuperTick,
 		mirror: chordMirror.Load, async: asyncMask, seq: chordEventSeq.Load, live: chordHooksLive.Load,
@@ -247,48 +250,34 @@ func (t *winChordTransport) install(e *chordEngine) error {
 	return nil
 }
 
-// reinstall asks this run's hook thread to unhook and re-hook, and waits for its answer.
+// reinstall asks this run's hook thread to unhook and re-hook, and waits for the answer to this
+// request (answers to earlier, abandoned requests are discarded).
 func (r *winChordRun) reinstall(stop <-chan struct{}) error {
 	if r.closing.Load() {
 		return errors.New("chord hooks are shutting down")
 	}
-	select { // drop a stale answer
-	case <-r.reres:
-	default:
-	}
-	if ok, _, err := procPostThreadMessage.Call(uintptr(r.tid), wmAppReinstall, 0, 0); ok == 0 {
+	seq := r.replies.next()
+	if ok, _, err := procPostThreadMessage.Call(uintptr(r.tid), wmAppReinstall, uintptr(seq), 0); ok == 0 {
 		return err
 	}
-	tm := time.NewTimer(3 * time.Second)
-	defer tm.Stop()
-	select {
-	case err := <-r.reres:
-		return err
-	case <-stop:
-		return errors.New("stopped")
-	case <-tm.C:
-		return errors.New("hook thread did not answer")
-	}
+	return r.replies.wait(seq, stop, 3*time.Second)
 }
 
 // uninstall takes the run under the mutex, releases it, then joins: the supervisor first (so no
-// re-install can be posted afterwards), then the hook thread, both bounded. A hook thread that did
-// not exit in time stays owned by t.life (install refuses until it has) and is reported as an error.
+// re-install can be posted afterwards), then the hook thread, both bounded. The thread stays owned
+// by t.life until its exit is confirmed: a failed or unanswered quit is re-sent by the next
+// uninstall or install attempt, and install refuses a successor until then.
 func (t *winChordTransport) uninstall() error {
 	t.mu.Lock()
 	run := t.cur
 	t.cur = nil
 	t.mu.Unlock()
-	if run == nil {
-		return nil
+	if run != nil {
+		run.closing.Store(true)
+		run.sup.stop()
 	}
-	run.closing.Store(true)
-	run.sup.stop()
-	if r, _, _ := procPostThreadMessage.Call(uintptr(run.tid), wmQuit, 0, 0); r == 0 {
+	if !t.life.retire(2 * time.Second) {
 		chordSink.Store(nil) // callbacks must not reach the engine
-	}
-	if !t.life.end(2 * time.Second) {
-		chordSink.Store(nil)
 		return errChordHookBusy
 	}
 	return nil
