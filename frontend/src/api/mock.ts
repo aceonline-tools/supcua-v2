@@ -296,25 +296,31 @@ export class MockBackend implements Transport {
     if (!this.session || id !== this.session) throw new ApiError({ code: 'EDITOR_CLOSED', message: 'Editor closed' });
   }
 
+  private active(sc: Script): readonly (typeof FIELDS)[number][1][] {
+    return sc.hotkey_mode === 'separate' ? ['start_hotkey', 'stop_hotkey'] : ['toggle_hotkey'];
+  }
+
+  /** Mirrors bridge/editor.go findConflicts: active fields only; self and app conflicts alongside other-script ones. */
   private conflicts(sc: Script): HotkeyConflict[] {
     const out: HotkeyConflict[] = [];
-    const mineAll = FIELDS.map(([, f]) => [f, sc[f]] as const).filter(([, h]) => !!h);
-    mineAll.forEach(([f, h], i) => {
-      const dup = mineAll.slice(0, i).find(([, o]) => formatHotkey(o) === formatHotkey(h));
-      if (dup) out.push({ kind: 'self', scriptId: sc.id, name: sc.name, field: dup[0], hotkey: h! });
-      for (const af of ['global_hotkey', 'overlay_hotkey', 'capture_hotkey'] as const)
-        if (this.seed.settings[af].toLowerCase() === formatHotkey(h)) out.push({ kind: 'app', field: af, hotkey: h! });
-    });
-    for (const other of this.seed.scripts) {
-      if (other.id === sc.id) continue;
-      const ob = this.body(other.id);
-      for (const [, f] of FIELDS) {
-        for (const [, mf] of FIELDS) {
-          const mine = sc[mf]; const theirs = ob[f];
-          if (mine && theirs && formatHotkey(mine) === formatHotkey(theirs)) out.push({ scriptId: other.id, name: other.name, field: f, hotkey: theirs });
+    const mine = this.active(sc);
+    mine.forEach((f, i) => {
+      const h = sc[f];
+      if (!h) return;
+      for (const other of this.seed.scripts) {
+        if (other.id === sc.id) continue;
+        const ob = this.body(other.id);
+        for (const tf of this.active(ob)) {
+          const theirs = ob[tf];
+          if (theirs && formatHotkey(h) === formatHotkey(theirs)) out.push({ scriptId: other.id, name: other.name, field: tf, hotkey: theirs });
         }
       }
-    }
+      for (const later of mine.slice(i + 1)) {
+        if (sc[later] && formatHotkey(sc[later]) === formatHotkey(h)) out.push({ kind: 'self', scriptId: sc.id, name: sc.name, field: f, hotkey: h });
+      }
+      for (const af of ['global_hotkey', 'overlay_hotkey', 'capture_hotkey'] as const)
+        if (this.seed.settings[af].toLowerCase() === formatHotkey(h)) out.push({ kind: 'app', field: af, hotkey: h });
+    });
     return out;
   }
 
@@ -432,9 +438,9 @@ export class MockBackend implements Transport {
         if (!name) throw new ApiError({ code: 'NAME_EMPTY', message: 'Name required' });
         if (st.scripts.some((x) => x.id !== sc.id && x.name.toLowerCase() === name.toLowerCase())) throw new ApiError({ code: 'NAME_TAKEN', message: 'Name taken' });
         const conflicts = this.conflicts(sc);
-        if (conflicts.length && !p.overrideConflicts && !p.ignore_conflicts) throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'Hotkey conflict', conflicts });
-        const taken = FIELDS.map(([, f]) => sc[f]).find((h) => h && this.takenByOtherApp.has(formatHotkey(h).replace(/(^|\s\+\s)(\w)/g, (m) => m.toUpperCase())));
-        if (taken && sc.enabled) throw new ApiError({ code: 'HOTKEY_REGISTER_FAILED', message: 'could not register hotkey', field: FIELDS.find(([, f]) => sc[f] === taken)?.[1] });
+        if (conflicts.length && !p.ignore_conflicts && (!p.overrideConflicts || conflicts.some((c) => c.kind))) throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'Hotkey conflict', conflicts });
+        const taken = this.active(sc).map((f) => sc[f]).find((h) => h && this.takenByOtherApp.has(formatHotkey(h).replace(/(^|\s\+\s)(\w)/g, (m) => m.toUpperCase())));
+        if (taken && sc.enabled) throw new ApiError({ code: 'HOTKEY_REGISTER_FAILED', message: 'could not register hotkey', field: this.active(sc).find((f) => sc[f] === taken) });
         for (const c of p.overrideConflicts ? conflicts.filter((x) => !x.kind && x.scriptId) : []) {
           const ob = this.body(c.scriptId!);
           ob[c.field as keyof typeof ob] = null as never;
@@ -514,6 +520,8 @@ export class MockBackend implements Transport {
             throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
           const clash = hk.find((o) => o !== k && (patch[o] ?? st.settings[o]).toLowerCase() === v.toLowerCase());
           if (clash) throw new ApiError({ code: 'INVALID_SETTING', message: 'Invalid setting', field: k });
+          const clash2 = st.scripts.flatMap((x) => { const b = this.body(x.id); return this.active(b).map((f) => ({ x, f, h: b[f] })); }).find((e) => e.h && formatHotkey(e.h) === v.toLowerCase());
+          if (clash2) throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'Hotkey conflict', field: k, conflicts: [{ scriptId: clash2.x.id, name: clash2.x.name, field: clash2.f, hotkey: clash2.h! }] });
           if (this.takenByOtherApp.has(v)) throw new ApiError({ code: 'HOTKEY_REGISTER_FAILED', message: 'could not register hotkey' });
         }
         Object.assign(st.settings, patch);

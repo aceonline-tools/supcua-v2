@@ -18,7 +18,7 @@
     <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="hc-title">
       <div class="dialog-title" id="hc-title">{t('editor.hotkeyConflict')}</div>
       <div class="dialog-body">
-        {#each ed.conflicts as c (`${c.kind ?? 'script'}|${c.scriptId ?? ''}|${c.field}`)}
+        {#each ed.conflicts as c, i (i)}
           {#if c.kind === 'self'}
             <p data-conflict="self">{t('editor.conflictSelf', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field) })}</p>
           {:else if c.kind === 'app'}

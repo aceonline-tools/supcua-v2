@@ -181,3 +181,16 @@ describe('hotkey_failures banner', () => {
     expect(host.querySelector('[data-testid="hotkey-failures"]')!.textContent).toContain('and 2 more');
   });
 });
+
+describe('Settings conflict result', () => {
+  it('carries the raw field id (translated at render)', async () => {
+    const mock = new MockBackend(); const store = new AppStore(createClient(mock));
+    await store.init(); await store.loadSettings();
+    const orig = mock.call.bind(mock);
+    mock.call = (async (m: string, p: unknown) => {
+      if (m === 'settings.update') throw new ApiError({ code: 'HOTKEY_CONFLICT', message: 'c', conflicts: [{ scriptId: 's1', name: 'Heal', field: 'start_hotkey', hotkey: { modifiers: ['ctrl'], key: 'k' } }] });
+      return orig(m, p);
+    }) as typeof mock.call;
+    expect(await store.updateSettings({ global_hotkey: 'Ctrl + K' })).toMatchObject({ ok: false, code: 'HOTKEY_CONFLICT', conflict: { name: 'Heal', field: 'start_hotkey' } });
+  });
+});

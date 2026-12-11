@@ -1,6 +1,6 @@
 import { ApiError, type Client } from '../api/client';
-import { errorMessage, i18n, parseLocale, t, toErrorRef, type ErrorRef } from '../i18n';
-import { EditorStore, FIELD_LABEL, type EditorHost } from './editor.svelte';
+import { errorMessage, i18n, parseLocale, toErrorRef, type ErrorRef } from '../i18n';
+import { EditorStore, type EditorHost } from './editor.svelte';
 import { OVERLAY_DEFAULTS } from './overlayStyle';
 import type { PageRole } from './role';
 import type {
@@ -526,7 +526,7 @@ export class AppStore {
       if (e instanceof ApiError && e.code === 'INVALID_SETTING') return { ok: false, field: e.body.field, code: e.code };
       if (e instanceof ApiError && e.code === 'HOTKEY_CONFLICT') {
         const c = e.body.conflicts?.[0];
-        if (c && c.name) return { ok: false, code: e.code, conflict: { name: c.name, field: t(FIELD_LABEL[c.field as keyof typeof FIELD_LABEL] ?? 'editor.saveHotkey') } };
+        if (c && c.name) return { ok: false, code: e.code, conflict: { name: c.name, field: c.field } };
         return { ok: false, code: e.code };
       }
       if (e instanceof ApiError && (e.code === 'HOTKEY_REGISTER_FAILED' || e.code === 'HOTKEY_RESTORE_FAILED')) return { ok: false, code: e.code }; // shown inline by the recorder

@@ -696,7 +696,8 @@ export class EditorStore {
 
   private async saveUntilClean(opts: { override?: boolean; ignore?: boolean } = {}): Promise<SaveResult> {
     for (let i = 0; i < MAX_SAVE_PASSES; i++) {
-      const r = await this.save(opts);
+      // An override authorises one save of the draft the user confirmed; after a stale pass the draft changed, so ask again.
+      const r = await this.save(i === 0 ? opts : { ...opts, override: false });
       if (r !== 'stale') return r;
     }
     return 'failed';
@@ -754,6 +755,7 @@ export class EditorStore {
     let override = false;
     for (;;) {
       const r = await this.saveUntilClean({ override, ignore: shutdown });
+      override = false;
       if (r === 'ok') return 'saved';
       const untouched = this.rev === this.baseRev && this.isNew && !this.script?.name.trim();
       if (r === 'name' && untouched) return 'discard';
@@ -781,10 +783,12 @@ export class EditorStore {
   }
 
   resolveConflict(override: boolean): void {
+    // Self and app conflicts cannot be overridden: never authorise a save that the host would refuse.
+    const blocked = !!this.conflicts?.some((c) => c.kind === 'self' || c.kind === 'app');
     this.conflicts = null;
     const w = this.conflictWaiter;
     this.conflictWaiter = null;
-    w?.(override);
+    w?.(override && !blocked);
   }
 
   keepEditing(): void {
@@ -845,6 +849,7 @@ export class EditorStore {
     this.buffered = [];
     this.needResume = false;
     this.conflicts = null;
+    this.hotkeyAdvisory = null;
     this.actionDialog = null;
     this.raw = null;
     this.discardPrompt = null;

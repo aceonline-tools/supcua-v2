@@ -5,6 +5,7 @@
   import { strokesOfLabel } from '../lib/keycaps';
   import { HotkeyRecorder } from '../lib/hotkeyRecorder.svelte';
   import { t, type MsgId } from '../i18n';
+  import { FIELD_LABEL } from '../lib/editor.svelte';
   import type { Client } from '../api/client';
   import type { SettingsHotkeyField } from '../api/types';
   import type { SettingResult } from '../lib/store.svelte';
@@ -13,7 +14,7 @@
     save: (display: string) => Promise<SettingResult>;
   } = $props();
   const rec = new HotkeyRecorder(() => api, () => field, (d) => save(d));
-  const msg = (id: MsgId) => (t as (id: MsgId, p?: Record<string, string | number>) => string)(id, rec.error?.params);
+  const msg = (id: MsgId) => (t as (id: MsgId, p?: Record<string, string | number>) => string)(id, rec.error?.params && { ...rec.error.params, ...(rec.error.params.field ? { field: t((FIELD_LABEL as Record<string, MsgId>)[rec.error.params.field] ?? 'editor.saveHotkey') } : {}) });
   onDestroy(() => rec.dispose());
 </script>
 
