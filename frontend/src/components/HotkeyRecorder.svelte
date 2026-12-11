@@ -28,7 +28,7 @@
       <p class="hk-hint" data-testid={`hint-${field}`}>{t('settings.hotkeyHint')}</p>
     {/if}
   </div>
-  <div class="ctl hk-rec">
+  <div class="ctl hk-rec hk-set">
     <span class="hk-rec-value kc-badge" class:capturing={rec.recording} class:invalid={!!rec.error} aria-label={label}
       role={rec.error ? 'alert' : 'status'} aria-live="polite" title={rec.error && !rec.recording ? msg(rec.error.full) : undefined}>
       {#if rec.recording}<span class="accent">{t('settings.hotkeyRecordingCombo')}</span>
