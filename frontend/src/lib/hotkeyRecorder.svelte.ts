@@ -4,10 +4,11 @@ import type { SettingResult } from './store.svelte';
 import type { MsgId } from '../i18n';
 import { isBareTypableDisplay } from './hotkeyAdvice';
 import { parseHotkey } from './format';
+import { layoutSwitchGesture, overlapsOnly, reasonMsg } from './chord';
 
 // Ids, not text, so a language switch re-renders a retained error: the short text goes in the field box
 // (one ellipsized line), the full sentence in its tooltip.
-export type RecorderMessage = { short: MsgId; full: MsgId; params?: Record<string, string | number> };
+export type RecorderMessage = { short: MsgId; full: MsgId; params?: Record<string, string | number>; /** also shown as a full sentence under the label */ detail?: boolean };
 export const MSGS: Record<'invalid' | 'register' | 'restore' | 'busy' | 'inProgress', RecorderMessage> = {
   invalid: { short: 'settings.hotkeyInvalid', full: 'settings.hotkeyInvalidFull' },
   register: { short: 'settings.hotkeyInUseOs', full: 'settings.hotkeyInUseOsFull' },
@@ -27,6 +28,8 @@ export class HotkeyRecorder {
   error = $state<RecorderMessage | null>(null);
   /** Set after a bare letter/digit was saved: non-blocking, cleared on the next recording. */
   advisory = $state<{ hotkey: string; key: string } | null>(null);
+  /** Set after a modifier-only chord equal to an active OS layout-switch gesture was saved: non-blocking. */
+  layoutAdvisory = $state<{ gesture: string } | null>(null);
   private id: number | null = null;
   private busy = false;
   private starting = false;
@@ -38,6 +41,7 @@ export class HotkeyRecorder {
     private getApi: () => Client,
     private field: () => SettingsHotkeyField,
     private save: (display: string) => Promise<SettingResult>,
+    private layout: () => readonly string[] | undefined = () => undefined,
   ) {
     this.offs = [
       getApi().on('settings.capture.hotkey', (e) => void this.onHotkey(e)),
@@ -51,6 +55,7 @@ export class HotkeyRecorder {
     if (this.recording || this.busy) return;
     this.error = null;
     this.advisory = null;
+    this.layoutAdvisory = null;
     this.busy = this.starting = true;
     this.cancelWhileStarting = false;
     this.recording = true;
@@ -89,8 +94,19 @@ export class HotkeyRecorder {
       const res = await this.save(e.display);
       if (res.ok) {
         if (isBareTypableDisplay(e.display)) this.advisory = { hotkey: e.display, key: (parseHotkey(e.display)?.key ?? e.display).toUpperCase() };
+        const gesture = layoutSwitchGesture(parseHotkey(e.display), this.layout());
+        if (gesture) this.layoutAdvisory = { gesture };
       } else if (res.code === 'HOTKEY_CONFLICT' && res.conflict) {
-        this.error = { short: 'settings.hotkeyScriptConflict', full: 'settings.hotkeyScriptConflictFull', params: res.conflict };
+        const { name, field, hotkey, app } = res.conflict;
+        const mine = parseHotkey(e.display), theirs = hotkey ? parseHotkey(hotkey) : null;
+        const over = !!mine && !!theirs && overlapsOnly(mine, theirs);
+        const params = { name, field, hotkey: hotkey ?? '', mine: e.display };
+        this.error = app ? { short: 'settings.hotkeyAppOverlap', full: 'settings.hotkeyAppOverlapFull', params, detail: true }
+          : over ? { short: 'settings.hotkeyScriptOverlap', full: 'settings.hotkeyScriptOverlapFull', params, detail: true }
+          : { short: 'settings.hotkeyScriptConflict', full: 'settings.hotkeyScriptConflictFull', params };
+      } else if (res.code === 'INVALID_SETTING' && reasonMsg(res.reason)) {
+        const id = reasonMsg(res.reason)!;
+        this.error = { short: 'settings.hotkeyNotAllowed', full: id, detail: true };
       } else {
         this.error = res.code === 'BUSY' ? MSGS.inProgress : res.code === 'HOTKEY_RESTORE_FAILED' ? MSGS.restore : res.code === 'HOTKEY_REGISTER_FAILED' ? MSGS.register : MSGS.invalid;
       }

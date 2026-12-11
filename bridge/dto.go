@@ -69,7 +69,23 @@ type HotkeyFailure struct {
 	Field    string       `json:"field"`
 	Hotkey   model.Hotkey `json:"hotkey"`
 	Display  string       `json:"display"`
-	Code     string       `json:"code"` // HOTKEY_REGISTER_FAILED
+	Code     string       `json:"code"` // HOTKEY_REGISTER_FAILED, or HOTKEY_CONFLICT with Reason "overlap"
+	// Reason is empty for an OS refusal, or FailureReasonOverlap: the binding is registered but one
+	// physical gesture also fires Also (a modifier-only chord and an overlapping chord or bare modifier).
+	Reason string     `json:"reason,omitempty"`
+	Also   *HotkeyRef `json:"also,omitempty"`
+}
+
+// FailureReasonOverlap marks an advisory HotkeyFailure for bindings that were already on disk.
+const FailureReasonOverlap = "overlap"
+
+// HotkeyRef names the other binding of an overlap: Kind "script" (ScriptID/Name) or "app".
+type HotkeyRef struct {
+	Kind     string `json:"kind"`
+	ScriptID string `json:"scriptId,omitempty"`
+	Name     string `json:"name,omitempty"`
+	Field    string `json:"field"`
+	Display  string `json:"display"`
 }
 
 // RunErrorDTO is why the latest run ended when it failed; Code selects the localised message, Detail fills it.
@@ -134,6 +150,7 @@ type SettingsDTO struct {
 	OverlayStyle          OverlayStyleDTO   `json:"overlay_style"`
 	Language              string            `json:"language"`
 	EditorDefaults        EditorDefaultsDTO `json:"editor_defaults"`
+	OSLayoutSwitch        []string          `json:"os_layout_switch,omitempty"`
 }
 
 type EditorDefaultsDTO struct {

@@ -29,6 +29,7 @@ func settingsOf(c model.AppConfig) SettingsDTO {
 		OverlayStyle:   overlayStyleOf(c.OverlayStyle, c.OverlayPosition.X, c.OverlayPosition.Y),
 		Language:       string(locale.Effective(c.Language)),
 		EditorDefaults: EditorDefaultsDTO{WaitMs: c.EditorDefaults.Wait(), KeyDelayMs: c.EditorDefaults.KeyDelay(), OtherMs: c.EditorDefaults.Other()},
+		OSLayoutSwitch: osLayoutSwitch(),
 	}
 }
 
@@ -155,9 +156,11 @@ func (b *Bridge) settingsUpdate(p struct {
 		if h.val == nil {
 			continue
 		}
-		hk, ok := ParseHotkey(*h.val)
-		if !ok || !settingsKeys[hk.Key] {
-			return nil, invalidSetting(h.field)
+		hk, perr := parseHotkeyErr(*h.val)
+		if perr != nil || (hk.Key != "" && !settingsKeys[hk.Key]) {
+			e := invalidSetting(h.field)
+			e.Reason = chordReason(perr)
+			return nil, e
 		}
 		*h.dst = hk
 		if !b.checker.HotkeysEqual(hk, h.old) {
@@ -166,7 +169,7 @@ func (b *Bridge) settingsUpdate(p struct {
 	}
 	for i := range hotkeys {
 		for j := i + 1; j < len(hotkeys); j++ {
-			if b.checker.HotkeysEqual(*hotkeys[i].dst, *hotkeys[j].dst) {
+			if b.checker.Conflicts(*hotkeys[i].dst, *hotkeys[j].dst) {
 				return nil, invalidSetting(hotkeys[j].field)
 			}
 		}
@@ -616,7 +619,7 @@ func (b *Bridge) scriptHotkeyClash(field string, hk model.Hotkey) *Error {
 	defer b.mu.Unlock()
 	for _, s := range b.scripts {
 		for _, f := range activeHotkeyFields(s) {
-			if f.hotkey != nil && b.checker.HotkeysEqual(hk, *f.hotkey) {
+			if f.hotkey != nil && b.checker.Conflicts(hk, *f.hotkey) {
 				e := newErr(CodeHotkeyConflict)
 				e.Field = field
 				e.Conflicts = []HotkeyConflict{{ScriptID: s.ID, Name: s.Name, Field: f.name, Hotkey: *f.hotkey}}

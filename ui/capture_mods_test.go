@@ -125,8 +125,10 @@ func TestSettingsHandlerTwoModifiersAndKeyThenModifierAreNotTaps(t *testing.T) {
 	h(ev(0x77, true, webview.Held{}))
 	h(ev(0xA3, true, webview.Held{Ctrl: true}))
 	h(ev(0xA3, false, webview.Held{}))
-	if len(s.got) != 1 || s.got[0].Key != "f8" {
-		t.Fatalf("got %+v, want only the F8", s.got)
+	// Ctrl+Shift released with no key is the modifier-only chord (never a bare tap); the RCtrl tap
+	// after F8 stays unrecorded.
+	if len(s.got) != 2 || !reflect.DeepEqual(s.got[0], chordHK("lctrl", "lshift")) || s.got[1].Key != "f8" {
+		t.Fatalf("got %+v, want the chord then F8", s.got)
 	}
 }
 

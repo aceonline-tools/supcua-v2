@@ -289,4 +289,6 @@ button.switch:has(>.icon){display:block}
 .setting-row p.hk-hint{font-size:11px;line-height:14px;margin-top:2px}
 .setting-row p.hk-advisory{display:flex;gap:4px;align-items:flex-start;font-size:11px;line-height:14px;margin-top:2px;color:var(--warn,var(--accent))}
 .hk-advisory .icon{flex:none;margin-top:1px}
+.setting-row p.hk-err-detail{font-size:11px;line-height:14px;margin-top:2px;color:var(--danger)}
+.settings-card p.hk-note{margin:0;padding:6px 0;font-size:11px;line-height:14px;color:var(--muted)}
 .hk-fail{display:block}

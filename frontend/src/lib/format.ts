@@ -1,18 +1,23 @@
 import type { Action, Hotkey, HotkeyMode, RunMode } from '../api/types';
 import { t, type MsgId } from '../i18n';
 import { DEFAULT_DELAY_MS } from './keySequence';
+import { parseMod } from './chord';
 
 export const runModeLabel = (m: RunMode): string => (m === 'infinite' ? t('main.runInfinite') : t('main.runOnce'));
 export const hotkeyModeLabel = (m: HotkeyMode): string => (m === 'separate' ? t('main.hotkeySeparate') : t('main.hotkeyToggle'));
 
 export function formatHotkey(h: Hotkey | null | undefined): string {
   if (!h) return t('common.none');
-  return [...h.modifiers, h.key].join(' + ').toLowerCase();
+  return [...h.modifiers, h.key].filter(Boolean).join(' + ').toLowerCase();
 }
+
+/** The one all-modifier text the pre-chord parser accepted: generic modifiers then a sided one ("ctrl + lshift"). */
+const legacyModifierKeyShape = (parts: string[]) => /^[lr](ctrl|alt|shift|win)$/i.test(parts[parts.length - 1]) && parts.slice(0, -1).every((p) => /^(ctrl|alt|shift|win)$/i.test(p));
 
 export function parseHotkey(text: string): Hotkey | null {
   const parts = text.split(' + ').map((p) => p.trim()).filter(Boolean);
   if (parts.length === 0 || text === '(none)' || text === t('common.none')) return null;
+  if (parts.length > 1 && parts.every((p) => parseMod(p)) && !legacyModifierKeyShape(parts)) return { modifiers: parts.map((p) => p.toLowerCase()), key: '' };
   const key = parts[parts.length - 1].toLowerCase().replace(/^arrow(up|down|left|right)$/, '$1');
   return { modifiers: parts.slice(0, -1).map((m) => m.toLowerCase()), key };
 }

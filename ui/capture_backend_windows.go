@@ -31,7 +31,7 @@ func (c *CaptureBackend) Start(mode bridge.CaptureMode, pick model.Hotkey, sink 
 	defer c.mu.Unlock()
 	switch mode {
 	case bridge.CaptureHotkey:
-		stop, err := webview.StartKeyCapture(webview.ForegroundIs(c.HWND), hotkeyCaptureHandler(sink, vkCodeToName, isModifierVK))
+		stop, err := webview.StartKeyCaptureWithAlt(webview.ForegroundIs(c.HWND), hotkeyCaptureHandler(sink, vkCodeToName, isModifierVK))
 		if err != nil {
 			return err
 		}

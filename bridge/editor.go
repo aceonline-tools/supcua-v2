@@ -11,6 +11,7 @@ import (
 	"sync/atomic"
 
 	"github.com/google/uuid"
+	"github.com/yanmad27/supcua-v2/hotkey"
 	"github.com/yanmad27/supcua-v2/model"
 )
 
@@ -555,7 +556,7 @@ func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scr
 		}
 		for _, other := range others {
 			for _, theirs := range activeHotkeyFields(other) {
-				if theirs.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *theirs.hotkey) {
+				if theirs.hotkey != nil && b.checker.Conflicts(*own.hotkey, *theirs.hotkey) {
 					out = append(out, scriptHotkeyConflict{
 						HotkeyConflict: HotkeyConflict{ScriptID: other.ID, Name: other.Name, Field: theirs.name, Hotkey: *theirs.hotkey},
 						ownField:       own.name,
@@ -564,7 +565,7 @@ func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scr
 			}
 		}
 		for _, later := range mine[i+1:] {
-			if later.hotkey != nil && b.checker.HotkeysEqual(*own.hotkey, *later.hotkey) {
+			if later.hotkey != nil && b.checker.Conflicts(*own.hotkey, *later.hotkey) {
 				out = append(out, scriptHotkeyConflict{
 					HotkeyConflict: HotkeyConflict{Kind: ConflictSelf, ScriptID: script.ID, Name: script.Name, Field: own.name, Hotkey: *own.hotkey},
 					ownField:       later.name,
@@ -572,7 +573,7 @@ func (b *Bridge) findConflicts(script model.Script, others []model.Script) []scr
 			}
 		}
 		for _, app := range b.appHotkeyFields() {
-			if app.hotkey.Key != "" && b.checker.HotkeysEqual(*own.hotkey, *app.hotkey) {
+			if hotkeySet(*app.hotkey) && b.checker.Conflicts(*own.hotkey, *app.hotkey) {
 				out = append(out, scriptHotkeyConflict{
 					HotkeyConflict: HotkeyConflict{Kind: ConflictApp, Field: app.name, Hotkey: *app.hotkey},
 					ownField:       own.name,
@@ -774,3 +775,6 @@ func indexOfScript(list []model.Script, id string) int {
 	}
 	return -1
 }
+
+// hotkeySet reports whether a fixed hotkey is configured (a key, or a modifier-only chord).
+func hotkeySet(hk model.Hotkey) bool { return hk.Key != "" || hotkey.IsChord(hk) }

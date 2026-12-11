@@ -34,6 +34,10 @@ func (hotkeyManager *Manager) SetSuspended(bool) {}
 
 func (hotkeyManager *Manager) SetEpochSource(func() uint64) {}
 
+func (hotkeyManager *Manager) SetInputBlocked(bool) {}
+
+func (hotkeyManager *Manager) SetChordHealthObserver(func(string)) {}
+
 func (hotkeyManager *Manager) StartPreview() {}
 
 func (hotkeyManager *Manager) StopPreview() {}
@@ -41,3 +45,8 @@ func (hotkeyManager *Manager) StopPreview() {}
 func (hotkeyManager *Manager) SetPreview(int, Preview) bool { return false }
 
 func SetAcceptInjected(bool) {}
+
+// RegisterChord is the modifier-only seam; the hook transport is not present on this platform.
+func (hotkeyManager *Manager) RegisterChord(model.Hotkey, HotkeyCallback) (int, error) {
+	return 0, ErrChordUnsupported
+}

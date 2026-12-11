@@ -1,3 +1,4 @@
+import { layoutSwitchGesture } from './chord';
 import { isBareTypable } from './hotkeyAdvice';
 import { t, i18n, toErrorRef, type ErrorRef, type MsgId } from '../i18n';
 import { describeEditorAction } from './format';
@@ -16,6 +17,7 @@ export interface EditorHost {
   error: ErrorRef | null;
   scripts: { id: string; name: string }[];
   editorDefaults?: Partial<EditorDefaultsDTO> | null;
+  settings?: { os_layout_switch?: readonly string[] } | null;
 }
 
 type SaveResult = 'ok' | 'stale' | 'conflict' | 'name' | 'failed';
@@ -376,6 +378,7 @@ export class EditorStore {
 
   startCapture(field: HotkeyField): Promise<void> {
     this.hotkeyAdvisory = null;
+    this.layoutAdvisory = null;
     this.dropPending();
     return this.requestStart('hotkey', field, (sessionId) => this.api.call('capture.hotkey.start', { sessionId, field }));
   }
@@ -597,9 +600,12 @@ export class EditorStore {
 
   /** Non-blocking: the last recorded hotkey is a bare letter/digit that also fires while typing in game chat. */
   hotkeyAdvisory = $state<{ hotkey: string; key: string } | null>(null);
+  /** Non-blocking: the last recorded chord equals an active OS keyboard-layout switch gesture. */
+  layoutAdvisory = $state<{ gesture: string } | null>(null);
 
   clearHotkey(field: HotkeyField): void {
     this.hotkeyAdvisory = null;
+    this.layoutAdvisory = null;
     if (!this.script) return;
     this.script[`${field}_hotkey` as const] = null;
     this.markDirty();
@@ -610,6 +616,8 @@ export class EditorStore {
     if (!hotkey || hotkey.key.toLowerCase() === 'esc' || hotkey.key.toLowerCase() === 'escape') { void this.cancelCapture(); return; }
     this.script[`${field}_hotkey` as const] = hotkey;
     this.hotkeyAdvisory = isBareTypable(hotkey) ? { hotkey: hotkey.key.toUpperCase(), key: hotkey.key.toUpperCase() } : null;
+    const gesture = layoutSwitchGesture(hotkey, this.app.settings?.os_layout_switch);
+    this.layoutAdvisory = gesture ? { gesture } : null;
     this.capturing = null;
     this.capturingOp = null;
     this.markDirty();
@@ -850,6 +858,7 @@ export class EditorStore {
     this.needResume = false;
     this.conflicts = null;
     this.hotkeyAdvisory = null;
+    this.layoutAdvisory = null;
     this.actionDialog = null;
     this.raw = null;
     this.discardPrompt = null;

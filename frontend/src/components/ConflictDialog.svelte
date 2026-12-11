@@ -4,6 +4,7 @@
   import { FIELD_LABEL, type EditorStore } from '../lib/editor.svelte';
   import type { MsgId } from '../i18n';
   import { formatHotkey } from '../lib/format';
+  import { overlapOf } from '../lib/chord';
   let { ed }: { ed: EditorStore } = $props();
   let yes = $state<HTMLButtonElement>();
   // Self/app conflicts cannot be overridden: the dialog only informs, and the hotkey must change.
@@ -19,7 +20,15 @@
       <div class="dialog-title" id="hc-title">{t('editor.hotkeyConflict')}</div>
       <div class="dialog-body">
         {#each ed.conflicts as c, i (i)}
-          {#if c.kind === 'self'}
+          {@const over = overlapOf(ed.script, c)}
+          {#if over && c.kind === 'self'}
+            <p data-conflict="self-overlap">{t('editor.conflictOverlapSelf', { mine: formatHotkey(over.mine), hotkey: formatHotkey(over.theirs), field: fieldLabel(over.field) })}</p>
+          {:else if over && c.kind === 'app'}
+            <p data-conflict="app-overlap">{t('editor.conflictOverlapApp', { mine: formatHotkey(over.mine), hotkey: formatHotkey(over.theirs), field: fieldLabel(c.field) })}</p>
+          {:else if over}
+            <p data-conflict="script-overlap">{t('editor.conflictOverlap', { mine: formatHotkey(over.mine), hotkey: formatHotkey(over.theirs), field: fieldLabel(c.field), name: c.name ?? '' })}</p>
+            {#if !blocked}<p class="muted">{t('editor.conflictOverride', { name: c.name ?? '' })}</p>{/if}
+          {:else if c.kind === 'self'}
             <p data-conflict="self">{t('editor.conflictSelf', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field) })}</p>
           {:else if c.kind === 'app'}
             <p data-conflict="app">{t('editor.conflictApp', { hotkey: formatHotkey(c.hotkey), field: fieldLabel(c.field) })}</p>

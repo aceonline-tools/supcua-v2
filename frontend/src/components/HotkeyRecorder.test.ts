@@ -69,7 +69,7 @@ describe('Settings hotkey recorder', () => {
 
   it('records a combo, saves it, and mutes global hotkeys only while recording', async () => {
     await start('Global hotkey');
-    expect(value('Global hotkey')).toBe('Press a key or combo, e.g. Ctrl+Shift+F9 (Esc to cancel)');
+    expect(value('Global hotkey')).toBe('Press a key, combo or modifiers (Esc to cancel)');
     expect(mock.hotkeysMuted).toBe(true);
     key('keydown', 'ControlLeft', 'Control', { ctrlKey: true });
     key('keydown', 'AltLeft', 'Alt', { ctrlKey: true, altKey: true });
@@ -91,7 +91,7 @@ describe('Settings hotkey recorder', () => {
     await start('Capture hotkey');
     key('keydown', code);
     await settle();
-    expect(value('Capture hotkey')).toBe('Press a key or combo, e.g. Ctrl+Shift+F9 (Esc to cancel)'); // nothing fires on press, only on release
+    expect(value('Capture hotkey')).toBe('Press a key, combo or modifiers (Esc to cancel)'); // nothing fires on press, only on release
     key('keyup', code);
     await settle();
     expect(store.settings?.capture_hotkey).toBe(want);

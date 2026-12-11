@@ -75,7 +75,7 @@
       <Toggle checked={ov.draggable} label={t('settings.overlayDraggable')} disabled={!ov.enabled} onchange={(v) => store.setOverlay({ draggable: v })} />
     </div>
     {#if cfg}
-      <HotkeyRecorder label={t('settings.overlayHotkey')} field="overlay_hotkey" value={cfg.overlay_hotkey} api={store.api} save={(d) => store.updateSettings({ overlay_hotkey: d })} />
+      <HotkeyRecorder label={t('settings.overlayHotkey')} field="overlay_hotkey" value={cfg.overlay_hotkey} layout={cfg.os_layout_switch} api={store.api} save={(d) => store.updateSettings({ overlay_hotkey: d })} />
     {/if}
     <OverlayStyle {store} />
   </div>
@@ -84,8 +84,9 @@
 {#if cfg}
   <div class="card settings-card">
     <div class="section-title"><h2><Icon name="settings" size={14} /><span>{t('settings.configuration')}</span></h2></div>
-    <HotkeyRecorder label={t('settings.globalHotkey')} field="global_hotkey" value={cfg.global_hotkey} api={store.api} save={(d) => store.updateSettings({ global_hotkey: d })} />
-    <HotkeyRecorder desc={t('settings.captureDesc')} label={t('settings.captureHotkey')} field="capture_hotkey" value={cfg.capture_hotkey} api={store.api} save={(d) => store.updateSettings({ capture_hotkey: d })} />
+    <HotkeyRecorder label={t('settings.globalHotkey')} field="global_hotkey" value={cfg.global_hotkey} layout={cfg.os_layout_switch} api={store.api} save={(d) => store.updateSettings({ global_hotkey: d })} />
+    <HotkeyRecorder desc={t('settings.captureDesc')} label={t('settings.captureHotkey')} field="capture_hotkey" value={cfg.capture_hotkey} layout={cfg.os_layout_switch} api={store.api} save={(d) => store.updateSettings({ capture_hotkey: d })} />
+    <p class="hk-note" data-testid="hotkey-elevation-note">{t('settings.hotkeyElevationNote')}</p>
     <div class="setting-row">
       <div>
         <strong>{t('settings.keyDuration')}</strong><span class="tag" class:pending={store.restartPending.includes('key_press_duration_ms')}>{t('settings.afterRestart')}</span>
@@ -128,3 +129,7 @@
     </div>
   {/if}
 </div>
+
+<style>
+  p.hk-note { padding: 6px var(--pad-x); }
+</style>

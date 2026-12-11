@@ -6,7 +6,7 @@ export type Strokes = string[][];
 
 const lower = (s: string) => s.toLowerCase();
 
-export const strokesOfHotkey = (h: Hotkey | null | undefined): Strokes => (h && h.key ? [[...h.modifiers, h.key].map(lower)] : []);
+export const strokesOfHotkey = (h: Hotkey | null | undefined): Strokes => (h && (h.key || h.modifiers.length) ? [[...h.modifiers, h.key].filter(Boolean).map(lower)] : []);
 
 /** A stored label such as "ctrl + shift + f"; the "(none)" placeholder and empty text mean no key. */
 export function strokesOfLabel(label: string | null | undefined, none = ''): Strokes {

@@ -35,6 +35,34 @@ var (
 	keyboardLockStop func()
 )
 
+// inputBlockObserver is told when a physical-input lock hook is installed (true) and removed
+// (false), so the hotkey layer can treat modifier-only hotkeys as blocked like legacy ones.
+var inputBlockObserver atomic.Pointer[func(on bool)]
+
+// SetInputBlockObserver registers the lock start/end observer (nil clears it).
+func SetInputBlockObserver(fn func(on bool)) {
+	if fn == nil {
+		inputBlockObserver.Store(nil)
+		return
+	}
+	inputBlockObserver.Store(&fn)
+}
+
+func notifyInputBlock(on bool) {
+	if p := inputBlockObserver.Load(); p != nil {
+		(*p)(on)
+	}
+}
+
+// observeBlock reports the lock as active from before the hook goes in until after it is gone.
+func observeBlock(stop func()) func() {
+	var once sync.Once
+	return func() {
+		stop()
+		once.Do(func() { notifyInputBlock(false) })
+	}
+}
+
 // emergencyToggle is called when rctrl is pressed during an active keyboard lock.
 var emergencyToggle func()
 
@@ -384,11 +412,13 @@ var (
 
 // startMouseLockHook installs a WH_MOUSE_LL hook that eats all mouse events.
 func startMouseLockHook() func() {
-	return runHook(winHookAPI, &mouseCallbacks, mouseHookProcFn, 14, &mouseHookHandle, nil)
+	notifyInputBlock(true)
+	return observeBlock(runHook(winHookAPI, &mouseCallbacks, mouseHookProcFn, 14, &mouseHookHandle, nil))
 }
 
 // startKeyboardLockHook installs a WH_KEYBOARD_LL hook that eats all keyboard events.
 // When rctrl is pressed it fires emergencyToggle (if set) so the user can break out.
 func startKeyboardLockHook() func() {
-	return runHook(winHookAPI, &kbdCallbacks, keyboardHookProcFn, 13, &kbdHookHandle, rctrlFilter.reset)
+	notifyInputBlock(true)
+	return observeBlock(runHook(winHookAPI, &kbdCallbacks, keyboardHookProcFn, 13, &kbdHookHandle, rctrlFilter.reset))
 }

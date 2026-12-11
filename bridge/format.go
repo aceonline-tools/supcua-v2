@@ -1,9 +1,11 @@
 package bridge
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
+	"github.com/yanmad27/supcua-v2/hotkey"
 	"github.com/yanmad27/supcua-v2/model"
 	"github.com/yanmad27/supcua-v2/storage"
 )
@@ -47,7 +49,33 @@ var modifierOrder = []string{"ctrl", "alt", "shift", "win"}
 
 // normalizeHotkey lowercases, de-duplicates and canonically orders modifiers and checks the key
 // against the manager vocabulary. It reports false for an unusable hotkey.
-func normalizeHotkey(hk *model.Hotkey) bool {
+func normalizeHotkey(hk *model.Hotkey) bool { return normalizeHotkeyErr(hk) == nil }
+
+// allowWinModifierOnly gates modifier-only hotkeys that include Win. On since the Windows experiment
+// (docs/hotkey-modifier-only-contract.md, "Win") found no shell UI; false restores
+// modifier_only_win_disabled. Tests flip it.
+var allowWinModifierOnly = true
+
+var errHotkeyInvalid = errors.New("hotkey invalid")
+
+// normalizeHotkeyErr is normalizeHotkey with the reason. Only a record with an empty Key is a
+// modifier-only chord; every record with a Key (including a modifier name as Key) keeps the legacy rules.
+func normalizeHotkeyErr(hk *model.Hotkey) error {
+	if hotkey.IsChord(*hk) {
+		n, err := hotkey.NormalizeChord(*hk, allowWinModifierOnly)
+		if err != nil {
+			return err
+		}
+		*hk = n
+		return nil
+	}
+	if !normalizeLegacy(hk) {
+		return errHotkeyInvalid
+	}
+	return nil
+}
+
+func normalizeLegacy(hk *model.Hotkey) bool {
 	key := strings.ToLower(hk.Key)
 	if alias, ok := hotkeyAliases[key]; ok {
 		key = alias
@@ -89,14 +117,24 @@ func DisplayHotkey(hk model.Hotkey) string {
 	for _, m := range hk.Modifiers {
 		parts = append(parts, strings.ToLower(m))
 	}
+	if hk.Key == "" {
+		return strings.Join(parts, " + ")
+	}
 	return strings.Join(append(parts, strings.ToLower(hk.Key)), " + ")
 }
 
-// ParseHotkey parses a display string ("Ctrl + O", "RCtrl", "alt+f5", "Ctrl + ;") into a model
-// hotkey, rejecting unknown keys and duplicate modifiers.
+// ParseHotkey parses a display string ("Ctrl + O", "RCtrl", "alt+f5", "Ctrl + ;", "lctrl + lshift")
+// into a model hotkey, rejecting unknown keys and duplicate modifiers. Text made only of modifier
+// names is a modifier-only chord, except the legacy shape "<generic mods> + <sided modifier>"
+// ("ctrl + lshift"), which has always parsed as Modifiers=[ctrl], Key=lshift and still does.
 func ParseHotkey(text string) (model.Hotkey, bool) {
+	hk, err := parseHotkeyErr(text)
+	return hk, err == nil
+}
+
+func parseHotkeyErr(text string) (model.Hotkey, error) {
 	if len(text) > 64 {
-		return model.Hotkey{}, false
+		return model.Hotkey{}, errHotkeyInvalid
 	}
 	tokens := strings.Split(text, "+")
 	hk := model.Hotkey{Key: strings.TrimSpace(tokens[len(tokens)-1])}
@@ -104,15 +142,43 @@ func ParseHotkey(text string) (model.Hotkey, bool) {
 	for _, tok := range tokens[:len(tokens)-1] {
 		tok = strings.ToLower(strings.TrimSpace(tok))
 		if seen[tok] {
-			return model.Hotkey{}, false
+			return model.Hotkey{}, errHotkeyInvalid
 		}
 		seen[tok] = true
 		hk.Modifiers = append(hk.Modifiers, tok)
 	}
-	if !normalizeHotkey(&hk) {
-		return model.Hotkey{}, false
+	if len(tokens) > 1 && allModifierNames(tokens) && !legacyModifierKeyShape(tokens) {
+		hk = model.Hotkey{Modifiers: hk.Modifiers, Key: ""}
+		hk.Modifiers = append(hk.Modifiers, strings.ToLower(strings.TrimSpace(tokens[len(tokens)-1])))
 	}
-	return hk, true
+	if err := normalizeHotkeyErr(&hk); err != nil {
+		return model.Hotkey{}, err
+	}
+	return hk, nil
+}
+
+func allModifierNames(tokens []string) bool {
+	for _, t := range tokens {
+		if _, ok := hotkey.ParseModifierName(t); !ok {
+			return false
+		}
+	}
+	return true
+}
+
+// legacyModifierKeyShape: every token before the last is a generic modifier and the last is a sided
+// one, the only all-modifier text the pre-chord parser accepted.
+func legacyModifierKeyShape(tokens []string) bool {
+	last, _ := hotkey.ParseModifierName(tokens[len(tokens)-1])
+	if last.Side == 0 {
+		return false
+	}
+	for _, t := range tokens[:len(tokens)-1] {
+		if m, _ := hotkey.ParseModifierName(t); m.Side != 0 {
+			return false
+		}
+	}
+	return true
 }
 
 func scriptHotkeyLabel(s model.Script) string {
@@ -277,10 +343,13 @@ func validateScript(s *model.Script, known map[string]bool) *Error {
 		name string
 		hk   *model.Hotkey
 	}{{"toggle_hotkey", s.ToggleHotkey}, {"start_hotkey", s.StartHotkey}, {"stop_hotkey", s.StopHotkey}} {
-		if field.hk != nil && !normalizeHotkey(field.hk) {
-			e := newErr(CodeHotkeyInvalid)
-			e.Field = field.name
-			return e
+		if field.hk != nil {
+			if err := normalizeHotkeyErr(field.hk); err != nil {
+				e := newErr(CodeHotkeyInvalid)
+				e.Field = field.name
+				e.Reason = chordReason(err)
+				return e
+			}
 		}
 	}
 	if s.Actions == nil {

@@ -457,6 +457,8 @@ func main() {
 
 	// Allow rctrl to toggle global active even during keyboard lock
 	executor.SetEmergencyToggle(appController.ToggleGlobalStatus)
+	executor.SetInputBlockObserver(hotkeyManager.SetInputBlocked)
+	webview.SetCaptureObserver(hotkeyManager.SetInputBlocked)
 
 	// Hotkeys. Script hotkeys are the only way scripts start, so the self-test never builds them.
 	var scriptHotkeys *scriptHotkeySet
@@ -467,6 +469,13 @@ func main() {
 		}
 	})
 	router := newHotkeyRouter(hotkeyManager, appController, hotkeyFails.set)
+	hotkeyManager.SetChordHealthObserver(func(reason string) {
+		if reason == "" {
+			hotkeyFails.set("chord-hook", nil)
+			return
+		}
+		hotkeyFails.set("chord-hook", []bridge.HotkeyFailure{{Kind: "app", Field: "chord_hook", Code: bridge.CodeHotkeyRegisterFail, Reason: reason}})
+	})
 	if policy.RegisterHotkeys {
 		scriptHotkeys = newScriptHotkeySet(appController.IsGlobalActive, router)
 		scriptHotkeys.Defer() // registered off the UI thread by startup, after the pump runs

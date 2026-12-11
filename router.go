@@ -135,7 +135,7 @@ func (r *hotkeyRouter) previewFor(scriptID string) *hotkey.Preview {
 func (r *hotkeyRouter) wantOf(s state) map[string]route {
 	want := map[string]route{}
 	put := func(rt route) {
-		if k := comboKey(rt.hk); rt.hk.Key != "" {
+		if k := comboKey(rt.hk); rt.hk.Key != "" || hotkey.ValidChord(rt.hk) {
 			if _, dup := want[k]; !dup {
 				want[k] = rt
 			}
@@ -223,7 +223,18 @@ func (r *hotkeyRouter) beginLocked(next state, strict bool) (*rtx, error) {
 			continue
 		}
 		w, combo := want[k], k
-		id, err := r.reg.Register(w.hk, func(id int, epoch uint64) { r.dispatch(combo, id, epoch) })
+		cb := func(id int, epoch uint64) { r.dispatch(combo, id, epoch) }
+		var id int
+		var err error
+		if hotkey.IsChord(w.hk) {
+			if cr, ok := r.reg.(hotkey.ChordRegistry); ok {
+				id, err = cr.RegisterChord(w.hk, cb)
+			} else {
+				err = hotkey.ErrChordUnsupported
+			}
+		} else {
+			id, err = r.reg.Register(w.hk, cb)
+		}
 		if err != nil {
 			if _, was := old[k]; strict && !was {
 				tx.release(tx.added, want)
@@ -334,6 +345,26 @@ func (r *hotkeyRouter) publishLocked(want map[string]route, live map[string]live
 	for _, id := range ids {
 		if rt := r.orphans[id].route; rt.owner.kind != "" {
 			add(rt)
+		}
+	}
+	for _, k := range keys {
+		if _, ok := live[k]; !ok {
+			continue
+		}
+		for _, o := range keys {
+			if o == k {
+				continue
+			}
+			if _, ok := live[o]; ok && hotkey.Overlap(want[k].hk, want[o].hk) {
+				f := newFailure(want[k].owner.kind, want[k].owner.scriptID, want[k].name, want[k].owner.field, want[k].hk)
+				f.Code, f.Reason = bridge.CodeHotkeyConflict, bridge.FailureReasonOverlap
+				f.Also = &bridge.HotkeyRef{Kind: want[o].owner.kind, ScriptID: want[o].owner.scriptID, Name: want[o].name, Field: want[o].owner.field, Display: bridge.DisplayHotkey(want[o].hk)}
+				if f.Kind == "app" {
+					app = append(app, f)
+				} else {
+					scr = append(scr, f)
+				}
+			}
 		}
 	}
 	r.report("app", app)
@@ -448,3 +479,5 @@ func (r *hotkeyRouter) countOwners(kind string) int {
 	}
 	return n
 }
+
+var _ hotkey.ChordRegistry = (*hotkey.Manager)(nil)

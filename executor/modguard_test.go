@@ -144,3 +144,39 @@ func TestWaitModifiers_CancelledPredicateEndsWait(t *testing.T) {
 		t.Fatal("predicate did not end the wait")
 	}
 }
+
+func TestTriggerMask_ModifierOnlyChord(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		hk   model.Hotkey
+		want ModMask
+	}{
+		{"sided", model.Hotkey{Modifiers: []string{"lctrl", "lshift"}, Key: ""}, ModCtrl | ModShift},
+		{"generic", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: ""}, ModCtrl | ModAlt},
+		{"three", model.Hotkey{Modifiers: []string{"rctrl", "ralt", "rshift"}, Key: ""}, ModCtrl | ModAlt | ModShift},
+		{"win", model.Hotkey{Modifiers: []string{"lctrl", "lwin"}, Key: ""}, ModCtrl | ModWin},
+	} {
+		if got := TriggerMask(&c.hk); got != c.want {
+			t.Errorf("%s: mask %b want %b", c.name, got, c.want)
+		}
+	}
+}
+
+func TestWaitModifiers_ChordRepressBeforeExecutionWaits(t *testing.T) {
+	mask := TriggerMask(&model.Hotkey{Modifiers: []string{"lctrl", "lshift"}, Key: ""})
+	var down atomic.Uint32 // the chord fired on release: nothing is down yet
+	done := make(chan error, 1)
+	down.Store(uint32(ModCtrl)) // the user presses Ctrl again before the run starts
+	go func() {
+		done <- WaitModifiersReleased(context.Background(), mask, ModifierWait{Held: held(&down), Poll: time.Millisecond, Cap: 5 * time.Second})
+	}()
+	select {
+	case err := <-done:
+		t.Fatalf("returned while the re-pressed Ctrl was down: %v", err)
+	case <-time.After(60 * time.Millisecond):
+	}
+	down.Store(0)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+}
