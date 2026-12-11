@@ -150,6 +150,7 @@ type SettingsDTO struct {
 	OverlayStyle          OverlayStyleDTO   `json:"overlay_style"`
 	Language              string            `json:"language"`
 	EditorDefaults        EditorDefaultsDTO `json:"editor_defaults"`
+	OSLayoutSwitch        string            `json:"os_layout_switch,omitempty"`
 }
 
 type EditorDefaultsDTO struct {

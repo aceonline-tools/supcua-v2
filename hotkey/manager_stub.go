@@ -34,6 +34,8 @@ func (hotkeyManager *Manager) SetSuspended(bool) {}
 
 func (hotkeyManager *Manager) SetEpochSource(func() uint64) {}
 
+func (hotkeyManager *Manager) SetInputBlocked(bool) {}
+
 func (hotkeyManager *Manager) StartPreview() {}
 
 func (hotkeyManager *Manager) StopPreview() {}

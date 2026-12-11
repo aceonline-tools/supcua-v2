@@ -237,9 +237,10 @@ type chordBinding struct {
 // A binding fires once at that final release iff its modifier set was held exactly at some instant
 // ("hit"), and it stayed "alive": no modifier outside its set went down, no key or mouse button went
 // down during it (one already down when it began does not count, nor do its repeats and release; one
-// released and pressed again does), no invalidation. Two same-family modifiers
-// held at once (LCtrl+RCtrl) are never an exact match for a one-per-family binding, but do not kill
-// a binding that covers the family.
+// released and pressed again does), no invalidation. Two same-family modifiers held at once
+// (LCtrl+RCtrl) are an exact match for a generic binding of that family (`ctrl`), which matches any
+// non-empty set of held sides, but never for a sided one (`lctrl`): the other side is an outside
+// modifier and kills it.
 type ChordDetector struct {
 	// InjectedAsPhysical makes injected events count as physical. Tests only; production never sets it.
 	InjectedAsPhysical bool

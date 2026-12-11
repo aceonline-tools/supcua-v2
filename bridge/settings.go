@@ -29,6 +29,7 @@ func settingsOf(c model.AppConfig) SettingsDTO {
 		OverlayStyle:   overlayStyleOf(c.OverlayStyle, c.OverlayPosition.X, c.OverlayPosition.Y),
 		Language:       string(locale.Effective(c.Language)),
 		EditorDefaults: EditorDefaultsDTO{WaitMs: c.EditorDefaults.Wait(), KeyDelayMs: c.EditorDefaults.KeyDelay(), OtherMs: c.EditorDefaults.Other()},
+		OSLayoutSwitch: osLayoutSwitch(),
 	}
 }
 

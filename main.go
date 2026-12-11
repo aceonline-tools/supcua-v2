@@ -457,6 +457,8 @@ func main() {
 
 	// Allow rctrl to toggle global active even during keyboard lock
 	executor.SetEmergencyToggle(appController.ToggleGlobalStatus)
+	executor.SetInputBlockObserver(hotkeyManager.SetInputBlocked)
+	webview.SetCaptureObserver(hotkeyManager.SetInputBlocked)
 
 	// Hotkeys. Script hotkeys are the only way scripts start, so the self-test never builds them.
 	var scriptHotkeys *scriptHotkeySet

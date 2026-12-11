@@ -80,13 +80,49 @@ func asyncDown(vk uintptr) bool {
 // hook thread, must not block, and returns true to swallow the key. Alt is always swallowed
 // while active. stop unhooks and waits for the thread (2 s bound); it is idempotent.
 func StartKeyCapture(isActive func() bool, onKey func(KeyEvent) bool) (stop func(), err error) {
-	return startKeyCapture(isActive, onKey, false)
+	return startObservedCapture(isActive, onKey, false)
 }
 
 // StartKeyCaptureWithAlt is StartKeyCapture that also delivers Alt key events (VK_LMENU/VK_RMENU,
 // down and up) to onKey, for recorders that must see a bare Alt tap. Alt is swallowed regardless.
 func StartKeyCaptureWithAlt(isActive func() bool, onKey func(KeyEvent) bool) (stop func(), err error) {
-	return startKeyCapture(isActive, onKey, true)
+	return startObservedCapture(isActive, onKey, true)
+}
+
+// captureObserver is told when a key capture session starts (true) and ends (false). Capture
+// swallows keys before legacy hotkeys see them, so the hotkey layer treats it as input-blocked.
+var captureObserver atomic.Pointer[func(on bool)]
+
+// SetCaptureObserver registers the capture start/end observer (nil clears it).
+func SetCaptureObserver(fn func(on bool)) {
+	if fn == nil {
+		captureObserver.Store(nil)
+		return
+	}
+	captureObserver.Store(&fn)
+}
+
+func notifyCapture(on bool) {
+	if p := captureObserver.Load(); p != nil {
+		(*p)(on)
+	}
+}
+
+func startObservedCapture(isActive func() bool, onKey func(KeyEvent) bool, emitAlt bool) (stop func(), err error) {
+	if activeKeySession.Load() != nil {
+		return nil, ErrCaptureActive
+	}
+	notifyCapture(true)
+	stop, err = startKeyCapture(isActive, onKey, emitAlt)
+	if err != nil {
+		notifyCapture(false)
+		return nil, err
+	}
+	var once sync.Once
+	return func() {
+		stop()
+		once.Do(func() { notifyCapture(false) })
+	}, nil
 }
 
 func startKeyCapture(isActive func() bool, onKey func(KeyEvent) bool, emitAlt bool) (stop func(), err error) {

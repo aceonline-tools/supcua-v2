@@ -65,12 +65,22 @@ type Manager struct {
 
 	pollMute pollMute
 	epoch    func() uint64
+
+	chords *chordEngine
 }
 
 // SetSuspended marks a Settings recording as active (calls nest). It only affects the polled
 // bare-modifier keys: a key seen down while recording does not fire on its later release. Whether
 // an action may run is decided by the app controller (SetHotkeyRecording), not here.
-func (m *Manager) SetSuspended(on bool) { m.pollMute.set(on) }
+func (m *Manager) SetSuspended(on bool) {
+	m.pollMute.set(on)
+	m.chords.setMuted(on)
+}
+
+// SetInputBlocked marks a keyboard/mouse lock or a key capture as active (calls nest). Those hooks
+// swallow physical input, so legacy hotkeys cannot fire meanwhile; modifier-only hotkeys are held
+// to the same rule: nothing fires while blocked, and the state is resynced at every transition.
+func (m *Manager) SetInputBlocked(on bool) { m.chords.setBlocked(on) }
 
 // SetEpochSource sets the stamp read for every hotkey event at detection, before it is dispatched.
 // Call it before ListenForHotkeys.
@@ -103,6 +113,8 @@ func NewManager() *Manager {
 		registerCh:   make(chan *regRequest, 32),
 		unregisterCh: make(chan unregRequest, 32),
 	}
+	m.chords = newChordEngine(&winChordTransport{}, func() []uint32 { return snapshotVKs(keyIsDown) })
+	m.chords.epoch = m.stamp
 	m.previewRun.install = installPreviewHook(&m.polls.mask)
 	m.previewRun.handle = func(ev previewEvent) {
 		m.polls.key(ev.vk, ev.down, m.pollMute.muted(), m.stamp)
@@ -157,6 +169,12 @@ func (m *Manager) Register(hotkey model.Hotkey, callback HotkeyCallback) (int, e
 
 // Unregister sends an unregistration request to the listener goroutine.
 func (m *Manager) Unregister(hotkeyID int) error {
+	if IsChordID(hotkeyID) {
+		if !m.chords.unregister(hotkeyID) {
+			return fmt.Errorf("unknown hotkey id %d", hotkeyID)
+		}
+		return nil
+	}
 	return unregisterBounded(m.unregisterCh, hotkeyID, RegisterTimeout)
 }
 
@@ -168,6 +186,7 @@ func (m *Manager) UnregisterAll() {
 		ids = append(ids, id)
 	}
 	m.mu.RUnlock()
+	ids = append(ids, m.chords.ids()...)
 	for _, id := range ids {
 		m.Unregister(id)
 	}
@@ -293,8 +312,8 @@ func (m *Manager) fire(id int, epoch uint64, cb HotkeyCallback) {
 	cb(id, epoch)
 }
 
-// RegisterChord registers a modifier-only binding. The low-level hook transport (M2) replaces this
-// placeholder; chords never go through RegisterHotKey.
+// RegisterChord registers a modifier-only binding on the low-level hook transport; chords never
+// go through RegisterHotKey. The hooks exist only while at least one chord is registered.
 func (m *Manager) RegisterChord(hk model.Hotkey, cb HotkeyCallback) (int, error) {
-	return 0, ErrChordUnsupported
+	return m.chords.register(hk, cb)
 }
