@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.17.1...v1.18.0) (2026-12-11)
+
+
+### Features
+
+* modifier-only hotkeys (e.g. Ctrl+Shift) that fire on release ([#107](https://github.com/aceonline-tools/supcua-v2/issues/107)) ([b1db608](https://github.com/aceonline-tools/supcua-v2/commit/b1db6085ef777d8371eae0994c8269d8eba824c0))
+
 ## [1.17.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.17.0...v1.17.1) (2026-12-11)
 
 
