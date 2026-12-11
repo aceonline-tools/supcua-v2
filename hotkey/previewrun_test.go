@@ -3,6 +3,7 @@ package hotkey
 import (
 	"errors"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -172,5 +173,25 @@ func TestKeyMask_SharedVKStaysUntilLastRegistrationGoes(t *testing.T) {
 	set.remove(2)
 	if set.mask.has(vkR) {
 		t.Fatal("mask kept after the last registration")
+	}
+}
+
+// The worker count must already be down when done closes, otherwise stop() can return while the
+// worker still counts (the CI flake "1 workers after stop").
+func TestPreviewRunner_WorkerCountIsDownBeforeDoneCloses(t *testing.T) {
+	f, rec := &fakeHook{}, &recorder{}
+	r := newRunner(f, rec)
+	var seen atomic.Int32
+	seen.Store(-1)
+	r.beforeDone = func() { seen.Store(r.workers.Load()) }
+	if err := r.start(); err != nil {
+		t.Fatal(err)
+	}
+	r.stop()
+	if n := seen.Load(); n != 0 {
+		t.Fatalf("workers=%d when done closed, want 0", n)
+	}
+	if n := r.workers.Load(); n != 0 {
+		t.Fatalf("%d workers after stop", n)
 	}
 }

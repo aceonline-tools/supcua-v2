@@ -54,6 +54,8 @@ type previewRunner struct {
 	events  atomic.Pointer[chan previewEvent]
 	workers atomic.Int32
 
+	beforeDone func() // tests only: runs right before the worker closes done
+
 	mu      sync.Mutex
 	running bool
 	gen     uint64
@@ -91,8 +93,13 @@ func (r *previewRunner) start() error {
 	r.quit, r.done = make(chan struct{}), make(chan struct{})
 	r.workers.Add(1)
 	go func(quit, done chan struct{}) {
-		defer r.workers.Add(-1)
-		defer close(done)
+		defer func() {
+			r.workers.Add(-1) // before done closes: stop() returns only once the count is down
+			if r.beforeDone != nil {
+				r.beforeDone()
+			}
+			close(done)
+		}()
 		for {
 			select {
 			case ev := <-ch:
