@@ -229,10 +229,9 @@ flags cannot reach it, and the field is set from nowhere else except `_test.go` 
 
 **Result (CI run 48722923733, commit 5bb4ca8, old probe set):** the control opened shell UI (SearchHost); only `lwin+lshift` and `lctrl+lwin` were probed (4 orders each), all delivered with `shellUI=no`, `WINEXP VERDICT safe`. That run did not cover RWin, Alt+Win or 3-modifier Win chords.
 
-**Result (extended probe set):** pending run.
+**Result (extended probe set, CI run 48724967257, commit a96340b):** the control (a bare LWin tap) opened shell UI (SearchHost, `shellUI=yes`), so the runner can see the Start menu. All 28 probes (LWin and RWin x Shift, Ctrl and Alt, plus `lctrl+lshift+lwin`, each in 4 press/release orders) reported `delivered=1`, `shellUI=no`, `fgChanged=no`, `modsDown=none`. `WINEXP VERDICT safe (control=yes allProbesDelivered=yes anyShellUI=no anyStuckModifier=no focusAlwaysRegained=yes)`; all 9 `TestModOnly*` tests passed. Win stays enabled.
 
-**Residual risk:** proven on the CI Windows image only, not on a user's Win 10/11 desktop (shell version, Start
-replacements, third-party Win-key handlers may differ). If Start opens in the field, set both switches to `false`.
+**Residual risk:** proven on the CI Windows image with injected input only, not physical input or a user's Win 10/11 desktop (shell version, Start replacements, third-party Win-key handlers may differ). Right-sided non-Win modifiers (RShift, RCtrl, RAlt) were not probed. The foreground is sampled periodically (every 20 ms), so a shorter-lived window could be missed. If Start opens in the field, set both switches to `false`.
 
 ### Elevation
 
