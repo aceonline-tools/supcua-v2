@@ -129,3 +129,7 @@
     </div>
   {/if}
 </div>
+
+<style>
+  p.hk-note { padding: 6px var(--pad-x); }
+</style>
