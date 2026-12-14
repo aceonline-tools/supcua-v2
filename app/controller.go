@@ -106,15 +106,15 @@ func (appController *Controller) ToggleGlobalStatus() {
 	nowActive := appController.globalActive
 	appController.stateMutex.Unlock()
 	latency.Mark(latency.State)
-	if manualChanged {
-		appController.saveManualOff()
-	}
 
 	if !nowActive {
 		appController.StopRunningScript()
 	}
 
 	appController.notify()
+	if manualChanged {
+		appController.saveManualOff()
+	}
 }
 
 // RestoreManualOff applies the persisted override at startup, before any hotkey, UI or watcher can
@@ -177,16 +177,22 @@ func (appController *Controller) setGlobalActive(active, manual bool) bool {
 	changed := appController.globalActive != active
 	appController.globalActive = active
 	appController.stateMutex.Unlock()
-	if manualChanged {
-		appController.saveManualOff()
-	}
 	if !changed {
+		if manualChanged {
+			appController.saveManualOff()
+		}
 		return false
+	}
+	if !manual {
+		latency.Mark(latency.State)
 	}
 	if !active {
 		appController.StopRunningScript()
 	}
 	appController.notify()
+	if manualChanged {
+		appController.saveManualOff()
+	}
 	return true
 }
 
@@ -328,13 +334,13 @@ func (appController *Controller) ToggleGlobalFromHotkey(epoch uint64) {
 	nowActive := appController.globalActive
 	appController.stateMutex.Unlock()
 	latency.Mark(latency.State)
-	if manualChanged {
-		appController.saveManualOff()
-	}
 	if !nowActive {
 		appController.StopRunningScript()
 	}
 	appController.notify()
+	if manualChanged {
+		appController.saveManualOff()
+	}
 }
 
 // RunHotkeyAction runs action unless a Settings recording is active, and reports whether it ran.

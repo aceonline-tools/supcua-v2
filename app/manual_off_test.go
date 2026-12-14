@@ -44,26 +44,56 @@ func TestAutoOffDoesNotCreateOverride(t *testing.T) {
 	}
 }
 
-func TestToggleAndHotkeyPathsSetAndClearOverride(t *testing.T) {
-	c := NewController(nil, nil, nil, nil)
-	c.ToggleGlobalStatus()
-	if c.SetGlobalActiveAuto(true) {
-		t.Fatal("toggle off (tray/emergency) must set the override")
+func TestEachUserPathSetsAndClearsOverride(t *testing.T) {
+	paths := map[string]func(c *Controller){
+		"toggle (tray/emergency)": func(c *Controller) { c.ToggleGlobalStatus() },
+		"hotkey":                  func(c *Controller) { c.ToggleGlobalFromHotkey(0) },
+		"setter (UI)":             func(c *Controller) { c.SetGlobalActive(!c.IsGlobalActive()) },
 	}
-	c.ToggleGlobalStatus()
-	if !c.IsGlobalActive() {
-		t.Fatal("toggle on failed")
+	for name, flip := range paths {
+		t.Run(name, func(t *testing.T) {
+			c := NewController(nil, nil, nil, nil)
+			flip(c)
+			if c.IsGlobalActive() || c.SetGlobalActiveAuto(true) || c.IsGlobalActive() {
+				t.Fatal("user off must set the override")
+			}
+			flip(c)
+			if !c.IsGlobalActive() {
+				t.Fatal("user on failed")
+			}
+			if !c.SetGlobalActiveAuto(false) || !c.SetGlobalActiveAuto(true) || !c.IsGlobalActive() {
+				t.Fatal("user on must clear the override so auto-active resumes")
+			}
+		})
 	}
-	c.ToggleGlobalFromHotkey(0)
-	if c.IsGlobalActive() || c.SetGlobalActiveAuto(true) {
-		t.Fatal("hotkey off must set the override")
+}
+
+func TestCancelDoesNotWaitOnPersistence(t *testing.T) {
+	paths := map[string]func(c *Controller){
+		"toggle": func(c *Controller) { c.ToggleGlobalStatus() },
+		"hotkey": func(c *Controller) { c.ToggleGlobalFromHotkey(0) },
+		"setter": func(c *Controller) { c.SetGlobalActive(false) },
 	}
-	c.ToggleGlobalFromHotkey(0)
-	if !c.IsGlobalActive() {
-		t.Fatal("hotkey on must clear the override")
-	}
-	if !c.SetGlobalActiveAuto(false) || !c.SetGlobalActiveAuto(true) {
-		t.Fatal("auto should drive freely after a manual on")
+	for name, off := range paths {
+		t.Run(name, func(t *testing.T) {
+			c, sim := newCtl(t)
+			release := make(chan struct{})
+			c.RestoreManualOff(false, func(bool) error { <-release; return nil })
+			c.StartScript(infinite("a", false))
+			eventually(t, "a iterating", func() bool { return sim.count("run:a") >= 2 })
+
+			done := make(chan struct{})
+			go func() { off(c); close(done) }()
+			t.Cleanup(func() { close(release); <-done })
+			eventually(t, "script cancelled while persist is blocked", func() bool {
+				return c.Snapshot().RunningScriptName == ""
+			})
+			select {
+			case <-done:
+				t.Fatal("persist callback was not blocked")
+			default:
+			}
+		})
 	}
 }
 
@@ -100,7 +130,11 @@ func TestManualOffSurvivesRestart(t *testing.T) {
 		t.Fatal("watcher's first observation (game focused) must be suppressed")
 	}
 	c2.SetGlobalActive(true)
-	if cfg, _ := store.Load(); cfg.RunnerManualOff {
+	cleared, err := store.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cleared.RunnerManualOff {
 		t.Fatal("manual on must persist the cleared override")
 	}
 	if !c2.SetGlobalActiveAuto(false) || !c2.SetGlobalActiveAuto(true) || !c2.IsGlobalActive() {
