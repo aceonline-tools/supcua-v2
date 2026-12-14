@@ -345,9 +345,10 @@ if(!row)return "norow";var exe=row.querySelector('.picker-exe').textContent;row.
 	rt := str("pp-rtt", `(async function(){var t=performance.now();var r=await __st.call('processes.list');return JSON.stringify({ms:Math.round(performance.now()-t),rows:r.rows.length,truncated:r.truncated,keys:Object.keys(r.rows[0]||{}).join(",")})})()`, 5*time.Second)
 	step(name("processes.list RPC round trip returns names and titles only"), strings.Contains(rt, `\"keys\":\"exe,title\"`) || strings.Contains(rt, `"keys":"exe,title"`), "rpc="+rt)
 
-	// A user ON clears any manual-off override left by the earlier hotkey-off steps, so auto-active
-	// is exercised from a clean state; the manual-off override itself is covered by app/manual_off_test.go.
-	str("pp-user-on", `(async function(){await __st.call('app.setGlobalActive',{active:true});return "ok"})()`, 5*time.Second)
+	// The hotkey-off steps before this suite left a manual-off override (a user OFF). Clear it with a
+	// user ON, then restart the watcher so its start-time observation (main window in the foreground,
+	// not the picked process) turns global active off the auto way, exactly as before the override existed.
+	str("pp-user-on", `(async function(){await __st.call('app.setGlobalActive',{active:true});await __st.call('settings.update',{patch:{auto_active_enabled:false}});await __st.call('settings.update',{patch:{auto_active_enabled:true}});return "ok"})()`, 10*time.Second)
 	if !step(name("global active is off while another process holds the foreground"), waitFor(4*time.Second, func() bool { return !h.GlobalActive() }), "") {
 		return
 	}
