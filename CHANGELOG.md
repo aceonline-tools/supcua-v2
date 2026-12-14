@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.18.0...v1.19.0) (2026-12-14)
+
+
+### Features
+
+* keep auto-active from re-enabling the runner after a manual off ([#109](https://github.com/aceonline-tools/supcua-v2/issues/109)) ([12e52b6](https://github.com/aceonline-tools/supcua-v2/commit/12e52b6c45a6e60c38e4e699eb6bc5cd82750e88))
+
 ## [1.18.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.17.1...v1.18.0) (2026-12-11)
 
 
