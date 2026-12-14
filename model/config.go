@@ -45,6 +45,8 @@ type AppConfig struct {
 
 	AutoActiveEnabled     bool   `json:"auto_active_enabled"`
 	AutoActiveProcessName string `json:"auto_active_process_name"`
+	// RunnerManualOff: the user turned global active off; auto-active must not turn it back on.
+	RunnerManualOff bool `json:"runner_manual_off"`
 
 	Theme           string   `json:"theme,omitempty"`
 	Language        string   `json:"language,omitempty"`

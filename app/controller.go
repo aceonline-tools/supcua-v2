@@ -24,6 +24,9 @@ type StatusChangeCallback func()
 type Controller struct {
 	stateMutex          sync.RWMutex
 	globalActive        bool
+	manualOffSaveMu     sync.Mutex
+	persistManualOff    func(bool) error
+	manualOff           bool // the user turned global active off; auto-active may not turn it back on until the user does
 	editDialogOpen      bool
 	hotkeyRecording     int    // active Settings hotkey recordings; > 0 blocks every hotkey action
 	hotkeyEpoch         uint64 // bumped by every SetHotkeyRecording(true)
@@ -99,9 +102,13 @@ func (appController *Controller) IsGlobalActive() bool {
 func (appController *Controller) ToggleGlobalStatus() {
 	appController.stateMutex.Lock()
 	appController.globalActive = !appController.globalActive
+	manualChanged := appController.setManualOffLocked(!appController.globalActive)
 	nowActive := appController.globalActive
 	appController.stateMutex.Unlock()
 	latency.Mark(latency.State)
+	if manualChanged {
+		appController.saveManualOff()
+	}
 
 	if !nowActive {
 		appController.StopRunningScript()
@@ -110,19 +117,77 @@ func (appController *Controller) ToggleGlobalStatus() {
 	appController.notify()
 }
 
-// SetGlobalActive sets the global active state; going inactive cancels any running script.
-func (appController *Controller) SetGlobalActive(active bool) {
+// RestoreManualOff applies the persisted override at startup, before any hotkey, UI or watcher can
+// act: an override set starts global active off. persist stores later changes of the override.
+func (appController *Controller) RestoreManualOff(manualOff bool, persist func(bool) error) {
 	appController.stateMutex.Lock()
+	appController.persistManualOff = persist
+	appController.manualOff = manualOff
+	if manualOff {
+		appController.globalActive = false
+	}
+	appController.stateMutex.Unlock()
+}
+
+// setManualOffLocked records the override and reports whether it changed. stateMutex held.
+func (appController *Controller) setManualOffLocked(v bool) bool {
+	if appController.manualOff == v {
+		return false
+	}
+	appController.manualOff = v
+	return true
+}
+
+// saveManualOff persists the latest override; a failure is logged and never changes behaviour.
+func (appController *Controller) saveManualOff() {
+	appController.manualOffSaveMu.Lock()
+	defer appController.manualOffSaveMu.Unlock()
+	appController.stateMutex.RLock()
+	v, persist := appController.manualOff, appController.persistManualOff
+	appController.stateMutex.RUnlock()
+	if persist == nil {
+		return
+	}
+	if err := persist(v); err != nil {
+		log.Printf("persist manual-off override: %v", err)
+	}
+}
+
+// SetGlobalActive is the user's explicit set (UI); going inactive cancels any running script.
+// Off records the manual override that SetGlobalActiveAuto respects, on clears it.
+func (appController *Controller) SetGlobalActive(active bool) {
+	appController.setGlobalActive(active, true)
+}
+
+// SetGlobalActiveAuto is auto-active's set. It never records or clears the manual override, and
+// turning on is ignored while the user's manual off stands. Reports whether the state changed.
+func (appController *Controller) SetGlobalActiveAuto(active bool) bool {
+	return appController.setGlobalActive(active, false)
+}
+
+func (appController *Controller) setGlobalActive(active, manual bool) bool {
+	appController.stateMutex.Lock()
+	manualChanged := false
+	if manual {
+		manualChanged = appController.setManualOffLocked(!active)
+	} else if active && appController.manualOff {
+		appController.stateMutex.Unlock()
+		return false
+	}
 	changed := appController.globalActive != active
 	appController.globalActive = active
 	appController.stateMutex.Unlock()
+	if manualChanged {
+		appController.saveManualOff()
+	}
 	if !changed {
-		return
+		return false
 	}
 	if !active {
 		appController.StopRunningScript()
 	}
 	appController.notify()
+	return true
 }
 
 // Snapshot returns the current status.
@@ -259,9 +324,13 @@ func (appController *Controller) ToggleGlobalFromHotkey(epoch uint64) {
 		return
 	}
 	appController.globalActive = !appController.globalActive
+	manualChanged := appController.setManualOffLocked(!appController.globalActive)
 	nowActive := appController.globalActive
 	appController.stateMutex.Unlock()
 	latency.Mark(latency.State)
+	if manualChanged {
+		appController.saveManualOff()
+	}
 	if !nowActive {
 		appController.StopRunningScript()
 	}

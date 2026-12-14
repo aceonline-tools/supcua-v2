@@ -446,6 +446,9 @@ func main() {
 	scriptExecutor.SetProgress(&executor.Progress{})
 	hotkeyManager := hotkey.NewManager()
 	appController := app.NewController(scriptExecutor, hotkeyManager, scriptStore, configStore)
+	appController.RestoreManualOff(appConfig.RunnerManualOff, func(v bool) error {
+		return configService.Update(func(c *model.AppConfig) { c.RunnerManualOff = v })
+	})
 	appController.SetScriptSource(func() []model.Script {
 		if br == nil {
 			return nil
@@ -509,9 +512,7 @@ func main() {
 				if generation != watcher.Generation() {
 					return
 				}
-				if appController.IsGlobalActive() != active {
-					appController.ToggleGlobalStatus()
-				}
+				appController.SetGlobalActiveAuto(active)
 			})
 		},
 	})
