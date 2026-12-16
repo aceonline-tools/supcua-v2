@@ -2,4 +2,5 @@
 
 package executor
 
-func platformModifiersHeld(ModMask) ModMask { return 0 }
+// NewModifierGuard has no hook on this platform: Engage reports the guard unavailable.
+func NewModifierGuard() *ModifierGuard { return NewModifierGuardWith(GuardPlatform{}) }

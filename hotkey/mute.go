@@ -54,3 +54,19 @@ func (p *pollState) step(isDown, muted bool) (fire bool) {
 	p.wasDown = isDown
 	return fire
 }
+
+// PhysicalKeyState reports the physical (hook-ledger) state of a sided modifier VK; ok is false when
+// it has no answer (hook not live).
+type PhysicalKeyState func(vk uint32) (down, ok bool)
+
+// pollDown is the key state the bare-modifier poll steps on. It prefers the physical ledger over the
+// OS async state, so a key-up this app injected to release a combo's trigger modifier is not seen as
+// the user releasing a bare-modifier hotkey.
+func pollDown(vk uint32, phys PhysicalKeyState, os func(vk uint32) bool) bool {
+	if phys != nil {
+		if down, ok := phys(vk); ok {
+			return down
+		}
+	}
+	return os(vk)
+}

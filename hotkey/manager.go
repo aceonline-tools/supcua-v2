@@ -63,8 +63,13 @@ type Manager struct {
 
 	listenerTID atomic.Uint32
 
-	pollMute pollMute
-	epoch    func() uint64
+	pollMute  pollMute
+	epoch     func() uint64
+	physical  atomic.Pointer[PhysicalKeyState]
+	pressGate atomic.Pointer[func(vk uint32) bool]
+
+	bindInfo map[int]Binding // RegisterHotKey registrations by id (guarded by mu); live ones have a callback
+	bindObs  atomic.Pointer[func([]Binding)]
 
 	chords *chordEngine
 }
@@ -97,6 +102,57 @@ func (m *Manager) SetInputBlocked(on bool) { m.chords.setBlocked(on) }
 // Call it before ListenForHotkeys.
 func (m *Manager) SetEpochSource(f func() uint64) { m.epoch = f }
 
+// Binding is one live RegisterHotKey registration: its fsModifiers flags and virtual key.
+type Binding struct {
+	ID    int
+	Flags uint32
+	VK    uint32
+}
+
+// SetBindingObserver registers fn, called with the full list of live RegisterHotKey bindings now and
+// after every registration or unregistration (so the modifier guard can match presses the OS will
+// not deliver while it suppresses a held modifier). fn must not block.
+func (m *Manager) SetBindingObserver(fn func([]Binding)) {
+	m.bindObs.Store(&fn)
+	m.publishBindings()
+}
+
+func (m *Manager) publishBindings() {
+	p := m.bindObs.Load()
+	if p == nil {
+		return
+	}
+	m.mu.RLock()
+	list := make([]Binding, 0, len(m.callbacks))
+	for id := range m.callbacks {
+		if b, ok := m.bindInfo[id]; ok {
+			list = append(list, b)
+		}
+	}
+	m.mu.RUnlock()
+	(*p)(list)
+}
+
+// Dispatch delivers a hotkey press detected outside WM_HOTKEY (the guard's hook) exactly like
+// WM_HOTKEY: the same callback, with the epoch stamped at detection.
+func (m *Manager) Dispatch(id int, epoch uint64) {
+	m.mu.RLock()
+	cb, ok := m.callbacks[id]
+	m.mu.RUnlock()
+	if ok {
+		go m.fire(id, epoch, cb)
+	}
+}
+
+// SetPressGate installs the once-per-physical-press filter consulted for every WM_HOTKEY with the
+// binding's virtual key (false drops the message). MOD_NOREPEAT does not stop repeated key-down events
+// injected while the key is still down, so the gate is the app-side guarantee.
+func (m *Manager) SetPressGate(f func(vk uint32) bool) { m.pressGate.Store(&f) }
+
+// SetPhysicalKeyState makes the bare-modifier poll read the physical modifier ledger instead of the
+// OS async state (see pollDown).
+func (m *Manager) SetPhysicalKeyState(f PhysicalKeyState) { m.physical.Store(&f) }
+
 func (m *Manager) stamp() uint64 {
 	if m.epoch == nil {
 		return 0
@@ -120,6 +176,7 @@ func (m *Manager) ListenerThreadID() uint32 { return m.listenerTID.Load() }
 func NewManager() *Manager {
 	m := &Manager{
 		callbacks:    make(map[int]HotkeyCallback),
+		bindInfo:     make(map[int]Binding),
 		nextID:       1,
 		registerCh:   make(chan *regRequest, 32),
 		unregisterCh: make(chan unregRequest, 32),
@@ -231,7 +288,9 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	}
 	m.mu.Lock()
 	m.callbacks[id] = cb
+	m.bindInfo[id] = Binding{ID: id, Flags: modFlags, VK: vk}
 	m.mu.Unlock()
+	m.publishBindings()
 	return regReply{id, nil}
 }
 
@@ -241,13 +300,15 @@ func (m *Manager) unregisterOnListener(id int) error {
 	if m.polls.remove(id) {
 		return nil
 	}
-	return removeRegistration(&m.mu, m.callbacks, id, func(id int) error {
+	err := removeRegistration(&m.mu, m.callbacks, id, func(id int) error {
 		ret, _, err := procUnregisterHotKey.Call(0, uintptr(id))
 		if ret == 0 {
 			return err
 		}
 		return nil
 	})
+	m.publishBindings()
+	return err
 }
 
 // ListenForHotkeys starts the Windows message loop on a locked OS thread.
@@ -292,7 +353,11 @@ func (m *Manager) ListenForHotkeys() {
 			pressedID := int(msg.wParam)
 			m.mu.RLock()
 			cb, ok := m.callbacks[pressedID]
+			vk := m.bindInfo[pressedID].VK
 			m.mu.RUnlock()
+			if g := m.pressGate.Load(); ok && g != nil && !(*g)(vk) {
+				ok = false
+			}
 			if ok {
 				go m.fire(pressedID, m.stamp(), cb)
 			}
@@ -300,7 +365,11 @@ func (m *Manager) ListenForHotkeys() {
 
 		// Poll bare modifier keys via GetAsyncKeyState, fire on key-up.
 		muted := m.pollMute.sample(&pollSeen)
-		m.polls.tick(keyIsDown, muted, func(f pollFire) {
+		var phys PhysicalKeyState
+		if p := m.physical.Load(); p != nil {
+			phys = *p
+		}
+		m.polls.tick(func(vk uint32) bool { return pollDown(vk, phys, keyIsDown) }, muted, func(f pollFire) {
 			epoch := m.stamp()
 			go func() {
 				m.fire(f.id, epoch, f.callback)

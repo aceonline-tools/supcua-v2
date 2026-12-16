@@ -6,6 +6,7 @@ import (
 	"log"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unicode"
 
@@ -28,8 +29,9 @@ type Controller struct {
 	persistManualOff    func(bool) error
 	manualOff           bool // the user turned global active off; auto-active may not turn it back on until the user does
 	editDialogOpen      bool
-	hotkeyRecording     int    // active Settings hotkey recordings; > 0 blocks every hotkey action
-	hotkeyEpoch         uint64 // bumped by every SetHotkeyRecording(true)
+	hotkeyRecording     int           // active Settings hotkey recordings; > 0 blocks every hotkey action
+	hotkeyEpoch         uint64        // bumped by every SetHotkeyRecording(true)
+	hotkeyEpochAtomic   atomic.Uint64 // mirror of hotkeyEpoch for the keyboard hook: read without any lock
 	hotkeyActionMu      sync.Mutex
 	runningScriptID     string
 	runningScriptName   string
@@ -58,17 +60,29 @@ type Controller struct {
 	// holdWake wakes the hold of the current run early when the user stops it (buffered, one token).
 	holdWake chan struct{}
 
-	// queuedGuards holds the modifier wait of hotkey-triggered scripts that sit in the queue (by ID).
+	// queuedGuards holds the trigger modifiers of hotkey-triggered scripts that sit in the queue (by ID).
 	queuedGuards map[string]launchGuard
-	// modifierWait tunes the pre-run wait for the trigger's modifiers (zero = production defaults).
-	modifierWait executor.ModifierWait
+	// modGuard releases a hotkey run's still-held trigger modifiers before it injects (nil = none).
+	modGuard ModifierGuard
 
 	// OnStatusChange is kept as an adapter for existing callers; new code subscribes via Subscribe.
 	OnStatusChange StatusChangeCallback
 }
 
-// launchGuard is the pre-run modifier wait of a hotkey-triggered run: the modifiers to wait out
-// and the hotkey epoch the trigger was stamped with. A zero mask means no wait.
+// ModifierGuard is the held-trigger-modifier guard a hotkey run engages before its first injected event.
+type ModifierGuard interface {
+	Engage(mask executor.ModMask) error
+}
+
+// SetModifierGuard installs the guard engaged at the start of every hotkey-triggered run.
+func (appController *Controller) SetModifierGuard(g ModifierGuard) {
+	appController.stateMutex.Lock()
+	appController.modGuard = g
+	appController.stateMutex.Unlock()
+}
+
+// launchGuard is the pre-run guard input of a hotkey-triggered run: the trigger's modifiers and the
+// hotkey epoch the trigger was stamped with. A zero mask means no guard.
 type launchGuard struct {
 	mask  executor.ModMask
 	epoch uint64
@@ -289,6 +303,7 @@ func (appController *Controller) SetHotkeyRecording(on bool) {
 	if on {
 		appController.hotkeyRecording++
 		appController.hotkeyEpoch++
+		appController.hotkeyEpochAtomic.Store(appController.hotkeyEpoch)
 	} else if appController.hotkeyRecording > 0 {
 		appController.hotkeyRecording--
 	}
@@ -305,9 +320,7 @@ func (appController *Controller) SetHotkeyRecording(on bool) {
 // carrying a stamp runs only if no recording is active and none started since the stamp, so input
 // detected before or during a recording can never run after it ended.
 func (appController *Controller) HotkeyEpoch() uint64 {
-	appController.stateMutex.RLock()
-	defer appController.stateMutex.RUnlock()
-	return appController.hotkeyEpoch
+	return appController.hotkeyEpochAtomic.Load()
 }
 
 // hotkeyAllowedLocked must be called with stateMutex held.
@@ -415,10 +428,11 @@ func (appController *Controller) launchLocked(script model.Script, guard launchG
 	wake := make(chan struct{}, 1)
 	appController.holdWake = wake
 	source := appController.scriptSource
+	modGuard := appController.modGuard
 	go func() {
 		defer appController.dequeueNext(wake)
 		resolve := snapshotResolver(source)
-		if err := appController.waitTriggerModifiers(ctx, script, guard, source); err != nil {
+		if err := appController.engageTriggerGuard(ctx, script, guard, source, modGuard); err != nil {
 			if ctx.Err() == nil && !errors.Is(err, context.Canceled) {
 				appController.reportRunError(script.Name, err)
 			}
@@ -431,34 +445,42 @@ func (appController *Controller) launchLocked(script model.Script, guard launchG
 	}()
 }
 
-// waitTriggerModifiers holds the run until the hotkey's modifiers are physically up, before the
-// executor (and so any lock_keyboard hook or injected input) starts. It also ends on stop, a Settings
-// recording, and the script being disabled or deleted. It runs on the run goroutine, never on the
-// listener or UI thread.
-func (appController *Controller) waitTriggerModifiers(ctx context.Context, script model.Script, guard launchGuard, source func() []model.Script) error {
+// engageTriggerGuard runs on the run goroutine, before the executor (and so any lock_keyboard hook
+// or injected input) starts, and never delays the run. It first re-checks that the run may still
+// start (stop, hotkey epoch/Settings recording, script disabled or deleted), then releases the
+// trigger's still-held modifiers; a guard failure is returned and nothing is injected.
+func (appController *Controller) engageTriggerGuard(ctx context.Context, script model.Script, guard launchGuard, source func() []model.Script, modGuard ModifierGuard) error {
 	if guard.mask == 0 {
 		return nil
 	}
-	wait := appController.modifierWait
-	wait.Cancelled = func() bool {
-		if !appController.hotkeyAllowed(guard.epoch) {
-			return true
-		}
-		if source == nil {
-			return false
-		}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if !appController.hotkeyAllowed(guard.epoch) {
+		return context.Canceled
+	}
+	if source != nil {
+		found := false
 		for _, s := range source() {
 			if s.ID == script.ID {
-				return !s.Enabled
+				if !s.Enabled {
+					return context.Canceled
+				}
+				found = true
+				break
 			}
 		}
-		return true
+		if !found {
+			return context.Canceled
+		}
 	}
-	log.Printf("waiting for trigger modifiers to be released: id=%s name=%s mask=%04b", script.ID, script.Name, guard.mask)
-	start := time.Now()
-	err := executor.WaitModifiersReleased(ctx, guard.mask, wait)
-	log.Printf("modifier wait finished: id=%s waited=%s err=%v", script.ID, time.Since(start).Round(time.Millisecond), err)
-	return err
+	if modGuard == nil {
+		return nil
+	}
+	if err := modGuard.Engage(guard.mask); err != nil {
+		return err
+	}
+	return ctx.Err()
 }
 
 // reportRunError publishes a failed (not stopped) run so the UI can tell the user why it ended.

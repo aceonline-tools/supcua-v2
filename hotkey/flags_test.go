@@ -6,13 +6,13 @@ import (
 	"github.com/yanmad27/supcua-v2/model"
 )
 
-func TestRegisterFlagsNoRepeatOnlyForCombos(t *testing.T) {
+func TestRegisterFlagsAlwaysNoRepeat(t *testing.T) {
 	for _, c := range []struct {
 		mods []string
 		want uint32
 	}{
-		{nil, 0},
-		{[]string{}, 0},
+		{nil, modifierNoRepeat},
+		{[]string{}, modifierNoRepeat},
 		{[]string{"ctrl"}, modifierCtrl | modifierNoRepeat},
 		{[]string{"Ctrl", "SHIFT"}, modifierCtrl | modifierShift | modifierNoRepeat},
 		{[]string{"win"}, modifierWin | modifierNoRepeat},
