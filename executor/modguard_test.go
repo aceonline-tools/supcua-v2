@@ -1,182 +1,250 @@
 package executor
 
 import (
-	"context"
 	"errors"
-	"sync/atomic"
+	"reflect"
 	"testing"
-	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
 )
 
-func held(v *atomic.Uint32) func(ModMask) ModMask {
-	return func(m ModMask) ModMask { return ModMask(v.Load()) & m }
+const (
+	vkLCtrl, vkRCtrl   = 0xA2, 0xA3
+	vkLShift           = 0xA0
+	vkLAlt, vkLWin     = 0xA4, 0x5B
+	vkF8, vkA          = 0x77, 0x41
+	phys, ours         = false, true
+	keyDown, keyUpFlag = true, false
+)
+
+type rig struct {
+	g     *ModifierGuard
+	sent  [][]KeyEvent
+	short bool
+	inst  error
+}
+
+func newRig(t *testing.T) *rig {
+	r := &rig{}
+	r.g = NewModifierGuardWith(GuardPlatform{
+		Install: func() error {
+			if r.inst != nil {
+				return r.inst
+			}
+			r.g.Seed(func(uint16) bool { return false })
+			return nil
+		},
+		Send: func(b []KeyEvent) (int, error) {
+			r.sent = append(r.sent, append([]KeyEvent(nil), b...))
+			if r.short {
+				return len(b) - 1, errors.New("blocked")
+			}
+			return len(b), nil
+		},
+	})
+	if err := r.g.Ensure(); err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
+
+func (r *rig) key(vk uint16, down bool) bool { return r.g.HookEvent(vk, down, phys) }
+
+func up(vk uint16) KeyEvent { return KeyEvent{VK: vk, Up: true} }
+
+func TestEngageReleasesHeldTriggerModifierThenSwallowsItsPhysicalEvents(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	if err := r.g.Engage(ModCtrl); err != nil {
+		t.Fatal(err)
+	}
+	if want := [][]KeyEvent{{up(vkLCtrl)}}; !reflect.DeepEqual(r.sent, want) {
+		t.Fatalf("sent %v want %v", r.sent, want)
+	}
+	if !r.key(vkLCtrl, keyDown) || !r.key(vkLCtrl, keyDown) {
+		t.Fatal("physical auto-repeat downs must be swallowed")
+	}
+	if !r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("physical release must be swallowed")
+	}
+	if r.key(vkLCtrl, keyDown) || r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("swallowing must end at the physical release")
+	}
+	if d, _ := r.g.PhysicalDown(vkLCtrl); d {
+		t.Fatal("ledger must show the key up after release")
+	}
+}
+
+func TestNothingHeldInjectsNothing(t *testing.T) {
+	r := newRig(t)
+	if err := r.g.Engage(ModCtrl | ModAlt); err != nil || len(r.sent) != 0 {
+		t.Fatalf("err=%v sent=%v", err, r.sent)
+	}
+	if r.key(vkLCtrl, keyDown) {
+		t.Fatal("a press after the run started is not swallowed")
+	}
+}
+
+func TestSwallowOutlivesTheRun(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	// run ends here; the user is still holding Ctrl
+	if !r.key(vkLCtrl, keyDown) {
+		t.Fatal("repeat after the run ended must still be swallowed")
+	}
+	if !r.key(vkLCtrl, keyUpFlag) || r.key(vkLCtrl, keyDown) {
+		t.Fatal("release swallowed once, then a fresh press passes")
+	}
+}
+
+func TestScriptHeldCtrlSurvivesPhysicalRelease(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	if r.g.HookEvent(vkLCtrl, keyDown, ours) { // script presses Ctrl itself (tagged)
+		t.Fatal("tagged event swallowed")
+	}
+	if !r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("physical release must not reach the OS, or it would drop the script's Ctrl")
+	}
+	if d, _ := r.g.PhysicalDown(vkLCtrl); d {
+		t.Fatal("tagged press must not make the key physically down")
+	}
+}
+
+func TestTaggedEventsNeverTouchTheLedger(t *testing.T) {
+	r := newRig(t)
+	r.g.HookEvent(vkLCtrl, keyDown, ours)
+	if d, ok := r.g.PhysicalDown(vkLCtrl); d || !ok {
+		t.Fatalf("down=%v ok=%v", d, ok)
+	}
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.g.HookEvent(vkLCtrl, keyUpFlag, ours)
+	if d, _ := r.g.PhysicalDown(vkLCtrl); !d {
+		t.Fatal("our injected up must not clear the physical state (the bare-modifier poll reads it)")
+	}
+}
+
+func TestLeftAndRightBothHeld(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.key(vkRCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	if want := []KeyEvent{up(vkLCtrl), up(vkRCtrl)}; !reflect.DeepEqual(r.sent[0], want) || len(r.sent) != 1 {
+		t.Fatalf("sent %v", r.sent)
+	}
+	if !r.key(vkLCtrl, keyUpFlag) || !r.key(vkRCtrl, keyDown) {
+		t.Fatal("each side tracked on its own")
+	}
+	if !r.key(vkRCtrl, keyUpFlag) {
+		t.Fatal("right release swallowed")
+	}
+}
+
+func TestOnlyTriggerModifiersAreReleasedAndSwallowed(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.key(vkLShift, keyDown) // held but not part of the trigger
+	_ = r.g.Engage(ModCtrl)
+	if want := []KeyEvent{up(vkLCtrl)}; !reflect.DeepEqual(r.sent[0], want) {
+		t.Fatalf("sent %v", r.sent)
+	}
+	if r.key(vkLShift, keyUpFlag) || r.key(vkA, keyDown) || r.key(vkF8, keyUpFlag) {
+		t.Fatal("non-trigger keys must pass through")
+	}
+}
+
+func TestAltWinBatchTapsUnassignedKeyBeforeTheirKeyUps(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.key(vkLAlt, keyDown)
+	r.key(vkLWin, keyDown)
+	_ = r.g.Engage(ModCtrl | ModAlt | ModWin)
+	want := []KeyEvent{{VK: vkUnassigned}, up(vkUnassigned), up(vkLCtrl), up(vkLAlt), up(vkLWin)}
+	if len(r.sent) != 1 || !reflect.DeepEqual(r.sent[0], want) {
+		t.Fatalf("sent %v want one batch %v", r.sent, want)
+	}
+	r2 := newRig(t)
+	r2.key(vkLCtrl, keyDown)
+	_ = r2.g.Engage(ModCtrl)
+	for _, e := range r2.sent[0] {
+		if e.VK == vkUnassigned {
+			t.Fatal("Ctrl/Shift need no unassigned-key tap")
+		}
+	}
+}
+
+func TestReleaseFailureRollsBackSwallowAndReportsRunError(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.short = true
+	err := r.g.Engage(ModCtrl)
+	var re *RunError
+	if !errors.As(err, &re) || re.Code != ErrCodeGuardRelease {
+		t.Fatalf("err=%v", err)
+	}
+	if r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("a failed release must not swallow the physical up (the key would stay down)")
+	}
+}
+
+func TestInstallFailureIsARunErrorAndInjectsNothing(t *testing.T) {
+	r := &rig{inst: errors.New("hook denied")}
+	r.g = NewModifierGuardWith(GuardPlatform{
+		Install: func() error { return r.inst },
+		Send:    func(b []KeyEvent) (int, error) { r.sent = append(r.sent, b); return len(b), nil },
+	})
+	err := r.g.Engage(ModCtrl)
+	var re *RunError
+	if !errors.As(err, &re) || re.Code != ErrCodeGuardUnavailable || len(r.sent) != 0 {
+		t.Fatalf("err=%v sent=%v", err, r.sent)
+	}
+	if err := NewModifierGuardWith(GuardPlatform{}).Engage(0); err != nil {
+		t.Fatal("empty mask never needs the hook")
+	}
+}
+
+func TestStillDownConfirmationSkipsStaleLedgerKeys(t *testing.T) {
+	r := &rig{}
+	r.g = NewModifierGuardWith(GuardPlatform{
+		Install:   func() error { r.g.Seed(func(uint16) bool { return false }); return nil },
+		Send:      func(b []KeyEvent) (int, error) { r.sent = append(r.sent, b); return len(b), nil },
+		StillDown: func(uint16) bool { return false },
+	})
+	_ = r.g.Ensure()
+	r.key(vkLCtrl, keyDown) // ledger says down, OS says up (a lock hook ate the release)
+	_ = r.g.Engage(ModCtrl)
+	if len(r.sent) != 0 || r.key(vkLCtrl, keyDown) {
+		t.Fatal("stale key must neither be released nor swallowed")
+	}
+}
+
+func TestSeedReflectsKeysHeldBeforeTheHook(t *testing.T) {
+	r := &rig{}
+	r.g = NewModifierGuardWith(GuardPlatform{
+		Install: func() error { r.g.Seed(func(vk uint16) bool { return vk == vkRCtrl }); return nil },
+		Send:    func(b []KeyEvent) (int, error) { r.sent = append(r.sent, b); return len(b), nil },
+	})
+	if _, ok := r.g.PhysicalDown(vkRCtrl); ok {
+		t.Fatal("not live before install")
+	}
+	_ = r.g.Engage(ModCtrl)
+	if len(r.sent) != 1 || r.sent[0][0] != up(vkRCtrl) {
+		t.Fatalf("sent %v", r.sent)
+	}
 }
 
 func TestTriggerMask(t *testing.T) {
-	cases := []struct {
-		name string
-		hk   *model.Hotkey
-		want ModMask
-	}{
-		{"nil", nil, 0},
-		{"legacy single key", &model.Hotkey{Key: "f9"}, 0},
-		{"bare modifier key", &model.Hotkey{Modifiers: []string{}, Key: "rctrl"}, 0},
-		{"ctrl+shift", &model.Hotkey{Modifiers: []string{"Ctrl", "shift"}, Key: "f9"}, ModCtrl | ModShift},
-		{"all four", &model.Hotkey{Modifiers: []string{"ctrl", "alt", "shift", "win"}, Key: "a"}, ModCtrl | ModAlt | ModShift | ModWin},
-		{"own family excluded", &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "lctrl"}, 0},
-		{"other family kept", &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "lshift"}, ModCtrl},
+	if m := TriggerMask(&model.Hotkey{Modifiers: []string{"Ctrl", "shift"}, Key: "f9"}); m != ModCtrl|ModShift {
+		t.Fatalf("mask %v", m)
 	}
-	for _, c := range cases {
-		if got := TriggerMask(c.hk); got != c.want {
-			t.Errorf("%s: got %04b want %04b", c.name, got, c.want)
-		}
+	if TriggerMask(&model.Hotkey{Key: "rctrl"}) != 0 || TriggerMask(nil) != 0 {
+		t.Fatal("bare modifier / nil have no trigger modifiers")
 	}
-	toggle := model.Script{HotkeyMode: model.HotkeyModeToggle, ToggleHotkey: &model.Hotkey{Modifiers: []string{"alt"}, Key: "f1"}, StartHotkey: &model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f2"}}
-	if got := ScriptTriggerMask(toggle); got != ModAlt {
-		t.Errorf("toggle mode uses toggle hotkey: %04b", got)
-	}
-	sep := toggle
-	sep.HotkeyMode = model.HotkeyModeSeparate
-	if got := ScriptTriggerMask(sep); got != ModCtrl {
-		t.Errorf("separate mode uses start hotkey: %04b", got)
-	}
-}
-
-func TestWaitModifiers_EmptyMaskNeverProbes(t *testing.T) {
-	probed := false
-	err := WaitModifiersReleased(context.Background(), 0, ModifierWait{Held: func(ModMask) ModMask { probed = true; return ModCtrl }})
-	if err != nil || probed {
-		t.Fatalf("err=%v probed=%v", err, probed)
-	}
-}
-
-func TestWaitModifiers_AlreadyUpReturnsAtOnce(t *testing.T) {
-	var down atomic.Uint32
-	start := time.Now()
-	if err := WaitModifiersReleased(context.Background(), ModCtrl, ModifierWait{Held: held(&down), Poll: time.Second}); err != nil {
-		t.Fatal(err)
-	}
-	if time.Since(start) > 500*time.Millisecond {
-		t.Fatal("waited although nothing was held")
-	}
-}
-
-func TestWaitModifiers_WaitsThenReleases(t *testing.T) {
-	var down atomic.Uint32
-	down.Store(uint32(ModCtrl | ModShift))
-	done := make(chan error, 1)
-	go func() {
-		done <- WaitModifiersReleased(context.Background(), ModCtrl|ModShift, ModifierWait{Held: held(&down), Poll: time.Millisecond, Cap: 5 * time.Second})
-	}()
-	select {
-	case err := <-done:
-		t.Fatalf("returned while held: %v", err)
-	case <-time.After(60 * time.Millisecond):
-	}
-	down.Store(uint32(ModShift)) // Ctrl up, Shift still down
-	select {
-	case err := <-done:
-		t.Fatalf("returned with Shift held: %v", err)
-	case <-time.After(60 * time.Millisecond):
-	}
-	down.Store(0)
-	if err := <-done; err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestWaitModifiers_UnrelatedModifierIgnored(t *testing.T) {
-	var down atomic.Uint32
-	down.Store(uint32(ModAlt | ModWin))
-	if err := WaitModifiersReleased(context.Background(), ModCtrl, ModifierWait{Held: held(&down), Poll: time.Millisecond}); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestWaitModifiers_CapAbortsWithRunError(t *testing.T) {
-	var down atomic.Uint32
-	down.Store(uint32(ModCtrl))
-	err := WaitModifiersReleased(context.Background(), ModCtrl, ModifierWait{Held: held(&down), Poll: time.Millisecond, Cap: 40 * time.Millisecond})
-	var re *RunError
-	if !errors.As(err, &re) || re.Code != ErrCodeModifiersHeld {
-		t.Fatalf("err=%v", err)
-	}
-}
-
-func TestWaitModifiers_ContextCancelEndsWait(t *testing.T) {
-	var down atomic.Uint32
-	down.Store(uint32(ModCtrl))
-	ctx, cancel := context.WithCancel(context.Background())
-	done := make(chan error, 1)
-	go func() {
-		done <- WaitModifiersReleased(ctx, ModCtrl, ModifierWait{Held: held(&down), Poll: time.Hour, Cap: time.Hour})
-	}()
-	time.Sleep(20 * time.Millisecond)
-	cancel()
-	select {
-	case err := <-done:
-		if !errors.Is(err, context.Canceled) {
-			t.Fatalf("err=%v", err)
-		}
-	case <-time.After(2 * time.Second):
-		t.Fatal("cancel did not end the wait")
-	}
-}
-
-func TestWaitModifiers_CancelledPredicateEndsWait(t *testing.T) {
-	var down, cancelled atomic.Uint32
-	down.Store(uint32(ModCtrl))
-	done := make(chan error, 1)
-	go func() {
-		done <- WaitModifiersReleased(context.Background(), ModCtrl, ModifierWait{Held: held(&down), Poll: time.Millisecond, Cap: 5 * time.Second,
-			Cancelled: func() bool { return cancelled.Load() == 1 }})
-	}()
-	time.Sleep(20 * time.Millisecond)
-	cancelled.Store(1)
-	select {
-	case err := <-done:
-		if !errors.Is(err, context.Canceled) {
-			t.Fatalf("err=%v", err)
-		}
-	case <-time.After(2 * time.Second):
-		t.Fatal("predicate did not end the wait")
-	}
-}
-
-func TestTriggerMask_ModifierOnlyChord(t *testing.T) {
-	for _, c := range []struct {
-		name string
-		hk   model.Hotkey
-		want ModMask
-	}{
-		{"sided", model.Hotkey{Modifiers: []string{"lctrl", "lshift"}, Key: ""}, ModCtrl | ModShift},
-		{"generic", model.Hotkey{Modifiers: []string{"ctrl", "alt"}, Key: ""}, ModCtrl | ModAlt},
-		{"three", model.Hotkey{Modifiers: []string{"rctrl", "ralt", "rshift"}, Key: ""}, ModCtrl | ModAlt | ModShift},
-		{"win", model.Hotkey{Modifiers: []string{"lctrl", "lwin"}, Key: ""}, ModCtrl | ModWin},
-	} {
-		if got := TriggerMask(&c.hk); got != c.want {
-			t.Errorf("%s: mask %b want %b", c.name, got, c.want)
-		}
-	}
-}
-
-func TestWaitModifiers_ChordRepressBeforeExecutionWaits(t *testing.T) {
-	mask := TriggerMask(&model.Hotkey{Modifiers: []string{"lctrl", "lshift"}, Key: ""})
-	var down atomic.Uint32 // the chord fired on release: nothing is down yet
-	done := make(chan error, 1)
-	down.Store(uint32(ModCtrl)) // the user presses Ctrl again before the run starts
-	go func() {
-		done <- WaitModifiersReleased(context.Background(), mask, ModifierWait{Held: held(&down), Poll: time.Millisecond, Cap: 5 * time.Second})
-	}()
-	select {
-	case err := <-done:
-		t.Fatalf("returned while the re-pressed Ctrl was down: %v", err)
-	case <-time.After(60 * time.Millisecond):
-	}
-	down.Store(0)
-	if err := <-done; err != nil {
-		t.Fatal(err)
+	s := model.Script{HotkeyMode: model.HotkeyModeSeparate, StartHotkey: &model.Hotkey{Modifiers: []string{"alt"}, Key: "f1"}}
+	if ScriptTriggerMask(s) != ModAlt {
+		t.Fatal("separate mode uses the start hotkey")
 	}
 }

@@ -457,6 +457,12 @@ func main() {
 	})
 	appController.SetInterScriptDelay(func() time.Duration { return configService.Get().InterScriptDelay() })
 	hotkeyManager.SetEpochSource(appController.HotkeyEpoch)
+	modGuard := executor.NewModifierGuard()
+	if err := modGuard.Ensure(); err != nil {
+		log.Printf("modifier guard hook not installed at startup (retried at the first hotkey run): %v", err)
+	}
+	appController.SetModifierGuard(modGuard)
+	hotkeyManager.SetPhysicalKeyState(func(vk uint32) (bool, bool) { return modGuard.PhysicalDown(uint16(vk)) })
 
 	// Allow rctrl to toggle global active even during keyboard lock
 	executor.SetEmergencyToggle(appController.ToggleGlobalStatus)

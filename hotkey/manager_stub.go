@@ -32,6 +32,8 @@ func (hotkeyManager *Manager) ListenForHotkeys() {}
 
 func (hotkeyManager *Manager) SetSuspended(bool) {}
 
+func (hotkeyManager *Manager) SetPhysicalKeyState(PhysicalKeyState) {}
+
 func (hotkeyManager *Manager) SetEpochSource(func() uint64) {}
 
 func (hotkeyManager *Manager) SetInputBlocked(bool) {}

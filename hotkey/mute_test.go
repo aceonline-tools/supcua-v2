@@ -79,3 +79,19 @@ func TestPollMuteWithNoSampleInsideStillSuppressesHeldAndReleasedKeys(t *testing
 		t.Fatal("the key must re-arm after its release")
 	}
 }
+
+func TestPollDownPrefersPhysicalLedgerOverOSState(t *testing.T) {
+	osDown := func(uint32) bool { return false } // our injected up already cleared the OS state
+	phys := func(vk uint32) (bool, bool) { return vk == 0xA3, true }
+	var st pollState
+	st.step(pollDown(0xA3, phys, osDown), false)
+	if st.step(pollDown(0xA3, phys, osDown), false) {
+		t.Fatal("an injected key-up must not fire a bare-modifier binding")
+	}
+	if !st.step(false, false) {
+		t.Fatal("the user's real release still fires it")
+	}
+	if pollDown(0xA3, func(uint32) (bool, bool) { return false, false }, func(uint32) bool { return true }) != true || pollDown(0xA3, nil, func(uint32) bool { return true }) != true {
+		t.Fatal("falls back to the OS state when the ledger is not live")
+	}
+}

@@ -65,6 +65,7 @@ type Manager struct {
 
 	pollMute pollMute
 	epoch    func() uint64
+	physical atomic.Pointer[PhysicalKeyState]
 
 	chords *chordEngine
 }
@@ -96,6 +97,10 @@ func (m *Manager) SetInputBlocked(on bool) { m.chords.setBlocked(on) }
 // SetEpochSource sets the stamp read for every hotkey event at detection, before it is dispatched.
 // Call it before ListenForHotkeys.
 func (m *Manager) SetEpochSource(f func() uint64) { m.epoch = f }
+
+// SetPhysicalKeyState makes the bare-modifier poll read the physical modifier ledger instead of the
+// OS async state (see pollDown).
+func (m *Manager) SetPhysicalKeyState(f PhysicalKeyState) { m.physical.Store(&f) }
 
 func (m *Manager) stamp() uint64 {
 	if m.epoch == nil {
@@ -300,7 +305,11 @@ func (m *Manager) ListenForHotkeys() {
 
 		// Poll bare modifier keys via GetAsyncKeyState, fire on key-up.
 		muted := m.pollMute.sample(&pollSeen)
-		m.polls.tick(keyIsDown, muted, func(f pollFire) {
+		var phys PhysicalKeyState
+		if p := m.physical.Load(); p != nil {
+			phys = *p
+		}
+		m.polls.tick(func(vk uint32) bool { return pollDown(vk, phys, keyIsDown) }, muted, func(f pollFire) {
 			epoch := m.stamp()
 			go func() {
 				m.fire(f.id, epoch, f.callback)

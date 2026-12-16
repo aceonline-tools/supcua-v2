@@ -29,6 +29,10 @@ var (
 	procPeekMessageW        = user32DLL.NewProc("PeekMessageW")
 )
 
+// injectMarker is the dwExtraInfo of every event this app injects, so the modifier guard's hook can
+// tell them from physical input (and from other apps' injected input, which carries no marker).
+const injectMarker uintptr = 0x53555043
+
 var (
 	lockMu           sync.Mutex
 	mouseLockStop    func()
@@ -171,7 +175,7 @@ type keyboardINPUT struct {
 }
 
 func sendMouseInput(dwFlags uint32) {
-	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags}
+	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags, extraInfo: uint64(injectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
 	if ret == 0 {
 		log.Printf("SendInput mouse failed: %v", err)
@@ -179,7 +183,7 @@ func sendMouseInput(dwFlags uint32) {
 }
 
 func sendKeyInput(vk uint16, sc uint16, flags uint32) {
-	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags}
+	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags, extraInfo: uint64(injectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
 	if ret == 0 {
 		log.Printf("SendInput key failed vk=%d flags=%d: %v", vk, flags, err)
