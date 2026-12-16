@@ -10,7 +10,6 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/yanmad27/supcua-v2/latency"
 	"golang.org/x/sys/windows"
 )
 
@@ -345,10 +344,7 @@ func (s *InputSimulator) UnlockAll() {
 
 var (
 	mouseHookHandle atomic.Uintptr
-	kbdHookHandle   atomic.Uintptr
 	mouseCallbacks  hookCallbackCache
-	kbdCallbacks    hookCallbackCache
-	rctrlFilter     repeatFilter
 )
 
 var winHookAPI = hookAPI{
@@ -379,45 +375,7 @@ func mouseHookProc(nCode int, wParam, lParam uintptr) uintptr {
 	return ret
 }
 
-func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
-	if nCode >= 0 {
-		const (
-			wmKeydown    = 0x0100
-			wmKeyup      = 0x0101
-			wmSyskeydown = 0x0104
-			wmSyskeyup   = 0x0105
-			vkRCtrl      = 0xA3
-		)
-		kbs := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
-		if kbs.flags&llkhfInjected == 0 {
-			// This hook sits in front of the modifier guard's and hides physical events from it, so the
-			// guard's ledger and suppressions are fed here first (release clears suppression under a lock).
-			if g := guardTarget.Load(); g != nil {
-				g.LockedPhysicalEvent(uint16(kbs.vkCode), wParam == wmKeydown || wParam == wmSyskeydown)
-			}
-			// Physical key from user — fire emergency toggle once per rctrl press, block everything else
-			if kbs.vkCode == vkRCtrl {
-				isDown := wParam == wmKeydown || wParam == wmSyskeydown
-				isUp := wParam == wmKeyup || wParam == wmSyskeyup
-				if (isDown || isUp) && rctrlFilter.onKey(isDown) {
-					if fn := emergencyToggle; fn != nil {
-						latency.Mark(latency.Detect)
-						go fn()
-					}
-				}
-			}
-			return 1 // block physical user keyboard input
-		}
-		// Script-generated (SendInput) — pass through
-	}
-	ret, _, _ := procCallNextHookEx.Call(kbdHookHandle.Load(), uintptr(nCode), wParam, lParam)
-	return ret
-}
-
-var (
-	mouseHookProcFn    = mouseHookProc
-	keyboardHookProcFn = keyboardHookProc
-)
+var mouseHookProcFn = mouseHookProc
 
 // startMouseLockHook installs a WH_MOUSE_LL hook that eats all mouse events.
 func startMouseLockHook() func() {
@@ -425,9 +383,16 @@ func startMouseLockHook() func() {
 	return observeBlock(runHook(winHookAPI, &mouseCallbacks, mouseHookProcFn, 14, &mouseHookHandle, nil))
 }
 
-// startKeyboardLockHook installs a WH_KEYBOARD_LL hook that eats all keyboard events.
-// When rctrl is pressed it fires emergencyToggle (if set) so the user can break out.
+// startKeyboardLockHook turns the keyboard lock on. There is no hook of its own: the lock is a flag on
+// the modifier guard's single low-level hook (installed here, synchronously, if it is not live yet),
+// so physical events update the guard's ledger first, RCtrl still reaches the emergency toggle, and
+// everything else physical is blocked. A hook that cannot be installed is only logged, as before.
 func startKeyboardLockHook() func() {
 	notifyInputBlock(true)
-	return observeBlock(runHook(winHookAPI, &kbdCallbacks, keyboardHookProcFn, 13, &kbdHookHandle, rctrlFilter.reset))
+	g := NewModifierGuard()
+	if err := g.Ensure(); err != nil {
+		log.Printf("keyboard lock: keyboard hook not installed, physical keys are not blocked: %v", err)
+	}
+	g.SetLocked(true)
+	return observeBlock(func() { g.SetLocked(false) })
 }

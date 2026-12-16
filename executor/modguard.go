@@ -145,21 +145,40 @@ type hotkeyEvent struct {
 	epoch uint64
 }
 
+type dispatcher struct {
+	epoch func() uint64
+	fire  func(id int, epoch uint64)
+}
+
+// PhysEvent is one keyboard event as the single hook pipeline sees it.
+type PhysEvent struct {
+	VK       uint16
+	Down     bool
+	Ours     bool // injected by this app (tagged): never physical
+	Injected bool // flagged injected by the OS (any app); the keyboard lock lets those through
+}
+
+// maxReleaseBatches bounds the corrective batches of one Engage when the user keeps re-pressing a
+// modifier while it is being released.
+const maxReleaseBatches = 3
+
 // ModifierGuard keeps hotkey-started runs from inheriting the trigger's still-held modifiers. It is
-// fed every physical keyboard event (HookEvent from its own hook, LockedPhysicalEvent from the
-// lock_keyboard hook that may hide events from it) and keeps a ledger of which sided modifiers are
-// PHYSICALLY down. Events the app injected itself (tagged, "ours") never touch it; everything else,
-// other apps' injected input included, counts as physical.
+// the ONE low-level keyboard pipeline of the app: Pipeline sees every keyboard event and keeps a
+// ledger of which sided modifiers are PHYSICALLY down. Events the app injected itself (tagged,
+// "ours") never touch it; everything else, other apps' injected input included, counts as physical.
 //
 // Engage, at the start of a hotkey run, injects one tagged key-up per trigger modifier that is
-// physically down and makes the hook suppress that key's physical events (auto-repeat downs and the
-// eventual release) until the release is seen, even if the run is long over. The OS therefore sees
-// the modifier released for the whole run, and a script that itself holds Ctrl is not broken when the
-// user lets go of the trigger Ctrl.
+// physically down and makes the pipeline suppress that key's physical events (auto-repeat downs and
+// the eventual release) until the release is seen, even if the run is long over. The OS therefore
+// sees the modifier released for the whole run, and a script that itself holds Ctrl is not broken when
+// the user lets go of the trigger Ctrl.
 //
-// While a modifier is suppressed the OS cannot match RegisterHotKey combos that need it, so the hook
-// matches each physical non-modifier press against the registered bindings itself (full physical
-// modifier set), swallows it and dispatches it once through the same path WM_HOTKEY uses.
+// While a modifier is suppressed the OS cannot match RegisterHotKey combos that need it, so the
+// pipeline matches each physical non-modifier press against the registered bindings itself (full
+// physical modifier set), swallows it and dispatches it once through the same path WM_HOTKEY uses.
+//
+// lock_keyboard is a flag on this pipeline (SetLocked), not a second hook, so its blocking, the
+// emergency RCtrl toggle and the suppressions can never disagree about ordering.
 type ModifierGuard struct {
 	p         GuardPlatform
 	installMu sync.Mutex
@@ -172,12 +191,21 @@ type ModifierGuard struct {
 	keySwal   [256]bool // physical non-modifier presses the guard swallowed, until their up
 	kdown     [256]bool // non-modifier keys physically down (a down while set is an auto-repeat)
 	bindings  atomic.Pointer[[]HotkeyBinding]
-	events    chan hotkeyEvent
-	epoch     func() uint64
+
+	locked atomic.Bool
+	rctrl  repeatFilter
+
+	disp     atomic.Pointer[dispatcher]
+	qmu      sync.Mutex
+	queue    []hotkeyEvent
+	notify   chan struct{}
+	consumer sync.Once
 }
 
 // NewModifierGuardWith builds a guard on a platform seam (tests use fakes).
-func NewModifierGuardWith(p GuardPlatform) *ModifierGuard { return &ModifierGuard{p: p} }
+func NewModifierGuardWith(p GuardPlatform) *ModifierGuard {
+	return &ModifierGuard{p: p, notify: make(chan struct{}, 1)}
+}
 
 // SetBindings publishes the current RegisterHotKey bindings (a copy is kept; call it on every change).
 func (g *ModifierGuard) SetBindings(b []HotkeyBinding) {
@@ -185,22 +213,35 @@ func (g *ModifierGuard) SetBindings(b []HotkeyBinding) {
 	g.bindings.Store(&cp)
 }
 
-// SetDispatch routes hook-matched presses to fire (the Manager's WM_HOTKEY path). The hook never
-// blocks on it: events go through a small buffer to one goroutine, stamped with epoch() at detection.
+// SetDispatch routes pipeline-matched presses to fire (the Manager's WM_HOTKEY path), stamped with
+// epoch() at detection (epoch must not take locks: it runs inside the hook). It can be called again to
+// replace the target; presses are queued without a bound and delivered in order by one goroutine.
 func (g *ModifierGuard) SetDispatch(epoch func() uint64, fire func(id int, epoch uint64)) {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	if g.events != nil {
-		return
+	g.disp.Store(&dispatcher{epoch: epoch, fire: fire})
+	g.consumer.Do(func() {
+		go func() {
+			for range g.notify {
+				g.qmu.Lock()
+				batch := g.queue
+				g.queue = nil
+				g.qmu.Unlock()
+				for _, e := range batch {
+					if d := g.disp.Load(); d != nil {
+						d.fire(e.id, e.epoch)
+					}
+				}
+			}
+		}()
+	})
+}
+
+// SetLocked turns the keyboard lock on or off: while on, physical events are blocked after they have
+// updated the ledger (and RCtrl has been offered to the emergency toggle).
+func (g *ModifierGuard) SetLocked(on bool) {
+	if on {
+		g.rctrl.reset()
 	}
-	g.epoch = epoch
-	ch := make(chan hotkeyEvent, 16)
-	g.events = ch
-	go func() {
-		for e := range ch {
-			fire(e.id, e.epoch)
-		}
-	}()
+	g.locked.Store(on)
 }
 
 // Seed sets the ledger from the OS state right after the hook went live.
@@ -246,7 +287,8 @@ func unavailable(detail string) *RunError {
 	return &RunError{Code: ErrCodeGuardUnavailable, Detail: detail, Message: "modifier guard unavailable: " + detail}
 }
 
-// verify proves the hook is alive; on a miss it reinstalls once and checks again, else fails closed.
+// verify proves the hook is alive. On a miss the ledger is unknown: everything is invalidated, the hook
+// is reinstalled once for the NEXT run, and THIS run fails closed whether or not the reinstall worked.
 func (g *ModifierGuard) verify() error {
 	if g.p.Probe == nil {
 		return nil
@@ -258,42 +300,57 @@ func (g *ModifierGuard) verify() error {
 	g.installMu.Lock()
 	defer g.installMu.Unlock()
 	g.Invalidate()
+	detail := "hook lost: " + err.Error()
 	if g.p.Reinstall == nil {
-		return unavailable("hook lost: " + err.Error())
+		return unavailable(detail)
 	}
 	if rerr := g.p.Reinstall(); rerr != nil {
-		return unavailable("hook lost (" + err.Error() + "), reinstall failed: " + rerr.Error())
+		detail += "; reinstall failed: " + rerr.Error()
 	}
-	if perr := g.p.Probe(); perr != nil {
-		return unavailable("hook lost (" + err.Error() + "), still silent after reinstall: " + perr.Error())
-	}
-	return nil
+	return unavailable(detail)
 }
 
-// HookEvent is called by the guard's own hook for every keyboard event. It reports whether the event
-// must be swallowed. Tagged (ours) events and anything unrelated to a suppression are never swallowed.
+// HookEvent is the pipeline without the keyboard lock, for a non-tagged event (ours reports tagged ones).
 func (g *ModifierGuard) HookEvent(vk uint16, down, ours bool) bool {
-	if ours {
+	return g.Pipeline(PhysEvent{VK: vk, Down: down, Ours: ours, Injected: true}, nil)
+}
+
+// Pipeline is the single keyboard hook body. Order is fixed: (1) our own tagged events pass untouched;
+// (2) the physical ledger is updated; (3) under the keyboard lock a physical RCtrl is offered to
+// emergency (once per press) and the event is blocked, with no hotkey dispatch; (4) otherwise the
+// suppression / swallow / same-hold combo match decides. It reports whether to swallow the event.
+func (g *ModifierGuard) Pipeline(ev PhysEvent, emergency func()) bool {
+	if ev.Ours {
 		return false
 	}
-	swallow, id, fire := g.event(vk, down, true)
+	if !ev.Injected && g.locked.Load() {
+		g.event(ev.VK, ev.Down, false)
+		if ev.VK == 0xA3 && g.rctrl.onKey(ev.Down) && emergency != nil {
+			emergency()
+		}
+		return true
+	}
+	swallow, id, fire := g.event(ev.VK, ev.Down, true)
 	if fire {
 		g.emit(id)
 	}
 	return swallow
 }
 
-// LockedPhysicalEvent feeds a physical event the lock_keyboard hook is about to block, so the ledger
-// and the suppressions see releases even under a lock. It dispatches and swallows nothing.
-func (g *ModifierGuard) LockedPhysicalEvent(vk uint16, down bool) { g.event(vk, down, false) }
-
 func (g *ModifierGuard) emit(id int) {
-	var epoch uint64
-	if g.epoch != nil {
-		epoch = g.epoch()
+	d := g.disp.Load()
+	if d == nil {
+		return
 	}
+	var epoch uint64
+	if d.epoch != nil {
+		epoch = d.epoch()
+	}
+	g.qmu.Lock()
+	g.queue = append(g.queue, hotkeyEvent{id: id, epoch: epoch})
+	g.qmu.Unlock()
 	select {
-	case g.events <- hotkeyEvent{id: id, epoch: epoch}:
+	case g.notify <- struct{}{}:
 	default:
 	}
 }
@@ -328,7 +385,7 @@ func (g *ModifierGuard) event(vk uint16, down, match bool) (swallow bool, id int
 	if g.keySwal[vk] {
 		return true, 0, false
 	}
-	if !match || g.events == nil {
+	if !match || g.disp.Load() == nil {
 		return false, 0, false
 	}
 	var phys ModMask
@@ -366,8 +423,10 @@ func (g *ModifierGuard) PhysicalDown(vk uint16) (down, ok bool) {
 
 // Engage releases the physically held modifiers of mask before the run injects anything. The decision
 // (which keys are held, and so suppressed) is taken under the ledger's mutex; SendInput runs after it
-// is released. It returns nil when nothing was held or the release went through, a *RunError
-// otherwise (the run must not inject then).
+// is released. Re-presses seen while a batch is in flight are released again, for at most
+// maxReleaseBatches batches in total; a modifier that is still being re-pressed after that fails the
+// run. It returns nil when nothing was held or the release went through, a *RunError otherwise (the run
+// must not inject then).
 func (g *ModifierGuard) Engage(mask ModMask) error {
 	if mask == 0 {
 		return nil
@@ -381,62 +440,61 @@ func (g *ModifierGuard) Engage(mask ModMask) error {
 	if err := g.verify(); err != nil {
 		return err
 	}
-	var vks []uint16
-	var slots []int
+	var pending []int
 	g.mu.Lock()
 	g.sending = true
 	g.repressed = [len(guardKeys)]bool{}
 	for i := range guardKeys {
 		if mask&guardKeys[i].mask != 0 && g.down[i] && !g.swallow[i] {
 			g.swallow[i] = true
-			vks, slots = append(vks, guardKeys[i].vk), append(slots, i)
+			pending = append(pending, i)
 		}
 	}
 	g.mu.Unlock()
-	if len(vks) == 0 {
+	defer func() {
 		g.mu.Lock()
 		g.sending = false
 		g.mu.Unlock()
-		return nil
-	}
-	if err := g.release(vks, slots); err != nil {
-		return err
-	}
-	g.mu.Lock()
-	g.sending = false
-	var again []uint16
-	var againSlots []int
-	for _, i := range slots {
-		if g.repressed[i] && g.down[i] {
-			g.swallow[i] = true
-			again, againSlots = append(again, guardKeys[i].vk), append(againSlots, i)
+	}()
+	var all []int
+	for batchNo := 1; len(pending) > 0; batchNo++ {
+		all = append(all, pending...)
+		vks := make([]uint16, len(pending))
+		for k, i := range pending {
+			vks[k] = guardKeys[i].vk
 		}
-		g.repressed[i] = false
-	}
-	g.mu.Unlock()
-	if len(again) > 0 {
-		// pressed again between the decision and the batch: the OS may have it down after our key-up
-		return g.release(again, againSlots)
+		batch := ReleaseBatch(vks)
+		n, err := g.p.Send(batch)
+		if err != nil || n != len(batch) {
+			detail := "SendInput accepted " + itoa(n) + " of " + itoa(len(batch)) + " events"
+			if err != nil {
+				detail += ": " + err.Error()
+			}
+			return g.releaseFailed(all, detail)
+		}
+		g.mu.Lock()
+		pending = pending[:0:0]
+		for _, i := range all {
+			if g.repressed[i] && g.down[i] {
+				g.swallow[i] = true
+				pending = append(pending, i)
+			}
+			g.repressed[i] = false
+		}
+		g.mu.Unlock()
+		if len(pending) > 0 && batchNo == maxReleaseBatches {
+			return g.releaseFailed(pending, "a modifier kept being pressed again during the release")
+		}
 	}
 	return nil
 }
 
-func (g *ModifierGuard) release(vks []uint16, slots []int) error {
-	batch := ReleaseBatch(vks)
-	n, err := g.p.Send(batch)
-	if err == nil && n == len(batch) {
-		return nil
-	}
+func (g *ModifierGuard) releaseFailed(slots []int, detail string) error {
 	g.mu.Lock()
 	for _, i := range slots {
 		g.swallow[i] = false
 	}
-	g.sending = false
 	g.mu.Unlock()
-	detail := "SendInput accepted " + itoa(n) + " of " + itoa(len(batch)) + " events"
-	if err != nil {
-		detail += ": " + err.Error()
-	}
 	return &RunError{Code: ErrCodeGuardRelease, Detail: detail, Message: "could not release the trigger modifiers: " + detail}
 }
 

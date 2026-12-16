@@ -6,10 +6,13 @@ import (
 	"errors"
 	"fmt"
 	"runtime"
+	"sync"
 	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
+
+	"github.com/yanmad27/supcua-v2/latency"
 )
 
 var (
@@ -36,21 +39,39 @@ const (
 	wmSysKeyUp   = 0x0105
 )
 
-// guardKbdProc is the always-on WH_KEYBOARD_LL callback of the modifier guard. It never blocks: it
-// forwards the event to the guard (a mutex-protected ledger update; the hotkey dispatch it may
-// trigger goes through a buffered channel) and swallows only what the guard decides to.
+// probeMarker tags the liveness probe's event. The hook acknowledges and consumes it, so it never
+// reaches the foreground application.
+const probeMarker uintptr = 0x53555050
+
+// guardEmergency offers a physical RCtrl pressed under the keyboard lock to the emergency toggle.
+func guardEmergency() {
+	if fn := emergencyToggle; fn != nil {
+		latency.Mark(latency.Detect)
+		go fn()
+	}
+}
+
+// guardKbdProc is the single WH_KEYBOARD_LL callback of the app. It takes no controller lock and does
+// not block: the probe is acknowledged on a channel, everything else goes through ModifierGuard.Pipeline
+// (one short mutex; dispatch goes to a queue drained by another goroutine).
 func guardKbdProc(nCode int, wParam, lParam uintptr) uintptr {
 	if nCode >= 0 && (wParam == wmKeyDown || wParam == wmKeyUp || wParam == wmSysKeyDown || wParam == wmSysKeyUp) {
 		kb := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
-		if kb.dwExtraInfo == injectMarker {
-			if kb.vkCode == uint32(vkUnassigned) {
-				select {
-				case guardProbe <- struct{}{}:
-				default:
-				}
+		if kb.dwExtraInfo == probeMarker {
+			select {
+			case guardProbe <- struct{}{}:
+			default:
 			}
-		} else if g := guardTarget.Load(); g != nil {
-			if g.HookEvent(uint16(kb.vkCode), wParam == wmKeyDown || wParam == wmSysKeyDown, false) {
+			return 1
+		}
+		if g := guardTarget.Load(); g != nil {
+			ev := PhysEvent{
+				VK:       uint16(kb.vkCode),
+				Down:     wParam == wmKeyDown || wParam == wmSysKeyDown,
+				Ours:     kb.dwExtraInfo == injectMarker,
+				Injected: kb.flags&llkhfInjected != 0,
+			}
+			if g.Pipeline(ev, guardEmergency) {
 				return 1
 			}
 		}
@@ -115,14 +136,15 @@ func stopGuardHook() {
 	}
 }
 
-// probeHook sends a tagged key-up of the unassigned key and requires the hook to observe it, which
-// proves the hook is still installed and being called (Windows removes a hook that times out).
+// probeHook sends a tagged probe key-up and requires the hook to observe it, which proves the hook is
+// still installed and being called (Windows removes a hook that times out).
 func probeHook() error {
 	select {
 	case <-guardProbe:
 	default:
 	}
-	if n, err := sendBatch([]KeyEvent{{VK: vkUnassigned, Up: true}}); n != 1 {
+	in := keyboardINPUT{typ: inputTypeKeyboard, wVk: vkUnassigned, dwFlags: keyEventFlagKeyUp, extraInfo: uint64(probeMarker)}
+	if n, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in)); n != 1 {
 		return fmt.Errorf("probe SendInput: %v", err)
 	}
 	t := time.NewTimer(probeDeadline)
@@ -156,22 +178,28 @@ func sendBatch(batch []KeyEvent) (int, error) {
 	return int(n), nil
 }
 
-// NewModifierGuard is the production guard: tagged SendInput and the process-wide low-level hook.
+var (
+	processGuard     *ModifierGuard
+	processGuardOnce sync.Once
+)
+
+// NewModifierGuard returns the process-wide guard: tagged SendInput and the one low-level keyboard hook.
 func NewModifierGuard() *ModifierGuard {
-	var g *ModifierGuard
-	install := func() error {
-		if err := startGuardHook(); err != nil {
-			return err
+	processGuardOnce.Do(func() {
+		install := func() error {
+			if err := startGuardHook(); err != nil {
+				return err
+			}
+			guardTarget.Store(processGuard)
+			processGuard.Seed(osKeyDown)
+			return nil
 		}
-		guardTarget.Store(g)
-		g.Seed(osKeyDown)
-		return nil
-	}
-	g = NewModifierGuardWith(GuardPlatform{
-		Install:   install,
-		Reinstall: func() error { stopGuardHook(); return install() },
-		Probe:     probeHook,
-		Send:      sendBatch,
+		processGuard = NewModifierGuardWith(GuardPlatform{
+			Install:   install,
+			Reinstall: func() error { stopGuardHook(); return install() },
+			Probe:     probeHook,
+			Send:      sendBatch,
+		})
 	})
-	return g
+	return processGuard
 }

@@ -6,6 +6,7 @@ import (
 	"log"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unicode"
 
@@ -28,8 +29,9 @@ type Controller struct {
 	persistManualOff    func(bool) error
 	manualOff           bool // the user turned global active off; auto-active may not turn it back on until the user does
 	editDialogOpen      bool
-	hotkeyRecording     int    // active Settings hotkey recordings; > 0 blocks every hotkey action
-	hotkeyEpoch         uint64 // bumped by every SetHotkeyRecording(true)
+	hotkeyRecording     int           // active Settings hotkey recordings; > 0 blocks every hotkey action
+	hotkeyEpoch         uint64        // bumped by every SetHotkeyRecording(true)
+	hotkeyEpochAtomic   atomic.Uint64 // mirror of hotkeyEpoch for the keyboard hook: read without any lock
 	hotkeyActionMu      sync.Mutex
 	runningScriptID     string
 	runningScriptName   string
@@ -301,6 +303,7 @@ func (appController *Controller) SetHotkeyRecording(on bool) {
 	if on {
 		appController.hotkeyRecording++
 		appController.hotkeyEpoch++
+		appController.hotkeyEpochAtomic.Store(appController.hotkeyEpoch)
 	} else if appController.hotkeyRecording > 0 {
 		appController.hotkeyRecording--
 	}
@@ -317,9 +320,7 @@ func (appController *Controller) SetHotkeyRecording(on bool) {
 // carrying a stamp runs only if no recording is active and none started since the stamp, so input
 // detected before or during a recording can never run after it ended.
 func (appController *Controller) HotkeyEpoch() uint64 {
-	appController.stateMutex.RLock()
-	defer appController.stateMutex.RUnlock()
-	return appController.hotkeyEpoch
+	return appController.hotkeyEpochAtomic.Load()
 }
 
 // hotkeyAllowedLocked must be called with stateMutex held.

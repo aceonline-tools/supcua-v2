@@ -326,35 +326,6 @@ func TestSameHoldNoMatchOrNoSuppressionPassesThrough(t *testing.T) {
 	noFire(t, r, ch)
 }
 
-func TestLockedPhysicalReleaseClearsSuppression(t *testing.T) {
-	r := newRig(t)
-	r.key(vkLCtrl, keyDown)
-	_ = r.g.Engage(ModCtrl)
-	r.g.LockedPhysicalEvent(vkLCtrl, keyUpFlag) // lock_keyboard hid this from the guard's hook
-	if r.key(vkLCtrl, keyDown) {
-		t.Fatal("a fresh press after the locked release must pass")
-	}
-	if d, _ := r.g.PhysicalDown(vkLCtrl); !d {
-		t.Fatal("ledger follows the fresh press")
-	}
-}
-
-func TestLockedPhysicalUpClearsSwallowedKeyAndDispatchesNothing(t *testing.T) {
-	r := newRig(t)
-	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
-	r.key(vkLCtrl, keyDown)
-	_ = r.g.Engage(ModCtrl)
-	r.key(vkF8, keyDown)
-	gotFire(t, ch)
-	r.g.LockedPhysicalEvent(vkF8, keyUpFlag)
-	r.g.LockedPhysicalEvent(vkF8, keyDown) // under a lock: no dispatch
-	noFire(t, r, ch)
-	r.g.LockedPhysicalEvent(vkF8, keyUpFlag)
-	if r.key(vkF8, keyUpFlag) {
-		t.Fatal("swallow flag cleared by the locked up")
-	}
-}
-
 func TestEngageReleaseBetweenDecisionAndBatch(t *testing.T) {
 	r := newRig(t)
 	r.key(vkLCtrl, keyDown)
@@ -392,25 +363,6 @@ func TestEngageRepressBetweenDecisionAndBatchIsStillReleasedAndSuppressed(t *tes
 	}
 	if !r.key(vkLCtrl, keyDown) || !r.key(vkLCtrl, keyUpFlag) {
 		t.Fatal("re-pressed key must be suppressed until its release")
-	}
-}
-
-func TestEngageProbeMissReinstallsOnceThenSucceeds(t *testing.T) {
-	r := newRig(t)
-	probes, installs := 0, 0
-	r.g.p.Probe = func() error {
-		probes++
-		if probes == 1 {
-			return errors.New("silent")
-		}
-		return nil
-	}
-	r.g.p.Reinstall = func() error { installs++; r.g.Seed(func(vk uint16) bool { return vk == vkLCtrl }); return nil }
-	if err := r.g.Engage(ModCtrl); err != nil || installs != 1 || probes != 2 {
-		t.Fatalf("err=%v installs=%d probes=%d", err, installs, probes)
-	}
-	if len(r.sent) != 1 || r.sent[0][0] != up(vkLCtrl) {
-		t.Fatalf("after reinstall the reseeded Ctrl is released: %v", r.sent)
 	}
 }
 
@@ -473,4 +425,166 @@ func TestAutoRepeatOfTheTriggerKeyAfterTheStartIsSwallowedWithoutDispatch(t *tes
 		t.Fatal("a new physical press is a new trigger")
 	}
 	gotFire(t, ch)
+}
+
+func phys1(vk uint16, down bool) PhysEvent { return PhysEvent{VK: vk, Down: down} }
+
+func TestLockedPhysicalReleaseClearsSuppression(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.g.SetLocked(true)
+	if !r.g.Pipeline(phys1(vkLCtrl, keyUpFlag), nil) {
+		t.Fatal("physical events are blocked under the lock")
+	}
+	r.g.SetLocked(false)
+	if r.key(vkLCtrl, keyDown) {
+		t.Fatal("a fresh press after the release seen under the lock must pass")
+	}
+	if d, _ := r.g.PhysicalDown(vkLCtrl); !d {
+		t.Fatal("ledger follows the fresh press")
+	}
+}
+
+func TestLockBlocksMatchedComboWithoutDispatchAndKeepsEmergencyToggle(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.g.SetLocked(true)
+	emerg := 0
+	fn := func() { emerg++ }
+	if !r.g.Pipeline(phys1(vkF8, keyDown), fn) {
+		t.Fatal("blocked under the lock")
+	}
+	noFire(t, r, ch)
+	for _, e := range []PhysEvent{phys1(vkRCtrl, keyDown), phys1(vkRCtrl, keyDown), phys1(vkRCtrl, keyUpFlag), phys1(vkRCtrl, keyDown)} {
+		if !r.g.Pipeline(e, fn) {
+			t.Fatal("RCtrl is blocked too")
+		}
+	}
+	if emerg != 2 {
+		t.Fatalf("emergency toggle once per RCtrl press, got %d", emerg)
+	}
+	if r.g.Pipeline(PhysEvent{VK: vkA, Down: true, Injected: true}, fn) {
+		t.Fatal("injected input passes the lock")
+	}
+	if r.g.Pipeline(PhysEvent{VK: vkLCtrl, Down: true, Ours: true}, fn) {
+		t.Fatal("our tagged events pass the lock and never reach the ledger")
+	}
+	r.g.SetLocked(false)
+	if r.g.Pipeline(phys1(vkA, keyDown), fn) || emerg != 2 {
+		t.Fatal("unlocked: pass through, no emergency")
+	}
+}
+
+func TestLockedPhysicalUpClearsSwallowedKey(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.key(vkF8, keyDown)
+	gotFire(t, ch)
+	r.g.SetLocked(true)
+	r.g.Pipeline(phys1(vkF8, keyUpFlag), nil)
+	r.g.SetLocked(false)
+	if r.key(vkF8, keyUpFlag) {
+		t.Fatal("swallow flag cleared by the up seen under the lock")
+	}
+}
+
+func TestEngageProbeMissFailsThisRunClosedAndNextEngageWorks(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	probes, installs := 0, 0
+	r.g.p.Probe = func() error {
+		probes++
+		if probes == 1 {
+			return errors.New("silent")
+		}
+		return nil
+	}
+	r.g.p.Reinstall = func() error { installs++; r.g.Seed(func(uint16) bool { return false }); return nil }
+	var re *RunError
+	if err := r.g.Engage(ModCtrl); !errors.As(err, &re) || re.Code != ErrCodeGuardUnavailable || installs != 1 || len(r.sent) != 0 {
+		t.Fatalf("err=%v installs=%d sent=%v: this run must fail closed even though the reinstall worked", err, installs, r.sent)
+	}
+	if err := r.g.Engage(ModCtrl); err != nil || len(r.sent) != 0 {
+		t.Fatalf("next run works on the fresh ledger (nothing held): err=%v sent=%v", err, r.sent)
+	}
+}
+
+func TestReleaseAndRepressDuringTheSecondBatchIsStillHandled(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.g.p.Send = func(b []KeyEvent) (int, error) {
+		r.sent = append(r.sent, b)
+		if len(r.sent) <= 2 {
+			r.key(vkLCtrl, keyUpFlag)
+			r.key(vkLCtrl, keyDown)
+		}
+		return len(b), nil
+	}
+	if err := r.g.Engage(ModCtrl); err != nil || len(r.sent) != 3 {
+		t.Fatalf("err=%v batches=%d, want 3 (repress during batch 1 and 2)", err, len(r.sent))
+	}
+	if !r.key(vkLCtrl, keyDown) || !r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("must end suppressed")
+	}
+}
+
+func TestRepressThatNeverStabilisesFailsClosed(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.g.p.Send = func(b []KeyEvent) (int, error) {
+		r.sent = append(r.sent, b)
+		r.key(vkLCtrl, keyUpFlag)
+		r.key(vkLCtrl, keyDown)
+		return len(b), nil
+	}
+	var re *RunError
+	if err := r.g.Engage(ModCtrl); !errors.As(err, &re) || re.Code != ErrCodeGuardRelease || len(r.sent) != maxReleaseBatches {
+		t.Fatalf("err=%v batches=%d", err, len(r.sent))
+	}
+	if r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("a failed engage must not leave the key suppressed")
+	}
+}
+
+func TestStalledConsumerLosesNoPresses(t *testing.T) {
+	r := newRig(t)
+	gate := make(chan struct{})
+	got := make(chan int, 200)
+	first := true
+	r.g.SetDispatch(func() uint64 { return 1 }, func(id int, _ uint64) {
+		if first {
+			first = false
+			<-gate // consumer stalled on the first delivery
+		}
+		got <- id
+	})
+	r.g.SetBindings([]HotkeyBinding{{ID: 1, Mods: ModCtrl, VK: vkF8}, {ID: 2, Mods: ModCtrl, VK: vkF6}})
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	want := make([]int, 0, 100)
+	for n := 0; n < 100; n++ {
+		vk, id := uint16(vkF8), 1
+		if n%2 == 1 {
+			vk, id = vkF6, 2
+		}
+		want = append(want, id)
+		r.key(vk, keyDown)
+		r.key(vk, keyUpFlag)
+	}
+	close(gate)
+	for n, id := range want {
+		select {
+		case g := <-got:
+			if g != id {
+				t.Fatalf("press %d delivered as %d, want %d (order)", n, g, id)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatalf("press %d never delivered", n)
+		}
+	}
 }

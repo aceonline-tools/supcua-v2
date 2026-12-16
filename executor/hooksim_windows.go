@@ -2,15 +2,10 @@
 
 package executor
 
-import "unsafe"
-
-// SimulatePhysicalRCtrl runs the keyboard-lock hook procedure for a physical (non-injected) RCtrl
-// event, which SendInput cannot produce (it is always flagged injected). Self-test only.
+// SimulatePhysicalRCtrl runs the keyboard pipeline for a physical (non-injected) RCtrl event, which
+// SendInput cannot produce (it is always flagged injected). Self-test only.
 func SimulatePhysicalRCtrl(down bool) {
-	wm := uintptr(0x0101)
-	if down {
-		wm = 0x0100
+	if g := guardTarget.Load(); g != nil {
+		g.Pipeline(PhysEvent{VK: 0xA3, Down: down}, guardEmergency)
 	}
-	kbs := kbdllhookstructExec{vkCode: 0xA3}
-	keyboardHookProc(0, wm, uintptr(unsafe.Pointer(&kbs)))
 }
