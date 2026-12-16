@@ -55,6 +55,14 @@ func newRig(t *testing.T, rcv *receiver, scripts ...model.Script) *rig {
 	if err := guard.Ensure(); err != nil {
 		t.Fatalf("modifier guard hook: %v", err)
 	}
+	guard.SetDispatch(c.HotkeyEpoch, m.Dispatch)
+	m.SetBindingObserver(func(list []hotkey.Binding) {
+		b := make([]executor.HotkeyBinding, len(list))
+		for i, x := range list {
+			b[i] = executor.HotkeyBinding{ID: x.ID, Mods: executor.FlagsToModMask(x.Flags), VK: uint16(x.VK)}
+		}
+		guard.SetBindings(b)
+	})
 	c.SetModifierGuard(guard)
 	m.SetPhysicalKeyState(func(vk uint32) (bool, bool) { return guard.PhysicalDown(uint16(vk)) })
 	go m.ListenForHotkeys()
@@ -94,6 +102,21 @@ func (g *rig) register(s model.Script) {
 		}); err != nil {
 			g.t.Fatalf("Register stop %+v: %v", *s.StopHotkey, err)
 		}
+	}
+}
+
+// registerToggle mirrors the router's toggle mapping: the same hotkey starts a stopped script and stops a running one.
+func (g *rig) registerToggle(s model.Script, hk model.Hotkey) {
+	g.t.Helper()
+	if _, err := g.m.Register(hk, func(_ int, epoch uint64) {
+		g.fired.Add(1)
+		if g.c.GetRunningScriptID() == s.ID {
+			g.c.StopRunningScriptFromHotkey(epoch)
+			return
+		}
+		g.c.StartScriptFromHotkey(s, epoch)
+	}); err != nil {
+		g.t.Fatalf("Register toggle %+v: %v", hk, err)
 	}
 }
 
@@ -165,33 +188,94 @@ func TestComboFiresWhileReceiverHasFocus(t *testing.T) {
 	assertNoModifierStuck(t)
 }
 
+// stages drives one physical press at the key-DOWN level: only the down is sent first and the script
+// output is required while the key is still down; then repeated downs (auto-repeat) must add no
+// callback and no output; then the up must add none either.
+func stages(t *testing.T, g *rig, rcv *receiver, key uint16) {
+	t.Helper()
+	sendKeys(dn(key))
+	eventually(t, "one callback while the key is still down", 3*time.Second, func() bool { return g.fired.Load() == 1 })
+	eventually(t, "'a' typed while the key is still down", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
+	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
+	sendKeys(dn(key), dn(key), dn(key))
+	always(t, "auto-repeat adds no callback or output", 400*time.Millisecond, func() bool { return g.fired.Load() == 1 && len(rcv.chars()) == 1 })
+	sendKeys(up(key))
+	always(t, "the release adds no callback or output", 400*time.Millisecond, func() bool { return g.fired.Load() == 1 && len(rcv.chars()) == 1 })
+	assertCleanA(t, rcv)
+}
+
 // (b) Triggered with Ctrl+Shift still physically held (untagged SendInput stands in for the user):
-// the script starts at once, before any release, and the receiver gets a plain 'a', not Ctrl+Shift+A.
-// The later physical release is swallowed and leaves no modifier stuck.
+// the script starts on the F9 key-down, before any release, and the receiver gets a plain 'a', not
+// Ctrl+Shift+A. The later physical release is swallowed and leaves no modifier stuck.
 func TestHeldModifiersDoNotLeakIntoScriptInput(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
 	releaseModifiersOnExit(t)
 	g := newRig(t, rcv, typeA("held", ctrlShiftF9, nil))
-	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
-	eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
-	eventually(t, "'a' delivered while Ctrl+Shift are still physically held", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
-	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
-	assertCleanA(t, rcv)
+	sendKeys(dn(vkLCtrl), dn(vkLShift))
+	stages(t, g, rcv, vkF9)
 	sendKeys(up(vkLShift), up(vkLCtrl))
 	always(t, "the physical release adds no input", 400*time.Millisecond, func() bool { return len(rcv.chars()) == 1 })
 	assertNoModifierStuck(t)
 }
 
-// (b2) Holding a key is one trigger: auto-repeat downs of a single-key hotkey do not re-fire.
-func TestHeldKeyFiresOnce(t *testing.T) {
+// (b2) A single-key hotkey starts on key-down and holding it is one trigger.
+func TestSingleKeyStartsOnKeyDownAndHoldFiresOnce(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
 	g := newRig(t, rcv, typeA("repeat", plainF10, nil))
-	sendKeys(dn(vkF10), dn(vkF10), dn(vkF10), dn(vkF10), dn(vkF10), up(vkF10))
-	eventually(t, "hotkey callback", 3*time.Second, func() bool { return g.fired.Load() >= 1 })
-	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
-	always(t, "no second trigger", 500*time.Millisecond, func() bool { return g.fired.Load() == 1 && len(rcv.chars()) == 1 })
+	stages(t, g, rcv, vkF10)
+}
+
+func typeLong(id string, start model.Hotkey, stop *model.Hotkey) model.Script {
+	s := typeA(id, start, stop)
+	s.Actions = append(s.Actions, model.Action{Type: model.ActionDelay, DelayMs: 60000})
+	return s
+}
+
+// (b3) Same-hold toggle: hold Ctrl, Ctrl+F5 starts, F5 again (Ctrl never released) stops, and no plain
+// F5 reaches the receiver.
+func TestSameHoldToggleStopsWithoutLeakingPlainKey(t *testing.T) {
+	requireIntegration(t)
+	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
+	ctrlF5 := model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f5"}
+	s := typeLong("toggle", ctrlF5, nil)
+	g := newRig(t, rcv)
+	g.scripts = []model.Script{s}
+	g.registerToggle(s, ctrlF5)
+	sendKeys(dn(vkLCtrl), dn(vkF5))
+	eventually(t, "started on the key-down", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "toggle" })
+	eventually(t, "'a' typed", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
+	sendKeys(up(vkF5), dn(vkF5))
+	eventually(t, "second press with Ctrl still held stops it", 3*time.Second, func() bool { return idle(g) })
+	sendKeys(up(vkF5), dn(vkF5))
+	eventually(t, "third press (Ctrl still held) starts again", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "toggle" })
+	if n := len(rcv.keyDowns(vkF5)); n != 0 {
+		t.Fatalf("%d plain F5 key-downs reached the receiver", n)
+	}
+	sendKeys(up(vkF5), up(vkLCtrl))
+	always(t, "release adds no F5", 300*time.Millisecond, func() bool { return len(rcv.keyDowns(vkF5)) == 0 })
+	assertNoModifierStuck(t)
+}
+
+// (b4) A separate Ctrl-combo stop hotkey works while the start combo's Ctrl is still held.
+func TestSameHoldCtrlComboStopHotkey(t *testing.T) {
+	requireIntegration(t)
+	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
+	start := model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f9"}
+	stop := model.Hotkey{Modifiers: []string{"ctrl"}, Key: "f11"}
+	g := newRig(t, rcv, typeLong("sep", start, &stop))
+	sendKeys(dn(vkLCtrl), dn(vkF9), up(vkF9))
+	eventually(t, "started", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "sep" })
+	sendKeys(dn(vkF11), up(vkF11))
+	eventually(t, "Ctrl+F11 stop delivered with Ctrl still held", 3*time.Second, func() bool { return g.stopped.Load() == 1 && idle(g) })
+	if n := len(rcv.keyDowns(vkF11)); n != 0 {
+		t.Fatalf("%d plain F11 key-downs reached the receiver", n)
+	}
+	sendKeys(up(vkLCtrl))
+	assertNoModifierStuck(t)
 }
 
 // (c) A legacy single-key hotkey still fires, and its script runs at once (no modifier wait).

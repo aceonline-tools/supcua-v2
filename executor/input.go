@@ -390,6 +390,11 @@ func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
 		)
 		kbs := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
 		if kbs.flags&llkhfInjected == 0 {
+			// This hook sits in front of the modifier guard's and hides physical events from it, so the
+			// guard's ledger and suppressions are fed here first (release clears suppression under a lock).
+			if g := guardTarget.Load(); g != nil {
+				g.LockedPhysicalEvent(uint16(kbs.vkCode), wParam == wmKeydown || wParam == wmSyskeydown)
+			}
 			// Physical key from user — fire emergency toggle once per rctrl press, block everything else
 			if kbs.vkCode == vkRCtrl {
 				isDown := wParam == wmKeydown || wParam == wmSyskeydown

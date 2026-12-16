@@ -32,6 +32,16 @@ func (hotkeyManager *Manager) ListenForHotkeys() {}
 
 func (hotkeyManager *Manager) SetSuspended(bool) {}
 
+type Binding struct {
+	ID    int
+	Flags uint32
+	VK    uint32
+}
+
+func (hotkeyManager *Manager) SetBindingObserver(func([]Binding)) {}
+
+func (hotkeyManager *Manager) Dispatch(int, uint64) {}
+
 func (hotkeyManager *Manager) SetPhysicalKeyState(PhysicalKeyState) {}
 
 func (hotkeyManager *Manager) SetEpochSource(func() uint64) {}

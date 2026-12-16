@@ -4,6 +4,7 @@ import (
 	"errors"
 	"reflect"
 	"testing"
+	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
 )
@@ -12,7 +13,7 @@ const (
 	vkLCtrl, vkRCtrl   = 0xA2, 0xA3
 	vkLShift           = 0xA0
 	vkLAlt, vkLWin     = 0xA4, 0x5B
-	vkF8, vkA          = 0x77, 0x41
+	vkF8, vkA, vkF6    = 0x77, 0x41, 0x75
 	phys, ours         = false, true
 	keyDown, keyUpFlag = true, false
 )
@@ -206,21 +207,6 @@ func TestInstallFailureIsARunErrorAndInjectsNothing(t *testing.T) {
 	}
 }
 
-func TestStillDownConfirmationSkipsStaleLedgerKeys(t *testing.T) {
-	r := &rig{}
-	r.g = NewModifierGuardWith(GuardPlatform{
-		Install:   func() error { r.g.Seed(func(uint16) bool { return false }); return nil },
-		Send:      func(b []KeyEvent) (int, error) { r.sent = append(r.sent, b); return len(b), nil },
-		StillDown: func(uint16) bool { return false },
-	})
-	_ = r.g.Ensure()
-	r.key(vkLCtrl, keyDown) // ledger says down, OS says up (a lock hook ate the release)
-	_ = r.g.Engage(ModCtrl)
-	if len(r.sent) != 0 || r.key(vkLCtrl, keyDown) {
-		t.Fatal("stale key must neither be released nor swallowed")
-	}
-}
-
 func TestSeedReflectsKeysHeldBeforeTheHook(t *testing.T) {
 	r := &rig{}
 	r.g = NewModifierGuardWith(GuardPlatform{
@@ -247,4 +233,244 @@ func TestTriggerMask(t *testing.T) {
 	if ScriptTriggerMask(s) != ModAlt {
 		t.Fatal("separate mode uses the start hotkey")
 	}
+}
+
+type fired struct {
+	id    int
+	epoch uint64
+}
+
+func withDispatch(r *rig, binds ...HotkeyBinding) chan fired {
+	ch := make(chan fired, 16)
+	r.g.SetDispatch(func() uint64 { return 7 }, func(id int, e uint64) { ch <- fired{id, e} })
+	r.g.SetBindings(binds)
+	return ch
+}
+
+func gotFire(t *testing.T, ch chan fired) fired {
+	t.Helper()
+	select {
+	case f := <-ch:
+		return f
+	case <-time.After(2 * time.Second):
+		t.Fatal("expected a dispatch")
+	}
+	return fired{}
+}
+
+func noFire(t *testing.T, r *rig, ch chan fired) {
+	t.Helper()
+	select {
+	case f := <-ch:
+		t.Fatalf("unexpected dispatch %+v", f)
+	default:
+	}
+}
+
+func TestSameHoldPressMatchesRegisteredComboOncePerPhysicalPress(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	if !r.key(vkF8, keyDown) {
+		t.Fatal("matched press must be swallowed so the game does not see a plain F8")
+	}
+	if f := gotFire(t, ch); f.id != 5 || f.epoch != 7 {
+		t.Fatalf("dispatch %+v", f)
+	}
+	if !r.key(vkF8, keyDown) || !r.key(vkF8, keyDown) {
+		t.Fatal("auto-repeats swallowed")
+	}
+	if !r.key(vkF8, keyUpFlag) {
+		t.Fatal("up swallowed")
+	}
+	noFire(t, r, ch)
+	if !r.key(vkF8, keyDown) {
+		t.Fatal("second physical press swallowed")
+	}
+	gotFire(t, ch)
+	r.key(vkF8, keyUpFlag)
+	if r.key(vkF8, keyUpFlag) {
+		t.Fatal("stray up passes")
+	}
+}
+
+func TestSameHoldMatchUsesFullPhysicalSet(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r,
+		HotkeyBinding{ID: 1, Mods: ModShift, VK: vkF6},
+		HotkeyBinding{ID: 2, Mods: ModCtrl | ModShift, VK: vkF6})
+	r.key(vkLCtrl, keyDown)
+	r.key(vkLShift, keyDown) // real, not part of the trigger: not suppressed
+	_ = r.g.Engage(ModCtrl)
+	if !r.key(vkF6, keyDown) {
+		t.Fatal("Ctrl+Shift+F6 must match")
+	}
+	if f := gotFire(t, ch); f.id != 2 {
+		t.Fatalf("matched %d, want the Ctrl+Shift binding (never Shift+F6)", f.id)
+	}
+}
+
+func TestSameHoldNoMatchOrNoSuppressionPassesThrough(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	if r.key(vkF8, keyDown) {
+		t.Fatal("nothing suppressed: the OS handles it")
+	}
+	r.key(vkF8, keyUpFlag)
+	_ = r.g.Engage(ModCtrl)
+	if r.key(vkA, keyDown) || r.key(vkF6, keyDown) {
+		t.Fatal("keys without a binding pass through")
+	}
+	noFire(t, r, ch)
+}
+
+func TestLockedPhysicalReleaseClearsSuppression(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.g.LockedPhysicalEvent(vkLCtrl, keyUpFlag) // lock_keyboard hid this from the guard's hook
+	if r.key(vkLCtrl, keyDown) {
+		t.Fatal("a fresh press after the locked release must pass")
+	}
+	if d, _ := r.g.PhysicalDown(vkLCtrl); !d {
+		t.Fatal("ledger follows the fresh press")
+	}
+}
+
+func TestLockedPhysicalUpClearsSwallowedKeyAndDispatchesNothing(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	_ = r.g.Engage(ModCtrl)
+	r.key(vkF8, keyDown)
+	gotFire(t, ch)
+	r.g.LockedPhysicalEvent(vkF8, keyUpFlag)
+	r.g.LockedPhysicalEvent(vkF8, keyDown) // under a lock: no dispatch
+	noFire(t, r, ch)
+	r.g.LockedPhysicalEvent(vkF8, keyUpFlag)
+	if r.key(vkF8, keyUpFlag) {
+		t.Fatal("swallow flag cleared by the locked up")
+	}
+}
+
+func TestEngageReleaseBetweenDecisionAndBatch(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.g.p.Send = func(b []KeyEvent) (int, error) {
+		r.sent = append(r.sent, b)
+		if len(r.sent) == 1 {
+			r.key(vkLCtrl, keyUpFlag) // user lets go while SendInput is in flight (lock must not be held)
+		}
+		return len(b), nil
+	}
+	if err := r.g.Engage(ModCtrl); err != nil || len(r.sent) != 1 {
+		t.Fatalf("err=%v sent=%v", err, r.sent)
+	}
+	if r.key(vkLCtrl, keyDown) {
+		t.Fatal("a later fresh press passes")
+	}
+}
+
+func TestEngageRepressBetweenDecisionAndBatchIsStillReleasedAndSuppressed(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	r.g.p.Send = func(b []KeyEvent) (int, error) {
+		r.sent = append(r.sent, b)
+		if len(r.sent) == 1 {
+			r.key(vkLCtrl, keyUpFlag)
+			r.key(vkLCtrl, keyDown) // physical re-press reaches the OS before our key-up lands
+		}
+		return len(b), nil
+	}
+	if err := r.g.Engage(ModCtrl); err != nil {
+		t.Fatal(err)
+	}
+	if want := [][]KeyEvent{{up(vkLCtrl)}, {up(vkLCtrl)}}; !reflect.DeepEqual(r.sent, want) {
+		t.Fatalf("sent %v want a second release for the re-press", r.sent)
+	}
+	if !r.key(vkLCtrl, keyDown) || !r.key(vkLCtrl, keyUpFlag) {
+		t.Fatal("re-pressed key must be suppressed until its release")
+	}
+}
+
+func TestEngageProbeMissReinstallsOnceThenSucceeds(t *testing.T) {
+	r := newRig(t)
+	probes, installs := 0, 0
+	r.g.p.Probe = func() error {
+		probes++
+		if probes == 1 {
+			return errors.New("silent")
+		}
+		return nil
+	}
+	r.g.p.Reinstall = func() error { installs++; r.g.Seed(func(vk uint16) bool { return vk == vkLCtrl }); return nil }
+	if err := r.g.Engage(ModCtrl); err != nil || installs != 1 || probes != 2 {
+		t.Fatalf("err=%v installs=%d probes=%d", err, installs, probes)
+	}
+	if len(r.sent) != 1 || r.sent[0][0] != up(vkLCtrl) {
+		t.Fatalf("after reinstall the reseeded Ctrl is released: %v", r.sent)
+	}
+}
+
+func TestEngageProbeMissFailsClosed(t *testing.T) {
+	for name, reinstall := range map[string]func() error{
+		"reinstall fails": func() error { return errors.New("denied") },
+		"still silent":    func() error { return nil },
+		"no reinstall":    nil,
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := newRig(t)
+			r.key(vkLCtrl, keyDown)
+			r.g.p.Probe = func() error { return errors.New("silent") }
+			r.g.p.Reinstall = reinstall
+			var re *RunError
+			if err := r.g.Engage(ModCtrl); !errors.As(err, &re) || re.Code != ErrCodeGuardUnavailable || len(r.sent) != 0 {
+				t.Fatalf("err=%v sent=%v", err, r.sent)
+			}
+		})
+	}
+}
+
+func TestHookExitInvalidatesAndNextEngageReinstalls(t *testing.T) {
+	r := newRig(t)
+	r.key(vkLCtrl, keyDown)
+	installs := 0
+	r.g.p.Install = func() error { installs++; r.g.Seed(func(vk uint16) bool { return vk == vkRCtrl }); return nil }
+	r.g.Invalidate() // message loop exited
+	if _, ok := r.g.PhysicalDown(vkLCtrl); ok {
+		t.Fatal("not live after the hook exited")
+	}
+	if err := r.g.Engage(ModCtrl); err != nil || installs != 1 {
+		t.Fatalf("err=%v installs=%d", err, installs)
+	}
+	if len(r.sent) != 1 || r.sent[0][0] != up(vkRCtrl) {
+		t.Fatalf("stale ledger must not survive: %v", r.sent)
+	}
+}
+
+func TestFlagsToModMask(t *testing.T) {
+	if FlagsToModMask(0x4000|1|2|4|8) != ModAlt|ModCtrl|ModShift|ModWin || FlagsToModMask(0x4000) != 0 {
+		t.Fatal("flag mapping")
+	}
+}
+
+func TestAutoRepeatOfTheTriggerKeyAfterTheStartIsSwallowedWithoutDispatch(t *testing.T) {
+	r := newRig(t)
+	ch := withDispatch(r, HotkeyBinding{ID: 5, Mods: ModCtrl, VK: vkF8})
+	r.key(vkLCtrl, keyDown)
+	if r.key(vkF8, keyDown) { // first press: the OS delivers WM_HOTKEY itself
+		t.Fatal("first press before any suppression passes to the OS")
+	}
+	_ = r.g.Engage(ModCtrl) // the run starts
+	if !r.key(vkF8, keyDown) || !r.key(vkF8, keyDown) {
+		t.Fatal("auto-repeat of the held trigger key must not reach the game as plain F8")
+	}
+	noFire(t, r, ch)
+	r.key(vkF8, keyUpFlag)
+	if !r.key(vkF8, keyDown) {
+		t.Fatal("a new physical press is a new trigger")
+	}
+	gotFire(t, ch)
 }

@@ -3,10 +3,12 @@
 package executor
 
 import (
+	"errors"
 	"fmt"
 	"runtime"
 	"sync/atomic"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -16,6 +18,14 @@ var (
 	guardKbdCB                = syscall.NewCallback(guardKbdProc)
 	guardTarget               atomic.Pointer[ModifierGuard]
 	guardHookUp               atomic.Bool
+	guardProbe                = make(chan struct{}, 1)
+	procPostThreadMessageW    = user32DLL.NewProc("PostThreadMessageW")
+	procGetCurrentThreadID    = syscall.NewLazyDLL("kernel32.dll").NewProc("GetCurrentThreadId")
+)
+
+const (
+	wmQuit        = 0x0012
+	probeDeadline = 50 * time.Millisecond
 )
 
 const (
@@ -26,13 +36,21 @@ const (
 	wmSysKeyUp   = 0x0105
 )
 
-// guardKbdProc is the always-on WH_KEYBOARD_LL callback of the modifier guard: it only forwards
-// modifier events to the ledger and swallows nothing but the trigger modifiers it was told to.
+// guardKbdProc is the always-on WH_KEYBOARD_LL callback of the modifier guard. It never blocks: it
+// forwards the event to the guard (a mutex-protected ledger update; the hotkey dispatch it may
+// trigger goes through a buffered channel) and swallows only what the guard decides to.
 func guardKbdProc(nCode int, wParam, lParam uintptr) uintptr {
 	if nCode >= 0 && (wParam == wmKeyDown || wParam == wmKeyUp || wParam == wmSysKeyDown || wParam == wmSysKeyUp) {
-		if g := guardTarget.Load(); g != nil {
-			kb := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
-			if g.HookEvent(uint16(kb.vkCode), wParam == wmKeyDown || wParam == wmSysKeyDown, kb.dwExtraInfo == injectMarker) {
+		kb := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
+		if kb.dwExtraInfo == injectMarker {
+			if kb.vkCode == uint32(vkUnassigned) {
+				select {
+				case guardProbe <- struct{}{}:
+				default:
+				}
+			}
+		} else if g := guardTarget.Load(); g != nil {
+			if g.HookEvent(uint16(kb.vkCode), wParam == wmKeyDown || wParam == wmSysKeyDown, false) {
 				return 1
 			}
 		}
@@ -41,20 +59,32 @@ func guardKbdProc(nCode int, wParam, lParam uintptr) uintptr {
 	return r
 }
 
+type guardThread struct {
+	tid  atomic.Uint32
+	done chan struct{}
+}
+
+var guardCur atomic.Pointer[guardThread]
+
 // startGuardHook installs the hook on its own locked thread and returns only once it is live (or
-// failed). The thread then pumps messages for the life of the process.
+// failed). The thread pumps messages until stopGuardHook, then unhooks and invalidates the guard.
 func startGuardHook() error {
 	if guardHookUp.Load() {
 		return nil
 	}
 	res := make(chan error, 1)
+	th := &guardThread{done: make(chan struct{})}
 	go func() {
 		runtime.LockOSThread()
+		defer close(th.done)
 		h, _, err := procSetWindowsHookExW.Call(whKeyboardLL, guardKbdCB, 0, 0)
 		if h == 0 {
 			res <- fmt.Errorf("SetWindowsHookExW: %v", err)
 			return
 		}
+		tid, _, _ := procGetCurrentThreadID.Call()
+		th.tid.Store(uint32(tid))
+		guardCur.Store(th)
 		guardHookUp.Store(true)
 		res <- nil
 		var msg winMsg
@@ -63,10 +93,46 @@ func startGuardHook() error {
 				break
 			}
 		}
-		guardHookUp.Store(false)
 		procUnhookWindowsHookEx.Call(h)
+		guardHookUp.Store(false)
+		if g := guardTarget.Load(); g != nil {
+			g.Invalidate()
+		}
 	}()
 	return <-res
+}
+
+// stopGuardHook ends the hook thread (if any) and waits for it to unhook.
+func stopGuardHook() {
+	th := guardCur.Swap(nil)
+	if th == nil {
+		return
+	}
+	procPostThreadMessageW.Call(uintptr(th.tid.Load()), wmQuit, 0, 0)
+	select {
+	case <-th.done:
+	case <-time.After(time.Second):
+	}
+}
+
+// probeHook sends a tagged key-up of the unassigned key and requires the hook to observe it, which
+// proves the hook is still installed and being called (Windows removes a hook that times out).
+func probeHook() error {
+	select {
+	case <-guardProbe:
+	default:
+	}
+	if n, err := sendBatch([]KeyEvent{{VK: vkUnassigned, Up: true}}); n != 1 {
+		return fmt.Errorf("probe SendInput: %v", err)
+	}
+	t := time.NewTimer(probeDeadline)
+	defer t.Stop()
+	select {
+	case <-guardProbe:
+		return nil
+	case <-t.C:
+		return errors.New("hook did not observe the probe event")
+	}
 }
 
 func osKeyDown(vk uint16) bool {
@@ -93,17 +159,19 @@ func sendBatch(batch []KeyEvent) (int, error) {
 // NewModifierGuard is the production guard: tagged SendInput and the process-wide low-level hook.
 func NewModifierGuard() *ModifierGuard {
 	var g *ModifierGuard
+	install := func() error {
+		if err := startGuardHook(); err != nil {
+			return err
+		}
+		guardTarget.Store(g)
+		g.Seed(osKeyDown)
+		return nil
+	}
 	g = NewModifierGuardWith(GuardPlatform{
-		Install: func() error {
-			if err := startGuardHook(); err != nil {
-				return err
-			}
-			guardTarget.Store(g)
-			g.Seed(osKeyDown)
-			return nil
-		},
+		Install:   install,
+		Reinstall: func() error { stopGuardHook(); return install() },
+		Probe:     probeHook,
 		Send:      sendBatch,
-		StillDown: osKeyDown,
 	})
 	return g
 }
