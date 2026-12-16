@@ -470,6 +470,7 @@ func main() {
 		}
 		modGuard.SetBindings(b)
 	})
+	hotkeyManager.SetPressGate(func(vk uint32) bool { return modGuard.AcceptPress(uint16(vk)) })
 	hotkeyManager.SetPhysicalKeyState(func(vk uint32) (bool, bool) { return modGuard.PhysicalDown(uint16(vk)) })
 
 	// Allow rctrl to toggle global active even during keyboard lock

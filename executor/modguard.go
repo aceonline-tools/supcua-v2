@@ -60,6 +60,17 @@ func ScriptTriggerMask(s model.Script) ModMask {
 // open the window menu / Start menu.
 const vkUnassigned uint16 = 0xE8
 
+// GuardKeyExtended reports whether a guard-injected event for vk carries KEYEVENTF_EXTENDEDKEY. Only
+// the right-hand Ctrl/Alt and the Win keys are extended keys: flagging VK_LCONTROL/VK_LMENU as extended
+// makes Windows read the 0xE0-prefixed scan code as the RIGHT key, so the left key would stay down.
+func GuardKeyExtended(vk uint16) bool {
+	switch vk {
+	case 0xA3, 0xA5, 0x5B, 0x5C:
+		return true
+	}
+	return false
+}
+
 // KeyEvent is one keyboard event of an injected batch.
 type KeyEvent struct {
 	VK uint16
@@ -190,6 +201,7 @@ type ModifierGuard struct {
 	repressed [len(guardKeys)]bool
 	keySwal   [256]bool // physical non-modifier presses the guard swallowed, until their up
 	kdown     [256]bool // non-modifier keys physically down (a down while set is an auto-repeat)
+	fired     [256]bool // non-modifier keys whose current physical press already triggered a hotkey
 	bindings  atomic.Pointer[[]HotkeyBinding]
 
 	locked atomic.Bool
@@ -251,7 +263,7 @@ func (g *ModifierGuard) Seed(isDown func(vk uint16) bool) {
 	for i := range guardKeys {
 		g.down[i], g.swallow[i], g.repressed[i] = isDown(guardKeys[i].vk), false, false
 	}
-	g.keySwal, g.kdown = [256]bool{}, [256]bool{}
+	g.keySwal, g.kdown, g.fired = [256]bool{}, [256]bool{}, [256]bool{}
 	g.live = true
 }
 
@@ -262,7 +274,7 @@ func (g *ModifierGuard) Invalidate() {
 	defer g.mu.Unlock()
 	g.live, g.sending = false, false
 	g.down, g.swallow, g.repressed = [len(guardKeys)]bool{}, [len(guardKeys)]bool{}, [len(guardKeys)]bool{}
-	g.keySwal, g.kdown = [256]bool{}, [256]bool{}
+	g.keySwal, g.kdown, g.fired = [256]bool{}, [256]bool{}, [256]bool{}
 }
 
 // Ensure installs the hook if it is not live yet. A failure is returned, never swallowed.
@@ -377,7 +389,7 @@ func (g *ModifierGuard) event(vk uint16, down, match bool) (swallow bool, id int
 	}
 	if !down {
 		was := g.keySwal[vk]
-		g.keySwal[vk], g.kdown[vk] = false, false
+		g.keySwal[vk], g.kdown[vk], g.fired[vk] = false, false, false
 		return was, 0, false
 	}
 	repeat := g.kdown[vk]
@@ -403,11 +415,34 @@ func (g *ModifierGuard) event(vk uint16, down, match bool) (swallow bool, id int
 		for _, b := range *bp {
 			if b.VK == vk && b.Mods == phys {
 				g.keySwal[vk] = true
+				g.fired[vk] = g.fired[vk] || !repeat
 				return true, b.ID, !repeat
 			}
 		}
 	}
 	return false, 0, false
+}
+
+// AcceptPress is the once-per-physical-press gate for a WM_HOTKEY of the non-modifier key vk: the first
+// one of a press passes, further ones before that key's physical release are dropped. MOD_NOREPEAT alone
+// does not do this for repeated down events injected while the key is still down (Windows CI showed a
+// second WM_HOTKEY), and an app-side gate does not depend on how the OS tells repeats apart. While the
+// hook is not live, or the key is already released (a tap whose up the hook saw before WM_HOTKEY was
+// handled), nothing is remembered and the press is accepted.
+func (g *ModifierGuard) AcceptPress(vk uint16) bool {
+	if vk > 255 {
+		return true
+	}
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if !g.live || !g.kdown[vk] {
+		return true
+	}
+	if g.fired[vk] {
+		return false
+	}
+	g.fired[vk] = true
+	return true
 }
 
 // PhysicalDown reports the ledger state of a sided modifier; ok is false while the hook is not live.

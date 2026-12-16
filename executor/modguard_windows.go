@@ -169,7 +169,10 @@ func sendBatch(batch []KeyEvent) (int, error) {
 		if e.Up {
 			fl = keyEventFlagKeyUp
 		}
-		in[i] = keyboardINPUT{typ: inputTypeKeyboard, wVk: e.VK, wScan: mapVirtualKeyToScanCode(e.VK), dwFlags: extendedFlags(e.VK, fl), extraInfo: uint64(injectMarker)}
+		if GuardKeyExtended(e.VK) {
+			fl |= keyEventFlagExtendedKey
+		}
+		in[i] = keyboardINPUT{typ: inputTypeKeyboard, wVk: e.VK, wScan: mapVirtualKeyToScanCode(e.VK), dwFlags: fl, extraInfo: uint64(injectMarker)}
 	}
 	n, _, err := procSendInput.Call(uintptr(len(in)), uintptr(unsafe.Pointer(&in[0])), unsafe.Sizeof(in[0]))
 	if int(n) != len(in) {

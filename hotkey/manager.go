@@ -63,9 +63,10 @@ type Manager struct {
 
 	listenerTID atomic.Uint32
 
-	pollMute pollMute
-	epoch    func() uint64
-	physical atomic.Pointer[PhysicalKeyState]
+	pollMute  pollMute
+	epoch     func() uint64
+	physical  atomic.Pointer[PhysicalKeyState]
+	pressGate atomic.Pointer[func(vk uint32) bool]
 
 	bindInfo map[int]Binding // RegisterHotKey registrations by id (guarded by mu); live ones have a callback
 	bindObs  atomic.Pointer[func([]Binding)]
@@ -142,6 +143,11 @@ func (m *Manager) Dispatch(id int, epoch uint64) {
 		go m.fire(id, epoch, cb)
 	}
 }
+
+// SetPressGate installs the once-per-physical-press filter consulted for every WM_HOTKEY with the
+// binding's virtual key (false drops the message). MOD_NOREPEAT does not stop repeated key-down events
+// injected while the key is still down, so the gate is the app-side guarantee.
+func (m *Manager) SetPressGate(f func(vk uint32) bool) { m.pressGate.Store(&f) }
 
 // SetPhysicalKeyState makes the bare-modifier poll read the physical modifier ledger instead of the
 // OS async state (see pollDown).
@@ -347,7 +353,11 @@ func (m *Manager) ListenForHotkeys() {
 			pressedID := int(msg.wParam)
 			m.mu.RLock()
 			cb, ok := m.callbacks[pressedID]
+			vk := m.bindInfo[pressedID].VK
 			m.mu.RUnlock()
+			if g := m.pressGate.Load(); ok && g != nil && !(*g)(vk) {
+				ok = false
+			}
 			if ok {
 				go m.fire(pressedID, m.stamp(), cb)
 			}

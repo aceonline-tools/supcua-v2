@@ -64,6 +64,7 @@ func newRig(t *testing.T, rcv *receiver, scripts ...model.Script) *rig {
 		guard.SetBindings(b)
 	})
 	c.SetModifierGuard(guard)
+	m.SetPressGate(func(vk uint32) bool { return guard.AcceptPress(uint16(vk)) })
 	m.SetPhysicalKeyState(func(vk uint32) (bool, bool) { return guard.PhysicalDown(uint16(vk)) })
 	go m.ListenForHotkeys()
 	m.SetEpochSource(c.HotkeyEpoch)

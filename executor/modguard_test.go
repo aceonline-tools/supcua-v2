@@ -588,3 +588,49 @@ func TestStalledConsumerLosesNoPresses(t *testing.T) {
 		}
 	}
 }
+
+func TestGuardKeyExtendedOnlyForRightCtrlAltAndWin(t *testing.T) {
+	for vk, want := range map[uint16]bool{0xA2: false, 0xA3: true, 0xA4: false, 0xA5: true, 0xA0: false, 0xA1: false, 0x5B: true, 0x5C: true, vkUnassigned: false} {
+		if GuardKeyExtended(vk) != want {
+			t.Fatalf("vk %#x extended=%v want %v", vk, !want, want)
+		}
+	}
+}
+
+func TestAcceptPressOncePerPhysicalPress(t *testing.T) {
+	r := newRig(t)
+	r.key(vkF8, keyDown)
+	if !r.g.AcceptPress(vkF8) {
+		t.Fatal("first WM_HOTKEY of the press passes")
+	}
+	r.key(vkF8, keyDown)
+	r.key(vkF8, keyDown)
+	if r.g.AcceptPress(vkF8) || r.g.AcceptPress(vkF8) {
+		t.Fatal("repeated WM_HOTKEY while the key is still down must be dropped")
+	}
+	r.key(vkF8, keyUpFlag)
+	r.key(vkF8, keyDown)
+	if !r.g.AcceptPress(vkF8) {
+		t.Fatal("a new physical press passes")
+	}
+}
+
+func TestAcceptPressTapReleasedBeforeWMHotkeyLeavesNoStaleState(t *testing.T) {
+	r := newRig(t)
+	r.key(vkF8, keyDown)
+	r.key(vkF8, keyUpFlag) // the hook saw the whole tap before the listener handled WM_HOTKEY
+	if !r.g.AcceptPress(vkF8) {
+		t.Fatal("accepted")
+	}
+	r.key(vkF8, keyDown)
+	if !r.g.AcceptPress(vkF8) {
+		t.Fatal("the next press must not be eaten by stale state")
+	}
+}
+
+func TestAcceptPressWithoutLiveHookAcceptsEverything(t *testing.T) {
+	g := NewModifierGuardWith(GuardPlatform{})
+	if !g.AcceptPress(vkF8) || !g.AcceptPress(vkF8) {
+		t.Fatal("no ledger, no dedupe")
+	}
+}
