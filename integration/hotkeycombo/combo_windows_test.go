@@ -196,6 +196,29 @@ func TestLegacySingleKeyHotkeyRunsWithoutWaiting(t *testing.T) {
 	assertNoModifierStuck(t)
 }
 
+// A single key starts its script on key-down, while still held; auto-repeat key-downs and the
+// release trigger nothing more.
+func TestSingleKeyStartsOnKeyDownOnce(t *testing.T) {
+	requireIntegration(t)
+	rcv := newReceiver(t)
+	t.Cleanup(func() { sendKeys(up(vkF10)) })
+	g := newRig(t, rcv, typeA("keydown", plainF10, nil))
+	sendKeys(dn(vkF10))
+	eventually(t, "callback while the key is still down", 3*time.Second, func() bool { return g.fired.Load() == 1 })
+	eventually(t, "script typed 'a' while the key is still down", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
+	sendKeys(dn(vkF10), dn(vkF10), dn(vkF10), dn(vkF10))
+	always(t, "no extra callback from repeats", 500*time.Millisecond, func() bool { return g.fired.Load() == 1 })
+	sendKeys(up(vkF10))
+	always(t, "release triggers nothing", 500*time.Millisecond, func() bool { return g.fired.Load() == 1 && len(rcv.chars()) == 1 })
+	eventually(t, "first run finished", 3*time.Second, func() bool { return idle(g) })
+	sendKeys(dn(vkF10))
+	eventually(t, "a second press fires again", 3*time.Second, func() bool { return g.fired.Load() == 2 })
+	eventually(t, "second press typed again", 3*time.Second, func() bool { return len(rcv.chars()) >= 2 })
+	sendKeys(dn(vkF10), dn(vkF10))
+	always(t, "second-press repeats ignored", 400*time.Millisecond, func() bool { return g.fired.Load() == 2 })
+	sendKeys(up(vkF10))
+}
+
 // (d) Stop while the guard waits: nothing is ever injected, even after the modifiers are released.
 func TestStopDuringModifierWaitInjectsNothing(t *testing.T) {
 	requireIntegration(t)

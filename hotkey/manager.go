@@ -53,6 +53,7 @@ type HotkeyCallback func(hotkeyID int, epoch uint64)
 type Manager struct {
 	mu           sync.RWMutex
 	callbacks    map[int]HotkeyCallback
+	gate         *pressGate
 	nextID       int
 	registerCh   chan *regRequest
 	unregisterCh chan unregRequest
@@ -124,6 +125,7 @@ func NewManager() *Manager {
 		registerCh:   make(chan *regRequest, 32),
 		unregisterCh: make(chan unregRequest, 32),
 	}
+	m.gate = newPressGate()
 	m.chords = newChordEngine(&winChordTransport{}, func() []uint32 { return snapshotVKs(keyIsDown) })
 	m.chords.epoch = m.stamp
 	m.chords.clock = tickCount
@@ -217,7 +219,7 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	vk := convertKeyNameToVirtualKeyCode(hk.Key)
 
 	// Bare modifier keys can't use RegisterHotKey — use GetAsyncKeyState polling.
-	if modFlags == 0 && bareModifierVKCodes[vk] {
+	if len(hk.Modifiers) == 0 && bareModifierVKCodes[vk] {
 		m.polls.add(pollKeyEntry{id: id, vkCode: vk, callback: cb})
 		m.ensurePreviewHook()
 		return regReply{id, nil}
@@ -229,6 +231,9 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	if ret == 0 {
 		return regReply{0, fmt.Errorf("RegisterHotKey failed for %+v: %v", hk, callErr)}
 	}
+	if len(hk.Modifiers) == 0 {
+		m.gate.add(id, vk)
+	}
 	m.mu.Lock()
 	m.callbacks[id] = cb
 	m.mu.Unlock()
@@ -238,6 +243,7 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 // unregisterOnListener releases one registration (listener thread only): it drops the callback
 // first, so a released hotkey can never fire it.
 func (m *Manager) unregisterOnListener(id int) error {
+	m.gate.remove(id)
 	if m.polls.remove(id) {
 		return nil
 	}
@@ -293,10 +299,12 @@ func (m *Manager) ListenForHotkeys() {
 			m.mu.RLock()
 			cb, ok := m.callbacks[pressedID]
 			m.mu.RUnlock()
-			if ok {
+			if ok && m.gate.accept(pressedID, keyIsDown) {
 				go m.fire(pressedID, m.stamp(), cb)
 			}
 		}
+
+		m.gate.tick(keyIsDown)
 
 		// Poll bare modifier keys via GetAsyncKeyState, fire on key-up.
 		muted := m.pollMute.sample(&pollSeen)
