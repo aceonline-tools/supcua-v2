@@ -37,15 +37,12 @@ func ModifierFlags(names []string) (uint32, error) {
 	return flags, nil
 }
 
-// RegisterFlags returns the fsModifiers value for RegisterHotKey. MOD_NOREPEAT is added only for
-// combos (at least one modifier): single-key bindings keep their legacy auto-repeat behaviour.
+// RegisterFlags returns the fsModifiers value for RegisterHotKey, always with MOD_NOREPEAT: one
+// press is one trigger, for combos and single keys alike.
 func RegisterFlags(hk model.Hotkey) (uint32, error) {
 	flags, err := ModifierFlags(hk.Modifiers)
 	if err != nil {
 		return 0, err
 	}
-	if flags != 0 {
-		flags |= modifierNoRepeat
-	}
-	return flags, nil
+	return flags | modifierNoRepeat, nil
 }
