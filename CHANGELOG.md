@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.19.0...v1.19.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* single-key hotkeys start once on press and ignore auto-repeat ([#112](https://github.com/aceonline-tools/supcua-v2/issues/112)) ([2e5768d](https://github.com/aceonline-tools/supcua-v2/commit/2e5768d1078eb7b10a74e2eff70892951be53e77))
+
 ## [1.19.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.18.0...v1.19.0) (2026-12-14)
 
 
