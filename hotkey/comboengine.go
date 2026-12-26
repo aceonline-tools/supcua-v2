@@ -18,10 +18,6 @@ import (
 
 const comboQueueLimit = 4096
 
-// comboReportWait bounds how long a script waits for the hook to report the script's own events. SendInput
-// runs the low-level hooks before it returns, so with a working hook there is nothing to wait for.
-const comboReportWait = 20 * time.Millisecond
-
 type comboTransport interface {
 	// install starts delivering events through e.push and runs the health supervision; uninstall
 	// stops both. Both are called only from the dispatcher goroutine.
@@ -69,13 +65,10 @@ type comboEngine struct {
 	seq  atomic.Uint64 // hook events so far
 	open atomic.Uint64 // ends of mute/block periods so far
 	mods modTrack
-
-	// ours counts our own events the hook reported: the proof that it sees. wake (capacity 1) signals each.
-	ours       atomic.Uint64
-	wake       chan struct{}
-	reportWait time.Duration
-	missed     atomic.Uint64    // ours+1 when a report last failed to come, 0 for never
-	scriptGone [4]atomic.Uint64 // per family (comboMaskVKs pairs): e.open when a script last let go of it
+	// ours counts our own events the hook reported; blind is set when some of a batch were not, until it
+	// reports one again.
+	ours  atomic.Uint64
+	blind atomic.Bool
 
 	transport comboTransport
 	snapshot  func() []uint32
@@ -116,17 +109,15 @@ func newComboEngine(t comboTransport, snapshot func() []uint32) *comboEngine {
 
 func newComboEngineSized(t comboTransport, snapshot func() []uint32, size int) *comboEngine {
 	return &comboEngine{
-		in:         make(chan comboMsg, size),
-		transport:  t,
-		snapshot:   snapshot,
-		wake:       make(chan struct{}, 1),
-		reportWait: comboReportWait,
-		fire:       func(id int, epoch uint64, cb HotkeyCallback) { go cb(id, epoch) },
-		quit:       make(chan struct{}),
-		done:       make(chan struct{}),
-		bound:      map[int]bool{},
-		det:        NewComboDetector(),
-		callbacks:  map[int]HotkeyCallback{},
+		in:        make(chan comboMsg, size),
+		transport: t,
+		snapshot:  snapshot,
+		fire:      func(id int, epoch uint64, cb HotkeyCallback) { go cb(id, epoch) },
+		quit:      make(chan struct{}),
+		done:      make(chan struct{}),
+		bound:     map[int]bool{},
+		det:       NewComboDetector(),
+		callbacks: map[int]HotkeyCallback{},
 	}
 }
 
@@ -165,10 +156,9 @@ func (e *comboEngine) push(ev ComboEvent) {
 		e.hooked.Store(true)
 	}
 	if ev.Ours {
-		e.ours.Add(1) // after stamp: whoever reads the count also reads every earlier user event
-		select {
-		case e.wake <- struct{}{}:
-		default:
+		e.ours.Add(1)
+		if e.blind.Load() {
+			e.blind.Store(false)
 		}
 	}
 	e.offer(ev)
@@ -218,74 +208,27 @@ func (e *comboEngine) heldByUser(vk uint32) (held, known bool) {
 	return e.mods.held(vk), e.hooked.Load()
 }
 
-// heldSince is heldByUser with proof: known only if the hook has reported seen of our events (the caller
-// adds the number it sent to the count from before). A hook that did not is blind, whatever the reason: what
-// is remembered of the user's hand is then dropped, not only distrusted now.
-func (e *comboEngine) heldSince(vk uint32, seen uint64) (held, known bool) {
-	if !e.reported(seen) || !e.hooked.Load() {
-		e.mods.forget()
-		return false, false
-	}
-	return e.mods.held(vk), true
-}
-
-// reported waits, bounded, until the hook has reported seen of our events. After one miss it does not wait
-// again until the hook reports something. Only the running script calls it.
-func (e *comboEngine) reported(seen uint64) bool {
-	n := e.ours.Load()
-	if n >= seen {
+// confirm is called after a script sent n key events, with the value of ours from before: SendInput runs the
+// low-level hooks before it returns, so a hook that did not report them all is blind. Nothing is then
+// known about the user's hand, and nothing is learned about it either until the hook sees again.
+func (e *comboEngine) confirm(before uint64, n int) bool {
+	if e.ours.Load()-before >= uint64(n) {
 		return true
 	}
-	if !e.hooked.Load() || e.missed.Load() == n+1 {
-		return false
-	}
-	t := time.NewTimer(e.reportWait)
-	defer t.Stop()
-	for e.ours.Load() < seen {
-		select {
-		case <-e.wake:
-		case <-t.C:
-			n := e.ours.Load()
-			e.missed.Store(n + 1)
-			return n >= seen
-		}
-	}
-	return true
+	e.blind.Store(true)
+	e.mods.forget()
+	return false
 }
 
-// scriptModifier is told of a script's own modifier: before it presses it, and after it let go.
-func (e *comboEngine) scriptModifier(vk uint32, down bool) {
-	if down {
-		e.mods.scriptDown(vk, e.modsDown)
+// learn takes over the modifiers Windows reads down after a press the hook missed.
+func (e *comboEngine) learn() {
+	if e.blind.Load() {
 		return
 	}
-	if s, _ := e.mods.load(); s.script&comboMaskBit(vk) != 0 {
-		// a WM_HOTKEY posted while the script held it may still be unread (see claim)
-		e.scriptGone[familyIndex(vk)].Store(e.open.Add(1))
+	e.mods.learn(modMask(e.snapshot()))
+	if e.blind.Load() { // found blind meanwhile
+		e.mods.forget()
 	}
-	e.mods.scriptUp(vk)
-}
-
-func (e *comboEngine) modsDown() uint32 { return modMask(e.snapshot()) }
-
-func familyIndex(vk uint32) int {
-	for i, v := range comboMaskVKs {
-		if v == vk {
-			return i / 2
-		}
-	}
-	return 0
-}
-
-// scriptHeldSince reports whether a script alone held one of the families until after the listener last
-// emptied its queue: a WM_HOTKEY read now may come from that time.
-func (e *comboEngine) scriptHeldSince(fams uint8) bool {
-	for i := range e.scriptGone {
-		if fams&(1<<chordVKs[comboMaskVKs[2*i]].Fam) != 0 && e.drained < e.scriptGone[i].Load() {
-			return true
-		}
-	}
-	return false
 }
 
 // The listener forwards every WM_HOTKEY of a combo into the stream (hotkey) and says when its queue was
@@ -445,7 +388,7 @@ func (e *comboEngine) claim(c *comboCtl) {
 		return
 	}
 	if verdict != ClaimFire {
-		user, scripted := e.mods.userFams(), e.scriptHeldSince(b.fams)
+		user := e.mods.userFams()
 		_ = e.restoreHook()
 		if verdict == ClaimRepeat {
 			return
@@ -457,11 +400,11 @@ func (e *comboEngine) claim(c *comboCtl) {
 		}
 		e.det.Missed(b.vk, down)
 		// a message read before the listener emptied its queue may belong to the period that just ended
-		if e.muted > 0 || e.blocked > 0 || e.drained < e.opened || b.fams&^user != 0 || scripted {
+		if e.muted > 0 || e.blocked > 0 || e.drained < e.opened || b.fams&^user != 0 {
 			return
 		}
 	}
-	e.mods.learn(e.modsDown)
+	e.learn()
 	e.fire(c.id, c.epoch, cb)
 }
 

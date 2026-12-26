@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"reflect"
-	"slices"
 	"sync"
 	"testing"
 
@@ -20,7 +19,6 @@ type fakeDriver struct {
 	batches [][]string
 	probes  int
 	sendErr error
-	blind   bool
 }
 
 func (d *fakeDriver) Held(mask ModMask) (down []uint16) {
@@ -35,10 +33,8 @@ func (d *fakeDriver) Held(mask ModMask) (down []uint16) {
 	return
 }
 
-func (d *fakeDriver) Physical(vk uint16) (held, known bool) { // a working hook, unless blind
-	return !d.blind && slices.Contains(d.down, vk), !d.blind
-}
-func (d *fakeDriver) DownKeys() []uint16 { return d.keys }
+func (d *fakeDriver) Physical(uint16) (held, known bool) { return false, false }
+func (d *fakeDriver) DownKeys() []uint16                 { return d.keys }
 func (d *fakeDriver) ArmRelease(v []uint16) {
 	d.mu.Lock()
 	d.armed = append(d.armed, v)
@@ -142,14 +138,14 @@ func TestNeutraliser_KeyDownBatchesOnce(t *testing.T) {
 	if err := n.KeyDown("a"); err != nil {
 		t.Fatal(err)
 	}
-	if got, want := drv.sent(), [][]string{{"A2^", "av"}, {"A2v"}}; !reflect.DeepEqual(got, want) {
+	if got, want := drv.sent(), [][]string{{"A2^", "av", "A2v"}}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
 	}
 	if len(sim.log()) != 0 {
 		t.Fatalf("plain injection too: %v", sim.log())
 	}
 	n.KeyUp("a") // key-ups are not neutralised
-	if sim.count("ku:a") != 1 || len(drv.sent()) != 2 {
+	if sim.count("ku:a") != 1 || len(drv.sent()) != 1 {
 		t.Fatalf("key-up: %v %v", sim.log(), drv.sent())
 	}
 }
@@ -173,7 +169,7 @@ func TestNeutraliser_OnlyMaskedFamiliesAndHeldSides(t *testing.T) {
 	}
 	n2, _, drv2 := neutralSetup(ModCtrl|ModShift, rctrl, lshift)
 	n2.KeyDown("t")
-	if got, want := drv2.sent(), [][]string{{"A3^", "A0^", "tv"}, {"A3v", "A0v"}}; !reflect.DeepEqual(got, want) {
+	if got, want := drv2.sent(), [][]string{{"A3^", "A0^", "tv", "A3v", "A0v"}}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
 	}
 }
@@ -183,7 +179,7 @@ func TestNeutraliser_MouseButtons(t *testing.T) {
 	n.MouseLeftDown()
 	n.MouseRightDown()
 	n.MouseLeftUp()
-	want := [][]string{{"A2^", "mleftv"}, {"A2v"}, {"A2^", "mrightv"}, {"A2v"}}
+	want := [][]string{{"A2^", "mleftv", "A2v"}, {"A2^", "mrightv", "A2v"}}
 	if !reflect.DeepEqual(drv.sent(), want) || !reflect.DeepEqual(sim.log(), []string{"lup"}) {
 		t.Fatalf("batches=%v log=%v", drv.sent(), sim.log())
 	}
@@ -202,7 +198,7 @@ func TestNeutraliser_ScriptOwnTriggerFamily(t *testing.T) {
 		t.Fatalf("log=%v batches=%v", got, drv.sent())
 	}
 	n.KeyDown("b") // script released its own: the user's hold is neutralised again
-	if len(drv.sent()) != 3 {
+	if len(drv.sent()) != 2 {
 		t.Fatalf("after own release: %v", drv.sent())
 	}
 }
@@ -233,9 +229,9 @@ func TestNeutraliser_ScriptShiftUnderTriggerCtrl(t *testing.T) {
 	n.KeyUp("a")
 	n.KeyUp("shift")
 	want := [][]string{
-		{"E8v", "E8^", "A2^", "shiftv"}, {"A2v", "E8v", "E8^"},
-		{"E8v", "E8^", "A2^", "av"}, {"A2v", "E8v", "E8^"}, // script holds Shift: tap, no modifier-only gesture
-		{"E8v", "E8^", "A2^", "shift^"}, {"A2v", "E8v", "E8^"},
+		{"E8v", "E8^", "A2^", "shiftv", "A2v", "E8v", "E8^"},
+		{"E8v", "E8^", "A2^", "av", "A2v", "E8v", "E8^"}, // script holds Shift: tap, no modifier-only gesture
+		{"E8v", "E8^", "A2^", "shift^", "A2v", "E8v", "E8^"},
 	}
 	if got := drv.sent(); !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
@@ -253,8 +249,8 @@ func TestNeutraliser_ScriptCtrlUnderTriggerCtrlShift(t *testing.T) {
 	n.KeyUp("a")
 	n.KeyUp("ctrl")
 	want := [][]string{
-		{"E8v", "E8^", "A0^", "ctrlv"}, {"A0v", "E8v", "E8^"},
-		{"E8v", "E8^", "A0^", "av"}, {"A0v", "E8v", "E8^"},
+		{"E8v", "E8^", "A0^", "ctrlv", "A0v", "E8v", "E8^"},
+		{"E8v", "E8^", "A0^", "av", "A0v", "E8v", "E8^"},
 	}
 	if got := drv.sent(); !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v want %v", got, want)
@@ -297,8 +293,8 @@ func TestNeutraliser_ModifierDownUpSymmetric(t *testing.T) {
 	n.KeyDown("lalt")
 	n.KeyUp("lalt")
 	want := [][]string{
-		{"E8v", "E8^", "A2^", "laltv"}, {"A2v", "E8v", "E8^"},
-		{"E8v", "E8^", "A2^", "lalt^"}, {"A2v", "E8v", "E8^"},
+		{"E8v", "E8^", "A2^", "laltv", "A2v", "E8v", "E8^"},
+		{"E8v", "E8^", "A2^", "lalt^", "A2v", "E8v", "E8^"},
 	}
 	if !reflect.DeepEqual(drv.sent(), want) || len(sim.log()) != 0 {
 		t.Fatalf("lalt under Ctrl: batches=%v plain=%v", drv.sent(), sim.log())
@@ -356,7 +352,7 @@ func TestExecuteNeutralized(t *testing.T) {
 	if err := ex.ExecuteNeutralized(context.Background(), script, nil, ModCtrl); err != nil {
 		t.Fatal(err)
 	}
-	if got := drv.sent(); !reflect.DeepEqual(got, [][]string{{"A2^", "av"}, {"A2v"}, {"A2^", "mleftv"}, {"A2v"}}) {
+	if got := drv.sent(); len(got) != 2 || !reflect.DeepEqual(got[0], []string{"A2^", "av", "A2v"}) || !reflect.DeepEqual(got[1], []string{"A2^", "mleftv", "A2v"}) {
 		t.Fatalf("batches=%v", got)
 	}
 	if got, want := sim.log(), []string{"ku:a", "lup", "unlockall"}; !reflect.DeepEqual(got, want) {
@@ -364,47 +360,5 @@ func TestExecuteNeutralized(t *testing.T) {
 	}
 	if ex.inputSimulator != InputSimulatorInterface(sim) {
 		t.Fatal("simulator not restored")
-	}
-}
-
-// Without proof that the hook works nothing is put back, and the script's own release goes out.
-func TestNeutraliser_BlindHookLeavesModifiersUp(t *testing.T) {
-	n, _, drv := neutralSetup(ModCtrl, lctrl)
-	drv.blind = true
-	n.KeyDown("a")
-	n.MouseLeftDown()
-	n.KeyDown("shift")
-	n.KeyDown("ctrl")
-	n.KeyUp("ctrl")
-	n.finish()
-	want := [][]string{{"A2^", "av"}, {"A2^", "mleftv"}, {"E8v", "E8^", "A2^", "shiftv"}, {"ctrlv"}, {"ctrl^"}, {"A0^"}}
-	if got := drv.sent(); !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %v want %v", got, want)
-	}
-}
-
-// A run with no trigger modifiers releases what its script left down, on every way out.
-func TestExecuteNeutralized_PlainRunReleasesLeftoverModifiers(t *testing.T) {
-	down := func(k string) model.Action { return model.Action{Type: model.ActionKeyDown, Key: k} }
-	up := func(k string) model.Action { return model.Action{Type: model.ActionKeyUp, Key: k} }
-	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
-	for _, tc := range []struct {
-		name string
-		ctx  context.Context
-		acts []model.Action
-		want []string
-	}{
-		{"end", context.Background(), []model.Action{down("shift"), down("a")}, []string{"kd:shift", "kd:a", "unlockall", "ku:shift"}},
-		{"released by the script", context.Background(), []model.Action{down("shift"), up("lshift")}, []string{"kd:shift", "ku:lshift", "unlockall"}},
-		{"error", context.Background(), []model.Action{down("ctrl"), {Type: "bogus"}}, []string{"kd:ctrl", "unlockall", "ku:ctrl"}},
-		{"stop", ctx, []model.Action{down("ctrl")}, []string{"unlockall"}},
-	} {
-		sim := &fakeSim{}
-		ex := NewExecutor(sim, nil, 1)
-		_ = ex.ExecuteNeutralized(tc.ctx, model.Script{ID: "s", RunMode: model.RunModeOnce, Actions: tc.acts}, nil, 0)
-		if got := sim.log(); !reflect.DeepEqual(got, tc.want) {
-			t.Errorf("%s: got %v want %v", tc.name, got, tc.want)
-		}
 	}
 }

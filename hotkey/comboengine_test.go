@@ -5,7 +5,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
-	"time"
 
 	"github.com/yanmad27/supcua-v2/model"
 )
@@ -258,34 +257,6 @@ func TestComboEngine_OverflowKeepsHeldKeys(t *testing.T) {
 	r.user(kR, true)
 	if r.count() != 2 {
 		t.Fatalf("its next real press fires once: %v", r.fired)
-	}
-}
-
-// The proof of life waits, bounded, for a report that comes late, and only once for one that never comes.
-func TestComboEngine_ProofOfLife(t *testing.T) {
-	r := newComboRig(t, 64)
-	r.bind(t, 1, kR, "ctrl")
-	r.user(cLCtrl, true)
-	r.e.reportWait = time.Minute
-	go r.e.push(ComboEvent{VK: 0x41, Down: true, Ours: true})
-	if held, known := r.e.heldSince(cLCtrl, 1); !held || !known {
-		t.Fatal("reported late, but reported")
-	}
-	r.e.reportWait = 0
-	if held, known := r.e.heldSince(cLCtrl, 2); held || known {
-		t.Fatal("not reported: nothing is known")
-	}
-	r.e.reportWait = time.Minute
-	if _, known := r.e.heldSince(cLCtrl, 2); known { // must not wait a minute again
-		t.Fatal("still not reported")
-	}
-	r.e.push(ComboEvent{VK: 0x41, Ours: true})
-	if held, known := r.e.heldSince(cLCtrl, 2); held || !known {
-		t.Fatal("the hook sees again, but the hand it remembered is forgotten until the next press")
-	}
-	r.user(cLCtrl, true)
-	if held, known := r.e.heldSince(cLCtrl, 2); !held || !known {
-		t.Fatal("pressed again")
 	}
 }
 

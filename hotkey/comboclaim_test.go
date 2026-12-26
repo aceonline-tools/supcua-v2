@@ -34,8 +34,7 @@ type wkbd struct {
 	locked  bool
 	armed   map[uint16]bool
 	repairs int
-	sent    uint64 // what the hook's count must reach to have reported the last Send
-	hidden  int    // our events the hook did not see
+	hidden  int // our events the hook did not see
 	wm      []int
 	fires   []int
 	combos  []wcombo
@@ -63,8 +62,7 @@ func newWkbd(t *testing.T, combos ...wcombo) *wkbd {
 		k.repairs++
 		k.mu.Unlock()
 	}, nil)
-	executor.SetHookWitness(k.m) // as main.go wires it
-	t.Cleanup(func() { executor.SetHookWitness(nil); k.m.Close() })
+	t.Cleanup(k.m.Close)
 	for _, c := range combos {
 		err := k.m.Register(c.id, c.vk, model.Hotkey{Modifiers: c.mods, Key: "x"}, func(id int, _ uint64) {
 			k.mu.Lock()
@@ -600,16 +598,13 @@ func (d simDrv) Held(mask executor.ModMask) (out []uint16) {
 	}
 	return
 }
-func (d simDrv) Physical(vk uint16) (held, known bool) {
-	return d.k.m.ModifierHeldSince(uint32(vk), d.k.sent)
+func (d simDrv) Physical(vk uint16) (held, known bool) { // as winModifierDriver
+	held, known = d.k.m.Physical(vk)
+	return held && known, true
 }
 func (d simDrv) Send(evs []executor.RawEvent) error {
-	d.k.sent = d.k.m.InjectedSeen()
-	for _, e := range evs {
-		if e.Mouse == 0 {
-			d.k.sent++
-		}
-	}
+	before, keys := d.k.m.InjectedSeen(), 0
+	defer func() { d.k.m.ConfirmInjected(before, keys) }()
 	for _, e := range evs {
 		vk := uint32(e.VK)
 		if e.Key != "" {
@@ -621,6 +616,7 @@ func (d simDrv) Send(evs []executor.RawEvent) error {
 		}
 		d.k.point() // before every event of the batch: with a low-level hook a batch is not atomic
 		if e.Mouse == 0 {
+			keys++
 			d.k.key(vk, !e.Up, true)
 		}
 	}

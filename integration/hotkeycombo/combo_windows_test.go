@@ -54,14 +54,14 @@ func newRig(t *testing.T, rcv *receiver, scripts ...model.Script) *rig {
 	go m.ListenForHotkeys()
 	m.SetEpochSource(c.HotkeyEpoch)
 	executor.SetPhysicalModifiers(m.ModifierHeldByUser) // as main.go wires them
-	executor.SetHookWitness(m)
+	executor.SetInjectionWitness(m)
 	g := &rig{t: t, c: c, m: m, rcv: rcv, scripts: scripts}
 	c.SetScriptSource(func() []model.Script { return g.scripts })
 	t.Cleanup(func() {
 		c.StopRunningScript()
 		m.UnregisterAll()
 		executor.SetPhysicalModifiers(nil)
-		executor.SetHookWitness(nil)
+		executor.SetInjectionWitness(nil)
 	})
 	for _, s := range scripts {
 		g.register(s)

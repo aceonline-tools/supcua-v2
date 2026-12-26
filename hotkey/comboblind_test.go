@@ -107,33 +107,60 @@ func TestBlindHook_MidRunAndBack(t *testing.T) {
 	}
 }
 
-// Ctrl is down only because the script pressed it; the user taps W, at every point, with a listener that
-// reads at once or only at the end. Also in a run with no trigger modifiers.
-func TestBlindHook_ScriptsOwnCtrlIsNotTheUsers(t *testing.T) {
-	actions := []model.Action{{Type: model.ActionMouseLeftClick}, {Type: model.ActionKeyDown, Key: "ctrl"}, press("a"), {Type: model.ActionKeyUp, Key: "ctrl"}, press("b", "ctrl"), {Type: model.ActionKeyDown, Key: "ctrl"}}
-	for _, mask := range []executor.ModMask{0, executor.ModCtrl} {
+var ownCtrl = []model.Action{{Type: model.ActionMouseLeftClick}, {Type: model.ActionKeyDown, Key: "ctrl"}, press("a"), {Type: model.ActionKeyUp, Key: "ctrl"}, press("b", "ctrl"), {Type: model.ActionKeyDown, Key: "ctrl"}}
+
+// The user taps W while the script holds its own Ctrl. That Ctrl must not be taken for the user's and stay.
+func TestBlindHook_TapUnderTheScriptsOwnCtrl(t *testing.T) {
+	for at, n := 0, 1; at < n; at++ {
+		k, points := runWOn(t, true, executor.ModCtrl, ownCtrl, func(k *wkbd, i int, _ func()) {
+			if i == 0 {
+				k.user(-ctrl, -w)
+			}
+			if i == at {
+				k.user(w, -w)
+				k.listen()
+			}
+		})
+		n = points
+		k.wAlone(fmt.Sprintf("W at %d of %d", at, points))
+	}
+}
+
+// A fresh Ctrl+W at any point around the script's own Ctrl starts once, however late the listener reads it.
+func TestBlindHook_FreshComboAroundTheScriptsOwnCtrl(t *testing.T) {
+	for _, blind := range []bool{false, true} {
 		for _, late := range []bool{false, true} {
-			posted := 0
 			for at, n := 0, 1; at < n; at++ {
-				k, points := runWOn(t, true, mask, actions, func(k *wkbd, i int, _ func()) {
+				k, points := runWOn(t, blind, executor.ModCtrl, ownCtrl, func(k *wkbd, i int, _ func()) {
 					if i == 0 {
 						k.user(-ctrl, -w)
 					}
 					if i == at {
-						k.user(w, -w)
-						posted += len(k.wm)
+						k.user(ctrl, w, -w, -ctrl)
 						if !late {
 							k.listen()
 						}
 					}
 				})
 				n = points
-				k.want(fmt.Sprintf("mask %d, late=%v, W at %d of %d", mask, late, at, points), 1)
-				k.wAlone(fmt.Sprintf("mask %d, W at %d of %d", mask, at, points))
+				if at < points {
+					k.want(fmt.Sprintf("blind=%v, late=%v, at %d of %d", blind, late, at, points), 1, 1)
+				}
 			}
-			if posted == 0 {
-				t.Fatal("no W met the script's Ctrl: this proves nothing")
+		}
+	}
+}
+
+// A run with no trigger modifiers never touches the Shift the user holds.
+func TestPlainRunKeepsTheUsersShift(t *testing.T) {
+	for _, blind := range []bool{false, true} {
+		k, _ := runWOn(t, blind, 0, []model.Action{{Type: model.ActionKeyDown, Key: "shift"}, press("a")}, func(k *wkbd, i int, _ func()) {
+			if i == 0 {
+				k.user(-ctrl, -w, shift)
 			}
+		})
+		if !k.isDown(shift) {
+			t.Fatalf("blind=%v: the user's Shift was released", blind)
 		}
 	}
 }
@@ -159,7 +186,7 @@ func TestBlindHook_ReplacedHookKeepsTheHold(t *testing.T) {
 	k.user(ctrl, w)
 	k.want("backup", 1)
 	k.script(-ctrl, 0x41)
-	if held, known := k.m.ModifierHeldSince(ctrl, k.m.InjectedSeen()); !held || !known {
+	if held, known := k.m.Physical(ctrl); !held || !known {
 		t.Fatal("the new hook reports our events, and Ctrl was read down after it went in")
 	}
 }

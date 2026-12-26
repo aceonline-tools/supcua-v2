@@ -7,7 +7,7 @@ import (
 	"unsafe"
 )
 
-func platformModifierDriver() ModifierDriver { return &winModifierDriver{} }
+func platformModifierDriver() ModifierDriver { return winModifierDriver{} }
 
 // lockPass is read by the keyboard-lock hook (see keyboardHookProc).
 var lockPass releasePass
@@ -17,9 +17,7 @@ func keyIsDown(vk uint16) bool {
 	return int16(r) < 0
 }
 
-type winModifierDriver struct {
-	seen uint64 // what the hook's count of our events must reach to have reported the last Send
-}
+type winModifierDriver struct{}
 
 func (winModifierDriver) Held(mask ModMask) []uint16 {
 	var down []uint16
@@ -31,11 +29,10 @@ func (winModifierDriver) Held(mask ModMask) []uint16 {
 	return down
 }
 
-func (d *winModifierDriver) Physical(vk uint16) (held, known bool) {
-	if w := hookWitness.Load(); w != nil {
-		return (*w).ModifierHeldSince(uint32(vk), d.seen)
-	}
-	return false, false
+// Physical answers "not held" when the hook is missing or blind (see Send): the modifier is then released.
+func (winModifierDriver) Physical(vk uint16) (held, known bool) {
+	held, known = modifierHeldByUser(vk)
+	return held && known, true
 }
 
 // userModifiersDown lists the modifiers down now that a script is not known to have pressed: a keyboard
@@ -76,8 +73,8 @@ func batchFlags(vk uint16, base uint32) uint32 {
 	return extendedFlags(vk, base)
 }
 
-func (d *winModifierDriver) Send(events []RawEvent) error {
-	var keys uint64
+func (winModifierDriver) Send(events []RawEvent) error {
+	keys := 0
 	buf := make([]uint64, 5*len(events)) // INPUT is 40 bytes, 8-aligned
 	for i, e := range events {
 		p := unsafe.Pointer(&buf[5*i])
@@ -107,12 +104,17 @@ func (d *winModifierDriver) Send(events []RawEvent) error {
 		}
 		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
 	}
-	if w := hookWitness.Load(); w != nil {
-		d.seen = (*w).InjectedSeen() + keys
+	w := injectionWitness.Load()
+	var before uint64
+	if w != nil {
+		before = (*w).InjectedSeen()
 	}
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
 	if int(ret) != len(events) {
 		log.Printf("SendInput batch inserted %d of %d events: %v", ret, len(events), err)
+	}
+	if w != nil {
+		(*w).ConfirmInjected(before, keys)
 	}
 	return nil
 }

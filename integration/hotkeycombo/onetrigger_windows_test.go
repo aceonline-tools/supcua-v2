@@ -270,23 +270,15 @@ func TestComboFiresOnceWhenHookIsBlindThenRecovers(t *testing.T) {
 	assertNoModifierStuck(t)
 }
 
-// letGoOfCtrl is the user's release, sent from inside a hook callback so that it lands right there.
-func letGoOfCtrl() {
-	in := keyInput{typ: 1, vk: vkLCtrl, flags: 0x0002}
-	pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
-}
-
-// Ctrl+W starts its script; Ctrl is released INSIDE a neutralised key (after the lift: no restore may
-// follow; or as the restore goes out: it must be undone) or at some moment of the run; then W alone types w and starts nothing.
+// Ctrl+W starts its script; Ctrl is released INSIDE a neutralised batch (after the lift, before the
+// restore) or at some moment of the run; then W alone types w and starts nothing.
 func TestCtrlReleasedDuringRunThenKeyAloneDoesNotFire(t *testing.T) {
 	requireIntegration(t)
 	for _, tc := range []struct {
 		name  string
 		batch int           // release inside this batch (1-based), 0: by time
 		after time.Duration // ... after the trigger
-		stage int32         // what the release must reach, see below
-	}{{"in batch 1", 1, 0, 3}, {"in batch 3", 3, 0, 3}, {"in the last batch", 6, 0, 3}, {"at restore 1", 1, 0, 4}, {"at restore 3", 3, 0, 4}, {"at the last restore", 6, 0, 4},
-		{"after 20 ms", 0, 20 * time.Millisecond, 0}, {"after 55 ms", 0, 55 * time.Millisecond, 0}, {"after 90 ms", 0, 90 * time.Millisecond, 0}} {
+	}{{"in batch 1", 1, 0}, {"in batch 3", 3, 0}, {"in the last batch", 6, 0}, {"after 20 ms", 0, 20 * time.Millisecond}, {"after 55 ms", 0, 55 * time.Millisecond}, {"after 90 ms", 0, 90 * time.Millisecond}} {
 		t.Run(tc.name, func(t *testing.T) {
 			rcv := newReceiver(t)
 			releaseModifiersOnExit(t)
@@ -298,16 +290,14 @@ func TestCtrlReleasedDuringRunThenKeyAloneDoesNotFire(t *testing.T) {
 				case vk == vkLCtrl && ours && !down:
 					stage.CompareAndSwap(0, 1)
 				case vk == vkLCtrl && ours && down:
-					if tc.stage == 4 && int(typed.Load()) == tc.batch && stage.CompareAndSwap(1, 2) {
-						letGoOfCtrl()
-					}
 					if !stage.CompareAndSwap(3, 4) {
 						stage.CompareAndSwap(1, 0)
 					}
 				case vk == vkLCtrl && !down:
 					stage.CompareAndSwap(2, 3)
-				case ours && down && vk == vkLetterA && int(typed.Add(1)) == tc.batch && tc.stage == 3 && stage.CompareAndSwap(1, 2):
-					letGoOfCtrl()
+				case ours && down && vk == vkLetterA && int(typed.Add(1)) == tc.batch && stage.CompareAndSwap(1, 2):
+					in := keyInput{typ: 1, vk: vkLCtrl, flags: 0x0002} // the user lets go: nested, so it lands right here
+					pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
 				}
 			}
 			frontOnKey.Store(&onKey)
@@ -319,8 +309,8 @@ func TestCtrlReleasedDuringRunThenKeyAloneDoesNotFire(t *testing.T) {
 			}
 			eventually(t, "the script typed everything", 3*time.Second, func() bool { return charCount(rcv, 'a') == 6 })
 			eventually(t, "idle", 3*time.Second, func() bool { return idle(g.rig) })
-			if s := stage.Load(); tc.batch != 0 && s != tc.stage {
-				t.Fatalf("stage %d, want %d: the release did not land where it should, or a restore followed a release the hook saw", s, tc.stage)
+			if s := stage.Load(); tc.batch != 0 && s != 4 {
+				t.Fatalf("the release did not land between the lift and the restore (stage %d): this run proves nothing", s)
 			}
 			assertNoModifierStuck(t)
 			sendKeys(dn(vkW), up(vkW))
@@ -351,13 +341,11 @@ func TestBlindHookDuringRunNeverLeavesCtrlDown(t *testing.T) {
 			defer frontHook(t)()
 			var removes []func() // written by the fire goroutine, read when the run is over
 			g.onFire = func() { removes = append(removes, frontHook(t)) }
-			var let, restored atomic.Bool
+			var let atomic.Bool
 			onKey := func(vk uint32, down, ours bool) {
-				switch {
-				case ours && down && vk == vkLetterA && tc.inside && let.CompareAndSwap(false, true):
-					letGoOfCtrl()
-				case ours && down && vk == vkLCtrl:
-					restored.Store(true)
+				if ours && down && vk == vkLetterA && tc.inside && let.CompareAndSwap(false, true) {
+					in := keyInput{typ: 1, vk: vkLCtrl, flags: 0x0002} // the user lets go: nested, so it lands right here
+					pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
 				}
 			}
 			frontOnKey.Store(&onKey)
@@ -371,9 +359,6 @@ func TestBlindHookDuringRunNeverLeavesCtrlDown(t *testing.T) {
 			eventually(t, "idle", 3*time.Second, func() bool { return idle(g.rig) })
 			if tc.inside && !let.Load() {
 				t.Fatal("the release never landed inside a key: this run proves nothing")
-			}
-			if restored.Load() {
-				t.Error("Ctrl was put back although the hook saw nothing")
 			}
 			assertNoModifierStuck(t)
 			sendKeys(dn(vkW), up(vkW))

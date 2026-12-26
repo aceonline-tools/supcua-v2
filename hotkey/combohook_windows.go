@@ -17,8 +17,8 @@ import (
 // The combo hook is a keyboard-only WH_KEYBOARD_LL hook on its own locked thread with its own
 // message pump (no mouse hook), installed while at least one modifier+key hotkey is registered.
 // It observes only: its callback copies the event into the engine's channel and calls
-// CallNextHookEx, never swallows, takes no lock and allocates nothing. For a main key's down (and,
-// for that key alone, our own modifier events) it also samples GetAsyncKeyState, which still reads the state BEFORE this event (LowLevelKeyboardProc docs)
+// CallNextHookEx, never swallows, takes no lock and allocates nothing. For a main key's down it also
+// samples GetAsyncKeyState, which still reads the state BEFORE this event (LowLevelKeyboardProc docs)
 // and after the earlier ones. A SendInput batch is not atomic while a low-level hook is installed, so a
 // sample may miss our event just before it; ComboDetector allows for that.
 
