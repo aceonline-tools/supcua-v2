@@ -27,3 +27,22 @@ func modifierHeldByUser(vk uint16) (held, known bool) {
 	}
 	return false, false
 }
+
+// InjectionWitness is the keyboard hook that sees our own events too (hotkey.Manager).
+type InjectionWitness interface {
+	InjectedSeen() uint64
+	// ConfirmInjected is called after n key events were sent, with InjectedSeen from before. If the hook did
+	// not report them it is blind, and it must then no longer say that the user holds a modifier.
+	ConfirmInjected(before uint64, n int) bool
+}
+
+var injectionWitness atomic.Pointer[InjectionWitness]
+
+// SetInjectionWitness registers it (nil clears it).
+func SetInjectionWitness(w InjectionWitness) {
+	if w == nil {
+		injectionWitness.Store(nil)
+		return
+	}
+	injectionWitness.Store(&w)
+}

@@ -10,6 +10,8 @@ import (
 	"syscall"
 	"time"
 	"unsafe"
+
+	"github.com/yanmad27/supcua-v2/diag"
 )
 
 const (
@@ -128,17 +130,21 @@ type chordHooks struct{ kbd, mouse uintptr }
 func setChordHooks() (chordHooks, error) {
 	k, _, err := procSetWindowsHookEx.Call(13, chordKbdCB, 0, 0)
 	if k == 0 {
+		diag.State(diag.SrcChord, diag.StHookFailed, diagErrno(err))
 		return chordHooks{}, err
 	}
 	m, _, err := procSetWindowsHookEx.Call(14, chordMouseCB, 0, 0)
 	if m == 0 {
 		procUnhookWindowsHookEx.Call(k)
+		diag.State(diag.SrcChord, diag.StHookFailed, diagErrno(err))
 		return chordHooks{}, err
 	}
+	diag.State(diag.SrcChord, diag.StHookInstalled, 0)
 	return chordHooks{k, m}, nil
 }
 
 func unsetChordHooks(h chordHooks) {
+	diag.State(diag.SrcChord, diag.StHookRemoved, 0)
 	if h.kbd != 0 {
 		procUnhookWindowsHookEx.Call(h.kbd)
 	}

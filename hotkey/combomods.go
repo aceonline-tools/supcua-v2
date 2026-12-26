@@ -1,6 +1,10 @@
 package hotkey
 
-import "sync/atomic"
+import (
+	"sync/atomic"
+
+	"github.com/yanmad27/supcua-v2/diag"
+)
 
 // comboMaskVKs are the sided modifiers, in the bit order of every modifier mask here.
 var comboMaskVKs = [8]uint32{0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, 0x5B, 0x5C}
@@ -34,13 +38,19 @@ type modTrack struct {
 	// inFlight is the modifier our own event changed just before, else 0: Windows may not have applied it
 	// when the next event samples the key state. Hook thread only.
 	inFlight uint32
+	// pressed is the same for a modifier the user newly pressed just before.
+	pressed uint32
 }
 
-func (t *modTrack) update(f func(phys, logical uint32) (uint32, uint32)) {
+func (t *modTrack) update(why uint8, f func(phys, logical uint32) (uint32, uint32)) {
 	for {
 		old := t.st.Load()
 		p, l := f(old&0xFF, old>>8)
-		if t.st.CompareAndSwap(old, p&0xFF|(l&0xFF)<<8) {
+		nw := p&0xFF | (l&0xFF)<<8
+		if t.st.CompareAndSwap(old, nw) {
+			if nw != old {
+				diag.Mem(why, old&0xFF, old>>8, nw&0xFF, nw>>8)
+			}
 			return
 		}
 	}
@@ -48,11 +58,22 @@ func (t *modTrack) update(f func(phys, logical uint32) (uint32, uint32)) {
 
 func (t *modTrack) held(vk uint32) bool { return t.st.Load()&comboMaskBit(vk) != 0 }
 
-func (t *modTrack) reset(mask uint32) { t.st.Store(mask | mask<<8) }
+func (t *modTrack) reset(mask uint32) {
+	if old := t.st.Swap(mask | mask<<8); old != mask|mask<<8 {
+		diag.Mem(diag.MemReset, old&0xFF, old>>8, mask, mask)
+	}
+}
+
+// forget drops what is remembered: the hook missed events.
+func (t *modTrack) forget() {
+	if old := t.st.Swap(0); old != 0 {
+		diag.Mem(diag.MemForget, old&0xFF, old>>8, 0, 0)
+	}
+}
 
 // learn adds modifiers Windows reads down that no event explains: the user pressed them unseen.
 func (t *modTrack) learn(mask uint32) {
-	t.update(func(p, l uint32) (uint32, uint32) {
+	t.update(diag.MemLearn, func(p, l uint32) (uint32, uint32) {
 		add := mask &^ (p | l)
 		return p | add, l | add
 	})
@@ -80,16 +101,26 @@ type comboMods struct {
 // except where our own event just before explains it.
 func (t *modTrack) stamp(ev *ComboEvent) {
 	bit := comboMaskBit(ev.VK)
-	inFlight := t.inFlight
+	inFlight, pressed := t.inFlight, t.pressed
 	if !ev.Swallowed { // swallowed events come from other threads
-		t.inFlight = 0
+		t.inFlight, t.pressed = 0, 0
+		if ev.Down && !ev.Ours && !t.held(ev.VK) {
+			t.pressed = bit
+		}
 		if ev.Ours {
 			t.inFlight = bit
 		}
 	}
+	why := diag.MemHookUser
+	if ev.Ours {
+		why = diag.MemHookOurs
+	}
+	if ev.Swallowed {
+		why = diag.MemSwallowed
+	}
 	switch {
 	case bit != 0:
-		t.update(func(p, l uint32) (uint32, uint32) {
+		t.update(why, func(p, l uint32) (uint32, uint32) {
 			var b uint32
 			if ev.Down {
 				b = bit
@@ -102,13 +133,16 @@ func (t *modTrack) stamp(ev *ComboEvent) {
 				return p &^ (bit &^ (b & p & self)), l&^bit | self
 			}
 			if ev.Ours {
+				if ev.Held&heldSelf == 0 {
+					p &^= bit & l &^ pressed // Windows reads it up, no event explains that: a release was missed
+				}
 				return p, l&^bit | b
 			}
 			return p&^bit | b, l&^bit | b
 		})
 	case ev.Down && !ev.Swallowed:
 		a := uint32(ev.Held) & 0xFF
-		t.update(func(p, l uint32) (uint32, uint32) {
+		t.update(diag.MemSampleFix, func(p, l uint32) (uint32, uint32) {
 			bad := (p ^ a) & (l ^ a)
 			ev.mods = comboMods{logical: maskFams(l), sampled: maskFams(a), user: maskFams(p | a&^l), doubt: bad != 0}
 			if ev.Ours { // the user's last event may not be applied yet: correct nothing

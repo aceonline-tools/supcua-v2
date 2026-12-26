@@ -116,6 +116,13 @@ func (m *Manager) ObserveKey(vk, scan, flags uint32, down bool) {
 // did to its key state. known is false while no combo hook is installed.
 func (m *Manager) ModifierHeldByUser(vk uint32) (held, known bool) { return m.combos.heldByUser(vk) }
 
+// InjectedSeen counts this app's key events the combo hook has reported.
+func (m *Manager) InjectedSeen() uint64 { return m.combos.ours.Load() }
+
+// ConfirmInjected reports whether the hook reported n more of them than before; if not, it is blind and what
+// it knew about held modifiers is forgotten.
+func (m *Manager) ConfirmInjected(before uint64, n int) bool { return m.combos.confirm(before, n) }
+
 // SetEpochSource sets the stamp read for every hotkey event at detection, before it is dispatched.
 // Call it before ListenForHotkeys.
 func (m *Manager) SetEpochSource(f func() uint64) { m.epoch = f }

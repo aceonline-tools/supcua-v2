@@ -6,6 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/model"
 )
 
@@ -65,6 +66,10 @@ type comboEngine struct {
 	seq  atomic.Uint64 // hook events so far
 	open atomic.Uint64 // ends of mute/block periods so far
 	mods modTrack
+	// ours counts our own events the hook reported; blind is set when some of a batch were not, until it
+	// reports one again.
+	ours  atomic.Uint64
+	blind atomic.Bool
 
 	transport comboTransport
 	snapshot  func() []uint32
@@ -151,6 +156,12 @@ func (e *comboEngine) push(ev ComboEvent) {
 	if !e.hooked.Load() {
 		e.hooked.Store(true)
 	}
+	if ev.Ours {
+		e.ours.Add(1)
+		if e.blind.Load() {
+			e.blind.Store(false)
+		}
+	}
 	e.offer(ev)
 }
 
@@ -196,6 +207,31 @@ func (e *comboEngine) owns(id int) bool {
 // heldByUser reports whether the user holds the sided modifier vk; known is false without a hook.
 func (e *comboEngine) heldByUser(vk uint32) (held, known bool) {
 	return e.mods.held(vk), e.hooked.Load()
+}
+
+// confirm is called after a script sent n key events, with the value of ours from before: SendInput runs the
+// low-level hooks before it returns, so a hook that did not report them all is blind. Nothing is then
+// known about the user's hand, and nothing is learned about it either until the hook sees again.
+func (e *comboEngine) confirm(before uint64, n int) bool {
+	seen := e.ours.Load() - before
+	diag.Liveness(n, int(seen))
+	if seen >= uint64(n) {
+		return true
+	}
+	e.blind.Store(true)
+	e.mods.forget()
+	return false
+}
+
+// learn takes over the modifiers Windows reads down after a press the hook missed.
+func (e *comboEngine) learn() {
+	if e.blind.Load() {
+		return
+	}
+	e.mods.learn(modMask(e.snapshot()))
+	if e.blind.Load() { // found blind meanwhile
+		e.mods.forget()
+	}
 }
 
 // The listener forwards every WM_HOTKEY of a combo into the stream (hotkey) and says when its queue was
@@ -352,12 +388,14 @@ func (e *comboEngine) claim(c *comboCtl) {
 	b := e.det.binding(c.id)
 	verdict := e.det.Claim(c.id)
 	if verdict == ClaimSeen {
+		e.diagClaim(diag.CmbSeenNoFire)
 		return
 	}
 	if verdict != ClaimFire {
 		user := e.mods.userFams()
 		_ = e.restoreHook()
 		if verdict == ClaimRepeat {
+			e.diagClaim(diag.CmbRepeat)
 			return
 		}
 		held := e.snapshot()
@@ -368,10 +406,16 @@ func (e *comboEngine) claim(c *comboCtl) {
 		e.det.Missed(b.vk, down)
 		// a message read before the listener emptied its queue may belong to the period that just ended
 		if e.muted > 0 || e.blocked > 0 || e.drained < e.opened || b.fams&^user != 0 {
+			e.diagClaim(diag.CmbSuppressed)
 			return
 		}
 	}
-	e.mods.learn(modMask(e.snapshot()))
+	if verdict == ClaimFire {
+		e.diagClaim(diag.CmbFiredUndecided)
+	} else {
+		e.diagClaim(diag.CmbFiredUnseen)
+	}
+	e.learn()
 	e.fire(c.id, c.epoch, cb)
 }
 
@@ -408,6 +452,9 @@ func (e *comboEngine) feed(ev ComboEvent) {
 	// user events only update state while a lock or a capture is active; ours still fire
 	allow := e.muted == 0 && (ev.Ours || e.blocked == 0)
 	id := e.det.Feed(ev, allow)
+	if diag.Enabled {
+		e.diagFeed(ev, id)
+	}
 	if id == 0 {
 		return
 	}

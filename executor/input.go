@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"unsafe"
 
+	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/latency"
 	"golang.org/x/sys/windows"
 )
@@ -183,6 +184,11 @@ type keyboardINPUT struct {
 	_3        uint32 // pad to 40 bytes total
 }
 
+// injectMu keeps the hook's count of our key events attributable: winModifierDriver.Send holds it from
+// reading the count to comparing it, and every other marked key event is sent under it. A hook callback
+// must never take it: callbacks run while SendInput is in progress.
+var injectMu sync.Mutex
+
 func sendMouseInput(dwFlags uint32) {
 	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags, extraInfo: uint64(InjectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
@@ -193,7 +199,13 @@ func sendMouseInput(dwFlags uint32) {
 
 func sendKeyInput(vk uint16, sc uint16, flags uint32) {
 	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags, extraInfo: uint64(InjectMarker)}
+	diag.InjectBefore(diag.PathPlain, vk, sc, flags, flags&keyEventFlagKeyUp != 0, 0, 1)
+	injectMu.Lock()
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
+	injectMu.Unlock()
+	if diag.Enabled && diag.IsModifier(vk) {
+		diag.InjectAfter(diag.PathPlain, int(ret), 1, sysErrno(err))
+	}
 	if ret == 0 {
 		log.Printf("SendInput key failed vk=%d flags=%d: %v", vk, flags, err)
 	}
@@ -324,6 +336,7 @@ func (s *InputSimulator) LockKeyboard() {
 	}
 	lockPass.Add(userModifiersDown()) // in every run: a swallowed release would leave them stuck down
 	keyboardLockStop = startKeyboardLockHook()
+	diag.State(diag.SrcLock, diag.StLockOn, 0)
 	log.Printf("keyboard locked")
 }
 
@@ -334,6 +347,7 @@ func (s *InputSimulator) UnlockKeyboard() {
 		keyboardLockStop()
 		keyboardLockStop = nil
 		lockPass.Clear()
+		diag.State(diag.SrcLock, diag.StLockOff, 0)
 	}
 	log.Printf("keyboard unlocked")
 }
@@ -351,6 +365,7 @@ func (s *InputSimulator) UnlockAll() {
 		keyboardLockStop()
 		keyboardLockStop = nil
 		lockPass.Clear()
+		diag.State(diag.SrcLock, diag.StLockOff, 0)
 		log.Printf("keyboard lock force-released")
 	}
 }
@@ -369,6 +384,9 @@ var winHookAPI = hookAPI{
 		h, _, _ := procSetWindowsHookExW.Call(uintptr(hookID), cb, 0, 0)
 		if h == 0 {
 			log.Printf("SetWindowsHookExW(%d) failed", hookID)
+		}
+		if hookID == 13 {
+			diag.State(diag.SrcLock, map[bool]uint8{true: diag.StHookInstalled, false: diag.StHookFailed}[h != 0], 0)
 		}
 		return h
 	},
@@ -392,6 +410,7 @@ func mouseHookProc(nCode int, wParam, lParam uintptr) uintptr {
 }
 
 func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
+	t0 := diag.Now()
 	if nCode >= 0 {
 		const (
 			wmKeydown    = 0x0100
@@ -419,12 +438,20 @@ func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
 				if p := keySwallowObserver.Load(); p != nil && (isDown || isUp) {
 					(*p)(kbs.vkCode, kbs.scanCode, kbs.flags, isDown)
 				}
+				if isDown || isUp {
+					diag.Decide(diag.SrcLock, diag.VSwallowed, kbs.vkCode, kbs.scanCode, kbs.flags, kbs.dwExtraInfo, isUp, held)
+				}
+				diag.Slow(diag.SrcLock, t0)
 				return 1 // block physical user keyboard input
 			}
+			diag.Decide(diag.SrcLock, diag.VPassRelease, kbs.vkCode, kbs.scanCode, kbs.flags, kbs.dwExtraInfo, isUp, held)
+		} else if wParam >= 0x100 && wParam <= 0x105 {
+			diag.Decide(diag.SrcLock, diag.VPassInjected, kbs.vkCode, kbs.scanCode, kbs.flags, kbs.dwExtraInfo, wParam == 0x101 || wParam == 0x105, false)
 		}
 		// Script-generated (SendInput) — pass through
 	}
 	ret, _, _ := procCallNextHookEx.Call(kbdHookHandle.Load(), uintptr(nCode), wParam, lParam)
+	diag.Slow(diag.SrcLock, t0)
 	return ret
 }
 

@@ -3,8 +3,12 @@
 package executor
 
 import (
+	"errors"
 	"log"
+	"syscall"
 	"unsafe"
+
+	"github.com/yanmad27/supcua-v2/diag"
 )
 
 func platformModifierDriver() ModifierDriver { return winModifierDriver{} }
@@ -29,7 +33,11 @@ func (winModifierDriver) Held(mask ModMask) []uint16 {
 	return down
 }
 
-func (winModifierDriver) Physical(vk uint16) (held, known bool) { return modifierHeldByUser(vk) }
+// Physical answers "not held" when the hook is missing or blind (see Send): the modifier is then released.
+func (winModifierDriver) Physical(vk uint16) (held, known bool) {
+	held, known = modifierHeldByUser(vk)
+	return held && known, true
+}
 
 // userModifiersDown lists the modifiers down now that a script is not known to have pressed: a keyboard
 // lock must let their release through.
@@ -70,6 +78,7 @@ func batchFlags(vk uint16, base uint32) uint32 {
 }
 
 func (winModifierDriver) Send(events []RawEvent) error {
+	keys := 0
 	buf := make([]uint64, 5*len(events)) // INPUT is 40 bytes, 8-aligned
 	for i, e := range events {
 		p := unsafe.Pointer(&buf[5*i])
@@ -85,6 +94,7 @@ func (winModifierDriver) Send(events []RawEvent) error {
 			*(*mouseINPUT)(p) = mouseINPUT{typ: inputTypeMouse, dwFlags: f, extraInfo: uint64(InjectMarker)}
 			continue
 		}
+		keys++
 		vk := e.VK
 		if e.Key != "" {
 			var err error
@@ -98,9 +108,61 @@ func (winModifierDriver) Send(events []RawEvent) error {
 		}
 		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
 	}
+	injectMu.Lock()
+	defer injectMu.Unlock()
+	w := injectionWitness.Load()
+	var before uint64
+	if w != nil {
+		before = (*w).InjectedSeen()
+	}
+	path := diag.TakePath()
+	logged := diagBefore(path, buf, events)
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
+	if logged {
+		diag.InjectAfter(path, int(ret), len(events), sysErrno(err))
+	}
 	if int(ret) != len(events) {
 		log.Printf("SendInput batch inserted %d of %d events: %v", ret, len(events), err)
 	}
+	if w != nil {
+		(*w).ConfirmInjected(before, keys)
+	}
 	return nil
+}
+
+func sysErrno(err error) uint32 {
+	var e syscall.Errno
+	if errors.As(err, &e) {
+		return uint32(e)
+	}
+	return 0
+}
+
+// diagBefore records the modifier events of a batch before SendInput sees them, labelled by the code
+// path that built them, and reports whether there was any. Diagnostic build only.
+func diagBefore(path diag.Path, buf []uint64, events []RawEvent) bool {
+	if !diag.Enabled {
+		return false
+	}
+	any := false
+	for i, e := range events {
+		k := (*keyboardINPUT)(unsafe.Pointer(&buf[5*i]))
+		if e.Mouse != 0 || !diag.IsModifier(k.wVk) {
+			continue
+		}
+		p := path
+		if path == diag.PathBatch {
+			switch {
+			case e.Key != "":
+				p = diag.PathBatchInput
+			case e.Up:
+				p = diag.PathBatchLift
+			default:
+				p = diag.PathBatchRestore
+			}
+		}
+		diag.InjectBefore(p, k.wVk, k.wScan, k.dwFlags, e.Up, i, len(events))
+		any = true
+	}
+	return any
 }

@@ -24,13 +24,13 @@ const vkS = 0x53
 type toggleRig struct {
 	*rig
 	calls map[string]*atomic.Int32
+	// onFire runs before the script starts, after the engine replaced a hook that missed the press.
+	onFire func()
 }
 
 func newToggleRig(t *testing.T, rcv *receiver, scripts ...model.Script) *toggleRig {
 	t.Helper()
 	g := &toggleRig{rig: newRig(t, rcv), calls: map[string]*atomic.Int32{}}
-	executor.SetPhysicalModifiers(g.m.ModifierHeldByUser) // as main.go wires it
-	t.Cleanup(func() { executor.SetPhysicalModifiers(nil) })
 	g.scripts = scripts
 	for _, s := range scripts {
 		s := s
@@ -38,6 +38,9 @@ func newToggleRig(t *testing.T, rcv *receiver, scripts ...model.Script) *toggleR
 		g.calls[s.ID] = n
 		if _, err := g.m.Register(*s.ToggleHotkey, func(_ int, epoch uint64) {
 			n.Add(1)
+			if g.onFire != nil {
+				g.onFire()
+			}
 			g.c.ToggleScriptFromHotkey(s, epoch)
 		}); err != nil {
 			t.Fatalf("Register toggle %+v: %v", *s.ToggleHotkey, err)
@@ -313,6 +316,61 @@ func TestCtrlReleasedDuringRunThenKeyAloneDoesNotFire(t *testing.T) {
 			sendKeys(dn(vkW), up(vkW))
 			eventually(t, "W alone reaches the window", 3*time.Second, func() bool { return charCount(rcv, 'w') == 1 })
 			always(t, "and starts nothing", 400*time.Millisecond, func() bool { return g.calls["w"].Load() == 1 })
+		})
+	}
+}
+
+// The field report: the app's hook is blind for the press AND for the whole run, because another hook goes
+// in front of it again as soon as it was replaced. Ctrl is released inside the first neutralised key, later
+// in the run, or after it; then W alone types w and starts nothing, and a new Ctrl+W works.
+// Limit: the front hook stands for "the app's hook reports nothing". With a real elevated window Windows
+// also refuses the app's SendInput and may hide the key state, which this does not show.
+func TestBlindHookDuringRunNeverLeavesCtrlDown(t *testing.T) {
+	requireIntegration(t)
+	for _, tc := range []struct {
+		name   string
+		inside bool
+		after  time.Duration
+	}{{"inside the first key", true, 0}, {"after 55 ms", false, 55 * time.Millisecond}, {"after the run", false, 600 * time.Millisecond}} {
+		t.Run(tc.name, func(t *testing.T) {
+			rcv := newReceiver(t)
+			releaseModifiersOnExit(t)
+			g := newToggleRig(t, rcv, toggleScript("w", "w", "a", "a", "a", "a", "a", "a"))
+			frontBlind.Store(true)
+			defer frontBlind.Store(false)
+			defer frontHook(t)()
+			var removes []func() // written by the fire goroutine, read when the run is over
+			g.onFire = func() { removes = append(removes, frontHook(t)) }
+			var let atomic.Bool
+			onKey := func(vk uint32, down, ours bool) {
+				if ours && down && vk == vkLetterA && tc.inside && let.CompareAndSwap(false, true) {
+					in := keyInput{typ: 1, vk: vkLCtrl, flags: 0x0002} // the user lets go: nested, so it lands right here
+					pSendInput.Call(1, uintptr(unsafe.Pointer(&in)), unsafe.Sizeof(in))
+				}
+			}
+			frontOnKey.Store(&onKey)
+			defer frontOnKey.Store(nil)
+			sendKeys(dn(vkLCtrl), dn(vkW), up(vkW))
+			if !tc.inside {
+				time.Sleep(tc.after)
+				sendKeys(up(vkLCtrl))
+			}
+			eventually(t, "the script typed everything", 3*time.Second, func() bool { return charCount(rcv, 'a') == 6 })
+			eventually(t, "idle", 3*time.Second, func() bool { return idle(g.rig) })
+			if tc.inside && !let.Load() {
+				t.Fatal("the release never landed inside a key: this run proves nothing")
+			}
+			assertNoModifierStuck(t)
+			sendKeys(dn(vkW), up(vkW))
+			eventually(t, "W alone reaches the window", 3*time.Second, func() bool { return charCount(rcv, 'w') == 1 })
+			always(t, "and starts nothing", 400*time.Millisecond, func() bool { return g.calls["w"].Load() == 1 })
+			sendKeys(dn(vkLCtrl), dn(vkW), up(vkW), up(vkLCtrl))
+			eventually(t, "a new Ctrl+W starts it once", 3*time.Second, func() bool { return g.calls["w"].Load() == 2 && charCount(rcv, 'a') == 12 })
+			eventually(t, "idle", 3*time.Second, func() bool { return idle(g.rig) })
+			assertNoModifierStuck(t)
+			for _, remove := range removes {
+				remove()
+			}
 		})
 	}
 }

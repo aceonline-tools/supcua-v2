@@ -65,6 +65,8 @@ func (m *ModelEngine) Listen(next func() (id int, ok bool)) bool {
 	return ok
 }
 func (m *ModelEngine) Physical(vk uint16) (held, known bool) { return m.e.heldByUser(uint32(vk)) }
+func (m *ModelEngine) InjectedSeen() uint64                  { return m.e.ours.Load() }
+func (m *ModelEngine) ConfirmInjected(before uint64, n int)  { m.e.confirm(before, n) }
 func (m *ModelEngine) Recover()                              { _ = m.e.recover(nil) }
 func (m *ModelEngine) SetBlocked(on bool)                    { m.e.setBlocked(on) }
 func (m *ModelEngine) SetMuted(on bool)                      { m.e.setMuted(on) }

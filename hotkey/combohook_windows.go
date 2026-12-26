@@ -4,6 +4,7 @@ package hotkey
 
 import (
 	"errors"
+	"github.com/yanmad27/supcua-v2/diag"
 	"runtime"
 	"sync"
 	"sync/atomic"
@@ -30,11 +31,13 @@ var (
 )
 
 func comboKbdProc(nCode int, wParam, lParam uintptr) uintptr {
+	t0 := diag.Now()
 	if nCode >= 0 {
 		if e := comboSink.Load(); e != nil && (wParam == 0x100 || wParam == 0x104 || wParam == 0x101 || wParam == 0x105) {
 			kb := *(**kbdHook)(unsafe.Pointer(&lParam))
 			down := wParam == 0x100 || wParam == 0x104
 			vk := SidedModifierVK(kb.vkCode, kb.scanCode, kb.flags)
+			diag.Hook(diag.SrcCombo, vk, kb.scanCode, kb.flags, kb.extra, !down)
 			if b := comboMaskBit(vk); b != 0 {
 				if down {
 					comboMirror.Or(b)
@@ -43,13 +46,18 @@ func comboKbdProc(nCode int, wParam, lParam uintptr) uintptr {
 				}
 			}
 			ev := ComboEvent{VK: vk, Down: down, Ours: kb.extra == executor.InjectMarker}
-			if down && comboMaskBit(vk) == 0 {
-				ev.Held = sampleHeld(vk, keyIsDown)
+			if comboMaskBit(vk) == 0 {
+				if down {
+					ev.Held = sampleHeld(vk, keyIsDown)
+				}
+			} else if ev.Ours && keyIsDown(vk) {
+				ev.Held = heldSelf
 			}
 			e.push(ev)
 		}
 	}
 	r, _, _ := procCallNextHookEx.Call(0, uintptr(nCode), wParam, lParam)
+	diag.Slow(diag.SrcCombo, t0)
 	return r
 }
 
@@ -66,8 +74,10 @@ func asyncModMask() uint32 {
 func setComboHook() (uintptr, error) {
 	h, _, err := procSetWindowsHookEx.Call(13, comboKbdCB, 0, 0)
 	if h == 0 {
+		diag.State(diag.SrcCombo, diag.StHookFailed, diagErrno(err))
 		return 0, err
 	}
+	diag.State(diag.SrcCombo, diag.StHookInstalled, 0)
 	return h, nil
 }
 
@@ -112,6 +122,12 @@ func (t *winComboTransport) install(e *comboEngine) error {
 		}
 		comboMirror.Store(asyncModMask())
 		comboSink.Store(e)
+		if diag.Enabled {
+			diag.SetHookView(func() (uint32, uint32, uint32) {
+				s := e.mods.st.Load()
+				return comboMirror.Load(), s & 0xFF, s >> 8 & 0xFF
+			})
+		}
 		comboHookLive.Store(true)
 		tid.Store(currentThreadID())
 		rc <- ready{tid: tid.Load()}
@@ -122,9 +138,11 @@ func (t *winComboTransport) install(e *comboEngine) error {
 			}
 			if *(*uint32)(unsafe.Pointer(&msg[8])) == wmAppReinstall {
 				procUnhookWindowsHookEx.Call(hk)
+				diag.State(diag.SrcCombo, diag.StHookRemoved, 0)
 				comboHookLive.Store(false)
 				var rerr error
 				if hk, rerr = setComboHook(); rerr == nil {
+					diag.State(diag.SrcCombo, diag.StHookReplaced, 0)
 					comboMirror.Store(asyncModMask())
 					comboHookLive.Store(true)
 				}
@@ -134,6 +152,7 @@ func (t *winComboTransport) install(e *comboEngine) error {
 		comboSink.Store(nil)
 		if comboHookLive.Swap(false) {
 			procUnhookWindowsHookEx.Call(hk)
+			diag.State(diag.SrcCombo, diag.StHookRemoved, 0)
 		}
 	}()
 	res := <-rc
@@ -239,6 +258,7 @@ func (s *comboSupervisor) loop() {
 			need = !time.Now().Before(retryAt)
 		case !comboHookLive.Load():
 			need = true
+			diag.State(diag.SrcCombo, diag.StHookLost, 0)
 		case seq == lastSeq && !s.e.blockedHint.Load() && comboMirror.Load() != asyncModMask():
 			strikes++
 			need = strikes >= chordStrikes
@@ -250,6 +270,7 @@ func (s *comboSupervisor) loop() {
 			continue
 		}
 		strikes = 0
+		diag.State(diag.SrcCombo, diag.StRecover, 0)
 		ok := !s.stopping.Load() && s.e.recover(s.stopCh) == nil
 		if s.stopping.Load() {
 			return
@@ -264,4 +285,12 @@ func (s *comboSupervisor) loop() {
 			backoff = chordBackoffMax
 		}
 	}
+}
+
+func diagErrno(err error) uint32 {
+	var e syscall.Errno
+	if errors.As(err, &e) {
+		return uint32(e)
+	}
+	return 0
 }
