@@ -21,8 +21,9 @@ import (
 	"github.com/yanmad27/supcua-v2/app"
 	"github.com/yanmad27/supcua-v2/app/status"
 	"github.com/yanmad27/supcua-v2/autoactive"
-	"github.com/yanmad27/supcua-v2/elevation"
 	"github.com/yanmad27/supcua-v2/bridge"
+	"github.com/yanmad27/supcua-v2/diag"
+	"github.com/yanmad27/supcua-v2/elevation"
 	"github.com/yanmad27/supcua-v2/executor"
 	"github.com/yanmad27/supcua-v2/hotkey"
 	imagedetector "github.com/yanmad27/supcua-v2/image"
@@ -267,6 +268,19 @@ func main() {
 		defer logFile.Close()
 	}
 	log.Println("supcua-v2 starting...")
+	if diag.Enabled {
+		// Diagnostic build: it behaves like the release but writes supcua-ctrl-log.txt, and it never
+		// checks for or installs an update (a release would replace it silently).
+		dirs := []string{applicationDirectory, filepath.Join(os.Getenv("LOCALAPPDATA"), "supcua-v2")}
+		path, derr := diag.Start(diag.Config{Version: version.Version, Elevated: elevation.Process(), Dirs: dirs, Marker: executor.InjectMarker})
+		if derr != nil {
+			log.Printf("DIAGNOSTIC BUILD: the log cannot be written: %v", derr)
+		} else {
+			log.Printf("DIAGNOSTIC BUILD: writing %s", path)
+			defer diag.Stop()
+		}
+		policy.CheckForUpdates = false
+	}
 	stages := ui.NewStages(log.Printf)
 	logPath := filepath.Join(applicationDirectory, "supcua-v2.log")
 

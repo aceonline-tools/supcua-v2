@@ -59,6 +59,12 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
       - run: go test -count=1 ./...
+      - name: Stuck-Ctrl diagnostic (unit tests with the switch on, Raw Input + hook + SendInput integration)
+        env:
+          SUPCUA_INTEGRATION: "1"
+        run: |
+          go test -count=1 -tags ctrldiag ./diag ./hotkey ./executor
+          go test -v -count=1 -tags ctrldiag -run 'TestDiag' ./integration/hotkeycombo
       - name: Standing guard (E1b race tests, 20 runs)
         run: go test -count=20 -run 'TestE1b' ./bridge
       - name: Recovery rename evidence (error code with the destination held open)
@@ -154,6 +160,31 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: supcua-v2-${{ github.sha }}
+          path: |
+            supcua-v2.exe
+            supcua-v2.exe.sha256
+          if-no-files-found: error
+
+  # The stuck-Ctrl diagnostic exe: the same build as release-build, with -tags ctrldiag (GOFLAGS reaches the
+  # go build inside scripts/build.sh). Its version ends in -diag, it checks for no update, and it writes
+  # supcua-ctrl-log.txt. It is only an artifact: nothing here publishes it.
+  diag-exe:
+    runs-on: windows-latest
+    env:
+      GOFLAGS: -tags=ctrldiag
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - id: ver
+        shell: bash
+        run: echo "version=$(jq -r '."."' .release-please-manifest.json)-diag" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/release-build
+        with:
+          version: ${{ steps.ver.outputs.version }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: supcua-v2-DIAGNOSTIC-ctrl-log-${{ github.sha }}
           path: |
             supcua-v2.exe
             supcua-v2.exe.sha256
