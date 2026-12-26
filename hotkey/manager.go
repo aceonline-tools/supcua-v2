@@ -68,6 +68,10 @@ type Manager struct {
 	epoch    func() uint64
 
 	chords *chordEngine
+
+	combos    *comboEngine
+	comboFire fireQueue
+	comboIDs  map[int]bool // registrations whose WM_HOTKEY goes to the combo engine; listener thread only
 }
 
 // SetSuspended marks a Settings recording as active (calls nest). It only affects the polled
@@ -76,6 +80,7 @@ type Manager struct {
 func (m *Manager) SetSuspended(on bool) {
 	m.pollMute.set(on)
 	m.chords.setMuted(on)
+	m.combos.setMuted(on)
 }
 
 // SetChordHealthObserver registers fn, called with ReasonChordHookUnavailable while the low-level
@@ -92,7 +97,24 @@ func (m *Manager) SetChordHealthObserver(fn func(reason string)) {
 // SetInputBlocked marks a keyboard/mouse lock or a key capture as active (calls nest). Those hooks
 // swallow physical input, so legacy hotkeys cannot fire meanwhile; modifier-only hotkeys are held
 // to the same rule: nothing fires while blocked, and the state is resynced at every transition.
-func (m *Manager) SetInputBlocked(on bool) { m.chords.setBlocked(on) }
+func (m *Manager) SetInputBlocked(on bool) {
+	m.chords.setBlocked(on)
+	m.combos.setBlocked(on)
+}
+
+// ObserveKey reports a physical key event that a keyboard lock or a key capture swallowed, so the
+// combo key state stays true through the lock (modifier-only detection is unaffected).
+func (m *Manager) ObserveKey(vk, scan, flags uint32, down bool) {
+	ev := ComboEvent{VK: SidedModifierVK(vk, scan, flags), Down: down}
+	if keyIsDown(ev.VK) {
+		ev.Held = heldSelf
+	}
+	m.combos.observe(ev)
+}
+
+// ModifierHeldByUser reports whether the user physically holds the sided modifier vk, whatever scripts
+// did to its key state. known is false while no combo hook is installed.
+func (m *Manager) ModifierHeldByUser(vk uint32) (held, known bool) { return m.combos.heldByUser(vk) }
 
 // SetEpochSource sets the stamp read for every hotkey event at detection, before it is dispatched.
 // Call it before ListenForHotkeys.
@@ -121,6 +143,7 @@ func (m *Manager) ListenerThreadID() uint32 { return m.listenerTID.Load() }
 func NewManager() *Manager {
 	m := &Manager{
 		callbacks:    make(map[int]HotkeyCallback),
+		comboIDs:     make(map[int]bool),
 		nextID:       1,
 		registerCh:   make(chan *regRequest, 32),
 		unregisterCh: make(chan unregRequest, 32),
@@ -128,6 +151,11 @@ func NewManager() *Manager {
 	m.gate = newPressGate()
 	m.chords = newChordEngine(&winChordTransport{}, func() []uint32 { return snapshotVKs(keyIsDown) })
 	m.chords.epoch = m.stamp
+	m.combos = newComboEngine(&winComboTransport{}, func() []uint32 { return snapshotVKs(keyIsDown) })
+	m.combos.epoch = m.stamp
+	m.combos.fire = func(id int, epoch uint64, cb HotkeyCallback) {
+		m.comboFire.push(fireItem{id: id, epoch: epoch, cb: cb, run: m.fire, still: m.combos.owns})
+	}
 	m.chords.clock = tickCount
 	m.chords.staleAge = keyboardRepeatWindow
 	m.previewRun.install = installPreviewHook(&m.polls.mask)
@@ -179,7 +207,16 @@ func convertKeyNameToVirtualKeyCode(keyName string) uint32 {
 
 // Register sends a registration request to the listener goroutine (same OS thread as RegisterHotKey).
 func (m *Manager) Register(hotkey model.Hotkey, callback HotkeyCallback) (int, error) {
-	return registerBounded(m.registerCh, hotkey, callback, RegisterTimeout)
+	id, err := registerBounded(m.registerCh, hotkey, callback, RegisterTimeout)
+	if err == nil && IsCombo(hotkey) {
+		// RegisterHotKey stays registered (OS refusals, the key never reaches the foreground app, and
+		// its WM_HOTKEY is the backup for a press the hook missed); the engine decides every fire.
+		if err := m.combos.register(id, convertKeyNameToVirtualKeyCode(hotkey.Key), hotkey, callback); err != nil {
+			_ = m.Unregister(id)
+			return 0, err
+		}
+	}
+	return id, err
 }
 
 // Unregister sends an unregistration request to the listener goroutine.
@@ -189,6 +226,9 @@ func (m *Manager) Unregister(hotkeyID int) error {
 			return fmt.Errorf("unknown hotkey id %d", hotkeyID)
 		}
 		return nil
+	}
+	if m.combos.owns(hotkeyID) {
+		m.combos.unregister(hotkeyID) // silences the event path first
 	}
 	return unregisterBounded(m.unregisterCh, hotkeyID, RegisterTimeout)
 }
@@ -205,6 +245,7 @@ func (m *Manager) UnregisterAll() {
 		m.Unregister(id)
 	}
 	m.chords.unregisterAll()
+	m.combos.unregisterAll()
 }
 
 // registerOnListener performs one registration. It runs only on the ListenForHotkeys thread,
@@ -231,7 +272,11 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	if ret == 0 {
 		return regReply{0, fmt.Errorf("RegisterHotKey failed for %+v: %v", hk, callErr)}
 	}
-	m.gate.add(id, vk) // combos too: MOD_NOREPEAT alone does not hold once injected input interleaves
+	if IsCombo(hk) {
+		m.comboIDs[id] = true
+	} else {
+		m.gate.add(id, vk) // MOD_NOREPEAT alone does not hold once injected input interleaves
+	}
 	m.mu.Lock()
 	m.callbacks[id] = cb
 	m.mu.Unlock()
@@ -242,6 +287,7 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 // first, so a released hotkey can never fire it.
 func (m *Manager) unregisterOnListener(id int) error {
 	m.gate.remove(id)
+	delete(m.comboIDs, id)
 	if m.polls.remove(id) {
 		return nil
 	}
@@ -288,6 +334,7 @@ func (m *Manager) ListenForHotkeys() {
 	doneChannels:
 
 		// Check for WM_HOTKEY messages (non-blocking)
+		at := m.combos.barrier() // read before the peek
 		var msg msgStruct
 		ret, _, _ := procPeekMessage.Call(
 			uintptr(unsafe.Pointer(&msg)), 0, 0, 0, pmRemove,
@@ -297,9 +344,13 @@ func (m *Manager) ListenForHotkeys() {
 			m.mu.RLock()
 			cb, ok := m.callbacks[pressedID]
 			m.mu.RUnlock()
-			if ok && m.gate.accept(pressedID, keyIsDown) {
+			if m.comboIDs[pressedID] {
+				m.combos.hotkey(pressedID, at, m.stamp())
+			} else if ok && m.gate.accept(pressedID, keyIsDown) {
 				go m.fire(pressedID, m.stamp(), cb)
 			}
+		} else if ret == 0 {
+			m.combos.idle(at)
 		}
 
 		m.gate.tick(keyIsDown)

@@ -23,9 +23,10 @@ func (d *ctrlDriver) Held(mask executor.ModMask) (down []uint16) {
 	return
 }
 
-func (d *ctrlDriver) DownKeys() []uint16  { return nil }
-func (d *ctrlDriver) ArmRelease([]uint16) {}
-func (d *ctrlDriver) ClearRelease()       {}
+func (d *ctrlDriver) Physical(uint16) (held, known bool) { return false, false }
+func (d *ctrlDriver) DownKeys() []uint16                 { return nil }
+func (d *ctrlDriver) ArmRelease([]uint16)                {}
+func (d *ctrlDriver) ClearRelease()                      {}
 
 func (d *ctrlDriver) Send(ev []executor.RawEvent) error {
 	d.batches.Add(1)

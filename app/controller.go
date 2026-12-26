@@ -38,6 +38,9 @@ type Controller struct {
 	// stopping is set once the running script was cancelled: the slot stays held until dequeueNext
 	// (dequeueDelay), but Snapshot already reports no running script so the overlay does not lag.
 	stopping bool
+	// holding is set while the finished run holds the slot for the inter-script pause. A script in
+	// that pause is not running: a toggle press queues it instead of stopping it.
+	holding bool
 
 	preview         *overlayPreview
 	previewSeq      uint64
@@ -400,6 +403,7 @@ func (appController *Controller) ClearRunningScript() {
 	appController.runningScriptName = ""
 	appController.cancelRunningScript = nil
 	appController.stopping = false
+	appController.holding = false
 }
 
 // GetQueueLength returns the number of scripts waiting in the queue.
@@ -546,9 +550,14 @@ var waitHold = func(d time.Duration, wake <-chan struct{}) bool {
 // delay (read now, so a change applies to the next gap), then clears running state and starts the
 // next queued script if any. A user stop skips the configured delay and holds only dequeueDelay.
 func (appController *Controller) dequeueNext(wake <-chan struct{}) {
-	appController.stateMutex.RLock()
+	// The pause is published BEFORE the delay lookup (which may block): from here a toggle press
+	// queues the finished script instead of stopping it.
+	appController.stateMutex.Lock()
 	stopped := appController.stopping
-	appController.stateMutex.RUnlock()
+	if !stopped {
+		appController.holding = true
+	}
+	appController.stateMutex.Unlock()
 	if !stopped {
 		if hold := appController.holdDuration(); hold > 0 {
 			stopped = waitHold(hold, wake)
@@ -562,6 +571,7 @@ func (appController *Controller) dequeueNext(wake <-chan struct{}) {
 	appController.runningScriptName = ""
 	appController.cancelRunningScript = nil
 	appController.stopping = false
+	appController.holding = false
 	latency.Mark(latency.State)
 	appController.drainQueueLocked()
 	appController.stateMutex.Unlock()
@@ -616,15 +626,29 @@ func (appController *Controller) popQueueLocked() (model.Script, bool) {
 	return next, true
 }
 
-// StartScriptFromHotkey is StartScript for a hotkey event stamped with epoch (see HotkeyEpoch).
-func (appController *Controller) StartScriptFromHotkey(script model.Script, epoch uint64) {
+// hotkeyGuard is the launch guard of a hotkey-triggered run of script.
+func (appController *Controller) hotkeyGuard(script model.Script, epoch uint64) launchGuard {
 	guard := launchGuard{epoch: epoch}
 	if mask := executor.ScriptTriggerMask(script); executor.IsCombo(executor.ScriptTriggerHotkey(script)) {
 		guard.neutral = mask
 	} else {
 		guard.mask = mask
 	}
-	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) }, guard)
+	return guard
+}
+
+// StartScriptFromHotkey is StartScript for a hotkey event stamped with epoch (see HotkeyEpoch).
+func (appController *Controller) StartScriptFromHotkey(script model.Script, epoch uint64) {
+	guard := appController.hotkeyGuard(script, epoch)
+	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) }, guard, false)
+}
+
+// ToggleScriptFromHotkey is the toggle-mode hotkey: it stops script when it is the RUNNING one, and
+// otherwise starts or queues it, decided in one critical section. A script that only occupies the
+// slot for its post-run pause is not running, so the press queues it (the duplicate rule applies)
+// and keeps the rest of the queue.
+func (appController *Controller) ToggleScriptFromHotkey(script model.Script, epoch uint64) {
+	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) }, appController.hotkeyGuard(script, epoch), true)
 }
 
 // wakeHoldLocked cuts the current run's inter-script hold short. Must be called with stateMutex held.
@@ -646,24 +670,30 @@ func (appController *Controller) StopRunningScriptFromHotkey(epoch uint64) {
 		appController.stateMutex.Unlock()
 		return
 	}
+	appController.stopLocked()
+	appController.stateMutex.Unlock()
+	latency.Mark(latency.State)
+	appController.publish()
+}
+
+// stopLocked cancels the running script and clears the queue. Must be called with stateMutex held.
+func (appController *Controller) stopLocked() {
 	appController.scriptQueue, appController.queuedGuards = nil, nil
 	if appController.cancelRunningScript != nil {
 		appController.cancelRunningScript()
 		appController.stopping = true
 		appController.wakeHoldLocked()
 	}
-	appController.stateMutex.Unlock()
-	latency.Mark(latency.State)
-	appController.publish()
 }
 
 // StartScript launches a script or queues it if one is already running.
 func (appController *Controller) StartScript(script model.Script) {
-	appController.startScript(script, func() bool { return true }, launchGuard{})
+	appController.startScript(script, func() bool { return true }, launchGuard{}, false)
 }
 
-// startScript launches or queues script; allowed is evaluated with stateMutex held.
-func (appController *Controller) startScript(script model.Script, allowed func() bool, guard launchGuard) {
+// startScript launches or queues script; allowed is evaluated with stateMutex held. With toggle, a
+// script that is running (not just in its post-run pause) is stopped instead.
+func (appController *Controller) startScript(script model.Script, allowed func() bool, guard launchGuard, toggle bool) {
 	appController.stateMutex.RLock()
 	active, runningID := appController.globalActive, appController.runningScriptID
 	appController.stateMutex.RUnlock()
@@ -671,6 +701,18 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 		script.ID, script.Name, active, script.Enabled, runningID)
 
 	appController.stateMutex.Lock()
+	if toggle && appController.runningScriptID == script.ID && !(appController.holding && !appController.stopping) {
+		stopped := allowed()
+		if stopped {
+			appController.stopLocked()
+		}
+		appController.stateMutex.Unlock()
+		if stopped {
+			latency.Mark(latency.State)
+			appController.publish()
+		}
+		return
+	}
 	if !appController.globalActive || appController.editDialogOpen || appController.hotkeyRecording > 0 || !script.Enabled || !allowed() {
 		appController.stateMutex.Unlock()
 		return
@@ -701,12 +743,7 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 // StopRunningScript cancels the currently running script and clears the queue.
 func (appController *Controller) StopRunningScript() {
 	appController.stateMutex.Lock()
-	appController.scriptQueue, appController.queuedGuards = nil, nil
-	if appController.cancelRunningScript != nil {
-		appController.cancelRunningScript()
-		appController.stopping = true
-		appController.wakeHoldLocked()
-	}
+	appController.stopLocked()
 	appController.stateMutex.Unlock()
 	appController.publish()
 }

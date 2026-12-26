@@ -149,6 +149,7 @@ func (t *keyTracker) seed(probe func(vk uint32) bool) {
 // hookResult says what the hook must do with one message.
 type hookResult struct {
 	SwallowAlt bool // Alt is always swallowed while active (keeps Windows out of menu mode)
+	Pass       bool // never swallow: the release of an Alt held since before the capture; without it Windows keeps Alt down
 	Emit       bool // deliver Event to the capture callback
 	Event      KeyEvent
 }
@@ -173,17 +174,18 @@ func (t *keyTracker) process(vk uint32, wParam uintptr, active bool, probe func(
 		t.mods.Update(vk, down)
 	}
 	isAlt := vk == 0x12 || vk == 0xA4 || vk == 0xA5
-	if isAlt && !t.emitAlt {
-		return hookResult{SwallowAlt: true}
-	}
-	if !down && !up {
-		return hookResult{}
-	}
 	pre := t.pre[vk]
 	if up {
 		delete(t.pre, vk)
 	}
-	return hookResult{SwallowAlt: isAlt, Emit: true, Event: KeyEvent{
+	pass := isAlt && up && pre
+	if isAlt && !t.emitAlt {
+		return hookResult{SwallowAlt: !pass, Pass: pass}
+	}
+	if !down && !up {
+		return hookResult{}
+	}
+	return hookResult{SwallowAlt: isAlt && !pass, Pass: pass, Emit: true, Event: KeyEvent{
 		VK: vk, Down: down, Ctrl: async(0x11), Shift: async(0x10), Alt: async(0x12), Held: t.mods.Held(), PreHeld: pre, Gen: t.gen,
 	}}
 }

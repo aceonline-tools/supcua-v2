@@ -171,16 +171,10 @@ func (r *hotkeyRouter) wantOf(s state) map[string]route {
 			}
 			put(rt)
 		}
-		stopOrStart := func(epoch uint64) {
-			if r.runner.GetRunningScriptID() == sc.ID {
-				r.runner.StopRunningScriptFromHotkey(epoch)
-			} else {
-				r.runner.StartScriptFromHotkey(sc, epoch)
-			}
-		}
+		toggle := func(epoch uint64) { r.runner.ToggleScriptFromHotkey(sc, epoch) }
 		switch sc.HotkeyMode {
 		case "toggle":
-			add("toggle_hotkey", sc.ToggleHotkey, stopOrStart, true)
+			add("toggle_hotkey", sc.ToggleHotkey, toggle, true)
 		case "separate":
 			add("start_hotkey", sc.StartHotkey, func(epoch uint64) { r.runner.StartScriptFromHotkey(sc, epoch) }, false)
 			add("stop_hotkey", sc.StopHotkey, func(epoch uint64) {

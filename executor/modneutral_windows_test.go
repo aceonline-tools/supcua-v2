@@ -2,7 +2,10 @@
 
 package executor
 
-import "testing"
+import (
+	"testing"
+	"unsafe"
+)
 
 // Batch events for left Ctrl/Alt must not carry the extended bit (with it, scan 0x1D/0x38 names
 // the right key); right keys and Win keep it. No desktop needed.
@@ -17,5 +20,22 @@ func TestBatchFlags(t *testing.T) {
 				t.Errorf("vk %#x base %#x: flags %#x, want extended=%v", tc.vk, base, got, tc.want)
 			}
 		}
+	}
+}
+
+// The keyboard-lock hook lets the release of a modifier through when its press reached Windows, in any
+// run, and swallows every other physical key. No desktop needed.
+func TestLockHookPassesReleaseOfHeldModifier(t *testing.T) {
+	SetPhysicalModifiers(func(vk uint32) (bool, bool) { return vk == 0xA2, true })
+	defer SetPhysicalModifiers(nil)
+	swallowed := func(vk uint32, msg uintptr) bool {
+		kbs := kbdllhookstructExec{vkCode: vk}
+		return keyboardHookProc(0, msg, uintptr(unsafe.Pointer(&kbs))) == 1
+	}
+	if swallowed(0xA2, 0x0101) {
+		t.Error("the held Ctrl's release was swallowed: Ctrl would stay down")
+	}
+	if !swallowed(0xA2, 0x0100) || !swallowed(0xA0, 0x0101) || !swallowed(0x41, 0x0101) {
+		t.Error("other physical keys must stay swallowed")
 	}
 }

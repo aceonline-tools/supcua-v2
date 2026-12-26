@@ -36,6 +36,10 @@ func (hotkeyManager *Manager) SetEpochSource(func() uint64) {}
 
 func (hotkeyManager *Manager) SetInputBlocked(bool) {}
 
+func (hotkeyManager *Manager) ObserveKey(vk, scan, flags uint32, down bool) {}
+
+func (hotkeyManager *Manager) ModifierHeldByUser(vk uint32) (held, known bool) { return false, false }
+
 func (hotkeyManager *Manager) SetChordHealthObserver(func(string)) {}
 
 func (hotkeyManager *Manager) StartPreview() {}
