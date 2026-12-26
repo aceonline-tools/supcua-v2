@@ -4,6 +4,7 @@ package executor
 
 import (
 	"testing"
+	"time"
 	"unsafe"
 )
 
@@ -37,5 +38,49 @@ func TestLockHookPassesReleaseOfHeldModifier(t *testing.T) {
 	}
 	if !swallowed(0xA2, 0x0100) || !swallowed(0xA0, 0x0101) || !swallowed(0x41, 0x0101) {
 		t.Error("other physical keys must stay swallowed")
+	}
+}
+
+// plainKeyDuringSend is a witness that has another goroutine send a plain key while a batch is being counted.
+type plainKeyDuringSend struct {
+	t    *testing.T
+	sent chan struct{}
+}
+
+func (w *plainKeyDuringSend) InjectedSeen() uint64 {
+	go func() {
+		sendKeyInput(vkDummy, 0, keyEventFlagKeyUp)
+		close(w.sent)
+	}()
+	select {
+	case <-w.sent:
+		w.t.Error("a plain key was sent between the reading of the count and the batch")
+	case <-time.After(50 * time.Millisecond):
+	}
+	return 0
+}
+
+func (w *plainKeyDuringSend) ConfirmInjected(uint64, int) bool {
+	select {
+	case <-w.sent:
+		w.t.Error("a plain key was sent before the batch was confirmed")
+	default:
+	}
+	return true
+}
+
+// A parallel plain run's key must not be counted as part of a batch. No desktop needed: whether Windows
+// accepts the key-up of an unassigned key does not matter here.
+func TestPlainKeyWaitsForTheBatchCheck(t *testing.T) {
+	w := &plainKeyDuringSend{t: t, sent: make(chan struct{})}
+	SetInjectionWitness(w)
+	defer SetInjectionWitness(nil)
+	if err := (winModifierDriver{}).Send([]RawEvent{{VK: vkDummy, Up: true}}); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-w.sent:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the plain key was never sent after the batch")
 	}
 }

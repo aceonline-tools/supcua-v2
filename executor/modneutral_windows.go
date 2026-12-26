@@ -108,6 +108,8 @@ func (winModifierDriver) Send(events []RawEvent) error {
 		}
 		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
 	}
+	injectMu.Lock()
+	defer injectMu.Unlock()
 	w := injectionWitness.Load()
 	var before uint64
 	if w != nil {

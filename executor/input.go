@@ -184,6 +184,11 @@ type keyboardINPUT struct {
 	_3        uint32 // pad to 40 bytes total
 }
 
+// injectMu keeps the hook's count of our key events attributable: winModifierDriver.Send holds it from
+// reading the count to comparing it, and every other marked key event is sent under it. A hook callback
+// must never take it: callbacks run while SendInput is in progress.
+var injectMu sync.Mutex
+
 func sendMouseInput(dwFlags uint32) {
 	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags, extraInfo: uint64(InjectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
@@ -195,7 +200,9 @@ func sendMouseInput(dwFlags uint32) {
 func sendKeyInput(vk uint16, sc uint16, flags uint32) {
 	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags, extraInfo: uint64(InjectMarker)}
 	diag.InjectBefore(diag.PathPlain, vk, sc, flags, flags&keyEventFlagKeyUp != 0, 0, 1)
+	injectMu.Lock()
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
+	injectMu.Unlock()
 	if diag.Enabled && diag.IsModifier(vk) {
 		diag.InjectAfter(diag.PathPlain, int(ret), 1, sysErrno(err))
 	}
