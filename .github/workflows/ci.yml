@@ -59,7 +59,7 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
       - run: go test -count=1 ./...
-      - name: Stuck-Ctrl diagnostic (unit tests with the switch on, Raw Input + hook + SendInput integration)
+      - name: Stuck-Ctrl diagnostic (unit tests with the switch on, hook + SendInput integration, hook callbacks with and without Raw Input)
         env:
           SUPCUA_INTEGRATION: "1"
         run: |

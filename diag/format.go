@@ -34,7 +34,7 @@ func vkName(vk uint16) string {
 }
 
 func (s Src) String() string {
-	return [...]string{"none", "combo", "lock", "capture", "preview", "chord", "raw", "diag"}[min(int(s), 7)]
+	return [...]string{"none", "combo", "lock", "capture", "preview", "chord", "diag"}[min(int(s), 6)]
 }
 
 func (p Path) String() string {
@@ -88,13 +88,11 @@ const (
 	StFgNormal
 	StFgUnknown
 	StRecover
-	StRawReady
-	StRawFailed
 )
 
 var stateText = [...]string{"?", "hook-installed", "hook-install-failed", "hook-replaced", "hook-removed", "hook-lost",
 	"lock-on", "lock-off", "capture-on", "capture-off", "foreground-elevated", "foreground-normal",
-	"foreground-unknown", "supervisor-recover", "rawinput-ready", "rawinput-failed"}
+	"foreground-unknown", "supervisor-recover"}
 
 // Decision codes of a KDecision entry.
 const (
@@ -162,12 +160,6 @@ func (e Entry) Line() string {
 		return head + fmt.Sprintf("INJECT-AFTER path=%s accepted=%d of=%d err=%d", e.Path, e.N, e.M, e.Err)
 	case KSwallow:
 		return head + fmt.Sprintf("DECIDE src=%s %s key=%s %s scan=%02X flags=%s marker=%s user-holds=%t", e.Src, Verdict(e.Aux), vkName(e.VK), dir(e.Up), e.Scan, llFlags(e.Flags), classText(e.Class), e.Held)
-	case KRaw:
-		dev := "no-device(injected?)"
-		if e.Held {
-			dev = "hardware"
-		}
-		return head + fmt.Sprintf("RAW key=%s %s makecode=%02X rawflags=%#x source=%s sink=%t", vkName(e.VK), dir(e.Up), e.Scan, e.Flags, dev, e.Known)
 	case KRun:
 		if e.Aux == RunBeginCode {
 			mode := [...]string{"?", "once", "infinite"}[min(int(e.M), 2)]

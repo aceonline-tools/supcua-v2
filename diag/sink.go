@@ -14,7 +14,8 @@ const privacyHeader = `# supcua-v2 DIAGNOSTIC LOG (stuck Ctrl). Send this one fi
 # "other-key" with no code. No text, window title, program name, script name or user name is recorded.
 # Times are microseconds since the app started. seq orders the lines; times of events from different
 # threads may differ from that order by a few microseconds.
-# STUCK is only written when the hardware reading is known; otherwise the line is STUCK-UNPROVEN.
+# LONG-DOWN marks a modifier Windows has read as down for over 2 s with no script running; it claims
+# nothing about the physical keyboard. LONG-DOWN-ENDED says when and by what it ended.
 `
 
 // sink appends to one file next to the exe (or the fallback dir) and keeps it under max bytes by
@@ -103,5 +104,3 @@ func (s *sink) close() {
 		s.f = nil
 	}
 }
-
-var errNoRaw = errors.New("raw input is Windows only")

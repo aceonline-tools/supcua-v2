@@ -81,8 +81,7 @@ func (rc *Recorder) step() {
 	rc.buf = rc.buf[:0]
 	runEnded := rc.drain()
 	if n := rc.r.dropped.Swap(0); n > 0 {
-		rc.det.Invalidate() // events were lost: the hardware view may have missed some
-		rc.line(fmt.Sprintf("DROPPED %d entries lost: the buffer was full; the hardware view is unknown until its next event", n))
+		rc.line(fmt.Sprintf("DROPPED %d entries lost: the buffer was full", n))
 	}
 	s := rc.sample()
 	if s.Fg != rc.fg {

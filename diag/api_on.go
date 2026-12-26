@@ -24,7 +24,6 @@ var (
 	cur         atomic.Pointer[Recorder]
 	pendingPath atomic.Uint32
 	hookView    atomic.Pointer[func() (mirror, user, logical uint32)]
-	stopRaw     func()
 )
 
 const maxFileBytes = 4 << 20
@@ -53,13 +52,6 @@ func Start(c Config) (string, error) {
 	s.write([]byte(hdr))
 	cur.Store(rc)
 	go rc.loop()
-	stop, rerr := startRaw(rc)
-	if rerr != nil {
-		rc.put(Entry{Kind: KState, Src: SrcRaw, Aux: StRawFailed, Err: errno(rerr)})
-	} else {
-		stopRaw = stop
-		rc.put(Entry{Kind: KState, Src: SrcRaw, Aux: StRawReady})
-	}
 	return s.path, nil
 }
 
@@ -68,10 +60,6 @@ func Stop() {
 	rc := cur.Swap(nil)
 	if rc == nil {
 		return
-	}
-	if stopRaw != nil {
-		stopRaw()
-		stopRaw = nil
 	}
 	rc.close()
 }

@@ -11,12 +11,11 @@ import (
 
 	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/executor"
+	"github.com/yanmad27/supcua-v2/model"
 )
 
-// These run the diagnostic build's log against real hooks, real SendInput and the real Raw Input window.
-// The test's own "user" keys are injected too, so the Raw Input view of them reads "no-device": that is the
-// property the STUCK detector relies on, and it is checked first. If Windows reports injected input as a
-// hardware device the tests fail on purpose: the detector would then be blind to a Ctrl held by injection.
+// These run the diagnostic build's log against real hooks and real SendInput. The diagnostic exe uses no
+// Raw Input; one test registers for it, test-side only, to compare the combo hook with and without it.
 
 func diagStart(t *testing.T) (read func() string, stop func()) {
 	t.Helper()
@@ -36,15 +35,13 @@ func diagStart(t *testing.T) (read func() string, stop func()) {
 	return func() string { b, _ := os.ReadFile(path); return string(b) }, stop
 }
 
-func requireRawNoDevice(t *testing.T, read func() string, key string) {
+// diagRig is newRig wired as main.go wires it: the hook's memory answers Physical for the neutraliser.
+func diagRig(t *testing.T, rcv *receiver, scripts ...model.Script) *rig {
 	t.Helper()
-	t.Helper()
-	eventually(t, "a RAW line for the injected "+key+" (none means WM_INPUT never arrives)", 3*time.Second, func() bool { return strings.Contains(read(), "RAW key="+key+" down") })
-	for _, l := range strings.Split(read(), "\n") {
-		if strings.Contains(l, "RAW key="+key+" down") && strings.Contains(l, "source=hardware") {
-			t.Fatalf("Raw Input reports SendInput as a hardware device (%s): the STUCK detector cannot tell injection from a real key", l)
-		}
-	}
+	g := newRig(t, rcv, scripts...)
+	executor.SetPhysicalModifiers(g.m.ModifierHeldByUser)
+	t.Cleanup(func() { executor.SetPhysicalModifiers(nil) })
+	return g
 }
 
 func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
@@ -52,7 +49,7 @@ func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
 	read, stop := diagStart(t)
 	rcv := newReceiver(t)
 	releaseModifiersOnExit(t)
-	g := newRig(t, rcv, typeA("diag", ctrlShiftF9, nil))
+	g := diagRig(t, rcv, typeA("diag", ctrlShiftF9, nil))
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
 	eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
 	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
@@ -61,8 +58,10 @@ func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
 	eventually(t, "the second run-end snapshot", 3*time.Second, func() bool { return strings.Contains(read(), "SNAPSHOT at=run-end+500ms") })
 	stop()
 	out := read()
+	t.Logf("log:\n%s", out)
 	requireOrdered(t, out,
-		`HOOK src=combo key=LCtrl down`,
+		`HOOK src=combo key=LCtrl down .*marker=none`,
+		`MEM reason=hook-user-event`,
 		`HOOK src=combo key=LShift down`,
 		`KEY src=combo other-key down`,
 		`COMBO bound-hotkey-key fired-by-(?:hook|undecided-path) user-held=ctrl\+shift`,
@@ -71,68 +70,88 @@ func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
 		`INJECT-BEFORE path=batch-restore key=LCtrl down`,
 		`INJECT-AFTER path=batch accepted=\d+ of=\d+ err=0`,
 		`HOOK src=combo key=LCtrl up .*marker=ours`,
+		`MEM reason=hook-our-event`,
+		`HOOK src=combo key=LCtrl down .*marker=ours`,
+		`DECISION settle key=LCtrl physical-held=true known=true`,
 		`RUN-END reason=done`,
 		`HOOK src=combo key=LShift up .*marker=none`,
 		`SNAPSHOT at=run-end\+500ms`,
 	)
-	for _, bad := range []string{"STUCK", "DROPPED", "SLOW-HOOK"} {
+	if !strings.Contains(out, "SNAPSHOT at=run-end windows=") {
+		t.Error("no snapshot at run end")
+	}
+	for _, bad := range []string{"LONG-DOWN", "DROPPED", "SLOW-HOOK"} {
 		if strings.Contains(out, bad) {
 			t.Errorf("unexpected %s in a normal run", bad)
 		}
 	}
-	if !regexp.MustCompile(`RAW key=LCtrl down`).MatchString(out) || !regexp.MustCompile(`RAW key=LShift up`).MatchString(out) {
-		t.Fatal("no RAW lines arrived: the Raw Input window gets no WM_INPUT, so the hardware view is empty")
-	}
-	if !strings.Contains(out, "SNAPSHOT at=run-end windows=") {
-		t.Error("no snapshot at run end")
-	}
-	if !strings.Contains(out, "MEM reason=hook-user-event") {
-		t.Error("no memory change logged")
-	}
-	t.Logf("log:\n%s", out)
 }
 
-func TestDiagCtrlHeldOnlyByInjectionGivesOneStuckLine(t *testing.T) {
+func TestDiagCtrlHeldOnlyByInjectionGivesOneLongDownLine(t *testing.T) {
 	requireIntegration(t)
 	read, _ := diagStart(t)
 	releaseModifiersOnExit(t)
 	sendKeys(dn(vkLCtrl))
-	requireRawNoDevice(t, read, "LCtrl")
-	// Only injection holds Ctrl: Raw Input sees no real device for it, so the hardware reading is unknown and
-	// the line must say so (a proven STUCK needs a real-device event, which a test cannot produce).
-	const stuck = "STUCK-UNPROVEN key=LCtrl windows=down hardware=unknown"
-	eventually(t, "the STUCK line", 5*time.Second, func() bool { return strings.Contains(read(), stuck) })
-	always(t, "a single STUCK line while it stays down", 800*time.Millisecond, func() bool { return strings.Count(read(), stuck) == 1 })
+	const long = "LONG-DOWN key=LCtrl windows=down"
+	eventually(t, "the LONG-DOWN line", 6*time.Second, func() bool { return strings.Contains(read(), long) })
+	always(t, "a single LONG-DOWN line while it stays down", 800*time.Millisecond, func() bool { return strings.Count(read(), long) == 1 })
 	line := ""
 	for _, l := range strings.Split(read(), "\n") {
-		if strings.Contains(l, stuck) {
+		if strings.Contains(l, long) {
 			line = l
 		}
 	}
-	for _, want := range []string{"hook-seen=down", "hook-user-held=", "hook-logical=down", "last-injection=", "last-hook-event=", "last-raw-event=", "run=false", "foreground=", "raw-input-last-event="} {
+	for _, want := range []string{"hook-seen=", "hook-user-held=", "hook-logical=", "last-hook-event=", "last-injection=", "foreground="} {
 		if !strings.Contains(line, want) {
-			t.Errorf("STUCK line lacks %q: %s", want, line)
+			t.Errorf("LONG-DOWN line lacks %q: %s", want, line)
 		}
 	}
 	sendKeys(up(vkLCtrl))
-	eventually(t, "STUCK-CLEARED", 3*time.Second, func() bool { return strings.Contains(read(), "STUCK-CLEARED key=LCtrl") })
+	eventually(t, "LONG-DOWN-ENDED", 3*time.Second, func() bool { return strings.Contains(read(), "LONG-DOWN-ENDED key=LCtrl") })
 	t.Logf("log:\n%s", read())
 }
 
-func TestDiagStartStopStartKeepsRawInputWorking(t *testing.T) {
+func TestDiagStartStopStartWritesEachSession(t *testing.T) {
 	requireIntegration(t)
-	releaseModifiersOnExit(t)
 	for round := 1; round <= 3; round++ {
 		read, stop := diagStart(t)
-		sendKeys(dn(vkLCtrl))
-		requireRawNoDevice(t, read, "LCtrl")
-		sendKeys(up(vkLCtrl))
-		eventually(t, "the release as a RAW line", 3*time.Second, func() bool { return strings.Contains(read(), "RAW key=LCtrl up") })
+		eventually(t, "the session start line", 2*time.Second, func() bool { return strings.Contains(read(), "SESSION-START") })
 		stop()
-		if strings.Contains(read(), "rawinput-failed") {
-			t.Fatalf("round %d: Raw Input failed to start again:\n%s", round, read())
-		}
 	}
+}
+
+// The combo hook is counted with and without this process registered for Raw Input. Only a hook that sees
+// nothing WITHOUT Raw Input fails the test; the other number is reported, not asserted.
+func TestDiagHookCallbacksWithAndWithoutRawInput(t *testing.T) {
+	requireIntegration(t)
+	callbacks := regexp.MustCompile(`(?m)^seq=\d+ t=\d+us (?:HOOK|KEY) src=combo`)
+	run := func(t *testing.T, withRaw bool) int {
+		read, stop := diagStart(t)
+		if withRaw {
+			stopRaw := startRawInputForTest(t)
+			defer stopRaw()
+		}
+		rcv := newReceiver(t)
+		releaseModifiersOnExit(t)
+		g := diagRig(t, rcv, typeA("cmp", ctrlShiftF9, nil))
+		sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
+		eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
+		eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
+		sendKeys(up(vkLShift), up(vkLCtrl))
+		assertNoModifierStuck(t)
+		eventually(t, "the second run-end snapshot", 3*time.Second, func() bool { return strings.Contains(read(), "SNAPSHOT at=run-end+500ms") })
+		stop()
+		return len(callbacks.FindAllString(read(), -1))
+	}
+	var without, with int
+	t.Run("without-raw-input", func(t *testing.T) {
+		without = run(t, false)
+		if without == 0 {
+			t.Fatal("the combo hook delivered no callback at all WITHOUT Raw Input: the hook of this build is blind on this machine")
+		}
+	})
+	t.Run("with-raw-input", func(t *testing.T) { with = run(t, true) })
+	t.Logf("HOOKCOUNT without-raw-input=%d with-raw-input=%d", without, with)
 }
 
 func requireOrdered(t *testing.T, out string, pats ...string) {

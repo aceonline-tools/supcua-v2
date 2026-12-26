@@ -15,13 +15,12 @@ const (
 	KInjBefore      // a modifier event about to go into SendInput
 	KInjAfter       // the result of that SendInput
 	KSwallow        // a hook decision on an event: swallowed or let through
-	KRaw            // Raw Input: a modifier key from the hardware view
 	KRun            // run start / end
 	KState          // hook, lock, capture, foreground changes
 	KSlow           // a hook callback that took long
 	KDecision       // a neutraliser decision that injects nothing
 	KMem            // the hook's modifier memory changed
-	KText           // a line the consumer wrote (STUCK, SNAPSHOT, DROPPED): N indexes its text
+	KText           // a line the consumer wrote (LONG-DOWN, SNAPSHOT, DROPPED): N indexes its text
 	KCombo          // a combo decision for a press of a bound hotkey key
 )
 
@@ -35,7 +34,6 @@ const (
 	SrcCapture
 	SrcPreview
 	SrcChord
-	SrcRaw
 	SrcDiag
 )
 
@@ -99,7 +97,7 @@ func IsModifier(vk uint16) bool {
 // a modifier loses its code, scan and flags and becomes "other-key". Every producer goes through it.
 func sanitize(e Entry) Entry {
 	switch e.Kind {
-	case KHook, KSwallow, KRaw, KInjBefore:
+	case KHook, KSwallow, KInjBefore:
 		if !IsModifier(e.VK) {
 			e.Kind = KKeyOther
 			e.VK, e.Scan, e.Flags = 0, 0, 0
