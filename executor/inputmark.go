@@ -27,3 +27,32 @@ func modifierHeldByUser(vk uint16) (held, known bool) {
 	}
 	return false, false
 }
+
+// HookWitness is the keyboard hook that sees our own events too (hotkey.Manager).
+type HookWitness interface {
+	// InjectedSeen counts the keyboard events of ours the hook has reported so far.
+	InjectedSeen() uint64
+	// ModifierHeldSince reports whether the user holds the sided modifier vk. known is true only if the hook
+	// has reported at least seen events of ours, for which it waits a bounded time: the proof that it works.
+	ModifierHeldSince(vk uint32, seen uint64) (held, known bool)
+	// ScriptModifier is told before a script presses a modifier and after the script let go of it.
+	ScriptModifier(vk uint32, down bool)
+}
+
+var hookWitness atomic.Pointer[HookWitness]
+
+// SetHookWitness registers it (nil clears it). Without one nothing is known about the user's hand, and
+// a lifted modifier stays up.
+func SetHookWitness(w HookWitness) {
+	if w == nil {
+		hookWitness.Store(nil)
+		return
+	}
+	hookWitness.Store(&w)
+}
+
+func noteScriptModifier(vk uint16, down bool) {
+	if w := hookWitness.Load(); w != nil {
+		(*w).ScriptModifier(uint32(vk), down)
+	}
+}

@@ -7,7 +7,7 @@ import (
 	"unsafe"
 )
 
-func platformModifierDriver() ModifierDriver { return winModifierDriver{} }
+func platformModifierDriver() ModifierDriver { return &winModifierDriver{} }
 
 // lockPass is read by the keyboard-lock hook (see keyboardHookProc).
 var lockPass releasePass
@@ -17,7 +17,9 @@ func keyIsDown(vk uint16) bool {
 	return int16(r) < 0
 }
 
-type winModifierDriver struct{}
+type winModifierDriver struct {
+	seen uint64 // what the hook's count of our events must reach to have reported the last Send
+}
 
 func (winModifierDriver) Held(mask ModMask) []uint16 {
 	var down []uint16
@@ -29,7 +31,12 @@ func (winModifierDriver) Held(mask ModMask) []uint16 {
 	return down
 }
 
-func (winModifierDriver) Physical(vk uint16) (held, known bool) { return modifierHeldByUser(vk) }
+func (d *winModifierDriver) Physical(vk uint16) (held, known bool) {
+	if w := hookWitness.Load(); w != nil {
+		return (*w).ModifierHeldSince(uint32(vk), d.seen)
+	}
+	return false, false
+}
 
 // userModifiersDown lists the modifiers down now that a script is not known to have pressed: a keyboard
 // lock must let their release through.
@@ -69,7 +76,8 @@ func batchFlags(vk uint16, base uint32) uint32 {
 	return extendedFlags(vk, base)
 }
 
-func (winModifierDriver) Send(events []RawEvent) error {
+func (d *winModifierDriver) Send(events []RawEvent) error {
+	var keys uint64
 	buf := make([]uint64, 5*len(events)) // INPUT is 40 bytes, 8-aligned
 	for i, e := range events {
 		p := unsafe.Pointer(&buf[5*i])
@@ -85,6 +93,7 @@ func (winModifierDriver) Send(events []RawEvent) error {
 			*(*mouseINPUT)(p) = mouseINPUT{typ: inputTypeMouse, dwFlags: f, extraInfo: uint64(InjectMarker)}
 			continue
 		}
+		keys++
 		vk := e.VK
 		if e.Key != "" {
 			var err error
@@ -97,6 +106,9 @@ func (winModifierDriver) Send(events []RawEvent) error {
 			base = keyEventFlagKeyUp
 		}
 		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
+	}
+	if w := hookWitness.Load(); w != nil {
+		d.seen = (*w).InjectedSeen() + keys
 	}
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
 	if int(ret) != len(events) {

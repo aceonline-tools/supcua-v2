@@ -28,6 +28,7 @@ func NewModelEngine(isDown func(vk uint32) bool, reinstall func(), epoch func() 
 	m := &ModelEngine{isDown: isDown}
 	m.e = newComboEngine(&modelTransport{reinstall}, func() []uint32 { return snapshotVKs(isDown) })
 	m.e.epoch = epoch
+	m.e.reportWait = 0 // the model's hook runs inside Send
 	m.e.fire = func(id int, ep uint64, cb HotkeyCallback) {
 		m.q.push(fireItem{id: id, epoch: ep, cb: cb, run: func(id int, ep uint64, cb HotkeyCallback) { cb(id, ep) }, still: m.e.owns})
 	}
@@ -65,10 +66,15 @@ func (m *ModelEngine) Listen(next func() (id int, ok bool)) bool {
 	return ok
 }
 func (m *ModelEngine) Physical(vk uint16) (held, known bool) { return m.e.heldByUser(uint32(vk)) }
-func (m *ModelEngine) Recover()                              { _ = m.e.recover(nil) }
-func (m *ModelEngine) SetBlocked(on bool)                    { m.e.setBlocked(on) }
-func (m *ModelEngine) SetMuted(on bool)                      { m.e.setMuted(on) }
-func (m *ModelEngine) Close()                                { m.e.close() }
+func (m *ModelEngine) InjectedSeen() uint64                  { return m.e.ours.Load() }
+func (m *ModelEngine) ModifierHeldSince(vk uint32, seen uint64) (held, known bool) {
+	return m.e.heldSince(vk, seen)
+}
+func (m *ModelEngine) ScriptModifier(vk uint32, down bool) { m.e.scriptModifier(vk, down) }
+func (m *ModelEngine) Recover()                            { _ = m.e.recover(nil) }
+func (m *ModelEngine) SetBlocked(on bool)                  { m.e.setBlocked(on) }
+func (m *ModelEngine) SetMuted(on bool)                    { m.e.setMuted(on) }
+func (m *ModelEngine) Close()                              { m.e.close() }
 
 // Settle returns once the dispatcher and the fire queue have handled everything sent before it.
 func (m *ModelEngine) Settle() {

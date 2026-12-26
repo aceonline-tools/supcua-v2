@@ -86,13 +86,18 @@ func (scriptExecutor *Executor) SetModifierDriver(d ModifierDriver) { scriptExec
 
 // ExecuteNeutralized is ExecuteWith for a run started by a modifier+key hotkey: with a non-empty
 // mask, the script's key-downs and mouse-button-downs are delivered without the trigger modifiers
-// the user still holds (see neutraliser). An empty mask, or no platform driver, is plain ExecuteWith.
+// the user still holds (see neutraliser). An empty mask, or no platform driver, is plain ExecuteWith, except that
+// a modifier the script leaves down is released when the run ends.
 func (scriptExecutor *Executor) ExecuteNeutralized(ctx context.Context, script model.Script, resolve ScriptResolver, mask ModMask) error {
+	inner := scriptExecutor.inputSimulator
 	if mask != 0 && scriptExecutor.modDriver != nil {
-		inner := scriptExecutor.inputSimulator
 		n := newNeutraliser(inner, mask, scriptExecutor.modDriver)
 		scriptExecutor.inputSimulator = n
 		defer func() { scriptExecutor.inputSimulator = inner; n.finish() }()
+	} else {
+		r := &modReleaser{InputSimulatorInterface: inner, held: map[uint16]string{}}
+		scriptExecutor.inputSimulator = r
+		defer func() { scriptExecutor.inputSimulator = inner; r.finish() }()
 	}
 	return scriptExecutor.ExecuteWith(ctx, script, resolve)
 }

@@ -34,6 +34,8 @@ type wkbd struct {
 	locked  bool
 	armed   map[uint16]bool
 	repairs int
+	sent    uint64 // what the hook's count must reach to have reported the last Send
+	hidden  int    // our events the hook did not see
 	wm      []int
 	fires   []int
 	combos  []wcombo
@@ -61,7 +63,8 @@ func newWkbd(t *testing.T, combos ...wcombo) *wkbd {
 		k.repairs++
 		k.mu.Unlock()
 	}, nil)
-	t.Cleanup(k.m.Close)
+	executor.SetHookWitness(k.m) // as main.go wires it
+	t.Cleanup(func() { executor.SetHookWitness(nil); k.m.Close() })
 	for _, c := range combos {
 		err := k.m.Register(c.id, c.vk, model.Hotkey{Modifiers: c.mods, Key: "x"}, func(id int, _ uint64) {
 			k.mu.Lock()
@@ -119,6 +122,8 @@ func (k *wkbd) key(vk uint32, down, ours bool) {
 		if ours && k.inFlight != nil {
 			k.inFlight(vk, down)
 		}
+	} else if ours {
+		k.hidden++
 	}
 	was := k.isDown(vk)
 	k.mu.Lock()
@@ -595,8 +600,16 @@ func (d simDrv) Held(mask executor.ModMask) (out []uint16) {
 	}
 	return
 }
-func (d simDrv) Physical(vk uint16) (held, known bool) { return d.k.m.Physical(vk) }
+func (d simDrv) Physical(vk uint16) (held, known bool) {
+	return d.k.m.ModifierHeldSince(uint32(vk), d.k.sent)
+}
 func (d simDrv) Send(evs []executor.RawEvent) error {
+	d.k.sent = d.k.m.InjectedSeen()
+	for _, e := range evs {
+		if e.Mouse == 0 {
+			d.k.sent++
+		}
+	}
 	for _, e := range evs {
 		vk := uint32(e.VK)
 		if e.Key != "" {
@@ -679,7 +692,12 @@ var stuckScripts = map[string][]model.Action{
 
 // runW presses Ctrl+W and runs actions as the run it starts; at the i-th point act(i) may move keys.
 func runW(t *testing.T, actions []model.Action, act func(k *wkbd, i int, cancel func())) (k *wkbd, points int) {
+	return runWOn(t, false, executor.ModCtrl, actions, act)
+}
+
+func runWOn(t *testing.T, blind bool, mask executor.ModMask, actions []model.Action, act func(k *wkbd, i int, cancel func())) (k *wkbd, points int) {
 	k = newWkbd(t, wcombo{1, kW, []string{"ctrl"}})
+	k.blind = blind
 	k.user(ctrl, w)
 	k.want("Ctrl+W", 1)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -696,7 +714,7 @@ func runW(t *testing.T, actions []model.Action, act func(k *wkbd, i int, cancel 
 	}
 	ex := executor.NewExecutor(&simInput{k: k}, nil, 0)
 	ex.SetModifierDriver(simDrv{k})
-	_ = ex.ExecuteNeutralized(ctx, model.Script{ID: "w", Enabled: true, RunMode: model.RunModeOnce, Actions: actions}, nil, executor.ModCtrl)
+	_ = ex.ExecuteNeutralized(ctx, model.Script{ID: "w", Enabled: true, RunMode: model.RunModeOnce, Actions: actions}, nil, mask)
 	k.point = func() {}
 	return
 }

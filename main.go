@@ -463,6 +463,7 @@ func main() {
 	executor.SetInputBlockObserver(hotkeyManager.SetInputBlocked)
 	webview.SetCaptureObserver(hotkeyManager.SetInputBlocked)
 	executor.SetPhysicalModifiers(hotkeyManager.ModifierHeldByUser)
+	executor.SetHookWitness(hotkeyManager)
 	executor.SetKeySwallowObserver(hotkeyManager.ObserveKey)
 	webview.SetKeySwallowObserver(hotkeyManager.ObserveKey)
 

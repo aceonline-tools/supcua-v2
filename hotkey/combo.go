@@ -19,7 +19,7 @@ type ComboEvent struct {
 	Swallowed bool
 	// Held is Windows' own key state sampled in the hook callback, just before this event applies: the
 	// modifier bits of comboMaskVKs plus heldSelf for VK itself. Read only for a main key's down and
-	// (heldSelf) for a Swallowed event.
+	// (heldSelf) for a Swallowed event and our own modifier events.
 	Held uint16
 	Seq  uint64    // hook event number, without holes; 0 for a Swallowed event
 	mods comboMods // filled by modTrack.stamp for a main key's down
