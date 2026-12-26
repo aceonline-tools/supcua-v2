@@ -12,7 +12,9 @@ const FileName = "supcua-ctrl-log.txt"
 const privacyHeader = `# supcua-v2 DIAGNOSTIC LOG (stuck Ctrl). Send this one file back.
 # Privacy: only modifier keys (Shift, Ctrl, Alt, Win) are named. Any other key is written as
 # "other-key" with no code. No text, window title, program name, script name or user name is recorded.
-# Times are microseconds since the app started; seq orders the lines.
+# Times are microseconds since the app started. seq orders the lines; times of events from different
+# threads may differ from that order by a few microseconds.
+# STUCK is only written when the hardware reading is known; otherwise the line is STUCK-UNPROVEN.
 `
 
 // sink appends to one file next to the exe (or the fallback dir) and keeps it under max bytes by

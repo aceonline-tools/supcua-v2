@@ -21,6 +21,7 @@ const (
 	KSlow           // a hook callback that took long
 	KDecision       // a neutraliser decision that injects nothing
 	KMem            // the hook's modifier memory changed
+	KText           // a line the consumer wrote (STUCK, SNAPSHOT, DROPPED): N indexes its text
 	KCombo          // a combo decision for a press of a bound hotkey key
 )
 
@@ -133,8 +134,10 @@ func newRing(n int) *ring {
 	return r
 }
 
-// put stores e; seq and stamp run after the slot is won. It reports false when the ring is full.
-func (r *ring) put(e Entry, seq func() uint64, stamp func() int64) bool {
+// put stores e; its Seq is the slot position, so file order and seq agree, and stamp runs after the slot
+// is won (times of concurrent producers may therefore differ by microseconds). It reports false when the
+// ring is full.
+func (r *ring) put(e Entry, stamp func() int64) bool {
 	for {
 		pos := r.tail.Load()
 		s := &r.slots[pos&r.mask]
@@ -142,7 +145,7 @@ func (r *ring) put(e Entry, seq func() uint64, stamp func() int64) bool {
 		switch {
 		case d == 0:
 			if r.tail.CompareAndSwap(pos, pos+1) {
-				e.Seq, e.T = seq(), stamp()
+				e.Seq, e.T = pos+1, stamp()
 				s.e = e
 				s.turn.Store(pos + 1)
 				return true

@@ -6,7 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"runtime"
+	"sync"
+	"sync/atomic"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -22,6 +25,8 @@ var (
 	procGetMessage        = lazyProc("GetMessageW")
 	procPostThreadMessage = lazyProc("PostThreadMessageW")
 	procDestroyWindow     = lazyProc("DestroyWindow")
+	procDispatchMessage   = lazyProc("DispatchMessageW")
+	procUnregisterClass   = lazyProc("UnregisterClassW")
 	procRegisterRaw       = lazyProc("RegisterRawInputDevices")
 	procGetRawInputData   = lazyProc("GetRawInputData")
 )
@@ -97,11 +102,29 @@ func platformSample() Sample {
 // every key even when it is not in the foreground. Only modifier keys are kept. hDevice is the handle of
 // the device that produced the input; it is zero when no device did (see the RAWINPUTHEADER docs: they
 // do not say what SendInput gives, so "no-device" is a hypothesis for injected input, not a fact).
+var (
+	rawRec     atomic.Pointer[Recorder] // the recorder the window procedure feeds; one callback serves every Start
+	rawProcCB  uintptr
+	rawProcOne sync.Once
+)
+
+func rawWndProc(hwnd, msg, wp, lp uintptr) uintptr {
+	if msg == 0x00FF { // WM_INPUT
+		if rc := rawRec.Load(); rc != nil {
+			rawInput(rc, wp, lp)
+		}
+	}
+	r, _, _ := procDefWindowProc.Call(hwnd, msg, wp, lp) // also the cleanup WM_INPUT requires
+	return r
+}
+
 func startRaw(rc *Recorder) (func(), error) {
 	type res struct {
 		tid uint32
 		err error
 	}
+	rawProcOne.Do(func() { rawProcCB = syscall.NewCallback(rawWndProc) })
+	rawRec.Store(rc)
 	ready := make(chan res, 1)
 	done := make(chan struct{})
 	go func() {
@@ -109,13 +132,6 @@ func startRaw(rc *Recorder) (func(), error) {
 		runtime.LockOSThread()
 		hinst, _, _ := windows.NewLazySystemDLL("kernel32.dll").NewProc("GetModuleHandleW").Call(0)
 		name, _ := windows.UTF16PtrFromString("supcuDiagRawInput")
-		proc := syscall.NewCallback(func(hwnd, msg, wp, lp uintptr) uintptr {
-			if msg == 0x00FF { // WM_INPUT
-				rawInput(rc, wp, lp)
-			}
-			r, _, _ := procDefWindowProc.Call(hwnd, msg, wp, lp) // also the cleanup WM_INPUT requires
-			return r
-		})
 		wc := struct {
 			size, style         uint32
 			proc                uintptr
@@ -123,24 +139,25 @@ func startRaw(rc *Recorder) (func(), error) {
 			inst, icon, cur, bg uintptr
 			menu, class         *uint16
 			iconSm              uintptr
-		}{proc: proc, inst: hinst, class: name}
+		}{proc: rawProcCB, inst: hinst, class: name}
 		wc.size = uint32(unsafe.Sizeof(wc))
-		if a, _, e := procRegisterClass.Call(uintptr(unsafe.Pointer(&wc))); a == 0 {
+		if a, _, e := procRegisterClass.Call(uintptr(unsafe.Pointer(&wc))); a == 0 && e != syscall.Errno(1410) { // already registered is fine
 			ready <- res{err: e}
 			return
 		}
+		defer procUnregisterClass.Call(uintptr(unsafe.Pointer(name)), hinst)
 		hwnd, _, e := procCreateWindow.Call(0, uintptr(unsafe.Pointer(name)), 0, 0x80000000, 0, 0, 0, 0, 0, 0, hinst, 0) // WS_POPUP, never shown
 		if hwnd == 0 {
 			ready <- res{err: e}
 			return
 		}
+		defer procDestroyWindow.Call(hwnd)
 		dev := struct {
 			page, usage uint16
 			flags       uint32
 			target      uintptr
 		}{1, 6, 0x100, hwnd} // keyboard, RIDEV_INPUTSINK
 		if r, _, e := procRegisterRaw.Call(uintptr(unsafe.Pointer(&dev)), 1, unsafe.Sizeof(dev)); r == 0 {
-			procDestroyWindow.Call(hwnd)
 			ready <- res{err: e}
 			return
 		}
@@ -151,17 +168,26 @@ func startRaw(rc *Recorder) (func(), error) {
 			if int32(r) <= 0 {
 				break
 			}
+			procDispatchMessage.Call(uintptr(unsafe.Pointer(&msg[0]))) // WM_INPUT reaches rawWndProc here
 		}
-		procDestroyWindow.Call(hwnd)
+		dev.flags, dev.target = 1, 0 // RIDEV_REMOVE
+		procRegisterRaw.Call(uintptr(unsafe.Pointer(&dev)), 1, unsafe.Sizeof(dev))
 	}()
 	r := <-ready
 	if r.err != nil {
 		<-done
+		rawRec.Store(nil)
 		return nil, r.err
 	}
 	return func() {
-		procPostThreadMessage.Call(uintptr(r.tid), 0x0012, 0, 0) // WM_QUIT
-		<-done
+		defer rawRec.Store(nil)
+		if ok, _, _ := procPostThreadMessage.Call(uintptr(r.tid), 0x0012, 0, 0); ok == 0 { // WM_QUIT
+			return // the thread cannot be told to end; do not wait for it
+		}
+		select {
+		case <-done:
+		case <-time.After(2 * time.Second):
+		}
 	}, nil
 }
 

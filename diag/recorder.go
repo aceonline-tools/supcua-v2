@@ -2,7 +2,6 @@ package diag
 
 import (
 	"fmt"
-	"sync/atomic"
 	"time"
 )
 
@@ -13,9 +12,9 @@ const SlowAfter = 5000
 type Recorder struct {
 	r      *ring
 	start  time.Time
-	seqN   atomic.Uint64
-	fnSeq  func() uint64
 	fnNow  func() int64
+	texts  map[int64]string // consumer only: the text of pending KText entries
+	textID int64
 	sink   *sink
 	det    Detector
 	sample func() Sample
@@ -29,8 +28,7 @@ type Recorder struct {
 
 func newRecorder(s *sink, size int, sample func() Sample) *Recorder {
 	rc := &Recorder{r: newRing(size), start: time.Now(), sink: s, sample: sample,
-		wake: make(chan struct{}, 1), stop: make(chan struct{}), done: make(chan struct{})}
-	rc.fnSeq = func() uint64 { return rc.seqN.Add(1) }
+		texts: map[int64]string{}, wake: make(chan struct{}, 1), stop: make(chan struct{}), done: make(chan struct{})}
 	rc.fnNow = rc.now
 	return rc
 }
@@ -40,7 +38,7 @@ func (rc *Recorder) now() int64 { return time.Since(rc.start).Microseconds() }
 // put is the only call a hook or an injection path makes: sanitize, take a slot, copy. The wake after
 // a run end is a non-blocking send made from the script goroutine, never from a hook.
 func (rc *Recorder) put(e Entry) {
-	rc.r.put(sanitize(e), rc.fnSeq, rc.fnNow)
+	rc.r.put(sanitize(e), rc.fnNow)
 	if e.Kind == KRun && e.Aux == RunEndCode {
 		select {
 		case rc.wake <- struct{}{}:
@@ -49,27 +47,42 @@ func (rc *Recorder) put(e Entry) {
 	}
 }
 
+// line queues a consumer-made line through the ring, so it takes its seq and place like any entry.
 func (rc *Recorder) line(s string) {
-	rc.buf = fmt.Appendf(rc.buf, "seq=%d t=%dus %s\n", rc.fnSeq(), rc.now(), s)
+	rc.textID++
+	rc.texts[rc.textID] = s
+	if !rc.r.put(Entry{Kind: KText, N: rc.textID}, rc.fnNow) {
+		delete(rc.texts, rc.textID)
+	}
 }
 
-// step drains the ring into the sink and runs the detector once.
-func (rc *Recorder) step() {
-	rc.buf = rc.buf[:0]
-	runEnded := false
+// drain writes every queued entry in slot order.
+func (rc *Recorder) drain() (runEnded bool) {
 	for {
 		e, ok := rc.r.pop()
 		if !ok {
-			break
+			return
 		}
 		rc.det.Feed(e)
+		if e.Kind == KText {
+			rc.buf = fmt.Appendf(rc.buf, "seq=%d t=%dus %s\n", e.Seq, e.T, rc.texts[e.N])
+			delete(rc.texts, e.N)
+			continue
+		}
 		rc.buf = append(append(rc.buf, e.Line()...), '\n')
 		if e.Kind == KRun && e.Aux == RunEndCode {
 			runEnded = true
 		}
 	}
+}
+
+// step drains the ring into the sink and runs the detector once.
+func (rc *Recorder) step() {
+	rc.buf = rc.buf[:0]
+	runEnded := rc.drain()
 	if n := rc.r.dropped.Swap(0); n > 0 {
-		rc.line(fmt.Sprintf("DROPPED %d entries lost: the buffer was full", n))
+		rc.det.Invalidate() // events were lost: the hardware view may have missed some
+		rc.line(fmt.Sprintf("DROPPED %d entries lost: the buffer was full; the hardware view is unknown until its next event", n))
 	}
 	s := rc.sample()
 	if s.Fg != rc.fg {
@@ -87,6 +100,7 @@ func (rc *Recorder) step() {
 	for _, l := range rc.det.Tick(now, s) {
 		rc.line(l)
 	}
+	rc.drain() // the lines made above, and what arrived meanwhile
 	rc.sink.write(rc.buf)
 }
 

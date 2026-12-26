@@ -71,6 +71,7 @@ func Stop() {
 	}
 	if stopRaw != nil {
 		stopRaw()
+		stopRaw = nil
 	}
 	rc.close()
 }

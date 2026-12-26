@@ -38,7 +38,8 @@ func diagStart(t *testing.T) (read func() string, stop func()) {
 
 func requireRawNoDevice(t *testing.T, read func() string, key string) {
 	t.Helper()
-	eventually(t, "a RAW line for the injected "+key, 3*time.Second, func() bool { return strings.Contains(read(), "RAW key="+key+" down") })
+	t.Helper()
+	eventually(t, "a RAW line for the injected "+key+" (none means WM_INPUT never arrives)", 3*time.Second, func() bool { return strings.Contains(read(), "RAW key="+key+" down") })
 	for _, l := range strings.Split(read(), "\n") {
 		if strings.Contains(l, "RAW key="+key+" down") && strings.Contains(l, "source=hardware") {
 			t.Fatalf("Raw Input reports SendInput as a hardware device (%s): the STUCK detector cannot tell injection from a real key", l)
@@ -79,8 +80,8 @@ func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
 			t.Errorf("unexpected %s in a normal run", bad)
 		}
 	}
-	if !regexp.MustCompile(`RAW key=LCtrl down`).MatchString(out) {
-		t.Error("the Raw Input view saw no LCtrl at all")
+	if !regexp.MustCompile(`RAW key=LCtrl down`).MatchString(out) || !regexp.MustCompile(`RAW key=LShift up`).MatchString(out) {
+		t.Fatal("no RAW lines arrived: the Raw Input window gets no WM_INPUT, so the hardware view is empty")
 	}
 	if !strings.Contains(out, "SNAPSHOT at=run-end windows=") {
 		t.Error("no snapshot at run end")
@@ -97,7 +98,9 @@ func TestDiagCtrlHeldOnlyByInjectionGivesOneStuckLine(t *testing.T) {
 	releaseModifiersOnExit(t)
 	sendKeys(dn(vkLCtrl))
 	requireRawNoDevice(t, read, "LCtrl")
-	const stuck = "STUCK key=LCtrl windows=down hardware=up"
+	// Only injection holds Ctrl: Raw Input sees no real device for it, so the hardware reading is unknown and
+	// the line must say so (a proven STUCK needs a real-device event, which a test cannot produce).
+	const stuck = "STUCK-UNPROVEN key=LCtrl windows=down hardware=unknown"
 	eventually(t, "the STUCK line", 5*time.Second, func() bool { return strings.Contains(read(), stuck) })
 	always(t, "a single STUCK line while it stays down", 800*time.Millisecond, func() bool { return strings.Count(read(), stuck) == 1 })
 	line := ""
@@ -114,6 +117,22 @@ func TestDiagCtrlHeldOnlyByInjectionGivesOneStuckLine(t *testing.T) {
 	sendKeys(up(vkLCtrl))
 	eventually(t, "STUCK-CLEARED", 3*time.Second, func() bool { return strings.Contains(read(), "STUCK-CLEARED key=LCtrl") })
 	t.Logf("log:\n%s", read())
+}
+
+func TestDiagStartStopStartKeepsRawInputWorking(t *testing.T) {
+	requireIntegration(t)
+	releaseModifiersOnExit(t)
+	for round := 1; round <= 3; round++ {
+		read, stop := diagStart(t)
+		sendKeys(dn(vkLCtrl))
+		requireRawNoDevice(t, read, "LCtrl")
+		sendKeys(up(vkLCtrl))
+		eventually(t, "the release as a RAW line", 3*time.Second, func() bool { return strings.Contains(read(), "RAW key=LCtrl up") })
+		stop()
+		if strings.Contains(read(), "rawinput-failed") {
+			t.Fatalf("round %d: Raw Input failed to start again:\n%s", round, read())
+		}
+	}
 }
 
 func requireOrdered(t *testing.T, out string, pats ...string) {
