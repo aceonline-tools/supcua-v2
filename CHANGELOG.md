@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.20.0...v1.20.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* fire each hotkey press once and never leave Ctrl stuck ([#116](https://github.com/aceonline-tools/supcua-v2/issues/116)) ([1e78800](https://github.com/aceonline-tools/supcua-v2/commit/1e7880046b31a9a298e36bffa247a45167d2ca25))
+
 ## [1.20.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.19.1...v1.20.0) (2026-12-26)
 
 
