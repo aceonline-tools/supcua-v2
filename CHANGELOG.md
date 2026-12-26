@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0](https://github.com/aceonline-tools/supcua-v2/compare/v1.19.1...v1.20.0) (2026-12-26)
+
+
+### Features
+
+* start modifier+key hotkeys on key-down while the modifier is held ([#114](https://github.com/aceonline-tools/supcua-v2/issues/114)) ([5bacf7d](https://github.com/aceonline-tools/supcua-v2/commit/5bacf7d3f3375ef9dcad76ce1c7526e277256131))
+
 ## [1.19.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.19.0...v1.19.1) (2026-12-17)
 
 
