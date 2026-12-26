@@ -386,18 +386,20 @@ func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
 		)
 		kbs := *(**kbdllhookstructExec)(unsafe.Pointer(&lParam))
 		if kbs.flags&llkhfInjected == 0 {
+			isDown := wParam == wmKeydown || wParam == wmSyskeydown
+			isUp := wParam == wmKeyup || wParam == wmSyskeyup
 			// Physical key from user — fire emergency toggle once per rctrl press, block everything else
-			if kbs.vkCode == vkRCtrl {
-				isDown := wParam == wmKeydown || wParam == wmSyskeydown
-				isUp := wParam == wmKeyup || wParam == wmSyskeyup
-				if (isDown || isUp) && rctrlFilter.onKey(isDown) {
-					if fn := emergencyToggle; fn != nil {
-						latency.Mark(latency.Detect)
-						go fn()
-					}
+			if kbs.vkCode == vkRCtrl && (isDown || isUp) && rctrlFilter.onKey(isDown) {
+				if fn := emergencyToggle; fn != nil {
+					latency.Mark(latency.Detect)
+					go fn()
 				}
 			}
-			return 1 // block physical user keyboard input
+			// A combo run armed the keys the user still held when the lock began: their first
+			// release passes so they are not left logically down. Empty outside combo runs.
+			if !(isUp && lockPass.Take(kbs.vkCode)) {
+				return 1 // block physical user keyboard input
+			}
 		}
 		// Script-generated (SendInput) — pass through
 	}

@@ -67,12 +67,17 @@ type Controller struct {
 	OnStatusChange StatusChangeCallback
 }
 
-// launchGuard is the pre-run modifier wait of a hotkey-triggered run: the modifiers to wait out
-// and the hotkey epoch the trigger was stamped with. A zero mask means no wait.
+// launchGuard is the pre-run check of a hotkey-triggered run: the hotkey epoch the trigger was
+// stamped with, the modifiers to wait out (modifier-only hotkeys, which fire on release) and the
+// modifiers to neutralise at injection (modifier+key combos, which start on the key-down with
+// their modifiers still held). Zero masks mean no wait / no neutralising.
 type launchGuard struct {
-	mask  executor.ModMask
-	epoch uint64
+	mask    executor.ModMask
+	neutral executor.ModMask
+	epoch   uint64
 }
+
+func (g launchGuard) hotkey() bool { return g.mask != 0 || g.neutral != 0 }
 
 // NewController creates a Controller with all dependencies.
 func NewController(
@@ -424,19 +429,21 @@ func (appController *Controller) launchLocked(script model.Script, guard launchG
 			}
 			return
 		}
-		if err := appController.scriptExecutor.ExecuteWith(ctx, script, resolve); err != nil && ctx.Err() == nil && !errors.Is(err, context.Canceled) {
+		if err := appController.scriptExecutor.ExecuteNeutralized(ctx, script, resolve, guard.neutral); err != nil && ctx.Err() == nil && !errors.Is(err, context.Canceled) {
 			log.Printf("script run failed: id=%s name=%s: %v", script.ID, script.Name, err)
 			appController.reportRunError(script.Name, err)
 		}
 	}()
 }
 
-// waitTriggerModifiers holds the run until the hotkey's modifiers are physically up, before the
-// executor (and so any lock_keyboard hook or injected input) starts. It also ends on stop, a Settings
-// recording, and the script being disabled or deleted. It runs on the run goroutine, never on the
-// listener or UI thread.
+// waitTriggerModifiers gates a hotkey-triggered run before the executor starts. A modifier-only
+// hotkey's run waits until its modifiers are physically up (so no lock_keyboard hook or injected
+// input starts under them); a combo's run does not wait, it is neutralised at injection instead.
+// Both end on stop, a Settings recording, global off and the script being disabled or deleted,
+// checked at least once here (a queued run is stale by the time it launches). It runs on the run
+// goroutine, never on the listener or UI thread.
 func (appController *Controller) waitTriggerModifiers(ctx context.Context, script model.Script, guard launchGuard, source func() []model.Script) error {
-	if guard.mask == 0 {
+	if !guard.hotkey() {
 		return nil
 	}
 	wait := appController.modifierWait
@@ -453,6 +460,12 @@ func (appController *Controller) waitTriggerModifiers(ctx context.Context, scrip
 			}
 		}
 		return true
+	}
+	if guard.mask == 0 {
+		if wait.Cancelled() {
+			return context.Canceled
+		}
+		return nil
 	}
 	log.Printf("waiting for trigger modifiers to be released: id=%s name=%s mask=%04b", script.ID, script.Name, guard.mask)
 	start := time.Now()
@@ -605,7 +618,12 @@ func (appController *Controller) popQueueLocked() (model.Script, bool) {
 
 // StartScriptFromHotkey is StartScript for a hotkey event stamped with epoch (see HotkeyEpoch).
 func (appController *Controller) StartScriptFromHotkey(script model.Script, epoch uint64) {
-	guard := launchGuard{mask: executor.ScriptTriggerMask(script), epoch: epoch}
+	guard := launchGuard{epoch: epoch}
+	if mask := executor.ScriptTriggerMask(script); executor.IsCombo(executor.ScriptTriggerHotkey(script)) {
+		guard.neutral = mask
+	} else {
+		guard.mask = mask
+	}
 	appController.startScript(script, func() bool { return appController.hotkeyAllowedLocked(epoch) }, guard)
 }
 
@@ -661,7 +679,7 @@ func (appController *Controller) startScript(script model.Script, allowed func()
 		log.Printf("StartScript queued: id=%s name=%s queueLen=%d", script.ID, script.Name, len(appController.scriptQueue)+1)
 		before := len(appController.scriptQueue)
 		appController.enqueueLocked(script)
-		if guard.mask != 0 && len(appController.scriptQueue) > before {
+		if guard.hotkey() && len(appController.scriptQueue) > before {
 			if appController.queuedGuards == nil {
 				appController.queuedGuards = map[string]launchGuard{}
 			}

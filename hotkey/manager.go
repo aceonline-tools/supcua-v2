@@ -231,9 +231,7 @@ func (m *Manager) registerOnListener(hk model.Hotkey, cb HotkeyCallback) regRepl
 	if ret == 0 {
 		return regReply{0, fmt.Errorf("RegisterHotKey failed for %+v: %v", hk, callErr)}
 	}
-	if len(hk.Modifiers) == 0 {
-		m.gate.add(id, vk)
-	}
+	m.gate.add(id, vk) // combos too: MOD_NOREPEAT alone does not hold once injected input interleaves
 	m.mu.Lock()
 	m.callbacks[id] = cb
 	m.mu.Unlock()

@@ -16,9 +16,9 @@ func (k *modKeys) held(m executor.ModMask) executor.ModMask {
 	return executor.ModMask(k.down.Load()) & m
 }
 
-func comboScript(s model.Script, mods ...string) model.Script {
+func chordScript(s model.Script, mods ...string) model.Script {
 	s.HotkeyMode = model.HotkeyModeToggle
-	s.ToggleHotkey = &model.Hotkey{Modifiers: mods, Key: "f9"}
+	s.ToggleHotkey = &model.Hotkey{Modifiers: mods, Key: ""}
 	return s
 }
 
@@ -34,7 +34,7 @@ func TestGuard_WaitsForReleaseThenRuns(t *testing.T) {
 	var keys modKeys
 	keys.down.Store(uint32(executor.ModCtrl | executor.ModShift))
 	c, sim := guardedCtl(t, &keys, 5*time.Second)
-	s := comboScript(quick("a"), "ctrl", "shift")
+	s := chordScript(quick("a"), "ctrl", "shift")
 	c.StartScriptFromHotkey(s, c.HotkeyEpoch())
 	settle()
 	if sim.count("run:a") != 0 || c.GetRunningScriptID() != "a" {
@@ -63,7 +63,7 @@ func TestGuard_NonHotkeyStartNeverWaits(t *testing.T) {
 	var keys modKeys
 	keys.down.Store(uint32(executor.ModCtrl))
 	c, sim := guardedCtl(t, &keys, 5*time.Second)
-	c.StartScript(comboScript(quick("ui"), "ctrl"))
+	c.StartScript(chordScript(quick("ui"), "ctrl"))
 	eventually(t, "ui start ran", func() bool { return sim.count("run:ui") == 1 })
 }
 
@@ -71,7 +71,7 @@ func TestGuard_CapAbortsVisiblyAndInjectsNothing(t *testing.T) {
 	var keys modKeys
 	keys.down.Store(uint32(executor.ModCtrl))
 	c, sim := guardedCtl(t, &keys, 40*time.Millisecond)
-	s := comboScript(quick("a"), "ctrl")
+	s := chordScript(quick("a"), "ctrl")
 	c.StartScriptFromHotkey(s, c.HotkeyEpoch())
 	eventually(t, "aborted and idle", idle(c))
 	if sim.count("run:a") != 0 {
@@ -102,7 +102,7 @@ func TestGuard_CancelledBy(t *testing.T) {
 			var keys modKeys
 			keys.down.Store(uint32(executor.ModCtrl))
 			c, sim := guardedCtl(t, &keys, 10*time.Second)
-			s := comboScript(quick("a"), "ctrl")
+			s := chordScript(quick("a"), "ctrl")
 			var mu sync.Mutex
 			cur := []model.Script{s}
 			set := func(l []model.Script) { mu.Lock(); cur = l; mu.Unlock() }
@@ -135,7 +135,7 @@ func TestGuard_QueuedHotkeyRunKeepsItsGuard(t *testing.T) {
 		marker("first"), {Type: model.ActionDelay, DelayMs: 80}}}
 	c.StartScript(first)
 	eventually(t, "first running", func() bool { return sim.count("run:first") == 1 })
-	c.StartScriptFromHotkey(comboScript(quick("q"), "alt"), c.HotkeyEpoch())
+	c.StartScriptFromHotkey(chordScript(quick("q"), "alt"), c.HotkeyEpoch())
 	if c.GetQueueLength() != 1 {
 		t.Fatalf("queue=%d", c.GetQueueLength())
 	}
@@ -153,7 +153,7 @@ func TestGuard_StopClearsQueuedGuards(t *testing.T) {
 	c, sim := guardedCtl(t, &keys, 5*time.Second)
 	c.StartScript(blocking("first"))
 	eventually(t, "first running", func() bool { return sim.count("run:first") == 1 })
-	c.StartScriptFromHotkey(comboScript(quick("q"), "alt"), c.HotkeyEpoch())
+	c.StartScriptFromHotkey(chordScript(quick("q"), "alt"), c.HotkeyEpoch())
 	c.StopRunningScript()
 	eventually(t, "idle", idle(c))
 	c.stateMutex.RLock()
