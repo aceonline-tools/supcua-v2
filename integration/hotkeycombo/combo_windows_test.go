@@ -173,7 +173,7 @@ func TestHeldModifiersDoNotLeakIntoScriptInput(t *testing.T) {
 	eventually(t, "'a' delivered while Ctrl+Shift are still held", 2*time.Second, func() bool { return len(rcv.chars()) >= 1 })
 	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
 	assertCleanA(t, rcv)
-	if !keyDownNow(vkCtrl) || !keyDownNow(vkShift) {
+	if !asyncKeyDown(vkLCtrl) || !asyncKeyDown(vkLShift) {
 		t.Fatal("the user's Ctrl+Shift must still be down after the run")
 	}
 	sendKeys(up(vkLShift), up(vkLCtrl))
@@ -214,7 +214,7 @@ func TestHoldCtrlPressSeveralCombosEachFireOnce(t *testing.T) {
 			}
 		}
 	}
-	if !keyDownNow(vkCtrl) {
+	if !asyncKeyDown(vkLCtrl) {
 		t.Fatal("Ctrl must still be down: the next press has to hit its hotkey")
 	}
 	sendKeys(up(vkLCtrl))
@@ -247,7 +247,7 @@ func TestScriptShiftUnderHeldCtrlArrivesWithoutCtrl(t *testing.T) {
 			t.Fatalf("Shift went down with Ctrl down: %+v", e)
 		}
 	}
-	if !keyDownNow(vkCtrl) {
+	if !asyncKeyDown(vkLCtrl) {
 		t.Fatal("the user's Ctrl must still be down")
 	}
 	sendKeys(up(vkR), up(vkLCtrl))

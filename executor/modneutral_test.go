@@ -192,21 +192,22 @@ func TestNeutraliser_ScriptOwnTriggerFamily(t *testing.T) {
 	n.KeyDown("a")
 	n.KeyUp("a")
 	n.KeyUp("ctrl")
-	if got, want := sim.log(), []string{"kd:ctrl", "kd:a", "ku:a"}; !reflect.DeepEqual(got, want) || len(drv.sent()) != 0 {
+	// The script's own Ctrl goes through the driver as a batch of one (its release is skipped).
+	if got, want := sim.log(), []string{"kd:a", "ku:a"}; !reflect.DeepEqual(got, want) || !reflect.DeepEqual(drv.sent(), [][]string{{"ctrlv"}}) {
 		t.Fatalf("log=%v batches=%v", got, drv.sent())
 	}
 	n.KeyDown("b") // script released its own: the user's hold is neutralised again
-	if len(drv.sent()) != 1 {
+	if len(drv.sent()) != 2 {
 		t.Fatalf("after own release: %v", drv.sent())
 	}
 }
 
 func TestNeutraliser_ScriptOwnModifierUserNotHolding(t *testing.T) {
-	n, sim, _ := neutralSetup(ModCtrl)
+	n, sim, drv := neutralSetup(ModCtrl)
 	n.KeyDown("lctrl")
 	n.KeyUp("lctrl")
-	if got := sim.log(); !reflect.DeepEqual(got, []string{"kd:lctrl", "ku:lctrl"}) {
-		t.Fatalf("a release the user does not cover must go through: %v", got)
+	if got := drv.sent(); !reflect.DeepEqual(got, [][]string{{"lctrlv"}, {"lctrl^"}}) || len(sim.log()) != 0 {
+		t.Fatalf("a release the user does not cover must go through the driver: %v %v", got, sim.log())
 	}
 }
 
@@ -263,8 +264,39 @@ func TestNeutraliser_ScriptModifierNothingHeldIsPlain(t *testing.T) {
 	n, sim, drv := neutralSetup(ModCtrl)
 	n.KeyDown("shift")
 	n.KeyUp("shift")
-	if len(drv.sent()) != 0 || !reflect.DeepEqual(sim.log(), []string{"kd:shift", "ku:shift"}) {
+	if want := [][]string{{"shiftv"}, {"shift^"}}; !reflect.DeepEqual(drv.sent(), want) || len(sim.log()) != 0 {
 		t.Fatalf("log=%v batches=%v", sim.log(), drv.sent())
+	}
+}
+
+// A script modifier's down and up always use the driver (one encoding), with or without a held
+// trigger modifier; the user's own hold is never released by the script.
+func TestNeutraliser_ModifierDownUpSymmetric(t *testing.T) {
+	for _, name := range []string{"ctrl", "lctrl", "lalt"} {
+		n, sim, drv := neutralSetup(ModCtrl)
+		n.KeyDown(name)
+		n.KeyUp(name)
+		if want := [][]string{{name + "v"}, {name + "^"}}; !reflect.DeepEqual(drv.sent(), want) || len(sim.log()) != 0 {
+			t.Fatalf("%s, nothing held: batches=%v plain=%v", name, drv.sent(), sim.log())
+		}
+	}
+	for _, name := range []string{"ctrl", "lctrl"} { // user holds LCtrl: press goes out, release is skipped
+		n, sim, drv := neutralSetup(ModCtrl, lctrl)
+		n.KeyDown(name)
+		n.KeyUp(name)
+		if want := [][]string{{name + "v"}}; !reflect.DeepEqual(drv.sent(), want) || len(sim.log()) != 0 {
+			t.Fatalf("%s, user holds Ctrl: batches=%v plain=%v", name, drv.sent(), sim.log())
+		}
+	}
+	n, sim, drv := neutralSetup(ModCtrl, lctrl) // an Alt the user does not hold, Ctrl lifted around it
+	n.KeyDown("lalt")
+	n.KeyUp("lalt")
+	want := [][]string{
+		{"E8v", "E8^", "A2^", "laltv", "A2v", "E8v", "E8^"},
+		{"E8v", "E8^", "A2^", "lalt^", "A2v", "E8v", "E8^"},
+	}
+	if !reflect.DeepEqual(drv.sent(), want) || len(sim.log()) != 0 {
+		t.Fatalf("lalt under Ctrl: batches=%v plain=%v", drv.sent(), sim.log())
 	}
 }
 

@@ -95,6 +95,13 @@ func keyDownNow(vk uintptr) bool {
 	return int16(r) < 0
 }
 
+// asyncKeyDown reports the physical-queue state of one exact key (GetAsyncKeyState), which does
+// not depend on which thread has processed the input, unlike keyDownNow (GetKeyState).
+func asyncKeyDown(vk uintptr) bool {
+	r, _, _ := pGetAsyncKeyState.Call(vk)
+	return int16(r) < 0
+}
+
 func receiverWndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 	switch uint32(msg) {
 	case wmKeyDown, wmSysKeyDown, wmChar, wmSysChar:

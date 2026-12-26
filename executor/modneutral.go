@@ -175,6 +175,13 @@ func (n *neutraliser) maskedModifier(name string) (uint16, bool) {
 // family is the modifier family input itself changes (0 for other input); the script's own
 // families and that one are not lifted.
 func (n *neutraliser) inject(input RawEvent, family ModMask) (bool, error) {
+	return n.send(input, family, false)
+}
+
+// send is inject with one more option: force sends the event through the driver even when
+// nothing needs lifting (a batch of one). Script modifier presses and releases always go that
+// way, so a key's down and up use one encoding and left Ctrl/Alt never act as their right twins.
+func (n *neutraliser) send(input RawEvent, family ModMask, force bool) (bool, error) {
 	keep := n.ownFamilies() | family
 	var lift []uint16
 	for _, vk := range n.drv.Held(n.mask) {
@@ -183,7 +190,10 @@ func (n *neutraliser) inject(input RawEvent, family ModMask) (bool, error) {
 		}
 	}
 	if len(lift) == 0 {
-		return false, nil
+		if !force {
+			return false, nil
+		}
+		return true, n.drv.Send([]RawEvent{input})
 	}
 	return true, n.drv.Send(BuildBatch(lift, &input, lift, family != 0 || len(n.held) > 0))
 }
@@ -197,7 +207,11 @@ func (n *neutraliser) KeyDown(name string) error {
 		n.userHeld[vk] = slices.Contains(n.drv.Held(n.mask), vk)
 		n.own[vk] = true
 	}
-	if done, err := n.inject(RawEvent{Key: name}, modifierFamily(vk)); done {
+	if isMod {
+		_, err := n.send(RawEvent{Key: name}, modifierFamily(vk), true)
+		return err
+	}
+	if done, err := n.inject(RawEvent{Key: name}, 0); done {
 		return err
 	}
 	return n.InputSimulatorInterface.KeyDown(name)
@@ -223,10 +237,8 @@ func (n *neutraliser) KeyUp(name string) error {
 			return nil
 		}
 	}
-	if done, err := n.inject(RawEvent{Key: name, Up: true}, modifierFamily(vk)); done {
-		return err
-	}
-	return n.InputSimulatorInterface.KeyUp(name)
+	_, err := n.send(RawEvent{Key: name, Up: true}, modifierFamily(vk), true)
+	return err
 }
 
 func (n *neutraliser) click(b MouseButton, plain func()) {

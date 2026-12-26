@@ -45,6 +45,16 @@ func (winModifierDriver) DownKeys() []uint16 {
 func (winModifierDriver) ArmRelease(vks []uint16) { lockPass.Arm(vks) }
 func (winModifierDriver) ClearRelease()           { lockPass.Clear() }
 
+// batchFlags is extendedFlags except for the left Ctrl and Alt keys: the extended bit with scan
+// code 0x1D / 0x38 names the RIGHT key, so a batch event for 0xA2/0xA4 must go out without it to
+// act on the left key. Right keys, Win and the rest keep their flags.
+func batchFlags(vk uint16, base uint32) uint32 {
+	if vk == 0xA2 || vk == 0xA4 {
+		return base
+	}
+	return extendedFlags(vk, base)
+}
+
 func (winModifierDriver) Send(events []RawEvent) error {
 	buf := make([]uint64, 5*len(events)) // INPUT is 40 bytes, 8-aligned
 	for i, e := range events {
@@ -72,7 +82,7 @@ func (winModifierDriver) Send(events []RawEvent) error {
 		if e.Up {
 			base = keyEventFlagKeyUp
 		}
-		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: extendedFlags(vk, base)}
+		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base)}
 	}
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
 	if int(ret) != len(events) {
