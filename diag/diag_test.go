@@ -18,6 +18,7 @@ func testRecorder(t *testing.T, max int64, sample func() Sample) (*Recorder, str
 	if sample == nil {
 		sample = func() Sample { return Sample{} }
 	}
+	t.Cleanup(s.close) // Windows cannot remove a TempDir with an open file
 	return newRecorder(s, 64, sample), filepath.Join(dir, FileName)
 }
 
