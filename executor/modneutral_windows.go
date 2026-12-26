@@ -29,6 +29,20 @@ func (winModifierDriver) Held(mask ModMask) []uint16 {
 	return down
 }
 
+func (winModifierDriver) Physical(vk uint16) (held, known bool) { return modifierHeldByUser(vk) }
+
+// userModifiersDown lists the modifiers down now that a script is not known to have pressed: a keyboard
+// lock must let their release through.
+func userModifiersDown() []uint16 {
+	var down []uint16
+	for _, m := range sidedModifiers {
+		if held, known := modifierHeldByUser(m.vk); keyIsDown(m.vk) && (held || !known) {
+			down = append(down, m.vk)
+		}
+	}
+	return down
+}
+
 func (winModifierDriver) DownKeys() []uint16 {
 	var down []uint16
 	for vk := uint16(0x08); vk < 0xFF; vk++ {
@@ -68,7 +82,7 @@ func (winModifierDriver) Send(events []RawEvent) error {
 			if e.Up {
 				f = up
 			}
-			*(*mouseINPUT)(p) = mouseINPUT{typ: inputTypeMouse, dwFlags: f}
+			*(*mouseINPUT)(p) = mouseINPUT{typ: inputTypeMouse, dwFlags: f, extraInfo: uint64(InjectMarker)}
 			continue
 		}
 		vk := e.VK
@@ -82,7 +96,7 @@ func (winModifierDriver) Send(events []RawEvent) error {
 		if e.Up {
 			base = keyEventFlagKeyUp
 		}
-		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base)}
+		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
 	}
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
 	if int(ret) != len(events) {

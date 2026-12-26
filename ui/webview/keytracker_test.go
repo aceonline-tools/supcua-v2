@@ -168,3 +168,18 @@ func TestModState_GenericUpClearsSidedDown(t *testing.T) {
 		t.Fatal("a generic key-up clears every Ctrl bit")
 	}
 }
+
+// Alt held since before the capture: Windows has its key-down, so its release must reach Windows.
+func TestKeyTracker_PreHeldAltReleasePasses(t *testing.T) {
+	for _, emit := range []bool{false, true} {
+		tr := newKeyTracker(func(vk uint32) bool { return vk == vkLAlt })
+		tr.emitAlt = emit
+		r := feed(tr, true, dn(vkLAlt), up(vkLAlt), dn(vkLAlt), up(vkLAlt))
+		if !r[0].SwallowAlt || r[0].Pass || !r[1].Pass || r[1].SwallowAlt {
+			t.Fatalf("emitAlt=%v: only the release passes: %+v", emit, r[:2])
+		}
+		if r[2].Pass || r[3].Pass || !r[3].SwallowAlt {
+			t.Fatalf("emitAlt=%v: a press made during the capture stays swallowed: %+v", emit, r[2:])
+		}
+	}
+}

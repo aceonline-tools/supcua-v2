@@ -33,7 +33,8 @@ func (d *fakeDriver) Held(mask ModMask) (down []uint16) {
 	return
 }
 
-func (d *fakeDriver) DownKeys() []uint16 { return d.keys }
+func (d *fakeDriver) Physical(uint16) (held, known bool) { return false, false }
+func (d *fakeDriver) DownKeys() []uint16                 { return d.keys }
 func (d *fakeDriver) ArmRelease(v []uint16) {
 	d.mu.Lock()
 	d.armed = append(d.armed, v)

@@ -462,6 +462,9 @@ func main() {
 	executor.SetEmergencyToggle(appController.ToggleGlobalStatus)
 	executor.SetInputBlockObserver(hotkeyManager.SetInputBlocked)
 	webview.SetCaptureObserver(hotkeyManager.SetInputBlocked)
+	executor.SetPhysicalModifiers(hotkeyManager.ModifierHeldByUser)
+	executor.SetKeySwallowObserver(hotkeyManager.ObserveKey)
+	webview.SetKeySwallowObserver(hotkeyManager.ObserveKey)
 
 	// Hotkeys. Script hotkeys are the only way scripts start, so the self-test never builds them.
 	var scriptHotkeys *scriptHotkeySet

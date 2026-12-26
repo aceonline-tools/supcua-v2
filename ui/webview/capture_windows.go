@@ -59,7 +59,10 @@ func keyHookProc(nCode int, wParam, lParam uintptr) uintptr {
 		if res.Emit && s.onKey(res.Event) {
 			swallow = true
 		}
-		if swallow {
+		if swallow && !res.Pass {
+			if p := keySwallowObserver.Load(); p != nil && k.flags&0x10 == 0 && wParam >= 0x100 && wParam <= 0x105 {
+				(*p)(k.vkCode, k.scanCode, k.flags, wParam == 0x100 || wParam == 0x104)
+			}
 			return 1
 		}
 	}
@@ -100,6 +103,19 @@ func SetCaptureObserver(fn func(on bool)) {
 		return
 	}
 	captureObserver.Store(&fn)
+}
+
+// keySwallowObserver receives every physical key event the capture hook swallows, so the combo
+// hotkeys' key state stays true through a capture.
+var keySwallowObserver atomic.Pointer[func(vk, scan, flags uint32, down bool)]
+
+// SetKeySwallowObserver registers the swallowed-key observer (nil clears it).
+func SetKeySwallowObserver(fn func(vk, scan, flags uint32, down bool)) {
+	if fn == nil {
+		keySwallowObserver.Store(nil)
+		return
+	}
+	keySwallowObserver.Store(&fn)
 }
 
 func notifyCapture(on bool) {

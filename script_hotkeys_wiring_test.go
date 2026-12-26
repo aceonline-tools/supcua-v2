@@ -77,6 +77,15 @@ func (f *fakeRunner) StartScriptFromHotkey(s model.Script, _ uint64) {
 	defer f.mu.Unlock()
 	f.starts = append(f.starts, s.ID)
 }
+func (f *fakeRunner) ToggleScriptFromHotkey(s model.Script, _ uint64) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.running == s.ID {
+		f.stops++
+		return
+	}
+	f.starts = append(f.starts, s.ID)
+}
 func (f *fakeRunner) StopRunningScriptFromHotkey(uint64) { f.mu.Lock(); defer f.mu.Unlock(); f.stops++ }
 func (f *fakeRunner) set(id string)                      { f.mu.Lock(); defer f.mu.Unlock(); f.running = id }
 

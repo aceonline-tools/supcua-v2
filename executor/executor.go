@@ -90,8 +90,9 @@ func (scriptExecutor *Executor) SetModifierDriver(d ModifierDriver) { scriptExec
 func (scriptExecutor *Executor) ExecuteNeutralized(ctx context.Context, script model.Script, resolve ScriptResolver, mask ModMask) error {
 	if mask != 0 && scriptExecutor.modDriver != nil {
 		inner := scriptExecutor.inputSimulator
-		scriptExecutor.inputSimulator = newNeutraliser(inner, mask, scriptExecutor.modDriver)
-		defer func() { scriptExecutor.inputSimulator = inner }()
+		n := newNeutraliser(inner, mask, scriptExecutor.modDriver)
+		scriptExecutor.inputSimulator = n
+		defer func() { scriptExecutor.inputSimulator = inner; n.finish() }()
 	}
 	return scriptExecutor.ExecuteWith(ctx, script, resolve)
 }

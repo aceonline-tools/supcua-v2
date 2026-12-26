@@ -9,6 +9,7 @@ import (
 type scriptRunner interface {
 	GetRunningScriptID() string
 	StartScriptFromHotkey(model.Script, uint64)
+	ToggleScriptFromHotkey(model.Script, uint64)
 	StopRunningScriptFromHotkey(uint64)
 }
 

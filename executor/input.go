@@ -48,6 +48,19 @@ func SetInputBlockObserver(fn func(on bool)) {
 	inputBlockObserver.Store(&fn)
 }
 
+// keySwallowObserver receives every physical key event the keyboard lock swallows, so the combo
+// hotkeys' key state stays true through the lock.
+var keySwallowObserver atomic.Pointer[func(vk, scan, flags uint32, down bool)]
+
+// SetKeySwallowObserver registers the swallowed-key observer (nil clears it).
+func SetKeySwallowObserver(fn func(vk, scan, flags uint32, down bool)) {
+	if fn == nil {
+		keySwallowObserver.Store(nil)
+		return
+	}
+	keySwallowObserver.Store(&fn)
+}
+
 func notifyInputBlock(on bool) {
 	if p := inputBlockObserver.Load(); p != nil {
 		(*p)(on)
@@ -171,7 +184,7 @@ type keyboardINPUT struct {
 }
 
 func sendMouseInput(dwFlags uint32) {
-	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags}
+	inp := mouseINPUT{typ: inputTypeMouse, dwFlags: dwFlags, extraInfo: uint64(InjectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
 	if ret == 0 {
 		log.Printf("SendInput mouse failed: %v", err)
@@ -179,7 +192,7 @@ func sendMouseInput(dwFlags uint32) {
 }
 
 func sendKeyInput(vk uint16, sc uint16, flags uint32) {
-	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags}
+	inp := keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: sc, dwFlags: flags, extraInfo: uint64(InjectMarker)}
 	ret, _, err := procSendInput.Call(1, uintptr(unsafe.Pointer(&inp)), unsafe.Sizeof(inp))
 	if ret == 0 {
 		log.Printf("SendInput key failed vk=%d flags=%d: %v", vk, flags, err)
@@ -191,7 +204,7 @@ var virtualKeyCodeMap = map[string]uint16{
 	"ctrl": 0x11, "lctrl": 0xA2, "rctrl": 0xA3,
 	"shift": 0x10, "lshift": 0xA0, "rshift": 0xA1,
 	"alt": 0x12, "lalt": 0xA4, "ralt": 0xA5,
-	"win": 0x5B,
+	"win":   0x5B,
 	"enter": 0x0D, "return": 0x0D,
 	"tab": 0x09, "escape": 0x1B, "esc": 0x1B,
 	"space": 0x20, "backspace": 0x08, "delete": 0x2E,
@@ -309,6 +322,7 @@ func (s *InputSimulator) LockKeyboard() {
 	if keyboardLockStop != nil {
 		return
 	}
+	lockPass.Add(userModifiersDown()) // in every run: a swallowed release would leave them stuck down
 	keyboardLockStop = startKeyboardLockHook()
 	log.Printf("keyboard locked")
 }
@@ -319,6 +333,7 @@ func (s *InputSimulator) UnlockKeyboard() {
 	if keyboardLockStop != nil {
 		keyboardLockStop()
 		keyboardLockStop = nil
+		lockPass.Clear()
 	}
 	log.Printf("keyboard unlocked")
 }
@@ -335,6 +350,7 @@ func (s *InputSimulator) UnlockAll() {
 	if keyboardLockStop != nil {
 		keyboardLockStop()
 		keyboardLockStop = nil
+		lockPass.Clear()
 		log.Printf("keyboard lock force-released")
 	}
 }
@@ -395,9 +411,14 @@ func keyboardHookProc(nCode int, wParam, lParam uintptr) uintptr {
 					go fn()
 				}
 			}
-			// A combo run armed the keys the user still held when the lock began: their first
-			// release passes so they are not left logically down. Empty outside combo runs.
-			if !(isUp && lockPass.Take(kbs.vkCode)) {
+			// Armed: the modifiers the user held when the lock began, and in a combo run its other
+			// trigger keys. Their first release passes so they are not left logically down. So does the
+			// release of any modifier whose press reached Windows, e.g. just before this hook went in.
+			held, _ := modifierHeldByUser(uint16(kbs.vkCode))
+			if !(isUp && (lockPass.Take(kbs.vkCode) || held)) {
+				if p := keySwallowObserver.Load(); p != nil && (isDown || isUp) {
+					(*p)(kbs.vkCode, kbs.scanCode, kbs.flags, isDown)
+				}
 				return 1 // block physical user keyboard input
 			}
 		}

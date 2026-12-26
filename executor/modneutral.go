@@ -27,6 +27,9 @@ type RawEvent struct {
 type ModifierDriver interface {
 	// Held reports the sided modifier VKs of mask the user (or the script) holds down.
 	Held(mask ModMask) []uint16
+	// Physical reports whether the USER holds the sided modifier vk, not counting anything injected;
+	// known is false when nothing can tell. It already covers every user event before a returned Send.
+	Physical(vk uint16) (held, known bool)
 	// Send injects events as ONE batch; nothing from the user can interleave. It fails, injecting
 	// nothing, only when a named key is unknown; a SendInput failure is logged (like the plain path).
 	Send(events []RawEvent) error
@@ -50,6 +53,18 @@ func (p *releasePass) Arm(vks []uint16) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.vks = make(map[uint16]bool, len(vks))
+	for _, vk := range vks {
+		p.vks[vk] = true
+	}
+}
+
+// Add arms more keys without forgetting the armed ones.
+func (p *releasePass) Add(vks []uint16) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.vks == nil {
+		p.vks = make(map[uint16]bool, len(vks))
+	}
 	for _, vk := range vks {
 		p.vks[vk] = true
 	}
@@ -142,7 +157,8 @@ func BuildBatch(lift []uint16, input *RawEvent, restore []uint16, tap bool) []Ra
 // out in one batch that lifts the held trigger modifiers (except families the script holds
 // itself) and puts them back, so the script's input arrives clean while the user's next Ctrl+key
 // still finds Ctrl down. The lift lasts one event, never a whole stroke. Everything else passes
-// through untouched.
+// through untouched. The user may release a modifier between the probe and the restore, so after
+// each batch settle puts what was restored back to what the user really holds.
 type neutraliser struct {
 	InputSimulatorInterface
 	mask     ModMask
@@ -195,7 +211,42 @@ func (n *neutraliser) send(input RawEvent, family ModMask, force bool) (bool, er
 		}
 		return true, n.drv.Send([]RawEvent{input})
 	}
-	return true, n.drv.Send(BuildBatch(lift, &input, lift, family != 0 || len(n.held) > 0))
+	err := n.drv.Send(BuildBatch(lift, &input, lift, family != 0 || len(n.held) > 0))
+	n.settle(lift, true)
+	return true, err
+}
+
+// settle makes the injected state (down) of vks match the user's hand. A release that comes after the
+// injected event needs nothing: Windows applies it by itself. One that came before it was undone by it
+// and is repeated here. The loop repeats only if the user moved the key again meanwhile.
+func (n *neutraliser) settle(vks []uint16, down bool) {
+	for _, vk := range vks {
+		for cur := down; ; cur = !cur {
+			if held, known := n.drv.Physical(vk); !known || held == cur {
+				break
+			}
+			_ = n.drv.Send([]RawEvent{{VK: vk, Up: cur}})
+		}
+	}
+}
+
+// finish releases the modifiers the script still holds when its run ends, normally or not.
+func (n *neutraliser) finish() {
+	for _, m := range sidedModifiers {
+		if !n.held[m.vk] {
+			continue
+		}
+		delete(n.held, m.vk)
+		skip := n.userHeld[m.vk]
+		if held, known := n.drv.Physical(m.vk); known {
+			skip = held
+		}
+		if skip {
+			continue
+		}
+		_ = n.drv.Send([]RawEvent{{VK: m.vk, Up: true}})
+		n.settle([]uint16{m.vk}, false)
+	}
 }
 
 func (n *neutraliser) KeyDown(name string) error {
@@ -231,11 +282,17 @@ func (n *neutraliser) KeyUp(name string) error {
 		if !n.own[vk] {
 			skip = slices.Contains(n.drv.Held(n.mask), vk)
 		}
+		if held, known := n.drv.Physical(vk); known {
+			skip = held // as of now: the user may have let go, or taken hold, since the script's press
+		}
 		delete(n.own, vk)
 		delete(n.userHeld, vk)
 		if skip {
 			return nil
 		}
+		_, err := n.send(RawEvent{Key: name, Up: true}, modifierFamily(vk), true)
+		n.settle([]uint16{vk}, false)
+		return err
 	}
 	_, err := n.send(RawEvent{Key: name, Up: true}, modifierFamily(vk), true)
 	return err
