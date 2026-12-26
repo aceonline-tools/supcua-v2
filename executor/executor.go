@@ -8,6 +8,7 @@ import (
 	"runtime/debug"
 	"time"
 
+	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/model"
 )
 
@@ -87,7 +88,11 @@ func (scriptExecutor *Executor) SetModifierDriver(d ModifierDriver) { scriptExec
 // ExecuteNeutralized is ExecuteWith for a run started by a modifier+key hotkey: with a non-empty
 // mask, the script's key-downs and mouse-button-downs are delivered without the trigger modifiers
 // the user still holds (see neutraliser). An empty mask, or no platform driver, is plain ExecuteWith.
-func (scriptExecutor *Executor) ExecuteNeutralized(ctx context.Context, script model.Script, resolve ScriptResolver, mask ModMask) error {
+func (scriptExecutor *Executor) ExecuteNeutralized(ctx context.Context, script model.Script, resolve ScriptResolver, mask ModMask) (err error) {
+	if diag.Enabled { // registered first, so it runs after the neutraliser's finish
+		diag.RunBegin(script.RunMode, uint8(mask))
+		defer func() { diag.RunEnd(diagEndReason(ctx, err)) }()
+	}
 	if mask != 0 && scriptExecutor.modDriver != nil {
 		inner := scriptExecutor.inputSimulator
 		n := newNeutraliser(inner, mask, scriptExecutor.modDriver)

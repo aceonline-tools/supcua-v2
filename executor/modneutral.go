@@ -4,6 +4,8 @@ import (
 	"log"
 	"slices"
 	"sync"
+
+	"github.com/yanmad27/supcua-v2/diag"
 )
 
 // MouseButton names a mouse button in a RawEvent; 0 means the event is not a mouse event.
@@ -209,8 +211,10 @@ func (n *neutraliser) send(input RawEvent, family ModMask, force bool) (bool, er
 		if !force {
 			return false, nil
 		}
+		diag.SetPath(diag.PathScriptKey)
 		return true, n.drv.Send([]RawEvent{input})
 	}
+	diag.SetPath(diag.PathBatch)
 	err := n.drv.Send(BuildBatch(lift, &input, lift, family != 0 || len(n.held) > 0))
 	n.settle(lift, true)
 	return true, err
@@ -222,9 +226,12 @@ func (n *neutraliser) send(input RawEvent, family ModMask, force bool) (bool, er
 func (n *neutraliser) settle(vks []uint16, down bool) {
 	for _, vk := range vks {
 		for cur := down; ; cur = !cur {
-			if held, known := n.drv.Physical(vk); !known || held == cur {
+			held, known := n.drv.Physical(vk)
+			diag.Decision(diag.DecSettle, vk, held, known, cur)
+			if !known || held == cur {
 				break
 			}
+			diag.SetPath(diag.PathSettle)
 			_ = n.drv.Send([]RawEvent{{VK: vk, Up: cur}})
 		}
 	}
@@ -238,12 +245,16 @@ func (n *neutraliser) finish() {
 		}
 		delete(n.held, m.vk)
 		skip := n.userHeld[m.vk]
-		if held, known := n.drv.Physical(m.vk); known {
+		held, known := n.drv.Physical(m.vk)
+		if known {
 			skip = held
 		}
 		if skip {
+			diag.Decision(diag.DecFinishSkip, m.vk, held, known, false)
 			continue
 		}
+		diag.Decision(diag.DecFinishLift, m.vk, held, known, false)
+		diag.SetPath(diag.PathFinish)
 		_ = n.drv.Send([]RawEvent{{VK: m.vk, Up: true}})
 		n.settle([]uint16{m.vk}, false)
 	}
@@ -282,12 +293,14 @@ func (n *neutraliser) KeyUp(name string) error {
 		if !n.own[vk] {
 			skip = slices.Contains(n.drv.Held(n.mask), vk)
 		}
-		if held, known := n.drv.Physical(vk); known {
+		held, known := n.drv.Physical(vk)
+		if known {
 			skip = held // as of now: the user may have let go, or taken hold, since the script's press
 		}
 		delete(n.own, vk)
 		delete(n.userHeld, vk)
 		if skip {
+			diag.Decision(diag.DecKeyUpSkip, vk, held, known, false)
 			return nil
 		}
 		_, err := n.send(RawEvent{Key: name, Up: true}, modifierFamily(vk), true)

@@ -6,6 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/model"
 )
 
@@ -212,7 +213,9 @@ func (e *comboEngine) heldByUser(vk uint32) (held, known bool) {
 // low-level hooks before it returns, so a hook that did not report them all is blind. Nothing is then
 // known about the user's hand, and nothing is learned about it either until the hook sees again.
 func (e *comboEngine) confirm(before uint64, n int) bool {
-	if e.ours.Load()-before >= uint64(n) {
+	seen := e.ours.Load() - before
+	diag.Liveness(n, int(seen))
+	if seen >= uint64(n) {
 		return true
 	}
 	e.blind.Store(true)
@@ -385,12 +388,14 @@ func (e *comboEngine) claim(c *comboCtl) {
 	b := e.det.binding(c.id)
 	verdict := e.det.Claim(c.id)
 	if verdict == ClaimSeen {
+		e.diagClaim(diag.CmbSeenNoFire)
 		return
 	}
 	if verdict != ClaimFire {
 		user := e.mods.userFams()
 		_ = e.restoreHook()
 		if verdict == ClaimRepeat {
+			e.diagClaim(diag.CmbRepeat)
 			return
 		}
 		held := e.snapshot()
@@ -401,8 +406,14 @@ func (e *comboEngine) claim(c *comboCtl) {
 		e.det.Missed(b.vk, down)
 		// a message read before the listener emptied its queue may belong to the period that just ended
 		if e.muted > 0 || e.blocked > 0 || e.drained < e.opened || b.fams&^user != 0 {
+			e.diagClaim(diag.CmbSuppressed)
 			return
 		}
+	}
+	if verdict == ClaimFire {
+		e.diagClaim(diag.CmbFiredUndecided)
+	} else {
+		e.diagClaim(diag.CmbFiredUnseen)
 	}
 	e.learn()
 	e.fire(c.id, c.epoch, cb)
@@ -441,6 +452,9 @@ func (e *comboEngine) feed(ev ComboEvent) {
 	// user events only update state while a lock or a capture is active; ours still fire
 	allow := e.muted == 0 && (ev.Ours || e.blocked == 0)
 	id := e.det.Feed(ev, allow)
+	if diag.Enabled {
+		e.diagFeed(ev, id)
+	}
 	if id == 0 {
 		return
 	}

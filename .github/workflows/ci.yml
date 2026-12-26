@@ -71,6 +71,16 @@ jobs:
         env:
           SUPCUA_INTEGRATION: "1"
         run: go test -v -count=1 -tags supcua_integration -run 'TestModOnlyTapFiresWhileReceiverHasFocus|TestModOnlyChordNotFiredWithMainKeyAndComboStillFires|TestModOnlyChordNotFiredWithArrowKey|TestModOnlyThirdModifierDoesNotFireTwoModifierBinding|TestModOnlyFiresWithAlreadyHeldWASD|TestModOnlyFreshKeyDuringGestureCancels|TestModOnlyLegacyHotkeysUnaffectedWithChordsRegistered|TestModOnlyUnregisterSilencesBinding|TestModOnlyWinExperiment' ./integration/modonly
+      - name: Ctrl log build (unit tests with the switch on, hook + SendInput integration)
+        if: ${{ !cancelled() }}
+        env:
+          SUPCUA_INTEGRATION: "1"
+        shell: bash
+        run: |
+          set -e
+          go vet -tags ctrldiag ./...
+          go test -count=1 -tags ctrldiag ./diag ./hotkey ./executor
+          go test -v -count=1 -tags ctrldiag -run 'TestDiag' ./integration/hotkeycombo
 
   stress:
     if: github.event_name == 'workflow_dispatch' && inputs.stress
@@ -157,6 +167,42 @@ jobs:
           path: |
             supcua-v2.exe
             supcua-v2.exe.sha256
+          if-no-files-found: error
+
+  # Two unsigned exes of the same commit for a manual check of the Ctrl fix, only as artifacts: nothing here
+  # publishes them. The version (window title) and the file name say what they are. Their version is not older
+  # than the last release, so that release is not offered as an update; the DIAGNOSTIC one never checks. It
+  # writes supcua-ctrl-log.txt (-tags ctrldiag; GOFLAGS reaches the go build in scripts/build.sh).
+  ctrl-test-exe:
+    strategy:
+      matrix:
+        include:
+          - kind: TEST
+            goflags: ""
+          - kind: DIAGNOSTIC
+            goflags: -tags=ctrldiag
+    runs-on: windows-latest
+    env:
+      GOFLAGS: ${{ matrix.goflags }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - id: ver
+        shell: bash
+        run: echo "version=$(jq -r '."."' .release-please-manifest.json)-ctrlfix-${{ matrix.kind }}.${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/release-build
+        with:
+          version: ${{ steps.ver.outputs.version }}
+      - name: Name the exe
+        shell: bash
+        run: |
+          mv supcua-v2.exe "supcua-v2-ctrlfix-${{ matrix.kind }}.exe"
+          sha256sum "supcua-v2-ctrlfix-${{ matrix.kind }}.exe" > "supcua-v2-ctrlfix-${{ matrix.kind }}.exe.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: supcua-v2-ctrlfix-${{ matrix.kind }}-not-a-release-${{ github.sha }}
+          path: supcua-v2-ctrlfix-${{ matrix.kind }}.exe*
           if-no-files-found: error
 
   sign-windows:

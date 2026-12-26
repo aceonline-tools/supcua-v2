@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/lxn/win"
+	"github.com/yanmad27/supcua-v2/diag"
 	"golang.org/x/sys/windows"
 )
 
@@ -47,6 +48,7 @@ var (
 )
 
 func keyHookProc(nCode int, wParam, lParam uintptr) uintptr {
+	t0 := diag.Now()
 	s := activeKeySession.Load()
 	if s == nil {
 		r, _, _ := procCallNextHookEx.Call(0, uintptr(nCode), wParam, lParam)
@@ -59,14 +61,23 @@ func keyHookProc(nCode int, wParam, lParam uintptr) uintptr {
 		if res.Emit && s.onKey(res.Event) {
 			swallow = true
 		}
+		if wParam >= 0x100 && wParam <= 0x105 {
+			v := diag.VPassOther
+			if swallow && !res.Pass {
+				v = diag.VSwallowed
+			}
+			diag.Decide(diag.SrcCapture, v, k.vkCode, k.scanCode, k.flags, k.dwExtraInfo, wParam == 0x101 || wParam == 0x105, false)
+		}
 		if swallow && !res.Pass {
 			if p := keySwallowObserver.Load(); p != nil && k.flags&0x10 == 0 && wParam >= 0x100 && wParam <= 0x105 {
 				(*p)(k.vkCode, k.scanCode, k.flags, wParam == 0x100 || wParam == 0x104)
 			}
+			diag.Slow(diag.SrcCapture, t0)
 			return 1
 		}
 	}
 	r, _, _ := procCallNextHookEx.Call(s.hook.Load(), uintptr(nCode), wParam, lParam)
+	diag.Slow(diag.SrcCapture, t0)
 	return r
 }
 
@@ -119,6 +130,11 @@ func SetKeySwallowObserver(fn func(vk, scan, flags uint32, down bool)) {
 }
 
 func notifyCapture(on bool) {
+	code := diag.StCaptureOff
+	if on {
+		code = diag.StCaptureOn
+	}
+	diag.State(diag.SrcCapture, code, 0)
 	if p := captureObserver.Load(); p != nil {
 		(*p)(on)
 	}
@@ -160,9 +176,11 @@ func startKeyCapture(isActive func() bool, onKey func(KeyEvent) bool, emitAlt bo
 		defer runtime.UnlockOSThread()
 		h, _, e := procSetWindowsHookExW.Call(13, keyHookCallback, 0, 0) // WH_KEYBOARD_LL
 		if h == 0 {
+			diag.State(diag.SrcCapture, diag.StHookFailed, 0)
 			ready <- started{err: e}
 			return
 		}
+		diag.State(diag.SrcCapture, diag.StHookInstalled, 0)
 		s.hook.Store(h)
 		ready <- started{tid: windows.GetCurrentThreadId()}
 		var msg win.MSG
