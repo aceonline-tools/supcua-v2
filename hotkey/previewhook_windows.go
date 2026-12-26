@@ -7,6 +7,8 @@ import (
 	"sync/atomic"
 	"syscall"
 	"unsafe"
+
+	"github.com/yanmad27/supcua-v2/diag"
 )
 
 var (
@@ -98,9 +100,11 @@ func installPreviewHook(mask *keyMask) func(emit func(previewEvent), dead func()
 			h, _, err := procSetWindowsHookEx.Call(13, previewHookCB, 0, 0)
 			if h == 0 {
 				hookSink.CompareAndSwap(t, nil)
+				diag.State(diag.SrcPreview, diag.StHookFailed, diagErrno(err))
 				rc <- ready{err: err}
 				return
 			}
+			diag.State(diag.SrcPreview, diag.StHookInstalled, 0)
 			rc <- ready{tid: currentThreadID()}
 			for {
 				r, _, _ := procGetMessage.Call(uintptr(unsafe.Pointer(&msg[0])), 0, 0, 0)
@@ -109,6 +113,7 @@ func installPreviewHook(mask *keyMask) func(emit func(previewEvent), dead func()
 				}
 			}
 			procUnhookWindowsHookEx.Call(h)
+			diag.State(diag.SrcPreview, diag.StHookRemoved, 0)
 			hookSink.CompareAndSwap(t, nil)
 			if !stopping.Load() {
 				dead()

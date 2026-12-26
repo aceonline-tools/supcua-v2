@@ -6,6 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/yanmad27/supcua-v2/diag"
 	"github.com/yanmad27/supcua-v2/model"
 )
 
@@ -352,12 +353,14 @@ func (e *comboEngine) claim(c *comboCtl) {
 	b := e.det.binding(c.id)
 	verdict := e.det.Claim(c.id)
 	if verdict == ClaimSeen {
+		e.diagClaim(diag.CmbSeenNoFire)
 		return
 	}
 	if verdict != ClaimFire {
 		user := e.mods.userFams()
 		_ = e.restoreHook()
 		if verdict == ClaimRepeat {
+			e.diagClaim(diag.CmbRepeat)
 			return
 		}
 		held := e.snapshot()
@@ -368,8 +371,14 @@ func (e *comboEngine) claim(c *comboCtl) {
 		e.det.Missed(b.vk, down)
 		// a message read before the listener emptied its queue may belong to the period that just ended
 		if e.muted > 0 || e.blocked > 0 || e.drained < e.opened || b.fams&^user != 0 {
+			e.diagClaim(diag.CmbSuppressed)
 			return
 		}
+	}
+	if verdict == ClaimFire {
+		e.diagClaim(diag.CmbFiredUndecided)
+	} else {
+		e.diagClaim(diag.CmbFiredUnseen)
 	}
 	e.mods.learn(modMask(e.snapshot()))
 	e.fire(c.id, c.epoch, cb)
@@ -408,6 +417,9 @@ func (e *comboEngine) feed(ev ComboEvent) {
 	// user events only update state while a lock or a capture is active; ours still fire
 	allow := e.muted == 0 && (ev.Ours || e.blocked == 0)
 	id := e.det.Feed(ev, allow)
+	if diag.Enabled {
+		e.diagFeed(ev, id)
+	}
 	if id == 0 {
 		return
 	}

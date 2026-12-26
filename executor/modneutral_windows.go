@@ -3,8 +3,12 @@
 package executor
 
 import (
+	"errors"
 	"log"
+	"syscall"
 	"unsafe"
+
+	"github.com/yanmad27/supcua-v2/diag"
 )
 
 func platformModifierDriver() ModifierDriver { return winModifierDriver{} }
@@ -98,9 +102,51 @@ func (winModifierDriver) Send(events []RawEvent) error {
 		}
 		*(*keyboardINPUT)(p) = keyboardINPUT{typ: inputTypeKeyboard, wVk: vk, wScan: mapVirtualKeyToScanCode(vk), dwFlags: batchFlags(vk, base), extraInfo: uint64(InjectMarker)}
 	}
+	path := diag.TakePath()
+	logged := diagBefore(path, buf, events)
 	ret, _, err := procSendInput.Call(uintptr(len(events)), uintptr(unsafe.Pointer(&buf[0])), 40)
+	if logged {
+		diag.InjectAfter(path, int(ret), len(events), sysErrno(err))
+	}
 	if int(ret) != len(events) {
 		log.Printf("SendInput batch inserted %d of %d events: %v", ret, len(events), err)
 	}
 	return nil
+}
+
+func sysErrno(err error) uint32 {
+	var e syscall.Errno
+	if errors.As(err, &e) {
+		return uint32(e)
+	}
+	return 0
+}
+
+// diagBefore records the modifier events of a batch before SendInput sees them, labelled by the code
+// path that built them, and reports whether there was any. Diagnostic build only.
+func diagBefore(path diag.Path, buf []uint64, events []RawEvent) bool {
+	if !diag.Enabled {
+		return false
+	}
+	any := false
+	for i, e := range events {
+		k := (*keyboardINPUT)(unsafe.Pointer(&buf[5*i]))
+		if e.Mouse != 0 || !diag.IsModifier(k.wVk) {
+			continue
+		}
+		p := path
+		if path == diag.PathBatch {
+			switch {
+			case e.Key != "":
+				p = diag.PathBatchInput
+			case e.Up:
+				p = diag.PathBatchLift
+			default:
+				p = diag.PathBatchRestore
+			}
+		}
+		diag.InjectBefore(p, k.wVk, k.wScan, k.dwFlags, e.Up, i, len(events))
+		any = true
+	}
+	return any
 }
