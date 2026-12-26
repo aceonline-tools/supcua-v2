@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.20.1...v1.20.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* leave Ctrl up when the keyboard hook does not see it ([#119](https://github.com/aceonline-tools/supcua-v2/issues/119)) ([26745f2](https://github.com/aceonline-tools/supcua-v2/commit/26745f2e3f772cc8593fa1e03c8281ca7d94e6f8))
+
 ## [1.20.1](https://github.com/aceonline-tools/supcua-v2/compare/v1.20.0...v1.20.1) (2026-12-26)
 
 
