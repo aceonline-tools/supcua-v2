@@ -30,7 +30,7 @@ func (g *pressGate) tick(isDown func(uint32) bool) {
 	}
 }
 
-// accept reports whether a WM_HOTKEY for id is a new press. Ids without a gate (combos) always pass.
+// accept reports whether a WM_HOTKEY for id is a new press. Ids without a gate always pass.
 func (g *pressGate) accept(id int, isDown func(uint32) bool) bool {
 	vk, ok := g.vk[id]
 	if !ok {

@@ -6,7 +6,17 @@ Storage is unchanged: `{"modifiers": [...], "key": "..."}`. Legacy records (miss
 - Canonical modifiers, in order: `ctrl`, `alt`, `shift`, `win` (input is case-insensitive; duplicates collapse; unknown modifiers → `HOTKEY_INVALID` / `INVALID_SETTING`).
 - Display string (settings API, `capture.hotkey`/`settings.capture.hotkey` `display`): `"ctrl + shift + f9"`; parsed back by `ParseHotkey`.
 - Capture events now include `win` in `hotkey.modifiers` (Settings and script capture). A bare Win tap is not recordable.
-- `MOD_NOREPEAT` is applied only when at least one modifier is present.
+- `MOD_NOREPEAT` is always applied (combos and single keys). Both also go through the listener's press gate (`hotkey/pressgate.go`, keyed on the main key): one physical press is one trigger, repeats are dropped, a release plus re-press under the same modifier hold fires again.
+
+## Start and injection
+A combo starts its script on the **key-down** of its main key, with the modifiers still held; nothing waits for their release. The run's input is neutralised at injection time (`executor/modneutral.go`): each key-down, modifier key-up and mouse-button-down is sent as ONE `SendInput` batch `[lift held trigger modifiers, input, put the same sides back]`, so the script's `a` arrives as `a` (not Ctrl+A) while the user's next Ctrl+key still finds Ctrl down. The lift lasts one event, never a whole stroke. A `SendInput` that inserts fewer events than sent is logged and the script continues, as on the plain path; only an unknown key name fails the action.
+- Script modifiers: the script's own modifier presses and releases are batched too, with every held trigger family the script does not hold itself lifted, so a script Shift+A under a held Ctrl never has Shift change while Ctrl is down (no Ctrl+Shift layout switch), and a script Ctrl+A under a held Ctrl+Shift never has Ctrl go down with Shift down. A dummy key tap (VK 0xE8) wraps the batch whenever Alt/Win is lifted or the script holds or changes a modifier, so no modifier-only gesture (menu bar, Start menu, layout switch) completes.
+- A trigger modifier the script itself presses is delivered; the script's release of it is skipped while the user still holds that key.
+- `lock_keyboard` in a combo run: the keys down when the lock starts (the trigger keys, sided VKs) are armed, and the lock hook lets the FIRST physical key-up of each through; every other physical event stays swallowed (the right-Ctrl emergency toggle runs first). The set is cleared at unlock. So neither the trigger modifier nor the main key stays logically down, and the next real press of the combo is accepted. Locks in other runs swallow exactly as before. The injected test keys cannot prove this path (injected events bypass the hook's physical branch); it is covered by unit tests only.
+- Modifier-only hotkeys fire on release and keep the old wait (`modifiers_held` after 3 s); a run with no trigger modifiers (single key, UI/tray) injects exactly as before.
+- Accepted limit: a script that types its own trigger key (Ctrl+R types `r`) may start again if the user keeps holding that key past the keyboard repeat delay; a quick tap does not.
+- Accepted limit: a script that itself holds a trigger modifier may lose it for later keys if the user releases their own modifier mid-run.
+- Residual: if the user physically releases a trigger modifier in the microseconds between the held probe and the batch, the batch puts it back down; it clears on the user's next press and release of that key.
 
 ## Errors (structured `Error{code,message,field,conflicts[]}`)
 | When | code | field | conflicts |

@@ -122,7 +122,9 @@ swallowed as before). Behaviour change: Ctrl+Win released with no key no longer 
 
 ## Guard
 
-`executor.TriggerMask` unchanged: a chord's mask is the union of its families.
+`executor.TriggerMask` unchanged: a chord's mask is the union of its families. A chord's run still waits for
+these modifiers to be released (`modifiers_held` after 3 s); only modifier+key combos skip the wait (see
+`hotkey-combos-contract.md`, "Start and injection").
 
 ## Windows transport (M2)
 

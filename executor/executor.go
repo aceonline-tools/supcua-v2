@@ -51,6 +51,7 @@ type Executor struct {
 	chain              []chainEntry
 	planning           map[string]bool
 	weights            map[string]weightMemo
+	modDriver          ModifierDriver
 }
 
 // Run error codes carried by RunError so the UI can localise the failure.
@@ -76,7 +77,23 @@ func NewExecutor(inputSimulator InputSimulatorInterface, imageDetector ImageDete
 		inputSimulator:     inputSimulator,
 		imageDetector:      imageDetector,
 		keyPressDurationMs: keyPressDurationMs,
+		modDriver:          platformModifierDriver(),
 	}
+}
+
+// SetModifierDriver replaces the platform driver ExecuteNeutralized uses (tests; nil disables it).
+func (scriptExecutor *Executor) SetModifierDriver(d ModifierDriver) { scriptExecutor.modDriver = d }
+
+// ExecuteNeutralized is ExecuteWith for a run started by a modifier+key hotkey: with a non-empty
+// mask, the script's key-downs and mouse-button-downs are delivered without the trigger modifiers
+// the user still holds (see neutraliser). An empty mask, or no platform driver, is plain ExecuteWith.
+func (scriptExecutor *Executor) ExecuteNeutralized(ctx context.Context, script model.Script, resolve ScriptResolver, mask ModMask) error {
+	if mask != 0 && scriptExecutor.modDriver != nil {
+		inner := scriptExecutor.inputSimulator
+		scriptExecutor.inputSimulator = newNeutraliser(inner, mask, scriptExecutor.modDriver)
+		defer func() { scriptExecutor.inputSimulator = inner }()
+	}
+	return scriptExecutor.ExecuteWith(ctx, script, resolve)
 }
 
 // Execute runs a script's actions. Blocks until complete, cancelled, or error.

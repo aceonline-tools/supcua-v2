@@ -46,6 +46,7 @@ const (
 	vkShift, vkCtrl, vkAlt        = 0x10, 0x11, 0x12
 	vkLShift, vkLCtrl, vkLAlt     = 0xA0, 0xA2, 0xA4
 	vkF9, vkF10, vkF11, vkLetterA = 0x78, 0x79, 0x7A, 0x41
+	vkR, vkT, vkY                 = 0x52, 0x54, 0x59
 )
 
 type wndClassEx struct {

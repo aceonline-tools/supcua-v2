@@ -22,7 +22,7 @@ const (
 // were still held when the wait cap expired.
 const ErrCodeModifiersHeld = "modifiers_held"
 
-// Modifier-release wait tuning. The cap aborts the run instead of starting it: starting while a
+// Modifier-release wait tuning (modifier-only hotkeys). The cap aborts the run instead of starting it: starting while a
 // modifier is still down would deliver the script's keys as Ctrl+x / Alt+x, which in a game can
 // fire unrelated commands, whereas an abort is visible and costs one re-trigger.
 const (
@@ -58,16 +58,23 @@ func TriggerMask(hk *model.Hotkey) ModMask {
 	return m &^ modifierNames[strings.ToLower(strings.TrimSpace(hk.Key))]
 }
 
-// ScriptTriggerMask is TriggerMask of the hotkey that starts script in its hotkey mode.
-func ScriptTriggerMask(s model.Script) ModMask {
+// ScriptTriggerHotkey is the hotkey that starts script in its hotkey mode (nil if none).
+func ScriptTriggerHotkey(s model.Script) *model.Hotkey {
 	switch s.HotkeyMode {
 	case model.HotkeyModeToggle:
-		return TriggerMask(s.ToggleHotkey)
+		return s.ToggleHotkey
 	case model.HotkeyModeSeparate:
-		return TriggerMask(s.StartHotkey)
+		return s.StartHotkey
 	}
-	return 0
+	return nil
 }
+
+// ScriptTriggerMask is TriggerMask of the hotkey that starts script in its hotkey mode.
+func ScriptTriggerMask(s model.Script) ModMask { return TriggerMask(ScriptTriggerHotkey(s)) }
+
+// IsCombo reports a modifier+key hotkey, which fires on the key-down and is neutralised at
+// injection time (ExecuteNeutralized); a modifier-only hotkey fires on release and still waits.
+func IsCombo(hk *model.Hotkey) bool { return hk != nil && strings.TrimSpace(hk.Key) != "" }
 
 // WaitModifiersReleased blocks until none of mask is physically down. It returns nil when released
 // (or mask is empty), ctx.Err()/context.Canceled when ctx or Cancelled ends the wait, and a

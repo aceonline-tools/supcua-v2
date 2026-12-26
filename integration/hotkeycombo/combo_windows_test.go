@@ -160,8 +160,9 @@ func TestComboFiresWhileReceiverHasFocus(t *testing.T) {
 	assertNoModifierStuck(t)
 }
 
-// (b) Triggered with Ctrl+Shift still held: nothing reaches the receiver until release, then an
-// unmodified 'a', and no modifier is left stuck.
+// (b) Triggered with Ctrl+Shift still held: the script's 'a' arrives at once, while both are still
+// down, as a plain 'a' (neutralised), and the user's modifiers are logically down again afterwards
+// and end up released with the user's own key-ups.
 func TestHeldModifiersDoNotLeakIntoScriptInput(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
@@ -169,14 +170,87 @@ func TestHeldModifiersDoNotLeakIntoScriptInput(t *testing.T) {
 	g := newRig(t, rcv, typeA("held", ctrlShiftF9, nil))
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
 	eventually(t, "combo hotkey callback", 3*time.Second, func() bool { return g.fired.Load() == 1 })
-	eventually(t, "script holds the run slot", 2*time.Second, func() bool { return g.c.GetRunningScriptID() == "held" })
-	always(t, "no 'a' (plain or Ctrl+A) reaches the receiver while Ctrl+Shift are held", 700*time.Millisecond, func() bool {
-		return len(rcv.chars()) == 0 && len(rcv.keyDowns(vkLetterA)) == 0
-	})
-	sendKeys(up(vkLShift), up(vkLCtrl))
-	eventually(t, "'a' delivered after release", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
+	eventually(t, "'a' delivered while Ctrl+Shift are still held", 2*time.Second, func() bool { return len(rcv.chars()) >= 1 })
 	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
 	assertCleanA(t, rcv)
+	if !keyDownNow(vkCtrl) || !keyDownNow(vkShift) {
+		t.Fatal("the user's Ctrl+Shift must still be down after the run")
+	}
+	sendKeys(up(vkLShift), up(vkLCtrl))
+	assertNoModifierStuck(t)
+}
+
+// Holding Ctrl and pressing R, T, Y in turn runs each script at its own key-down, once per press,
+// and R again under the same hold runs again; none of the typed digits carries Ctrl.
+func TestHoldCtrlPressSeveralCombosEachFireOnce(t *testing.T) {
+	requireIntegration(t)
+	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
+	mk := func(id, key, typed string) model.Script {
+		s := typeA(id, model.Hotkey{Modifiers: []string{"ctrl"}, Key: key}, nil)
+		s.Actions = []model.Action{{Type: model.ActionKeyPress, Key: typed}}
+		return s
+	}
+	g := newRig(t, rcv, mk("r", "r", "1"), mk("t", "t", "2"), mk("y", "y", "3"))
+	sendKeys(dn(vkLCtrl))
+	for i, vk := range []uint16{vkR, vkT, vkY, vkR} {
+		sendKeys(dn(vk), dn(vk), dn(vk)) // key-down plus auto-repeats
+		want := i + 1
+		eventually(t, "press fired its script", 3*time.Second, func() bool { return len(rcv.chars()) >= want })
+		sendKeys(up(vk))
+		eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
+	}
+	always(t, "no extra firing from repeats", 400*time.Millisecond, func() bool { return g.fired.Load() == 4 && len(rcv.chars()) == 4 })
+	got := rcv.chars()
+	for i, want := range []uintptr{'1', '2', '3', '1'} {
+		if got[i] != want {
+			t.Fatalf("chars=%v, want 1,2,3,1", got)
+		}
+	}
+	for _, vk := range []uintptr{0x31, 0x32, 0x33} {
+		for _, e := range rcv.keyDowns(vk) {
+			if e.ctrl {
+				t.Fatalf("script key %#x arrived with Ctrl down: %+v", vk, e)
+			}
+		}
+	}
+	if !keyDownNow(vkCtrl) {
+		t.Fatal("Ctrl must still be down: the next press has to hit its hotkey")
+	}
+	sendKeys(up(vkLCtrl))
+	assertNoModifierStuck(t)
+}
+
+// A script's own Shift+A under a held trigger Ctrl reaches the receiver as Shift+A without Ctrl
+// (Ctrl+Shift would switch the layout), and the user's Ctrl is still down afterwards.
+// Limit: the test's keys are injected, so the lock_keyboard pass-through of a physical key-up
+// (keyboard hook) cannot be exercised here; it is covered by unit tests only.
+func TestScriptShiftUnderHeldCtrlArrivesWithoutCtrl(t *testing.T) {
+	requireIntegration(t)
+	rcv := newReceiver(t)
+	releaseModifiersOnExit(t)
+	s := typeA("shifted", model.Hotkey{Modifiers: []string{"ctrl"}, Key: "r"}, nil)
+	s.Actions = []model.Action{{Type: model.ActionKeyPress, Keys: []model.KeyStroke{{Key: "a", Mods: []string{"shift"}}}}}
+	g := newRig(t, rcv, s)
+	sendKeys(dn(vkLCtrl), dn(vkR))
+	eventually(t, "script typed", 3*time.Second, func() bool { return len(rcv.chars()) >= 1 })
+	eventually(t, "idle", 3*time.Second, func() bool { return idle(g) })
+	if chars := rcv.chars(); len(chars) != 1 || chars[0] != 'A' {
+		t.Fatalf("receiver chars = %v, want exactly ['A']", chars)
+	}
+	downs := rcv.keyDowns(vkLetterA)
+	if len(downs) != 1 || downs[0].ctrl || !downs[0].shift {
+		t.Fatalf("'A' key-downs = %+v, want one with Shift and without Ctrl", downs)
+	}
+	for _, e := range rcv.keyDowns(vkShift) {
+		if e.ctrl {
+			t.Fatalf("Shift went down with Ctrl down: %+v", e)
+		}
+	}
+	if !keyDownNow(vkCtrl) {
+		t.Fatal("the user's Ctrl must still be down")
+	}
+	sendKeys(up(vkR), up(vkLCtrl))
 	assertNoModifierStuck(t)
 }
 
@@ -219,27 +293,26 @@ func TestSingleKeyStartsOnKeyDownOnce(t *testing.T) {
 	sendKeys(up(vkF10))
 }
 
-// (d) Stop while the guard waits: nothing is ever injected, even after the modifiers are released.
+// (d) Stop while the combo's run is in progress with its modifiers held: the stop hotkey ends the
+// run silently, the rest of the script is never injected, and no modifier is left stuck.
 func TestStopDuringModifierWaitInjectsNothing(t *testing.T) {
 	requireIntegration(t)
 	rcv := newReceiver(t)
 	releaseModifiersOnExit(t)
 	stop := ctrlShiftF11
-	g := newRig(t, rcv, typeA("cancel", ctrlShiftF9, &stop))
+	s := typeA("cancel", ctrlShiftF9, &stop)
+	s.Actions = []model.Action{{Type: model.ActionDelay, DelayMs: 1500}, {Type: model.ActionKeyPress, Key: "a"}}
+	g := newRig(t, rcv, s)
 	sendKeys(dn(vkLCtrl), dn(vkLShift), dn(vkF9), up(vkF9))
-	eventually(t, "waiting on the modifiers", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "cancel" })
-	stopAt := time.Now()
+	eventually(t, "run started with the modifiers held", 3*time.Second, func() bool { return g.c.GetRunningScriptID() == "cancel" })
 	tap(vkF11) // Ctrl+Shift+F11 while still held: the stop hotkey
-	eventually(t, "stop hotkey callback stopped the waiting run", 2*time.Second, func() bool { return g.stopped.Load() == 1 })
-	eventually(t, "run ended well before the 3s cap", time.Second, func() bool { return idle(g) })
-	if d := time.Since(stopAt); d > time.Second {
-		t.Fatalf("stop took %v; the cap (3s) must not be what ended the wait", d)
-	}
+	eventually(t, "stop hotkey callback stopped the run", 2*time.Second, func() bool { return g.stopped.Load() == 1 })
+	eventually(t, "run ended", time.Second, func() bool { return idle(g) })
 	if code := g.c.Snapshot().LastErrorCode; code != "" {
-		t.Fatalf("stop must be silent, got LastErrorCode=%q (modifiers_held means the cap ended it)", code)
+		t.Fatalf("stop must be silent, got LastErrorCode=%q", code)
 	}
 	sendKeys(up(vkLShift), up(vkLCtrl))
-	always(t, "nothing typed after stop and release", 800*time.Millisecond, func() bool {
+	always(t, "nothing typed after stop and release", 1800*time.Millisecond, func() bool {
 		return len(rcv.chars()) == 0 && len(rcv.keyDowns(vkLetterA)) == 0 && idle(g)
 	})
 	assertNoModifierStuck(t)
