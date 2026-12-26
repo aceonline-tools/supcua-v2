@@ -75,9 +75,14 @@ func TestDiagNormalComboRunWritesTheExpectedSequence(t *testing.T) {
 	if !strings.Contains(out, "SNAPSHOT at=run-end windows=") {
 		t.Error("no snapshot at run end")
 	}
-	for _, bad := range []string{"LONG-DOWN", "DROPPED", "SLOW-HOOK", "hook=BLIND"} {
-		if strings.Contains(out, bad) {
-			t.Errorf("unexpected %s in a normal run", bad)
+	for _, l := range strings.Split(out, "\n") {
+		if strings.HasPrefix(l, "#") {
+			continue // the file header explains LONG-DOWN
+		}
+		for _, bad := range []string{"LONG-DOWN", "DROPPED", "SLOW-HOOK", "hook=BLIND"} {
+			if strings.Contains(l, bad) {
+				t.Errorf("unexpected %s in a normal run: %s", bad, l)
+			}
 		}
 	}
 }
