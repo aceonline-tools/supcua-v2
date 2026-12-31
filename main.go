@@ -244,7 +244,8 @@ func run() {
 			windows.CloseHandle(mutex)
 			exe, _ := os.Executable()
 			var again windows.Handle
-			outcome := awaitFirstInstance(time.Now().Add(secondLaunchBound), webview.SignalFirstInstance, func() bool {
+			bound, signal := secondLaunchPlan(webview.SignalFirstInstance)
+			outcome := awaitFirstInstance(time.Now().Add(bound), signal, func() bool {
 				h, e := windows.CreateMutex(nil, true, mutexName)
 				if e == windows.ERROR_ALREADY_EXISTS {
 					windows.CloseHandle(h)

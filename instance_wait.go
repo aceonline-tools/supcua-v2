@@ -4,11 +4,21 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"time"
 )
 
 // secondLaunchBound is just over the 10 s exit bound: an exiting first instance is gone by then.
 const secondLaunchBound = 12 * time.Second
+
+// secondLaunchPlan is the wait bound and the signal. SUPCUA_SECOND_LAUNCH_UNANSWERED_MS lets the
+// selftest simulate a first instance that never answers, with a short bound.
+func secondLaunchPlan(signal func() bool) (time.Duration, func() bool) {
+	if ms, err := strconv.Atoi(os.Getenv("SUPCUA_SECOND_LAUNCH_UNANSWERED_MS")); err == nil && ms > 0 {
+		return time.Duration(ms) * time.Millisecond, func() bool { return false }
+	}
+	return secondLaunchBound, signal
+}
 
 type instanceOutcome int
 
