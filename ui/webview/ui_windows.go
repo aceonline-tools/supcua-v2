@@ -35,18 +35,24 @@ type Bounds struct{ X, Y, W, H int }
 // Config describes the host. Methods is the backend's handler table (bridge.Methods());
 // every callback runs on the UI thread and must not block or open a modal loop.
 type Config struct {
-	Title          string
-	Methods        map[string]rpc.Handler
-	CtxMethods     map[string]rpc.HandlerCtx // handlers that need the caller identity (rpc.CallerFrom)
-	Roles          *rpc.Matrix               // role matrix; nil = no policy
-	Assets         fs.FS                     // frontend root served at https://app.invalid/
-	DataDir        string
-	Debug          bool // DevTools, context menu and browser accelerators on
-	DarkTitleBar   bool
-	Initial        Bounds // zero value = default size/position
-	ResetSize      bool   // keep Initial's position but start at the DPI-scaled default size
-	MinW, MinH     int
-	StartHidden    bool
+	Title        string
+	Methods      map[string]rpc.Handler
+	CtxMethods   map[string]rpc.HandlerCtx // handlers that need the caller identity (rpc.CallerFrom)
+	Roles        *rpc.Matrix               // role matrix; nil = no policy
+	Assets       fs.FS                     // frontend root served at https://app.invalid/
+	DataDir      string
+	Debug        bool // DevTools, context menu and browser accelerators on
+	DarkTitleBar bool
+	Initial      Bounds // zero value = default size/position
+	ResetSize    bool   // keep Initial's position but start at the DPI-scaled default size
+	MinW, MinH   int
+	StartHidden  bool
+	// CanShow reports whether a second launch may bring this window forward (false while exiting).
+	CanShow func() bool
+	// OnTaskbarCreated runs on the UI thread after Explorer announced a new taskbar.
+	OnTaskbarCreated func()
+	// OnHiddenToTray runs on the UI thread after the main window was hidden to the tray.
+	OnHiddenToTray func()
 	IconIDs        []int // rsrc icon resource ids to try (default 1,2,3,7 as ui/tray.go)
 	StartupTimeout time.Duration
 	QueueSize      int
@@ -128,6 +134,8 @@ func New(cfg Config) (*UI, error) {
 		return nil, err
 	}
 	u.register()
+	u.allowIncoming(uintptr(u.hwnd))
+	u.allowIncoming(uintptr(u.mw.Handle()))
 	if cfg.DarkTitleBar {
 		_ = ApplyDarkTitleBar(uintptr(u.hwnd), true)
 	}
@@ -438,6 +446,16 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 	if w != nil && !w.host.closed.Load() && !w.gone.Load() && w.browser != nil {
 		u := w.host
 		switch msg {
+		case taskbarCreatedMsg:
+			if w.role == rpc.RoleMain && u.cfg.OnTaskbarCreated != nil {
+				u.Post(u.cfg.OnTaskbarCreated)
+			}
+			return 0
+		case showRequestMsg:
+			if w.role == rpc.RoleMain {
+				return u.answerShowRequest()
+			}
+			return 0
 		case win.WM_SIZE:
 			if w.role == rpc.RoleEditor && wp == 2 /* SIZE_MAXIMIZED */ {
 				// ShowWindow(SW_MAXIMIZE) bypasses WM_SYSCOMMAND; restore synchronously.
@@ -546,6 +564,7 @@ func hostProc(hwnd win.HWND, msg uint32, wp, lp uintptr) uintptr {
 						win.ShowWindow(ed.hwnd, win.SW_HIDE) // the owned editor goes with its owner
 					}
 					win.ShowWindow(hwnd, win.SW_HIDE)
+					u.hiddenToTray()
 					return 0
 				}
 			}
@@ -661,4 +680,16 @@ func frameSize(hwnd win.HWND) (int, int) {
 		return 0, 0
 	}
 	return int((wr.Right - wr.Left) - (cr.Right - cr.Left)), int((wr.Bottom - wr.Top) - (cr.Bottom - cr.Top))
+}
+
+// Hide hides the main window to the tray and lets the tray check it still has an icon.
+func (u *UI) Hide() {
+	u.Window.Hide()
+	u.hiddenToTray()
+}
+
+func (u *UI) hiddenToTray() {
+	if u.cfg.OnHiddenToTray != nil {
+		u.Post(u.cfg.OnHiddenToTray)
+	}
 }

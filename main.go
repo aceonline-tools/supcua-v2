@@ -174,6 +174,11 @@ func (a *autoActiveProxy) SetProcessName(n string) {
 }
 
 func main() {
+	run()
+	hardExit(0)
+}
+
+func run() {
 	selftestFlag := flag.Bool("selftest", false, "run the headless UI self-test and exit (0 = pass)")
 	noRuntimeFlag := flag.Bool("selftest-noruntime", false, "self-test the missing-WebView2-runtime path and exit")
 	defaultLanguageFlag := flag.Bool("selftest-default-language", false, "check production language resolution with a fresh disposable profile")
@@ -236,12 +241,30 @@ func main() {
 		mutexName, _ := windows.UTF16PtrFromString("Local\\supcua-v2-instance")
 		mutex, err := windows.CreateMutex(nil, true, mutexName)
 		if err == windows.ERROR_ALREADY_EXISTS {
+			windows.CloseHandle(mutex)
 			exe, _ := os.Executable()
-			locale.Set(startupLanguage(filepath.Dir(exe), false, *langFlag, locale.DefaultDetector))
-			msg, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunning"))
-			title, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunningTitle"))
-			windows.MessageBox(0, msg, title, windows.MB_OK|windows.MB_ICONINFORMATION)
-			os.Exit(0)
+			var again windows.Handle
+			outcome := awaitFirstInstance(time.Now().Add(secondLaunchBound), webview.SignalFirstInstance, func() bool {
+				h, e := windows.CreateMutex(nil, true, mutexName)
+				if e == windows.ERROR_ALREADY_EXISTS {
+					windows.CloseHandle(h)
+					return false
+				}
+				again = h
+				return e == nil
+			}, time.Sleep)
+			secondLaunchLog(filepath.Dir(exe), outcome)
+			switch outcome {
+			case instanceShown:
+				hardExit(0)
+			case instanceTimeout:
+				locale.Set(startupLanguage(filepath.Dir(exe), false, *langFlag, locale.DefaultDetector))
+				msg, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunning"))
+				title, _ := windows.UTF16PtrFromString(locale.T("native.alreadyRunningTitle"))
+				windows.MessageBox(0, msg, title, windows.MB_OK|windows.MB_ICONINFORMATION|windows.MB_TOPMOST|windows.MB_SETFOREGROUND)
+				hardExit(0)
+			}
+			mutex = again
 		}
 		defer windows.CloseHandle(mutex)
 	}
@@ -316,7 +339,7 @@ func main() {
 	// Every exit path runs under a hard bound: a stuck lock in a shutdown step must never leave
 	// the process alive with a hidden window.
 	const normalExitBound, fatalExitBound = 10 * time.Second, 5 * time.Second
-	watchdog := ui.NewExitWatchdog(os.Exit)
+	watchdog := ui.NewExitWatchdog(hardExit)
 
 	title := "supcua-v2 v" + version.Version
 	late := &lateUI{}
@@ -379,6 +402,7 @@ func main() {
 		u, err = webview.New(webview.Config{
 			Title: title, Methods: methods, Assets: assets.FS(),
 			DarkTitleBar: systemPrefersDark(), MinW: 480, MinH: 360,
+			CanShow:         func() bool { return !exiting.Load() },
 			OnClose:         quit,
 			OnProcessFailed: recovery.Failed,
 			OnNavigationCompleted: func(ok bool) {
@@ -405,7 +429,7 @@ func main() {
 			log.Println("supcua-v2 exiting: WebView2 failed")
 			watchdog.Disarm()
 			webview.ShowStartupFailure()
-			os.Exit(5)
+			hardExit(5)
 		}
 		return
 	}
@@ -590,7 +614,7 @@ func main() {
 					log.Printf("update not installed: %v", err)
 					return // original executable kept; normal exit, the update is offered again next launch
 				}
-				os.Exit(0) // the replacement script restarts the new executable
+				hardExit(0) // the replacement script restarts the new executable
 			}
 		})
 		return true
@@ -743,18 +767,21 @@ func main() {
 		roles = roles.GrantMain(bridge.SelftestMainAllow()) // the selftest-only gen-0 route
 	}
 	webUI, err := webview.New(webview.Config{
-		Title:           title,
-		Methods:         methods,
-		CtxMethods:      br.CtxMethods(),
-		Roles:           roles,
-		Assets:          assets.FS(),
-		DarkTitleBar:    wantDark(appConfig.Theme),
-		Initial:         webview.Bounds{X: pos.X, Y: pos.Y, W: pos.Width, H: pos.Height},
-		ResetSize:       appConfig.WindowLayoutStale(),
-		MinW:            640,
-		MinH:            420,
-		OnClose:         quitApp, // X exits for real (as before); minimize hides to the tray
-		OnProcessFailed: pageFailed,
+		Title:            title,
+		Methods:          methods,
+		CtxMethods:       br.CtxMethods(),
+		Roles:            roles,
+		Assets:           assets.FS(),
+		DarkTitleBar:     wantDark(appConfig.Theme),
+		Initial:          webview.Bounds{X: pos.X, Y: pos.Y, W: pos.Width, H: pos.Height},
+		ResetSize:        appConfig.WindowLayoutStale(),
+		MinW:             640,
+		MinH:             420,
+		CanShow:          func() bool { return !shutting.Load() },
+		OnTaskbarCreated: func() { tray.Ensure() },
+		OnHiddenToTray:   func() { tray.Ensure() },
+		OnClose:          quitApp, // X exits for real (as before); minimize hides to the tray
+		OnProcessFailed:  pageFailed,
 		OnNavigationCompleted: func(ok bool) {
 			navLogged.Do(func() { stages.Mark(fmt.Sprintf("first navigation completed success=%v", ok)) })
 			recovery.Navigated(ok)
@@ -811,6 +838,11 @@ func main() {
 		os.Exit(1)
 	}
 	defer tray.Dispose()
+	tray.EnableGuard(late.Post, shutting.Load, func() {
+		if !webUI.Visible() {
+			webUI.Show()
+		}
+	})
 	stages.Mark("tray done")
 	tray.AddAutoActiveToggle(appConfig.AutoActiveEnabled, func(enabled bool) error {
 		if err := configService.Update(func(c *model.AppConfig) { c.AutoActiveEnabled = enabled }); err != nil {
@@ -959,7 +991,7 @@ func main() {
 		log.Println("supcua-v2 exiting: WebView2 failed")
 		watchdog.Disarm() // teardown is complete; the box waits for the user, then exit 5
 		webview.ShowStartupFailure()
-		os.Exit(5)
+		hardExit(5)
 	}
 
 	log.Println("supcua-v2 exiting")

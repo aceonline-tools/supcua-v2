@@ -14,4 +14,32 @@ type trayGuard struct {
 	epoch   uint64
 }
 
-func (g *trayGuard) Ensure() {}
+// Ensure repairs the icon now and, while that fails, on a bounded schedule; when it never works
+// the window is shown so the app stays reachable. UI thread only. A new call restarts the
+// schedule; nothing runs once exit began.
+func (g *trayGuard) Ensure() {
+	g.epoch++
+	if g.exiting() || g.repair() {
+		return
+	}
+	g.retry(0)
+}
+
+func (g *trayGuard) retry(i int) {
+	if i >= len(g.delays) {
+		g.show()
+		return
+	}
+	epoch := g.epoch
+	g.after(g.delays[i], func() {
+		g.post(func() {
+			if epoch != g.epoch || g.exiting() {
+				return
+			}
+			if g.repair() {
+				return
+			}
+			g.retry(i + 1)
+		})
+	})
+}
