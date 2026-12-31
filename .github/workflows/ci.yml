@@ -492,6 +492,7 @@ jobs:
           if ($distinct -lt 4) { Write-Host "::error::no-flags window client area is blank (white surface): $paint"; $fail = 1 }
           exit $fail
       - name: Second launch brings the hidden first window forward (release exe)
+        if: ${{ !cancelled() }}
         shell: pwsh
         run: |
           $exe = Join-Path $PWD "out/release/supcua-v2.exe"

@@ -177,12 +177,12 @@ func TestAllowFromLowerIntegritySetsTheWindowFilter(t *testing.T) {
 				ExtStatus uint32
 			}
 			st.Size = uint32(unsafe.Sizeof(st))
-			r, _, err := procFilterEx.Call(uintptr(h), uintptr(msg), 0 /*MSGFLT_RESET*/, uintptr(unsafe.Pointer(&st)))
+			r, _, err := procFilterEx.Call(uintptr(h), uintptr(msg), 1 /*MSGFLT_ALLOW*/, uintptr(unsafe.Pointer(&st)))
 			if r == 0 {
 				t.Fatalf("ChangeWindowMessageFilterEx: %v", err)
 			}
 			if st.ExtStatus != 1 /*MSGFLTINFO_ALREADYALLOWED_FORWINDOW*/ {
-				t.Fatalf("filter status %d, want already-allowed (1)", st.ExtStatus)
+				t.Fatalf("the window had no filter entry for the message (status %d, want already-allowed 1)", st.ExtStatus)
 			}
 		})
 	}
