@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.3](https://github.com/aceonline-tools/supcua-v2/compare/v1.20.2...v1.20.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* keep the app reachable when the tray icon is lost or it is launched again ([#121](https://github.com/aceonline-tools/supcua-v2/issues/121)) ([c38f92b](https://github.com/aceonline-tools/supcua-v2/commit/c38f92b48fe5a63e87390cbeae97ae34077d31a8))
+
 ## [1.20.2](https://github.com/aceonline-tools/supcua-v2/compare/v1.20.1...v1.20.2) (2026-12-26)
 
 
