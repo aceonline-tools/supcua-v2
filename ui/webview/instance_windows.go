@@ -6,7 +6,6 @@ import (
 	"unsafe"
 
 	"github.com/lxn/win"
-	"golang.org/x/sys/windows"
 )
 
 // ShowAck is the only answer that means the first instance really brought a window forward.
@@ -75,25 +74,21 @@ func (u *UI) answerShowRequest() uintptr {
 // SignalFirstInstance asks every supcua window of another process to show itself. True only
 // when one of them acknowledged that it really did.
 func SignalFirstInstance() bool {
-	var found []win.HWND
-	cb := syscall.NewCallback(func(h win.HWND, _ uintptr) uintptr {
-		var buf [64]uint16
-		n, _ := win.GetClassName(h, &buf[0], len(buf))
-		if n > 0 && syscall.UTF16ToString(buf[:n]) == hostClassNameText {
-			found = append(found, h)
+	class, _ := syscall.UTF16PtrFromString(hostClassNameText)
+	var prev uintptr
+	for {
+		h, _, _ := procFindWindowEx.Call(0, prev, uintptr(unsafe.Pointer(class)), 0)
+		if h == 0 {
+			return false
 		}
-		return 1
-	})
-	windows.EnumWindows(cb, nil)
-	for _, h := range found {
+		prev = h
 		var pid uint32
-		win.GetWindowThreadProcessId(h, &pid)
+		win.GetWindowThreadProcessId(win.HWND(h), &pid)
 		procAllowForeground.Call(uintptr(pid))
 		var res uintptr
-		r, _, _ := procSendTimeout.Call(uintptr(h), uintptr(showRequestMsg), 0, 0, smtoAbortIfHung, showRequestTimeout, uintptr(unsafe.Pointer(&res)))
+		r, _, _ := procSendTimeout.Call(h, uintptr(showRequestMsg), 0, 0, smtoAbortIfHung, showRequestTimeout, uintptr(unsafe.Pointer(&res)))
 		if r != 0 && res == ShowAck {
 			return true
 		}
 	}
-	return false
 }

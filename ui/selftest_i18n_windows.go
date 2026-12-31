@@ -318,7 +318,7 @@ func (s *SelfTest) installerLanguageBoxes(step func(string, bool, string) bool) 
 		done := make(chan struct{})
 		go func() { defer close(done); tc.show() }()
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool {
+		shown := waitFor(25*time.Second, func() bool { // the second launch first waits out its 12 s bound for a first instance
 			box = findWindowByTitle(title)
 			return box != 0 && win.IsWindowVisible(box) && dialogContains(box, want)
 		})
@@ -396,7 +396,7 @@ func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) b
 		go func() { done <- cmd.Wait() }()
 		title := locale.TL(lang, "native.alreadyRunningTitle")
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool {
+		shown := waitFor(25*time.Second, func() bool { // the second launch first waits out its 12 s bound for a first instance
 			box = findWindowByTitle(title)
 			var pid uint32
 			win.GetWindowThreadProcessId(box, &pid)
