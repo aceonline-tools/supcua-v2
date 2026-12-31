@@ -491,6 +491,32 @@ jobs:
           }
           if ($distinct -lt 4) { Write-Host "::error::no-flags window client area is blank (white surface): $paint"; $fail = 1 }
           exit $fail
+      - name: Second launch brings the hidden first window forward (release exe)
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD "out/release/supcua-v2.exe"
+          Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);' -Namespace W -Name S
+          $first = Start-Process -FilePath $exe -PassThru
+          $h = [IntPtr]::Zero
+          $deadline = (Get-Date).AddSeconds(40)
+          while ((Get-Date) -lt $deadline -and $h -eq [IntPtr]::Zero -and -not $first.HasExited) { Start-Sleep -Milliseconds 500; $first.Refresh(); $h = $first.MainWindowHandle }
+          if ($h -eq [IntPtr]::Zero) { if (-not $first.HasExited) { $first.Kill($true) }; Write-Host "::error::first instance never showed a window"; exit 1 }
+          Start-Sleep -Seconds 3
+          [void][W.S]::ShowWindow($h, 0)
+          if ([W.S]::IsWindowVisible($h)) { $first.Kill($true); Write-Host "::error::could not hide the first window"; exit 1 }
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $second = Start-Process -FilePath $exe -PassThru
+          $exited = $second.WaitForExit(8000)
+          $elapsed = $sw.Elapsed.TotalSeconds
+          $code = if ($exited) { $second.ExitCode } else { -1 }
+          $visible = [W.S]::IsWindowVisible($h)
+          Write-Host "second launch: exited=$exited code=$code after $elapsed s; first window visible=$visible"
+          if (-not $exited) { $second.Kill($true) }
+          if (-not $first.HasExited) { $first.Kill($true) }
+          $fail = 0
+          if (-not $exited -or $code -ne 0) { Write-Host "::error::second launch did not exit 0 promptly"; $fail = 1 }
+          if (-not $visible) { Write-Host "::error::first window is still hidden after the second launch"; $fail = 1 }
+          exit $fail
       - name: Startup loader evidence (production start, release exe; themed loader frames, then hand-off)
         id: loader-evidence
         shell: pwsh

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/lxn/walk"
+	"github.com/lxn/win"
 
 	"github.com/yanmad27/supcua-v2/app"
 )
@@ -39,6 +40,12 @@ type TrayIcon struct {
 	autoAction *walk.Action
 	once       sync.Once
 	disposed   bool
+
+	owner  win.HWND
+	tip    string
+	iconID int
+	notify func(msg uint32, nid *win.NOTIFYICONDATA) bool
+	guard  *trayGuard
 }
 
 // NewTrayIcon creates and configures the system tray icon. onExit must run the ordered
@@ -56,17 +63,21 @@ func NewTrayIcon(owner walk.Form, host TrayHost, appController *app.Controller, 
 		host:          host,
 		overlay:       overlay,
 		onExit:        onExit,
+		owner:         owner.Handle(),
+		notify:        win.Shell_NotifyIcon,
 	}
 
 	// Load icon from embedded resource (compiled in via rsrc); try common IDs
 	for _, id := range []int{1, 2, 3, 7} {
 		if ico, err := walk.NewIconFromResourceId(id); err == nil {
 			notifyIcon.SetIcon(ico)
+			trayIcon.iconID = id
 			break
 		}
 	}
 
-	notifyIcon.SetToolTip(locale.T("tray.tooltipInactive"))
+	trayIcon.tip = locale.T("tray.tooltipInactive")
+	notifyIcon.SetToolTip(trayIcon.tip)
 	notifyIcon.SetVisible(true)
 
 	trayIcon.buildContextMenu()
@@ -179,7 +190,8 @@ func (trayIcon *TrayIcon) UpdateTooltip() {
 	if trayIcon.disposed {
 		return
 	}
-	trayIcon.notifyIcon.SetToolTip(trayTooltip(trayIcon.appController.IsGlobalActive(), trayIcon.appController.GetRunningScriptID()))
+	trayIcon.tip = trayTooltip(trayIcon.appController.IsGlobalActive(), trayIcon.appController.GetRunningScriptID())
+	trayIcon.notifyIcon.SetToolTip(trayIcon.tip)
 }
 
 // Dispose removes the tray icon (idempotent).
@@ -201,4 +213,11 @@ func (trayIcon *TrayIcon) ApplyLanguage() {
 	applyTrayLanguage(trayIcon.actions)
 	trayIcon.SyncOverlayLabel()
 	trayIcon.UpdateTooltip()
+}
+
+// Ensure restores the icon, tooltip and visibility when the shell lost them. UI thread only.
+func (trayIcon *TrayIcon) Ensure() {
+	if trayIcon.guard != nil {
+		trayIcon.guard.Ensure()
+	}
 }
