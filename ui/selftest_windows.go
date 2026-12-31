@@ -240,6 +240,7 @@ await __st.sleep(400);return __st.count('state')-b})()`, 15*time.Second)
 		s.updateCheckSuite()
 	}
 
+	s.traySuite()
 	trayDone := make(chan bool, 1)
 	post(func() {
 		s.Tray.Dispose()
@@ -252,6 +253,7 @@ await __st.sleep(400);return __st.count('state')-b})()`, 15*time.Second)
 	case <-time.After(5 * time.Second):
 		res.Step("tray created and removed", false, "UI thread did not respond")
 	}
+	s.trayNothingResurrectedAfterExit()
 	if s.Host != nil && !s.shutdownWithRealEditor() {
 		s.editorShutdownCase()
 	}

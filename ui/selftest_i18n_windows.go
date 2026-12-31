@@ -318,7 +318,7 @@ func (s *SelfTest) installerLanguageBoxes(step func(string, bool, string) bool) 
 		done := make(chan struct{})
 		go func() { defer close(done); tc.show() }()
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool {
+		shown := waitFor(10*time.Second, func() bool { // the second launch waits out its (shortened) bound before the box
 			box = findWindowByTitle(title)
 			return box != 0 && win.IsWindowVisible(box) && dialogContains(box, want)
 		})
@@ -388,6 +388,7 @@ func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) b
 			return
 		}
 		cmd := exec.Command(target)
+		cmd.Env = append(os.Environ(), "SUPCUA_SECOND_LAUNCH_UNANSWERED_MS=1500")
 		if err := cmd.Start(); err != nil {
 			step("native i18n: second instance starts", false, err.Error())
 			return
@@ -396,7 +397,7 @@ func (s *SelfTest) alreadyRunningLanguageBoxes(step func(string, bool, string) b
 		go func() { done <- cmd.Wait() }()
 		title := locale.TL(lang, "native.alreadyRunningTitle")
 		var box win.HWND
-		shown := waitFor(5*time.Second, func() bool {
+		shown := waitFor(10*time.Second, func() bool { // the second launch waits out its (shortened) bound before the box
 			box = findWindowByTitle(title)
 			var pid uint32
 			win.GetWindowThreadProcessId(box, &pid)

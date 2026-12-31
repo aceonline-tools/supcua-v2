@@ -5,8 +5,12 @@ package ui
 import (
 	"github.com/yanmad27/supcua-v2/locale"
 	"sync"
+	"syscall"
+	"time"
+	"unsafe"
 
 	"github.com/lxn/walk"
+	"github.com/lxn/win"
 
 	"github.com/yanmad27/supcua-v2/app"
 )
@@ -39,6 +43,12 @@ type TrayIcon struct {
 	autoAction *walk.Action
 	once       sync.Once
 	disposed   bool
+
+	owner  win.HWND
+	tip    string
+	iconID int
+	notify func(msg uint32, nid *win.NOTIFYICONDATA) bool
+	guard  *trayGuard
 }
 
 // NewTrayIcon creates and configures the system tray icon. onExit must run the ordered
@@ -56,17 +66,21 @@ func NewTrayIcon(owner walk.Form, host TrayHost, appController *app.Controller, 
 		host:          host,
 		overlay:       overlay,
 		onExit:        onExit,
+		owner:         owner.Handle(),
+		notify:        win.Shell_NotifyIcon,
 	}
 
 	// Load icon from embedded resource (compiled in via rsrc); try common IDs
 	for _, id := range []int{1, 2, 3, 7} {
 		if ico, err := walk.NewIconFromResourceId(id); err == nil {
 			notifyIcon.SetIcon(ico)
+			trayIcon.iconID = id
 			break
 		}
 	}
 
-	notifyIcon.SetToolTip(locale.T("tray.tooltipInactive"))
+	trayIcon.tip = locale.T("tray.tooltipInactive")
+	notifyIcon.SetToolTip(trayIcon.tip)
 	notifyIcon.SetVisible(true)
 
 	trayIcon.buildContextMenu()
@@ -179,7 +193,8 @@ func (trayIcon *TrayIcon) UpdateTooltip() {
 	if trayIcon.disposed {
 		return
 	}
-	trayIcon.notifyIcon.SetToolTip(trayTooltip(trayIcon.appController.IsGlobalActive(), trayIcon.appController.GetRunningScriptID()))
+	trayIcon.tip = trayTooltip(trayIcon.appController.IsGlobalActive(), trayIcon.appController.GetRunningScriptID())
+	trayIcon.notifyIcon.SetToolTip(trayIcon.tip)
 }
 
 // Dispose removes the tray icon (idempotent).
@@ -201,4 +216,56 @@ func (trayIcon *TrayIcon) ApplyLanguage() {
 	applyTrayLanguage(trayIcon.actions)
 	trayIcon.SyncOverlayLabel()
 	trayIcon.UpdateTooltip()
+}
+
+// Ensure restores the icon, tooltip and visibility when the shell lost them. UI thread only.
+func (trayIcon *TrayIcon) Ensure() {
+	if trayIcon != nil && trayIcon.guard != nil {
+		trayIcon.guard.Ensure()
+	}
+}
+
+// EnableGuard turns on Ensure. post runs on the UI thread, exiting reports that shutdown began,
+// show brings the main window back when no icon can be made.
+func (trayIcon *TrayIcon) EnableGuard(post func(func()), exiting func() bool, show func()) {
+	trayIcon.guard = &trayGuard{
+		repair:  trayIcon.repair,
+		show:    show,
+		exiting: func() bool { return trayIcon.disposed || exiting() },
+		post:    post,
+		after:   func(d time.Duration, f func()) { time.AfterFunc(d, f) },
+		delays:  trayRetryDelays,
+	}
+}
+
+// repair makes the shell icon exist, visible, with our icon and the current tooltip, whatever
+// walk's own bookkeeping says: a modify when it exists, an add otherwise.
+func (trayIcon *TrayIcon) repair() bool {
+	nid := win.NOTIFYICONDATA{
+		HWnd:             trayIcon.owner,
+		UFlags:           win.NIF_MESSAGE | win.NIF_ICON | win.NIF_TIP | win.NIF_STATE,
+		UCallbackMessage: win.WM_APP,
+		HIcon:            trayIcon.hicon(),
+		DwStateMask:      win.NIS_HIDDEN,
+	}
+	nid.CbSize = uint32(unsafe.Sizeof(nid) - unsafe.Sizeof(win.HICON(0)))
+	copy(nid.SzTip[:], syscall.StringToUTF16(trayIcon.tip))
+	if trayIcon.notify(win.NIM_MODIFY, &nid) {
+		return true
+	}
+	add := nid
+	add.UVersion = win.NOTIFYICON_VERSION
+	if !trayIcon.notify(win.NIM_ADD, &add) || !trayIcon.notify(win.NIM_SETVERSION, &add) {
+		return false
+	}
+	return trayIcon.notify(win.NIM_MODIFY, &nid)
+}
+
+func (trayIcon *TrayIcon) hicon() win.HICON {
+	if trayIcon.iconID == 0 {
+		return 0
+	}
+	h := win.LoadImage(win.GetModuleHandle(nil), win.MAKEINTRESOURCE(uintptr(trayIcon.iconID)), win.IMAGE_ICON,
+		win.GetSystemMetrics(win.SM_CXSMICON), win.GetSystemMetrics(win.SM_CYSMICON), win.LR_SHARED)
+	return win.HICON(h)
 }
